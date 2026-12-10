@@ -2,7 +2,7 @@
 
 **Diferentes Dimensões, Compartilhamento Contínuo**
 
-Itere a lógica na web e implemente o código no IDE. O Voyager quebra as barreiras dimensionales, dando ao seu IDE o "processo de pensamento" da web instantaneamente.
+Itere a lógica na web e implemente o código no IDE. O Voyager quebra as barreiras dimensionais, dando ao seu IDE o "processo de pensamento" da web instantaneamente.
 
 ## Chega de pular entre abas
 
@@ -11,8 +11,8 @@ A maior dor para os desenvolvedores: depois de discutir uma solução minuciosam
 ## Três Passos Simples para Sincronizar
 
 1. **Instale e ative o CoBridge**:
-   Instale a extensão **CoBridge** no VS Code. Ela serve como a ponte central conectando a interface web ao seu IDE local.
-   - **[Instalar via VS Code Marketplace](https://open-vsx.org/extension/windfall/co-bridge)**
+   Instale a extensão **CoBridge** no VS Code ou em um editor compatível. Ela serve como a ponte central conectando a interface web ao seu IDE local.
+   - **[Instalar pelo Open VSX](https://open-vsx.org/extension/windfall/co-bridge)**
 
    ![Extensão CoBridge](/assets/CoBridge-extension.png)
 
@@ -20,12 +20,12 @@ A maior dor para os desenvolvedores: depois de discutir uma solução minuciosam
    ![Servidor CoBridge Ligado](/assets/CoBridge-on.png)
 
 2. **Aperto de mão**:
-   - Ative a "Sincronização de Contexto" nas configurações do Voyager.
-   - Alinhe o número da porta. Quando vir "IDE Online", significa que eles estão conectados.
+   - No popup do Voyager, ative **Conversas** → **Sincronização de contexto**.
+   - Nas opções que aparecem abaixo da linha quando ela está ativada, deixe a **Porta do servidor** igual à porta que o CoBridge está usando. Quando vir "IDE Online", significa que eles estão conectados.
 
    ![Painel de Sincronização de Contexto](/assets/context-sync-console.png)
 
-3. **Sincronização em um clique**: Clique em **"Sync to IDE"**. Sejam **tabelas de dados** complexas ou **imagens de referência** intuitivas, tudo pode ser sincronizado instantaneamente com o seu IDE.
+3. **Sincronização em um clique**: Clique em **"Sincronizar com IDE"**. Sejam **tabelas de dados** complexas ou **imagens de referência** intuitivas, tudo pode ser sincronizado instantaneamente com o seu IDE.
 
    ![Sincronização Concluída](/assets/sync-done.png)
 
@@ -51,7 +51,7 @@ your-project/
 
 - **Zero Poluição**: O CoBridge gerencia automaticamente o `.gitignore`, garantindo que suas conversas privadas não sejam enviadas para repositórios Git.
 - **Especialista**: Formato Markdown completo, fazendo com que a IA no IDE leia de forma tão fluida quanto um manual de instruções.
-- **Dica**: Se a conversa for antiga, use a [Linha do Tempo] para rolar para cima e fazer com que a web "lembre" do contexto antes de sincronizar para melhores resultados.
+- **Dica**: Se a conversa for antiga, use a [Linha do Tempo](/pt/guide/timeline) para rolar para cima e fazer com que a web "lembre" do contexto antes de sincronizar para melhores resultados.
 
 ---
 

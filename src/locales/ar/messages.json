@@ -4,8 +4,28 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "عزز تجربة Gemini™: جدول زمني، مجلدات، مطالبات، وتصدير.",
+    "message": "مساحة عمل أفضل لـ Gemini™ وClaude™ وChatGPT™ وDeepSeek™ — مع أدوات للمطالبات والقراءة والتنظيم والتصدير والمزيد.",
     "description": "Extension description"
+  },
+  "timelineStyle": {
+    "message": "نمط الخط الزمني",
+    "description": "تسمية النمط المرئي للخط الزمني"
+  },
+  "timelineStyleDots": {
+    "message": "العُقد",
+    "description": "نمط عُقد الخط الزمني التقليدي"
+  },
+  "timelineStyleCompact": {
+    "message": "مضغوط",
+    "description": "نمط فهرس الخط الزمني المضغوط"
+  },
+  "timelineStyleRuler": {
+    "message": "تدريج",
+    "description": "نمط علامات تدريج الخط الزمني"
+  },
+  "timelineCompactOpenPreview": {
+    "message": "فتح معاينة الخط الزمني",
+    "description": "تسمية إمكانية الوصول للخط الزمني المضغوط"
   },
   "scrollMode": {
     "message": "وضع التمرير",
@@ -23,9 +43,21 @@
     "message": "إخفاء الحاوية الخارجية",
     "description": "Hide outer container label"
   },
+  "hideOuterContainerDotsOnly": {
+    "message": "ينطبق على نمط العُقد فقط",
+    "description": "Why the hide outer container toggle is disabled: the ruler and compact timeline styles draw no container"
+  },
   "draggableTimeline": {
     "message": "جدول زمني قابل للسحب",
     "description": "Draggable Timeline label"
+  },
+  "pinTimelinePreview": {
+    "message": "تثبيت لوحة المعاينة",
+    "description": "Pin timeline preview panel toggle label"
+  },
+  "pinTimelinePreviewHint": {
+    "message": "أبقِ لوحة المعاينة مفتوحة بجانب الجدول الزمني.",
+    "description": "Pin timeline preview panel feature hint"
   },
   "enableMarkerLevel": {
     "message": "تمكين مستويات العقدة",
@@ -39,10 +71,6 @@
     "message": "تجريبي",
     "description": "Experimental feature label"
   },
-  "resetPosition": {
-    "message": "إعادة تعيين الموضع",
-    "description": "Reset Position button"
-  },
   "resetTimelinePosition": {
     "message": "إعادة تعيين موضع الجدول الزمني",
     "description": "Reset timeline position button in timeline options"
@@ -51,9 +79,9 @@
     "message": "اللغة",
     "description": "Language label"
   },
-  "pm_title": {
-    "message": "Voyager",
-    "description": "Prompt Manager title"
+  "languageSwitchTo": {
+    "message": "التبديل إلى {language}",
+    "description": "Tooltip on the popup's language button; {language} is the target language's native name (e.g. English, 中文)"
   },
   "pm_add": {
     "message": "إضافة",
@@ -63,6 +91,22 @@
     "message": "البحث في المطالبات أو العلامات",
     "description": "Search placeholder"
   },
+  "popupSettingsSearchPlaceholder": {
+    "message": "البحث في الإعدادات",
+    "description": "Popup settings search input placeholder"
+  },
+  "popupSettingsSearchExamples": {
+    "message": "ابحث، مثل «عرض» أو «الجدول الزمني»",
+    "description": "Placeholder of the popup settings search, with two example searches"
+  },
+  "popupSettingsSearchClear": {
+    "message": "مسح البحث",
+    "description": "Popup settings search clear button label"
+  },
+  "popupSettingsSearchNoResults": {
+    "message": "لا توجد إعدادات مطابقة",
+    "description": "Popup settings search empty state"
+  },
   "pm_import": {
     "message": "استيراد",
     "description": "Import button"
@@ -70,6 +114,10 @@
   "pm_export": {
     "message": "تصدير",
     "description": "Export button"
+  },
+  "pm_export_format": {
+    "message": "تنسيق التصدير",
+    "description": "Saved Library export format menu button"
   },
   "pm_prompt_placeholder": {
     "message": "نص المطالبة",
@@ -103,6 +151,33 @@
     "message": "تم النسخ",
     "description": "Copied notice"
   },
+  "pm_inserted": {
+    "message": "تم الإدراج",
+    "description": "Prompt inserted into the chat input"
+  },
+  "pm_fill_title": {
+    "message": "املأ المتغيرات",
+    "description": "Accessible name of the template variable fill surface"
+  },
+  "pm_fill_insert": {
+    "message": "إدراج",
+    "description": "Insert the prompt with the entered variable values"
+  },
+  "pm_fill_copy": {
+    "message": "نسخ",
+    "description": "Copy the prompt with the entered variable values"
+  },
+  "pm_fill_keep_raw": {
+    "message": "اتركه كما هو",
+    "description": "Insert the prompt body with its placeholders untouched"
+  },
+  "pm_sent_chip_hint": {
+    "message": "انقر لعرض ما تم إرساله"
+  },
+  "pm_convert_braces": {
+    "message": "حوّل {name} إلى {{name}}",
+    "description": "Action that rewrites single-brace placeholders as template variables"
+  },
   "pm_delete": {
     "message": "حذف",
     "description": "Delete prompt"
@@ -123,9 +198,17 @@
     "message": "تنسيق ملف غير صالح",
     "description": "Import invalid"
   },
+  "pm_import_empty": {
+    "message": "ملف الاستيراد لا يحتوي على أي مطالبات",
+    "description": "Import file is valid but empty"
+  },
   "pm_import_success": {
     "message": "تم استيراد {count} مطالبة",
     "description": "Import success"
+  },
+  "promptNameConflictsDetected": {
+    "message": "تم الاحتفاظ بجميع المطالبات. هناك {count} بأسماء مكررة ولن تتاح عبر / حتى إعادة تسميتها",
+    "description": "إشعار غير معيق عند الاحتفاظ بأسماء مطالبات مكررة أثناء الاستيراد أو الدمج السحابي"
   },
   "pm_duplicate": {
     "message": "تكرار المطالبة",
@@ -134,6 +217,22 @@
   "pm_deleted": {
     "message": "تم الحذف",
     "description": "Deleted notice"
+  },
+  "pm_save_failed": {
+    "message": "تعذّر حفظ التغيير، فتم التراجع عنه.",
+    "description": "Prompt Manager notice: a change could not be saved and was rolled back"
+  },
+  "pm_edit_target_deleted": {
+    "message": "حُذفت هذه المطالبة في مكان آخر. احفظ مرة أخرى للاحتفاظ بها كمطالبة جديدة.",
+    "description": "Prompt Manager hint: the prompt being edited was deleted in another tab; saving again adds the draft as a new prompt"
+  },
+  "pm_library_unavailable": {
+    "message": "المطالبات لا تستجيب. ما زال حفظ تغييرك الأخير جارياً؛ حاول مرة أخرى بعد قليل.",
+    "description": "Prompt Manager notice: an earlier change is still waiting for a reply, so new edits are refused until it arrives"
+  },
+  "pm_library_load_failed": {
+    "message": "تعذّر تحميل المطالبات. جارٍ إعادة المحاولة؛ حاول مرة أخرى بعد قليل.",
+    "description": "Prompt Manager notice: the prompt library could not be read yet, so an edit was refused and a new read started"
   },
   "pm_edit": {
     "message": "تعديل",
@@ -146,6 +245,18 @@
   "pm_collapse": {
     "message": "طي",
     "description": "Collapse prompt text"
+  },
+  "pm_reorder": {
+    "message": "اسحب لإعادة الترتيب (مفتاحا ↑/↓)",
+    "description": "Prompt list reorder handle"
+  },
+  "pm_pin": {
+    "message": "تثبيت في الأعلى",
+    "description": "Pin a prompt above the rest"
+  },
+  "pm_unpin": {
+    "message": "إلغاء التثبيت",
+    "description": "Remove a prompt from the pinned group"
   },
   "pm_saved": {
     "message": "تم الحفظ",
@@ -163,45 +274,57 @@
     "message": "يرجى النقر فوق رمز الامتداد في شريط المتصفح لفتح الإعدادات",
     "description": "Settings open failed message"
   },
-  "pm_backup": {
-    "message": "نسخ احتياطي محلي",
-    "description": "Local backup button"
-  },
-  "pm_backup_tooltip": {
-    "message": "نسخ احتياطي للمطالبات والمجلدات في مجلد محدد بختم زمني",
-    "description": "Backup button tooltip"
-  },
-  "pm_backup_cancelled": {
-    "message": "تم إلغاء النسخ الاحتياطي",
-    "description": "Backup cancelled hint"
-  },
-  "pm_backup_error": {
-    "message": "✗ فشل النسخ الاحتياطي",
-    "description": "Backup failed hint"
-  },
-  "pm_backup_hint_options": {
-    "message": "تم دمج الميزة في مدير المطالبات على صفحة Gemini.",
-    "description": "Backup hint in options page"
-  },
-  "pm_backup_step1": {
-    "message": "افتح صفحة Gemini (gemini.google.com)",
-    "description": "Backup step 1"
-  },
-  "pm_backup_step2": {
-    "message": "انقر فوق رمز الامتداد في أسفل اليمين لفتح مدير المطالبات",
-    "description": "Backup step 2"
-  },
-  "pm_backup_step3": {
-    "message": "انقر فوق زر \"💾 نسخ احتياطي محلي\" وحدد مجلد النسخ الاحتياطي",
-    "description": "Backup step 3"
-  },
-  "pm_backup_note": {
-    "message": "تشمل النسخ الاحتياطية جميع المطالبات والمجلدات، ويتم حفظها في مجلد بختم زمني (التنسيق: backup-YYYYMMDD-HHMMSS)",
-    "description": "Backup feature note"
-  },
   "pm_theme_light": {
     "message": "التبديل إلى الوضع الفاتح",
     "description": "Theme toggle tooltip - switch to light"
+  },
+  "pm_view_compact": {
+    "message": "التبديل إلى القائمة المدمجة",
+    "description": "View-mode toggle tooltip - switch from comfortable cards to compact single-line rows"
+  },
+  "pm_view_comfortable": {
+    "message": "التبديل إلى العرض المريح",
+    "description": "View-mode toggle tooltip - switch from compact rows to comfortable cards with markdown preview"
+  },
+  "pm_name_placeholder": {
+    "message": "الاسم",
+    "description": "Placeholder for the required prompt name input"
+  },
+  "pm_name_required": {
+    "message": "اسم الموجّه مطلوب",
+    "description": "Validation shown when saving a prompt without a name"
+  },
+  "pm_name_duplicate": {
+    "message": "يوجد بالفعل موجّه بهذا الاسم",
+    "description": "Validation shown when saving a prompt with an existing name"
+  },
+  "pm_name_conflict_badge": {
+    "message": "اسم مكرر. أعد التسمية لاستخدام /",
+    "description": "شارة للمطالبات المستبعدة من الإكمال عبر / بسبب تكرار الاسم"
+  },
+  "pm_open_prompt_manager": {
+    "message": "فتح مدير المطالبات",
+    "description": "Saved Library footer button for returning to Prompt Manager"
+  },
+  "pm_starred_library": {
+    "message": "مكتبة العناصر المحفوظة",
+    "description": "Prompt Manager starred messages library title and entry button"
+  },
+  "pm_starred_no_results": {
+    "message": "لا توجد رسائل مميزة تطابق بحثك",
+    "description": "Empty state when starred search has no matches"
+  },
+  "pm_starred_untitled": {
+    "message": "محادثة بلا عنوان",
+    "description": "Fallback title for starred messages without a conversation title"
+  },
+  "pm_starred_open": {
+    "message": "فتح الرسالة المميزة",
+    "description": "Tooltip for opening a starred message from Prompt Manager"
+  },
+  "pm_starred_load_error": {
+    "message": "تعذر تحميل الرسائل المميزة",
+    "description": "Error shown when starred messages cannot be loaded"
   },
   "pm_theme_dark": {
     "message": "التبديل إلى الوضع الداكن",
@@ -231,9 +354,17 @@
     "message": "مصدر التحديث غير متزامن بعد، يرجى المحاولة مرة أخرى بعد بضع ساعات",
     "description": "Shown on Safari when the DMG file is not yet available on GitHub releases"
   },
+  "fableVerifiedBadgeAlt": {
+    "message": "Fable 5 Verified",
+    "description": "Alt text for the Fable 5 Verified badge in the popup footer"
+  },
   "starProject": {
-    "message": "ادعمني ⭐",
+    "message": "أضف نجمة على GitHub",
     "description": "Github callout"
+  },
+  "sponsorMe": {
+    "message": "ادعم المطوّر",
+    "description": "Sponsor callout"
   },
   "officialDocs": {
     "message": "الوثائق الرسمية",
@@ -247,33 +378,65 @@
     "message": "المجلدات",
     "description": "Folder section title"
   },
+  "folder_account_unknown": {
+    "message": "تعذّر التأكد من الحساب المسجَّل دخوله في هذه الصفحة، لذا أُخفيت المجلدات. لا تزال محفوظة.",
+    "description": "Shown in the folder panel when account isolation cannot read which account the page is signed in to"
+  },
+  "folder_activity_turn_on": {
+    "message": "تشغيل عرض النشاط",
+    "description": "تشغيل عرض النشاط"
+  },
+  "folder_activity_turn_off": {
+    "message": "إيقاف عرض النشاط",
+    "description": "إيقاف عرض النشاط"
+  },
+  "folder_activity_priority": {
+    "message": "الأولوية",
+    "description": "المحادثات النشطة خلال الساعات الثلاث الماضية"
+  },
+  "folder_activity_today": {
+    "message": "اليوم",
+    "description": "المحادثات النشطة اليوم"
+  },
+  "folder_activity_yesterday": {
+    "message": "أمس",
+    "description": "المحادثات النشطة أمس"
+  },
+  "folder_activity_empty": {
+    "message": "لا توجد محادثات في المجلدات بعد",
+    "description": "حالة عرض النشاط الفارغة"
+  },
+  "folder_activity_top_level": {
+    "message": "المستوى الأعلى",
+    "description": "محادثة خارج مجلد مسمى"
+  },
   "folder_create": {
     "message": "إنشاء مجلد",
     "description": "Create folder button tooltip"
+  },
+  "folder_search_placeholder": {
+    "message": "البحث في المجلدات والمحادثات",
+    "description": "Folder sidebar search input placeholder"
+  },
+  "folder_search_mode_folder": {
+    "message": "المجلدات فقط",
+    "description": "شارة تظهر عند تفعيل وضع البحث في المجلدات فقط"
+  },
+  "folder_search_empty": {
+    "message": "لا توجد مجلدات أو محادثات مطابقة",
+    "description": "Folder sidebar empty state when search has no matches"
   },
   "folder_name_prompt": {
     "message": "أدخل اسم المجلد:",
     "description": "Create folder name prompt"
   },
-  "folder_rename_prompt": {
-    "message": "أدخل الاسم الجديد:",
-    "description": "Rename folder prompt"
-  },
   "folder_delete_confirm": {
     "message": "هل تريد حذف هذا المجلد وجميع محتوياته؟",
     "description": "Delete folder confirmation"
   },
-  "folder_create_subfolder": {
-    "message": "إنشاء مجلد فرعي",
-    "description": "Create subfolder menu item"
-  },
   "folder_rename": {
     "message": "إعادة تسمية",
     "description": "Rename folder menu item"
-  },
-  "folder_change_color": {
-    "message": "تغيير اللون",
-    "description": "Change folder color menu item"
   },
   "folder_delete": {
     "message": "حذف",
@@ -307,10 +470,6 @@
     "message": "أرجواني",
     "description": "Purple folder color name"
   },
-  "folder_color_pink": {
-    "message": "وردي",
-    "description": "Pink folder color name"
-  },
   "folder_color_custom": {
     "message": "مخصص",
     "description": "Custom folder color name"
@@ -319,25 +478,13 @@
     "message": "لا توجد مجلدات حتى الآن",
     "description": "Empty state placeholder when no folders exist"
   },
-  "folder_pin": {
-    "message": "تثبيت المجلد",
-    "description": "Pin folder menu item"
-  },
-  "folder_unpin": {
-    "message": "إلغاء تثبيت المجلد",
-    "description": "Unpin folder menu item"
-  },
-  "folder_remove_conversation": {
-    "message": "إزالة من المجلد",
-    "description": "Remove conversation button tooltip"
+  "folder_remove_conversation_action": {
+    "message": "إزالة",
+    "description": "Short confirmation button label for removing a conversation from a folder"
   },
   "folder_remove_conversation_confirm": {
     "message": "هل تريد إزالة \"{title}\" من هذا المجلد؟",
     "description": "Remove conversation confirmation"
-  },
-  "conversation_more": {
-    "message": "خيارات إضافية",
-    "description": "Conversation more options button tooltip"
   },
   "conversation_move_to_folder": {
     "message": "نقل إلى مجلد",
@@ -359,6 +506,34 @@
     "message": "عريض",
     "description": "Wide chat width label"
   },
+  "chatFontSize": {
+    "message": "حجم خط الدردشة",
+    "description": "Chat message font size adjustment label"
+  },
+  "chatFontSizeSmall": {
+    "message": "صغير",
+    "description": "Small font size label"
+  },
+  "chatFontSizeLarge": {
+    "message": "كبير",
+    "description": "Large font size label"
+  },
+  "chatLineHeight": {
+    "message": "تباعد الدردشة",
+    "description": "Chat message spacing adjustment label"
+  },
+  "chatLineHeightTight": {
+    "message": "ضيق",
+    "description": "Tight chat line spacing label"
+  },
+  "chatLineHeightLoose": {
+    "message": "واسع",
+    "description": "Loose chat line spacing label"
+  },
+  "chatParagraphSpacing": {
+    "message": "تباعد فقرات الدردشة",
+    "description": "Chat message paragraph spacing adjustment label"
+  },
   "sidebarWidth": {
     "message": "عرض الشريط الجانبي",
     "description": "Sidebar width adjustment label"
@@ -372,12 +547,20 @@
     "description": "Wide sidebar width label"
   },
   "formula_copied": {
-    "message": "✓ تم نسخ الصيغة",
+    "message": "تم نسخ الصيغة",
     "description": "Formula copied success message"
   },
   "formula_copy_failed": {
-    "message": "✗ فشل النسخ",
+    "message": "فشل النسخ",
     "description": "Formula copy failed message"
+  },
+  "enableFormulaCopy": {
+    "message": "تفعيل نسخ الصيغ",
+    "description": "Formula copy enable toggle"
+  },
+  "enableFormulaCopyHint": {
+    "message": "ينسخ الصيغة بالتنسيق المحدد عند النقر عليها.",
+    "description": "Formula copy enable toggle hint"
   },
   "formulaCopyFormat": {
     "message": "تنسيق نسخ الصيغة",
@@ -395,6 +578,18 @@
     "message": "اختر التنسيق عند نسخ الصيغ بالنقر",
     "description": "Formula copy format hint"
   },
+  "formulaCopyScopeNote": {
+    "message": "ينطبق هذا المفتاح وتنسيق النسخ على Gemini وAI Studio معًا.",
+    "description": "Formula copy card: says the switch and the format are shared by Gemini and AI Studio"
+  },
+  "formulaCopySelectionLatex": {
+    "message": "تحويل الصيغ عند نسخ التحديد",
+    "description": "مفتاح نسخ التحديد بجانب تنسيق الصيغة"
+  },
+  "formulaCopySelectionLatexHint": {
+    "message": "عند تحديد جزء من الرد والضغط على Ctrl/Cmd+C تُنسخ الصيغ الموجودة فيه بصيغة LaTeX.",
+    "description": "شرح مفتاح نسخ التحديد"
+  },
   "formulaCopyFormatNoDollar": {
     "message": "LaTeX (بدون علامة الدولار)",
     "description": "LaTeX format option without dollar signs"
@@ -404,7 +599,7 @@
     "description": "Notion-compatible format with $$ delimiters"
   },
   "folder_filter_current_user": {
-    "message": "عزل الحساب",
+    "message": "عرض الحساب الحالي فقط",
     "description": "Show only conversations from the current Google account"
   },
   "folder_export": {
@@ -422,6 +617,90 @@
   "folder_cloud_sync": {
     "message": "مزامنة من السحابة",
     "description": "Cloud sync button tooltip"
+  },
+  "folder_cloud": {
+    "message": "المزامنة السحابية",
+    "description": "Tooltip for the merged cloud button that opens an upload/sync popover"
+  },
+  "folder_reload_required": {
+    "message": "تم تحديث Voyager. أعد تحميل علامة التبويب هذه لمتابعة تعديل المجلدات.",
+    "description": "Shown when a newer Voyager build owns folder writes and this tab must be reloaded"
+  },
+  "folder_cloud_merge_interrupted": {
+    "message": "تمت مقاطعة الدمج مع Google Drive. شغّله مرة أخرى.",
+    "description": "Shown when a Google Drive merge of folders was interrupted before it was applied"
+  },
+  "folder_settings": {
+    "message": "إعدادات المجلدات",
+    "description": "Tooltip for the gear icon that opens folder-scoped settings"
+  },
+  "folder_sort": {
+    "message": "ترتيب المحادثات",
+    "description": "Folder header action for choosing conversation order"
+  },
+  "folder_sort_manual": {
+    "message": "ترتيب يدوي",
+    "description": "Conversation order option that follows drag-and-drop positions"
+  },
+  "folder_sort_recent": {
+    "message": "المفتوحة مؤخرًا",
+    "description": "Conversation order option that shows recently opened chats first"
+  },
+  "folder_sort_recent_drag_hint": {
+    "message": "بدّل إلى الترتيب اليدوي لإعادة ترتيب المحادثات داخل هذا المجلد.",
+    "description": "Notice shown when attempting an in-folder reorder in recently-opened mode"
+  },
+  "folder_subfolder_placement": {
+    "message": "المجلدات الفرعية",
+    "description": "Folder settings row: where an open folder lists its subfolders"
+  },
+  "folder_subfolder_placement_first": {
+    "message": "في الأعلى",
+    "description": "Subfolder placement option: subfolders above the folder's conversations"
+  },
+  "folder_subfolder_placement_last": {
+    "message": "في الأسفل",
+    "description": "Subfolder placement option: subfolders below the folder's conversations"
+  },
+  "folder_anchor_move_above_notebooks": {
+    "message": "نقل المجلدات فوق Notebooks",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Recents — clicking moves them above Notebooks instead."
+  },
+  "folder_anchor_move_above_recents": {
+    "message": "نقل المجلدات فوق Recents",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Notebooks — clicking moves them above Recents instead."
+  },
+  "folder_item_font_size": {
+    "message": "حجم النص",
+    "description": "Label for the folder/conversation text size stepper inside folder settings"
+  },
+  "folder_item_font_size_decrease": {
+    "message": "تصغير",
+    "description": "Tooltip for the minus button on the folder text size stepper"
+  },
+  "folder_item_font_size_increase": {
+    "message": "تكبير",
+    "description": "Tooltip for the plus button on the folder text size stepper"
+  },
+  "folder_manage_in_library": {
+    "message": "الإدارة في المكتبة",
+    "description": "Shortcut button shown in AI Studio sidebar to jump to /library for drag-and-drop conversation management"
+  },
+  "aistudio_hide_archived_nudge_title": {
+    "message": "رتّب مكتبة AI Studio",
+    "description": "Onboarding nudge title inviting the user to hide archived conversations from the AI Studio library table"
+  },
+  "aistudio_hide_archived_nudge_body": {
+    "message": "يمكن لـ Voyager إخفاء المحادثات المصنّفة في مجلدات من جدول المكتبة، ليبقى فيه فقط ما لم يُصنّف بعد.",
+    "description": "Onboarding nudge body explaining the hide-archived feature in AI Studio"
+  },
+  "aistudio_hide_archived_nudge_enable": {
+    "message": "تفعيل",
+    "description": "Primary button on the AI Studio hide-archived nudge"
+  },
+  "aistudio_hide_archived_nudge_dismiss": {
+    "message": "ليس الآن",
+    "description": "Dismiss button on the AI Studio hide-archived nudge"
   },
   "folder_import": {
     "message": "استيراد المجلدات",
@@ -448,19 +727,43 @@
     "description": "Import file selection prompt"
   },
   "folder_import_success": {
-    "message": "✓ تم استيراد {folders} مجلد، و {conversations} محادثة",
+    "message": "تم استيراد {folders} مجلد، و {conversations} محادثة",
     "description": "Import success message"
   },
   "folder_import_success_skipped": {
-    "message": "✓ تم استيراد {folders} مجلد، و {conversations} محادثة (تم تخطي {skipped} مكرر)",
+    "message": "تم استيراد {folders} مجلد، و {conversations} محادثة (تم تخطي {skipped} مكرر)",
     "description": "Import success with skipped message"
   },
   "folder_import_error": {
-    "message": "✗ فشل الاستيراد: {error}",
+    "message": "فشل الاستيراد: {error}",
     "description": "Import error message"
   },
+  "conversation_added_to_folder": {
+    "message": "تمت الإضافة إلى \"{folder}\"",
+    "description": "Notification after a prompt is dropped into a folder"
+  },
+  "conversation_saved_to_root": {
+    "message": "تم الحفظ في \"غير مصنف\"",
+    "description": "Notification after a prompt is dropped on Uncategorized"
+  },
+  "folder_default_name": {
+    "message": "مجلدي",
+    "description": "Name of the folder created when a prompt is dropped and no folder exists"
+  },
+  "folder_import_in_progress": {
+    "message": "هناك عملية استيراد قيد التنفيذ بالفعل",
+    "description": "Notice when a folder import is started while another is running"
+  },
+  "folder_export_in_progress": {
+    "message": "هناك عملية تصدير قيد التنفيذ بالفعل",
+    "description": "Notice when a folder export is started while another is running"
+  },
+  "folder_save_error": {
+    "message": "تعذّر حفظ تغييرات المجلدات. يُرجى المحاولة مرة أخرى.",
+    "description": "Shown when folder changes could not be saved"
+  },
   "folder_export_success": {
-    "message": "✓ تم تصدير المجلدات بنجاح",
+    "message": "تم تصدير المجلدات بنجاح",
     "description": "Export success message"
   },
   "folder_import_invalid_format": {
@@ -483,13 +786,37 @@
     "message": "تصدير المحادثة",
     "description": "Export dialog title"
   },
+  "export_speaker_names": {
+    "message": "أسماء المتحدثين",
+    "description": "Heading for speaker label fields in the export dialog"
+  },
+  "export_speaker_user_label": {
+    "message": "تسمية المستخدم",
+    "description": "Label for the human speaker name field"
+  },
+  "export_speaker_ai_label": {
+    "message": "تسمية الذكاء الاصطناعي",
+    "description": "Label for the AI speaker name field"
+  },
+  "export_speaker_user_default": {
+    "message": "المستخدم",
+    "description": "Default human speaker label in conversation exports"
+  },
+  "export_speaker_assistant_default": {
+    "message": "المساعد",
+    "description": "Default AI speaker label in conversation exports"
+  },
   "export_dialog_select": {
     "message": "اختر تنسيق التصدير:",
     "description": "Export format selection label"
   },
   "export_dialog_warning": {
-    "message": "⚠️ بعد النقر على تصدير، سيقفز النظام تلقائياً إلى الرسالة الأولى لتحميل المحتوى بالكامل. يرجى عدم إجراء أي عمليات؛ سيستمر التصدير تلقائياً بعد القفز.",
+    "message": "بعد النقر على تصدير، سيقفز النظام تلقائياً إلى الرسالة الأولى لتحميل المحتوى بالكامل. يرجى عدم إجراء أي عمليات؛ سيستمر التصدير تلقائياً بعد القفز.",
     "description": "Warning about auto-jump and loading completeness"
+  },
+  "export_format_recommended": {
+    "message": "موصى به",
+    "description": "Tag next to the recommended export format"
   },
   "export_dialog_safari_cmdp_hint": {
     "message": "نصيحة Safari: انقر فوق 'تصدير' أدناه، وانتظر لحظة، ثم اضغط على ⌘P واختر 'حفظ بتنسيق PDF'.",
@@ -498,6 +825,10 @@
   "export_toast_safari_pdf_ready": {
     "message": "يمكنك الآن الضغط على Command + P لتصدير ملف PDF.",
     "description": "Safari-specific toast shown after PDF export is prepared"
+  },
+  "export_toast_images_omitted": {
+    "message": "تعذّر حفظ {count} من الصور داخل الأرشيف. بقيت روابطها الأصلية في ملف Markdown.",
+    "description": "Toast when markdown export leaves some images as remote links"
   },
   "export_dialog_safari_markdown_hint": {
     "message": "تنبيه: بسبب قيود Safari، لا يمكن استخراج الصور من سجل المحادثة. للحصول على تصدير كامل، يُنصح باستخدام تصدير PDF.",
@@ -527,6 +858,14 @@
     "message": "عريض",
     "description": "Wide edit input width label"
   },
+  "timelineEnable": {
+    "message": "إظهار الجدول الزمني",
+    "description": "Show the Gemini timeline"
+  },
+  "timelineEnableHint": {
+    "message": "عند إيقافه، تبقى العناصر المحفوظة. تتحكم إعدادات مستقلة في عرض طوابع وقت الرسائل.",
+    "description": "Turning off the timeline keeps message timestamps independent and preserves saved items"
+  },
   "timelineOptions": {
     "message": "خيارات الجدول الزمني",
     "description": "Timeline options section label"
@@ -539,9 +878,69 @@
     "message": "تمكين ميزة المجلد",
     "description": "Enable or disable the folder feature"
   },
+  "enableFolderFloatingMode": {
+    "message": "استخدام لوحة المجلدات العائمة",
+    "description": "Popup toggle that renders the folder feature as a floating window instead of injecting into Gemini's sidebar"
+  },
+  "enableFolderFloatingModeHint": {
+    "message": "عرض المجلدات في نافذة عائمة قابلة للسحب بدلاً من الشريط الجانبي.",
+    "description": "Helper text under the floating folder mode toggle"
+  },
+  "openFloatingFolderOnStartup": {
+    "message": "فتح اللوحة العائمة عند بدء التشغيل",
+    "description": "Popup toggle that controls whether floating folder mode opens the panel immediately when Gemini loads"
+  },
+  "openFloatingFolderOnStartupHint": {
+    "message": "عند إيقافه، يبدأ Voyager بزر عائم فقط؛ انقر عليه لفتح المجلدات.",
+    "description": "Helper text under the floating folder startup toggle"
+  },
   "hideArchivedConversations": {
     "message": "إخفاء المحادثات المؤرشفة",
     "description": "Hide conversations that are in folders from the main list"
+  },
+  "showFolderSearch": {
+    "message": "إظهار بحث المجلدات",
+    "description": "Popup toggle that shows or hides the folder sidebar search box"
+  },
+  "hideArchivedNudgeTitle": {
+    "message": "رتّب شريطك الجانبي",
+    "description": "Title of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeBody": {
+    "message": "يمكن لـ Voyager إخفاء المحادثات المضافة إلى مجلدات من القائمة الرئيسية، لتظهر لك المحادثات الجارية فقط. لن تُحذف أي محادثة — تبقى متاحة داخل مجلداتها.",
+    "description": "Body text of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeEnable": {
+    "message": "تفعيل الآن",
+    "description": "Primary button that turns on hide-archived"
+  },
+  "hideArchivedNudgeDismiss": {
+    "message": "ليس الآن",
+    "description": "Secondary button that dismisses the nudge"
+  },
+  "floatingPanelTitle": {
+    "message": "المجلدات",
+    "description": "Title shown in the floating folder panel header"
+  },
+  "floatingPanelClose": {
+    "message": "إغلاق",
+    "description": "Aria label for the floating panel close button"
+  },
+  "commonClose": {
+    "message": "إغلاق",
+    "description": "Generic accessible name and tooltip for a close (X) button"
+  },
+  "floatingPanelEmpty": {
+    "message": "لا توجد مجلدات بعد.",
+    "description": "Empty state shown when the user has no folders"
+  },
+  "floatingPanelUntitled": {
+    "message": "بدون عنوان",
+    "description": "Fallback label for conversations with no title"
+  },
+  "floatingFabLabel": {
+    "message": "فتح المجلدات العائمة",
+    "description": "Aria label and tooltip for the persistent floating-mode FAB"
   },
   "conversation_star": {
     "message": "تمييز المحادثة بنجمة",
@@ -555,117 +954,21 @@
     "message": "بدون عنوان",
     "description": "Fallback title for conversations without a name"
   },
-  "geminiOnlyNotice": {
-    "message": "يعمل على Gemini (بما في ذلك Enterprise) و AI Studio بشكل افتراضي. أضف مواقع أخرى أدناه لتمكين مدير المطالبات هناك.",
-    "description": "Notice that defaults are limited to Gemini/AI Studio"
-  },
   "folderManager_dataLossWarning": {
-    "message": "⚠️ تحذير: فشل تحميل بيانات المجلد. ربما تكون مجلداتك تالفة. يرجى التحقق من وحدة تحكم المتصفح للحصول على التفاصيل ومحاولة الاستعادة من النسخة الاحتياطية إذا كانت متوفرة.",
+    "message": "تحذير: فشل تحميل بيانات المجلد. ربما تكون مجلداتك تالفة. يرجى التحقق من وحدة تحكم المتصفح للحصول على التفاصيل ومحاولة الاستعادة من النسخة الاحتياطية إذا كانت متوفرة.",
     "description": "Warning shown when folder data fails to load"
   },
-  "backupOptions": {
-    "message": "نسخ احتياطي تلقائي",
-    "description": "Backup options section label"
+  "folderManager_dataRecovered": {
+    "message": "تمت استعادة بيانات المجلدات من نسخة احتياطية.",
+    "description": "Notice when folder data was recovered from backup"
   },
-  "backupEnabled": {
-    "message": "تمكين النسخ الاحتياطي التلقائي",
-    "description": "Enable auto backup toggle"
+  "folderManager_dataKept": {
+    "message": "تعذّر تحميل بيانات المجلدات. تم الاحتفاظ بمجلداتك الحالية.",
+    "description": "Notice when current folder data is kept after a failed load"
   },
-  "backupNow": {
-    "message": "نسخ احتياطي الآن",
-    "description": "Backup now button"
-  },
-  "backupSelectFolder": {
-    "message": "تحديد مجلد النسخ الاحتياطي",
-    "description": "Select backup folder button"
-  },
-  "backupFolderSelected": {
-    "message": "مجلد النسخ الاحتياطي: {folder}",
-    "description": "Shows selected backup folder"
-  },
-  "backupIncludePrompts": {
-    "message": "تضمين المطالبات",
-    "description": "Include prompts in backup toggle"
-  },
-  "backupIncludeFolders": {
-    "message": "تضمين المجلدات",
-    "description": "Include folders in backup toggle"
-  },
-  "backupIntervalLabel": {
-    "message": "فاصل النسخ الاحتياطي",
-    "description": "Backup interval label"
-  },
-  "backupIntervalManual": {
-    "message": "يدوي فقط",
-    "description": "Manual backup mode"
-  },
-  "backupIntervalDaily": {
-    "message": "يومي",
-    "description": "Daily backup interval"
-  },
-  "backupIntervalWeekly": {
-    "message": "أسبوعي (7 أيام)",
-    "description": "Weekly backup interval"
-  },
-  "backupLastBackup": {
-    "message": "آخر نسخ احتياطي: {time}",
-    "description": "Last backup timestamp"
-  },
-  "backupNever": {
-    "message": "أبدا",
-    "description": "Never backed up"
-  },
-  "backupSuccess": {
-    "message": "✓ تم إنشاء النسخ الاحتياطي: {prompts} مطالبة، {folders} مجلد، {conversations} محادثة",
-    "description": "Backup success message"
-  },
-  "backupError": {
-    "message": "✗ فشل النسخ الاحتياطي: {error}",
-    "description": "Backup error message"
-  },
-  "backupNotSupported": {
-    "message": "⚠️ يتطلب النسخ الاحتياطي التلقائي متصفحًا حديثًا يدعم File System Access API",
-    "description": "Browser not supported message"
-  },
-  "backupSelectFolderFirst": {
-    "message": "يرجى تحديد مجلد نسخ احتياطي أولاً",
-    "description": "No folder selected warning"
-  },
-  "backupUserCancelled": {
-    "message": "تم إلغاء النسخ الاحتياطي",
-    "description": "User cancelled folder selection"
-  },
-  "backupConfigSaved": {
-    "message": "✓ تم حفظ إعدادات النسخ الاحتياطي",
-    "description": "Config saved message"
-  },
-  "backupPermissionDenied": {
-    "message": "⚠️ لا يمكن الوصول إلى هذا الدليل. يرجى اختيار موقع مختلف (مثل المستندات أو التنزيلات أو مجلد في سطح المكتب)",
-    "description": "Permission denied for restricted directory"
-  },
-  "backupConfigureInOptions": {
-    "message": "يتطلب تكوين النسخ الاحتياطي صفحة الخيارات. انقر فوق الزر أدناه لفتحها (انقر فوق النقاط الثلاث بجوار رمز الامتداد ← خيارات).",
-    "description": "Backup configure in options page explanation"
-  },
-  "openOptionsPage": {
-    "message": "فتح صفحة الخيارات",
-    "description": "Open options page button"
-  },
-  "optionsPageSubtitle": {
-    "message": "خيارات الامتداد",
-    "description": "Options page subtitle"
-  },
-  "optionsComingSoon": {
-    "message": "المزيد من الخيارات قريبًا...",
-    "description": "Options page placeholder text"
-  },
-  "backupDataAccessNotice": {
-    "message": "قيود الوصول إلى البيانات",
-    "description": "Backup data access limitation title"
-  },
-  "backupDataAccessHint": {
-    "message": "نظرًا لقيود أمان المتصفح، لا يمكن لصفحة الخيارات هذه الوصول مباشرة إلى المطالبات وبيانات المجلد من صفحات Gemini. يرجى استخدام مدير المطالبات وميزات تصدير المجلد على صفحة Gemini للنسخ الاحتياطي اليدوي.",
-    "description": "Backup data access limitation explanation"
+  "folderManager_readFailure": {
+    "message": "تعذّر تحميل بيانات المجلدات. المجلدات متاحة للقراءة فقط مؤقتًا.",
+    "description": "Notice when folder storage is unreadable and editing is disabled"
   },
   "promptManagerOptions": {
     "message": "مدير المطالبات",
@@ -679,17 +982,57 @@
     "message": "إخفاء الزر العائم لمدير المطالبات على الصفحة",
     "description": "Hint for hiding prompt manager feature"
   },
+  "promptTriggerMascotLogo": {
+    "message": "استخدام شعار التميمة",
+    "description": "Show the Voyager mascot on the Prompt Manager floating ball"
+  },
+  "promptTriggerMascotLogoHint": {
+    "message": "عرض تميمة Voyager على الزر العائم. المناطق الشفافة تأخذ لون كل موقع.",
+    "description": "Hint for the mascot floating-ball logo"
+  },
+  "slashPromptEnabled": {
+    "message": "تمكين الإدراج السريع للمطالبات باستخدام /",
+    "description": "Enable slash prompt quick insertion toggle"
+  },
+  "slashPromptEnabledHint": {
+    "message": "اكتب / في مربع كتابة Gemini لإدراج مطالبة محفوظة بسرعة.",
+    "description": "Hint for slash prompt quick insertion"
+  },
+  "promptInsertOnClick": {
+    "message": "إدراج المطالبة عند النقر",
+    "description": "Enable direct prompt insertion instead of copying"
+  },
+  "promptInsertOnClickHint": {
+    "message": "عند التفعيل، يؤدي النقر على المطالبة إلى إدراجها في حقل إدخال Gemini. عند الإيقاف يبقى السلوك الافتراضي هو النسخ.",
+    "description": "Hint for prompt click insertion behavior"
+  },
+  "promptDataMigration": {
+    "message": "بيانات المطالبات",
+    "description": "Prompt Manager prompt import/export setting label"
+  },
+  "promptDataMigrationHint": {
+    "message": "تصدير أو استيراد المطالبات المحفوظة كملف JSON محلي.",
+    "description": "Prompt Manager prompt import/export setting hint"
+  },
+  "promptExportSuccess": {
+    "message": "تم تصدير {count} من المطالبات",
+    "description": "Prompt export success message"
+  },
+  "promptExportError": {
+    "message": "فشل التصدير",
+    "description": "Prompt export error message"
+  },
+  "promptImportError": {
+    "message": "فشل الاستيراد",
+    "description": "Prompt import error message"
+  },
   "customWebsites": {
     "message": "مواقع مخصصة",
     "description": "Custom websites for prompt manager"
   },
   "customWebsitesPlaceholder": {
-    "message": "أدخل عنوان URL للموقع (مثل chatgpt.com)",
+    "message": "مثل example.com",
     "description": "Custom websites input placeholder"
-  },
-  "customWebsitesHint": {
-    "message": "أضف مواقع الويب التي تريد استخدام مدير المطالبات فيها. سيتم تنشيط مدير المطالبات فقط في هذه المواقع.",
-    "description": "Custom websites hint"
   },
   "addWebsite": {
     "message": "إضافة موقع ويب",
@@ -703,14 +1046,6 @@
     "message": "تنسيق عنوان URL غير صالح",
     "description": "Invalid URL error message"
   },
-  "websiteAdded": {
-    "message": "تمت إضافة موقع الويب",
-    "description": "Website added success message"
-  },
-  "websiteRemoved": {
-    "message": "تمت إزالة موقع الويب",
-    "description": "Website removed success message"
-  },
   "permissionDenied": {
     "message": "تم رفض الإذن. يرجى السماح بالوصول إلى موقع الويب هذا.",
     "description": "Permission denied error message"
@@ -720,15 +1055,83 @@
     "description": "Permission request failure message"
   },
   "customWebsitesNote": {
-    "message": "نصيحة: سيُطلب منك السماح بالوصول عند إضافة موقع. بعد منح الإذن، قم بإعادة تحميل هذا الموقع حتى يتمكن مدير المطالبات من البدء.",
+    "message": "عند إضافة موقع، يطلب المتصفح إذن الوصول إلى هذا الموقع فقط.",
     "description": "Custom websites reload/permission note"
   },
+  "siteAccessTitle": {
+    "message": "الوصول إلى المواقع",
+    "description": "Site access card title"
+  },
+  "siteAccessDescription": {
+    "message": "يعمل Voyager على المواقع المدرجة هنا فقط. عند تفعيل أول ميزة على موقع ما، يطلب المتصفح إذن الوصول مرة واحدة، وتتشاركه الميزات التالية.",
+    "description": "Site access card description: where Voyager runs and how access is asked once per site"
+  },
+  "siteAccessBuiltIn": {
+    "message": "مدمج",
+    "description": "Badge on Gemini and AI Studio, where Voyager runs without asking for access"
+  },
+  "siteAccessAllFeatures": {
+    "message": "جميع الميزات",
+    "description": "Detail under a built-in site: every Voyager feature runs there"
+  },
+  "siteAccessAllowed": {
+    "message": "مسموح",
+    "description": "Badge: the browser has granted Voyager access to this site"
+  },
+  "siteAccessNotAllowed": {
+    "message": "غير مسموح",
+    "description": "Badge: Voyager has no access to this site yet"
+  },
+  "siteAccessOpenToStart": {
+    "message": "افتح {site} وفعّل ميزة هناك",
+    "description": "Detail under a supported site without access. {site} is the site name"
+  },
+  "siteAccessPanelGrant": {
+    "message": "تحتاج {name} على {site} إلى إذن الوصول إلى الموقع، ولا يطلبه هذا المتصفح إلا من هنا",
+    "description": "Site access card, when the in-page Voyager panel handed over a feature it could not get site access for: {name} is the feature, {site} the site"
+  },
+  "siteAccessNothingOn": {
+    "message": "لا توجد ميزات مفعّلة",
+    "description": "Detail under a site Voyager can access while none of its features is on"
+  },
+  "siteAccessRemove": {
+    "message": "إلغاء الوصول",
+    "description": "Button that removes Voyager's access to a site"
+  },
+  "siteAccessRemoved": {
+    "message": "تم إلغاء الوصول إلى {site}",
+    "description": "Undo toast after access to a site was removed. {site} is the site name or address"
+  },
+  "siteAccessKept": {
+    "message": "لا يزال {site} مسموحًا: الوصول نفسه يشمل مواقع أخرى أيضًا",
+    "description": "Toast after removing access when the site stays allowed, because the permission left also covers other websites (or every site). {site} is the site name or address"
+  },
+  "siteAccessRemoveFailed": {
+    "message": "تعذّر إلغاء الوصول إلى {site}. حاول مرة أخرى.",
+    "description": "Error toast when the browser refused or failed to remove a site's access; nothing changed. {site} is the site name or address"
+  },
+  "siteAccessRestoreFailed": {
+    "message": "تعذّرت استعادة الوصول إلى {site}",
+    "description": "Error toast when undoing a removal failed: the browser refused or failed the access request, so the site stays without access. {site} is the site name or address"
+  },
+  "siteAccessOtherWebsites": {
+    "message": "مواقع أخرى",
+    "description": "Heading for the websites outside the supported list"
+  },
+  "siteAccessOtherWebsitesHint": {
+    "message": "على المواقع الأخرى، يوفّر Voyager مدير المطالبات فقط.",
+    "description": "Hint under Other websites"
+  },
+  "promptManagerSitesNote": {
+    "message": "اختر أين يعمل من قسم «الوصول إلى المواقع».",
+    "description": "Note in the Prompt Manager card pointing to the Site access card"
+  },
   "starredHistory": {
-    "message": "السجل المميز بنجمة",
+    "message": "مكتبة العناصر المحفوظة",
     "description": "Starred history title"
   },
   "viewStarredHistory": {
-    "message": "عرض السجل المميز بنجمة",
+    "message": "عرض مكتبة العناصر المحفوظة",
     "description": "View starred history button"
   },
   "noStarredMessages": {
@@ -738,6 +1141,10 @@
   "removeFromStarred": {
     "message": "إزالة من المفضلة",
     "description": "Remove from starred tooltip"
+  },
+  "starredDeleteFailed": {
+    "message": "تعذر الإزالة من المفضلة",
+    "description": "Error shown when a star cannot be removed"
   },
   "justNow": {
     "message": "الآن",
@@ -751,13 +1158,25 @@
     "message": "أمس",
     "description": "Yesterday date label"
   },
-  "daysAgo": {
-    "message": "منذ أيام",
-    "description": "Days ago label"
-  },
   "loading": {
     "message": "جارٍ التحميل...",
     "description": "Loading message"
+  },
+  "export_collecting_title": {
+    "message": "جارٍ جمع المحادثة",
+    "description": "لافتة تُعرض أثناء التمرير لجمع DOM محادثة ChatGPT"
+  },
+  "export_collecting_desc": {
+    "message": "يرجى الانتظار…",
+    "description": "وصف اللافتة أثناء جمع DOM محادثة ChatGPT"
+  },
+  "export_reading_conversation_title": {
+    "message": "جارٍ قراءة المحادثة…",
+    "description": "Progress title while ChatGPT export reads the whole conversation by scrolling it"
+  },
+  "export_reading_conversation_turns": {
+    "message": "الأدوار المقروءة: {count}",
+    "description": "Progress detail while ChatGPT export reads the conversation; {count} is the number of turns read so far"
   },
   "keyboardShortcuts": {
     "message": "اختصارات لوحة المفاتيح",
@@ -775,61 +1194,85 @@
     "message": "العقدة التالية",
     "description": "Next timeline node shortcut label"
   },
-  "shortcutKey": {
-    "message": "مفتاح",
-    "description": "Shortcut key label"
+  "firstNode": {
+    "message": "الدور الأول",
+    "description": "First timeline node shortcut label"
   },
-  "shortcutModifiers": {
-    "message": "معدّلات",
-    "description": "Shortcut modifiers label"
+  "lastNode": {
+    "message": "الدور الأخير",
+    "description": "Last timeline node shortcut label"
+  },
+  "shortcutPressKey": {
+    "message": "اضغط على مفتاح…",
+    "description": "Shown on a keyboard-shortcut button while it is recording the next key press"
+  },
+  "shortcutEscToCancel": {
+    "message": "اضغط Esc للإلغاء",
+    "description": "Shown under the keyboard-shortcut buttons while one is recording a key press"
+  },
+  "shortcutPanelToggle": {
+    "message": "لوحة Voyager",
+    "description": "Keyboard-shortcut label for opening and closing the Voyager panel on the page"
+  },
+  "shortcutPanelVv": {
+    "message": "استخدام vv بدلًا منه (خارج حقول النص)",
+    "description": "Switch under the Voyager panel shortcut: two v presses replace Alt+V, outside text fields only"
+  },
+  "shortcutInUse": {
+    "message": "هذا المفتاح مستخدم بالفعل. جرّب مفتاحًا آخر.",
+    "description": "Shown under the keyboard-shortcut buttons when the pressed key is taken by another shortcut"
   },
   "resetShortcuts": {
     "message": "إعادة التعيين إلى الافتراضيات",
     "description": "Reset shortcuts button"
-  },
-  "shortcutsResetSuccess": {
-    "message": "تمت إعادة تعيين الاختصارات",
-    "description": "Shortcuts reset success message"
-  },
-  "shortcutsDescription": {
-    "message": "التنقل عبر عقد الجدول الزمني باستخدام اختصارات لوحة المفاتيح",
-    "description": "Shortcuts description"
-  },
-  "modifierNone": {
-    "message": "لا شيء",
-    "description": "No modifier key"
-  },
-  "modifierAlt": {
-    "message": "Alt",
-    "description": "Alt modifier key"
-  },
-  "modifierCtrl": {
-    "message": "Ctrl",
-    "description": "Ctrl modifier key"
-  },
-  "modifierShift": {
-    "message": "Shift",
-    "description": "Shift modifier key"
-  },
-  "modifierMeta": {
-    "message": "Cmd/Win",
-    "description": "Meta/Command/Windows modifier key"
   },
   "preventAutoScroll": {
     "message": "منع التمرير التلقائي",
     "description": "Auto-hide sidebar toggle label"
   },
   "preventAutoScrollHint": {
-    "message": "يمنع المتصفح من القفز إلى الأسفل عند الضغط على مفتاح الإدخال أثناء قراءة المحادثات السابقة.",
-    "description": "Auto-hide sidebar feature hint"
+    "message": "يحافظ على موضعك أثناء قراءة الردود السابقة. لا يزال بإمكان Gemini الانتقال إلى أحدث رسالة مباشرة بعد فتح المحادثة أو التبديل إليها.",
+    "description": "Hint for prevent auto scroll feature"
   },
   "cloudSync": {
     "message": "مزامنة سحابية",
     "description": "Cloud sync section title"
   },
+  "cloudSyncFoldersDescription": {
+    "message": "مزامنة المجلدات مع Google Drive",
+    "description": "ChatGPT folders-only Google Drive sync description"
+  },
+  "cloudSyncFoldersDescriptionICloud": {
+    "message": "مزامنة المجلدات باستخدام مساحة تخزين iCloud الخاصة بك",
+    "description": "ChatGPT folders-only iCloud sync description"
+  },
   "cloudSyncDescription": {
     "message": "مزامنة المجلدات والمطالبات مع Google Drive",
     "description": "Cloud sync description"
+  },
+  "cloudSyncDescriptionICloud": {
+    "message": "مزامنة بيانات Voyager عبر مساحة iCloud الخاصة بك",
+    "description": "iCloud sync description"
+  },
+  "syncProvider": {
+    "message": "خدمة التخزين"
+  },
+  "syncProviderGoogleDrive": {
+    "message": "Google Drive"
+  },
+  "syncGoogleDriveUnavailableAndroid": {
+    "message": "مزامنة Google Drive غير متاحة على Android حاليًا: لا يستطيع Firefox لنظام Android فتح نافذة تسجيل الدخول إلى Google.",
+    "description": "Shown in Cloud Sync on Android, where Firefox cannot run the Google Drive sign-in (no identity.launchWebAuthFlow)"
+  },
+  "syncProviderICloud": {
+    "message": "iCloud"
+  },
+  "syncConnectGoogleDrive": {
+    "message": "ربط Google Drive"
+  },
+  "syncChangeGoogleDriveAccount": {
+    "message": "تغيير الحساب",
+    "description": "Safari: replaces \"Connect Google Drive\" once Drive is connected; opens the Voyager app to sign in with another Google account"
   },
   "syncModeDisabled": {
     "message": "معطل",
@@ -842,10 +1285,6 @@
   "syncServerPort": {
     "message": "منفذ الخادم",
     "description": "Port number for the sync server"
-  },
-  "syncNow": {
-    "message": "مزامنة الآن",
-    "description": "Sync now button"
   },
   "lastSynced": {
     "message": "آخر مزامنة: {time}",
@@ -864,31 +1303,175 @@
     "description": "Never uploaded message"
   },
   "syncSuccess": {
-    "message": "✓ تمت المزامنة بنجاح",
+    "message": "تمت المزامنة بنجاح",
     "description": "Sync success message"
   },
+  "syncSuccessHighlightsSkipped": {
+    "message": "تمت المزامنة؛ تم تخطي التمييزات. افتح Gemini وحاول مرة أخرى",
+    "description": "Sync success message when account-scoped highlights were skipped"
+  },
+  "syncSuccessFoldersMissing": {
+    "message": "تمت مزامنة البيانات الأخرى؛ لم يتم العثور على نسخة احتياطية للمجلدات",
+    "description": "Partial sync message when the cloud has no folders payload"
+  },
   "syncError": {
-    "message": "✗ فشلت المزامنة: {error}",
+    "message": "فشلت المزامنة: {error}",
     "description": "Sync error message"
   },
-  "syncInProgress": {
-    "message": "جارٍ المزامنة...",
-    "description": "Sync in progress message"
+  "syncRestorePartial": {
+    "message": "لم تكتمل الاستعادة. تمت استعادة: {restored}. لم تتم استعادة: {failed}",
+    "description": "Drive restore stopped partway: which parts were restored and which were not"
+  },
+  "syncGuardMessage": {
+    "message": "يستبدل الرفع النسخة السحابية ببيانات هذا الجهاز.",
+    "description": "Upload confirmation: an upload would shrink a cloud file or replace one Voyager cannot read"
+  },
+  "syncGuardCount": {
+    "message": "{kind}: السحابة {cloud} ← {local}",
+    "description": "Upload confirmation line: a kind whose cloud count would drop; {cloud} is the cloud count, {local} this device's count"
+  },
+  "syncGuardUnrecognized": {
+    "message": "{kind}: لم يتم التعرف على النسخة السحابية",
+    "description": "Upload confirmation line: a kind whose cloud file this version cannot read"
+  },
+  "syncGuardSiteKind": {
+    "message": "{kind} ({site})",
+    "description": "A per-site kind inside an upload confirmation line, such as Folders (ChatGPT)"
+  },
+  "syncGuardMerge": {
+    "message": "الدمج من السحابة بدلاً من ذلك",
+    "description": "Upload confirmation choice: run a merge download instead of uploading"
+  },
+  "syncGuardForce": {
+    "message": "الرفع على أي حال",
+    "description": "Upload confirmation choice: upload and replace the cloud copy (destructive)"
+  },
+  "syncKindTimelineLevels": {
+    "message": "مستويات الجدول الزمني",
+    "description": "Kind label: the timeline hierarchy (levels) of conversations"
+  },
+  "syncSkippedMissing": {
+    "message": "غير موجودة في السحابة، وتم الاحتفاظ بها على هذا الجهاز: {kinds}",
+    "description": "Sync result line: kinds the cloud has no copy of, left unchanged on this device"
+  },
+  "syncSkippedUnrecognized": {
+    "message": "لم يتم التعرف على النسخة السحابية، وتم الاحتفاظ بالبيانات على هذا الجهاز: {kinds}",
+    "description": "Sync result line: kinds whose cloud copy Voyager cannot read, left unchanged on this device"
+  },
+  "syncSkippedEmptyPlugins": {
+    "message": "قائمة الإضافات في السحابة فارغة، لذا تم الاحتفاظ بإضافات هذا الجهاز",
+    "description": "Sync result line: an empty cloud plugin list never clears local plugins"
+  },
+  "syncReasonAccountUnconfirmed": {
+    "message": "تعذّر تأكيد هذا الحساب",
+    "description": "Sync failure reason: the page has not shown which account is signed in"
+  },
+  "syncReasonAccountChanged": {
+    "message": "تغيّرت الصفحة أو الحساب أثناء المزامنة",
+    "description": "Sync failure reason: the tab, page or account changed while the sync ran"
+  },
+  "syncReasonLocalRead": {
+    "message": "تعذّرت قراءة بيانات هذا الجهاز",
+    "description": "Sync failure reason: local data could not be read"
+  },
+  "syncReasonCloudRead": {
+    "message": "تعذّرت قراءة النسخة السحابية",
+    "description": "Sync failure reason: the cloud file could not be read"
+  },
+  "syncReasonSnapshot": {
+    "message": "تعذّر حفظ نسخة للتراجع",
+    "description": "Sync failure reason: the copy that Undo restores could not be saved"
+  },
+  "syncReasonSuperseded": {
+    "message": "بدأت مزامنة أخرى على هذا الجهاز",
+    "description": "Sync failure reason: a newer sync took over this one"
+  },
+  "syncReasonSiteExcluded": {
+    "message": "{site} غير مُضمَّن في المزامنة",
+    "description": "Sync failure reason: the site is turned off in what syncs"
+  },
+  "syncReasonSharedExcluded": {
+    "message": "المطالبات والإعدادات والإضافات غير مُضمَّنة في المزامنة",
+    "description": "Sync failure reason: shared data is turned off in what syncs"
+  },
+  "syncReasonSignIn": {
+    "message": "سجّل الدخول إلى Google Drive، ثم حاول مرة أخرى",
+    "description": "Sync failure reason: Google Drive is not signed in"
+  },
+  "syncReasonHighlightsUpload": {
+    "message": "لم يتم رفع النصوص المميزة",
+    "description": "Sync result line: the highlights file failed after the other files uploaded"
+  },
+  "syncReasonStatusRecord": {
+    "message": "تعذّر تسجيل حالة المزامنة",
+    "description": "Sync result line: the data synced, but its status could not be recorded"
+  },
+  "syncUploadIncomplete": {
+    "message": "لم يكتمل الرفع",
+    "description": "Upload result headline: some files uploaded, others did not"
+  },
+  "syncLastFailed": {
+    "message": "لم تكتمل المزامنة الأخيرة. حاول مرة أخرى.",
+    "description": "Popup line for a previous sync that failed for an unknown reason"
+  },
+  "syncUndo": {
+    "message": "تراجع",
+    "description": "Button: undo the download that just ran"
+  },
+  "syncUndoing": {
+    "message": "جارٍ التراجع…",
+    "description": "Undo button while the undo runs"
+  },
+  "syncUndoDone": {
+    "message": "تم التراجع: عادت البيانات إلى ما كانت عليه قبل التنزيل",
+    "description": "Undo result: the download was undone"
+  },
+  "syncUndoKept": {
+    "message": "تغيّرت بعد التنزيل، وتم الاحتفاظ بها: {kinds}",
+    "description": "Undo result line: kinds changed after the download, which Undo left as they are"
+  },
+  "syncUndoNothing": {
+    "message": "لا يوجد ما يمكن التراجع عنه",
+    "description": "Undo result: nothing was left to undo"
+  },
+  "syncUndoReplaced": {
+    "message": "لا يمكن التراجع: استبدل تنزيل لاحق هذا التنزيل",
+    "description": "Undo result: a later download replaced the one this Undo was for"
+  },
+  "syncUndoFailed": {
+    "message": "تعذّر التراجع. حاول مرة أخرى.",
+    "description": "Undo result: the undo failed; Undo stays offered"
+  },
+  "syncUndoAccountChanged": {
+    "message": "تعذّر التراجع. Drive مسجّل الآن بحساب Google مختلف.",
+    "description": "Undo result: the run wrote to a Google account other than the one Drive is signed in to now (Safari); Undo stays offered"
+  },
+  "syncRestoreForks": {
+    "message": "تفريعات المحادثات",
+    "description": "Drive restore part: conversation fork links"
+  },
+  "syncRestoreCatalogTimeline": {
+    "message": "المفضلة ومستويات الجدول الزمني في المواقع الأخرى",
+    "description": "Drive restore part: timeline stars and node levels saved on catalog sites such as ChatGPT and Claude"
+  },
+  "syncRestoreListSeparator": {
+    "message": "، ",
+    "description": "Separator between restored or failed part names in the partial-restore message"
   },
   "uploadInProgress": {
-    "message": "Uploading...",
+    "message": "جارٍ الرفع...",
     "description": "Upload in progress message"
   },
   "uploadSuccess": {
-    "message": "✓ Uploaded successfully",
+    "message": "تم الرفع بنجاح",
     "description": "Upload success message"
   },
   "downloadInProgress": {
-    "message": "Downloading...",
+    "message": "جارٍ التنزيل...",
     "description": "Download in progress message"
   },
   "downloadMergeSuccess": {
-    "message": "✓ Downloaded and merged",
+    "message": "تم التنزيل والدمج",
     "description": "Download and merge success message"
   },
   "syncUpload": {
@@ -898,6 +1481,29 @@
   "syncMerge": {
     "message": "دمج",
     "description": "Merge button label"
+  },
+  "syncOverwrite": {
+    "message": "استبدال",
+    "description": "Overwrite download button label"
+  },
+  "syncOverwriteConfirm": {
+    "message": "هل تريد استبدال بيانات هذا الجهاز بالنسخة السحابية؟ يتم استبدال البيانات الموجودة في السحابة والتي يستطيع Voyager قراءتها فقط. يمكنك التراجع مباشرة بعد ذلك.",
+    "description": "Confirm before an overwrite download: only data the cloud has and Voyager can read is replaced, with Undo after"
+  },
+  "syncDeleteICloudBackup": {
+    "message": "حذف نسخة iCloud الاحتياطية"
+  },
+  "syncDeleteICloudConfirm": {
+    "message": "هل تريد حذف جميع نسخ Voyager الاحتياطية من iCloud؟ ستبقى البيانات المحلية على هذا الـ Mac. لا يمكن التراجع عن هذا الإجراء."
+  },
+  "syncDeletingICloudBackup": {
+    "message": "جارٍ حذف نسخة iCloud الاحتياطية…"
+  },
+  "syncDeleteICloudSuccess": {
+    "message": "تم حذف {count} من ملفات iCloud الاحتياطية؛ لم تتغير البيانات المحلية"
+  },
+  "syncDeleteICloudFailed": {
+    "message": "تعذر حذف نسخة iCloud الاحتياطية: {error}"
   },
   "syncMode": {
     "message": "وضع المزامنة",
@@ -919,10 +1525,6 @@
     "message": "فشل التنزيل",
     "description": "Error message when download fails"
   },
-  "syncAuthFailed": {
-    "message": "فشل المصادقة",
-    "description": "Error message when authentication fails"
-  },
   "signOut": {
     "message": "تسجيل الخروج",
     "description": "Sign out button"
@@ -932,19 +1534,35 @@
     "description": "Sign in with Google button"
   },
   "nanobananaOptions": {
-    "message": "خيارات NanoBanana",
-    "description": "NanoBanana options section label"
+    "message": "خيارات Image Refinement",
+    "description": "Image Refinement options section label"
   },
-  "enableNanobananaWatermarkRemover": {
-    "message": "إزالة علامة NanoBanana المائية",
-    "description": "Enable automatic watermark removal for NanoBanana images"
+  "nanobananaDownloadLabel": {
+    "message": "إزالة العلامة المائية عند التنزيل",
+    "description": "Toggle: strip the Gemini watermark from images saved via the download button (lightweight, recommended)"
   },
-  "nanobananaWatermarkRemoverHint": {
-    "message": "يزيل تلقائيًا علامات Gemini المائية المرئية من الصور التي تم إنشاؤها",
-    "description": "Watermark remover feature hint"
+  "nanobananaDownloadHint": {
+    "message": "عند الضغط على زر التنزيل، يتم حفظ الصورة بدون العلامة المائية.",
+    "description": "Hint for the download-time watermark removal toggle"
+  },
+  "nanobananaPreviewLabel": {
+    "message": "إزالة العلامة المائية في المعاينة",
+    "description": "Toggle: also strip the watermark from images shown in the chat (heavier, may flash while processing)"
+  },
+  "nanobananaPreviewHint": {
+    "message": "تتم معالجة الصور المعروضة على الشاشة أيضًا. أبطأ؛ وقد تومض الصورة للحظة أثناء المعالجة.",
+    "description": "Hint for the preview-time watermark removal toggle"
+  },
+  "nanobananaBadgeRecommended": {
+    "message": "موصى به",
+    "description": "Inline badge highlighting the recommended (download-time) watermark removal option"
+  },
+  "nanobananaBadgeUnstable": {
+    "message": "غير مستقر",
+    "description": "Inline badge warning that the preview-time watermark removal option is unstable"
   },
   "nanobananaDownloadTooltip": {
-    "message": "تنزيل الصورة بدون علامة مائية (NanoBanana)",
+    "message": "تنزيل الصورة بدون علامة مائية",
     "description": "Download button tooltip"
   },
   "deepResearchDownload": {
@@ -954,6 +1572,10 @@
   "deepResearchDownloadTooltip": {
     "message": "تنزيل محتوى التفكير بتنسيق Markdown",
     "description": "Deep Research download button tooltip"
+  },
+  "deepResearchNoThinkingContent": {
+    "message": "لم يتم العثور على محتوى تفكير لتنزيله.",
+    "description": "Warning when Deep Research has no thinking content to download"
   },
   "folder_uncategorized": {
     "message": "غير مصنف",
@@ -1027,6 +1649,14 @@
     "message": "طي منطقة الإدخال حتى عند احتوائها على نص أو مرفقات",
     "description": "Hint text explaining the collapse when not empty feature"
   },
+  "inputVimMode": {
+    "message": "وضع Vim للإدخال",
+    "description": "Toggle label for focusing and leaving the question input with Vim-style keys"
+  },
+  "inputVimModeHint": {
+    "message": "استخدم i/Escape لوضعي الإدخال/العادي، وv للتحديد، وحركات Vim داخل مربع السؤال",
+    "description": "Hint for input Vim mode shortcuts"
+  },
   "ctrlEnterSend": {
     "message": "{modifier}+Enter للإرسال",
     "description": "Modifier+Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
@@ -1035,16 +1665,52 @@
     "message": "اضغط {modifier}+Enter لإرسال الرسائل، Enter لإضافة سطر جديد",
     "description": "Modifier+Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
   },
+  "aistudioEnterSend": {
+    "message": "Enter للإرسال في AI Studio",
+    "description": "AI Studio Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "aistudioEnterSendHint": {
+    "message": "اضغط Enter لإرسال الرسائل، {modifier}+Enter لإضافة سطر جديد",
+    "description": "AI Studio Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "safariEnterFix": {
+    "message": "إصلاح مفتاح Enter في Safari",
+    "description": "Toggle label for Safari Enter key fix feature"
+  },
+  "safariEnterFixHint": {
+    "message": "إرسال الرسائل بضغطة واحدة على Enter (إصلاح مشكلة الضغط المزدوج في Safari)",
+    "description": "Hint text for Safari Enter key fix feature"
+  },
+  "draftAutoSave": {
+    "message": "حفظ المسودة تلقائيًا",
+    "description": "Toggle label for input draft auto-save feature"
+  },
+  "draftAutoSaveHint": {
+    "message": "حفظ واستعادة النص غير المرسل تلقائيًا عند تحديث الصفحة أو إعادة فتح المحادثة",
+    "description": "Hint for draft auto-save feature"
+  },
   "batch_delete_confirm": {
     "message": "هل أنت متأكد من أنك تريد حذف {count} محادثة؟ لا يمكن التراجع عن هذا الإجراء.",
     "description": "Batch delete confirmation message"
+  },
+  "folder_batch_remove_confirm": {
+    "message": "هل تريد إزالة المحادثات المحددة ({count}) من هذا المجلد؟",
+    "description": "Confirmation before removing the selected conversations from a folder"
+  },
+  "folder_multi_select_count": {
+    "message": "{count} محددة",
+    "description": "Number of conversations currently selected in multi-select mode"
+  },
+  "folder_multi_select_exit": {
+    "message": "إنهاء وضع التحديد المتعدد",
+    "description": "Tooltip for the button that leaves multi-select mode"
   },
   "batch_delete_in_progress": {
     "message": "جارٍ الحذف... ({current}/{total})",
     "description": "Batch delete progress message"
   },
   "batch_delete_success": {
-    "message": "✓ تم حذف {count} محادثة",
+    "message": "تم حذف {count} محادثة",
     "description": "Batch delete success message"
   },
   "batch_delete_partial": {
@@ -1072,8 +1738,16 @@
     "description": "Enable tab title sync toggle label"
   },
   "enableTabTitleUpdateHint": {
-    "message": "تحديث عنوان علامة تبويب المتصفح تلقائيًا لمطابقة عنوان المحادثة الحالية",
-    "description": "Tab title sync feature hint"
+    "message": "أضاف Gemini هذه الميزة رسميًا في يونيو 2026، لذلك يُبقي Voyager هذا الخيار معطّلًا.",
+    "description": "Retired tab title sync feature note"
+  },
+  "persistentExportToolbar": {
+    "message": "إظهار زر التصدير العائم",
+    "description": "Toggle label for the fallback top-right export toolbar"
+  },
+  "persistentExportToolbarHint": {
+    "message": "يضيف زر تصدير في أعلى اليمين عندما لا يعرض رأس Gemini واحدًا. أوقفه لإخفائه.",
+    "description": "Hint for the persistent export toolbar toggle"
   },
   "enableMermaidRendering": {
     "message": "تمكين عرض مخططات Mermaid",
@@ -1083,6 +1757,14 @@
     "message": "عرض مخططات Mermaid تلقائيًا في كتل التعليمات البرمجية",
     "description": "Mermaid rendering feature hint"
   },
+  "mermaidSyntaxError": {
+    "message": "خطأ في صياغة Mermaid",
+    "description": "Title of the card shown in place of a Mermaid diagram whose source fails to parse"
+  },
+  "mermaidErrorHint": {
+    "message": "انقر على «الكود» لعرض المصدر",
+    "description": "Hint under the Mermaid syntax error title; the quoted label matches diagramCodeButton"
+  },
   "enableQuoteReply": {
     "message": "تمكين الرد بالاقتباس",
     "description": "Enable quote reply toggle label"
@@ -1091,9 +1773,109 @@
     "message": "إظهار زر عائم لاقتباس النص المحدد عند تحديد نص في المحادثات",
     "description": "Quote reply feature hint"
   },
+  "enableWaveDromRendering": {
+    "message": "تفعيل عرض مخططات التوقيت WaveDrom",
+    "description": "تسمية مفتاح عرض WaveDrom"
+  },
+  "enableWaveDromRenderingHint": {
+    "message": "عرض تلقائي لكتل أكواد WaveJSON كمخططات توقيت تفاعلية",
+    "description": "وصف ميزة WaveDrom"
+  },
+  "wavedromZoomIn": {
+    "message": "تكبير",
+    "description": "شريط أدوات ملء الشاشة: عنوان زر التكبير"
+  },
+  "wavedromZoomOut": {
+    "message": "تصغير",
+    "description": "شريط أدوات ملء الشاشة: عنوان زر التصغير"
+  },
+  "wavedromResetView": {
+    "message": "إعادة تعيين",
+    "description": "شريط أدوات ملء الشاشة: عنوان زر إعادة تعيين العرض"
+  },
+  "wavedromCloseFullscreen": {
+    "message": "إغلاق (ESC)",
+    "description": "شريط أدوات ملء الشاشة: عنوان زر الإغلاق"
+  },
+  "wavedromFullscreenHint": {
+    "message": "مرر للتكبير • اسحب للتحريك • ESC للإغلاق",
+    "description": "توجيه استخدام طبقة ملء الشاشة"
+  },
+  "enableEchartsRendering": {
+    "message": "تفعيل عرض ECharts",
+    "description": "ECharts rendering toggle label"
+  },
+  "enableEchartsRenderingHint": {
+    "message": "عرض أكواد خيارات ECharts تلقائيًا كرسوم بيانية تفاعلية",
+    "description": "ECharts rendering feature hint"
+  },
+  "enableCodeBlockCollapse": {
+    "message": "طي كتل التعليمات البرمجية الطويلة",
+    "description": "Code block collapse toggle label"
+  },
+  "enableCodeBlockCollapseHint": {
+    "message": "يضيف زر طي بجانب زر النسخ في كتل التعليمات البرمجية الطويلة؛ تبقى مفتوحة حتى تطويها بنفسك",
+    "description": "Code block collapse feature hint"
+  },
+  "enableUserLatexRendering": {
+    "message": "عرض LaTeX في رسائلي",
+    "description": "User message LaTeX rendering toggle label"
+  },
+  "enableUserLatexRenderingHint": {
+    "message": "يعرض صيغ LaTeX التي تكتبها كرموز رياضية؛ ويحتفظ التصدير والنسخ بالنص الأصلي",
+    "description": "User message LaTeX rendering feature hint"
+  },
+  "diagramButton": {
+    "message": "مخطط",
+    "description": "Diagram toolbar button that shows the rendered diagram (Mermaid, ECharts or WaveDrom)"
+  },
+  "diagramCodeButton": {
+    "message": "الكود",
+    "description": "Diagram toolbar button that shows the diagram source code"
+  },
+  "echartsFullscreenButton": {
+    "message": "ملء الشاشة",
+    "description": "Button title to open an ECharts diagram in fullscreen"
+  },
+  "echartsCloseFullscreen": {
+    "message": "إغلاق (ESC)",
+    "description": "Fullscreen toolbar: close button title"
+  },
+  "echartsFullscreenHint": {
+    "message": "اضغط ESC للإغلاق",
+    "description": "Fullscreen overlay usage hint"
+  },
+  "enableHighlights": {
+    "message": "تمكين التمييز",
+    "description": "Highlight feature toggle label"
+  },
+  "enableHighlightsHint": {
+    "message": "يميز نص الإجابة المحدد ويتيح اختيار لون ويتذكر آخر لون استخدمته.",
+    "description": "Highlight feature hint"
+  },
+  "showHighlightTimelineMarkers": {
+    "message": "إظهار التمييزات على الخط الزمني",
+    "description": "Highlight timeline markers toggle label"
+  },
+  "showHighlightTimelineMarkersHint": {
+    "message": "يعرض علامة موضع ملونة لكل تمييز محفوظ. لا يؤدي إيقافه إلى حذف التمييزات نفسها.",
+    "description": "Highlight timeline markers toggle hint"
+  },
+  "hideInputHalo": {
+    "message": "إخفاء هالة مربع الإدخال",
+    "description": "Input halo hider toggle label"
+  },
+  "hideInputHaloHint": {
+    "message": "إخفاء الهالة الزرقاء المتدرجة شعاعياً خلف مربع إدخال محادثة Gemini",
+    "description": "Input halo hider feature hint"
+  },
   "contextSync": {
     "message": "مزامنة السياق",
     "description": "Context Sync title"
+  },
+  "contextSyncDisabled": {
+    "message": "مزامنة السياق معطّلة.",
+    "description": "Error shown when Context Sync is disabled"
   },
   "contextSyncDescription": {
     "message": "مزامنة سياق الدردشة مع IDE المحلي الخاص بك",
@@ -1110,14 +1892,6 @@
   "ideOffline": {
     "message": "IDE غير متصل",
     "description": "IDE Offline status"
-  },
-  "syncing": {
-    "message": "جارٍ المزامنة...",
-    "description": "Syncing status"
-  },
-  "checkServer": {
-    "message": "يرجى تشغيل خادم AI Sync في VS Code",
-    "description": "Check server hint"
   },
   "capturing": {
     "message": "جارٍ التقاط الحوار...",
@@ -1151,13 +1925,9 @@
     "message": "فشل",
     "description": "Status prefix when download fails"
   },
-  "recentsHide": {
-    "message": "إخفاء العناصر الأخيرة",
-    "description": "تلميح لإخفاء قسم العناصر الأخيرة"
-  },
-  "recentsShow": {
-    "message": "إظهار العناصر الأخيرة",
-    "description": "تلميح لإظهار قسم العناصر الأخيرة"
+  "googleImageCorrupted": {
+    "message": "الصورة الأصلية التي أعادتها Google تالفة (ولم يتسبب Voyager في ذلك)؛ قد يكون الملف الذي تم تنزيله ضبابيًا أو ناقصًا.",
+    "description": "تحذير يظهر عندما لا تطابق صورة Google التي تم تنزيلها المعاينة"
   },
   "gemsHide": {
     "message": "إخفاء Gems",
@@ -1166,6 +1936,34 @@
   "gemsShow": {
     "message": "إظهار Gems",
     "description": "تلميح لإظهار قسم قائمة Gems"
+  },
+  "gemsPinToSidebar": {
+    "message": "تثبيت في الشريط الجانبي",
+    "description": "Tooltip on the Gems manager pin button of an unpinned gem: pins it to the sidebar list"
+  },
+  "gemsUnpinFromSidebar": {
+    "message": "إلغاء التثبيت من الشريط الجانبي",
+    "description": "Tooltip on the Gems manager pin button of a pinned gem: removes it from the sidebar list"
+  },
+  "gemsPin": {
+    "message": "تثبيت Gem",
+    "description": "Accessible name of the pin button for an unpinned gem"
+  },
+  "gemsUnpin": {
+    "message": "إلغاء تثبيت Gem",
+    "description": "Accessible name of the pin button for a pinned gem"
+  },
+  "sidebarCollapseNudgeTitle": {
+    "message": "الأقسام المطوية لا تزال هنا",
+    "description": "Title of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeBody": {
+    "message": "سيبقى شريط رفيع في الشريط الجانبي. انقر عليه في أي وقت لتوسيع هذا القسم مرة أخرى.",
+    "description": "Body text of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeDismiss": {
+    "message": "فهمت",
+    "description": "Dismiss button for the one-time sidebar collapse nudge"
   },
   "setAsDefaultModel": {
     "message": "Set as default model",
@@ -1183,6 +1981,42 @@
     "message": "Default model cleared",
     "description": "Toast message when default model is cleared"
   },
+  "enableDefaultModelAutoApply": {
+    "message": "تطبيق النموذج الافتراضي تلقائيًا في المحادثات الجديدة",
+    "description": "Toggle label for the default-model auto-apply kill switch in the popup"
+  },
+  "enableDefaultModelAutoApplyHint": {
+    "message": "التبديل تلقائيًا إلى النموذج الافتراضي ومستوى التفكير المميزَين عند بدء محادثة جديدة. أوقف هذه الميزة إذا تسبب تصميم Gemini الجديد في تشغيل خاطئ للتحديد التلقائي.",
+    "description": "Hint text under the default-model auto-apply toggle"
+  },
+  "defaultModelAutoApplyFailed": {
+    "message": "فشل تطبيق النموذج الافتراضي تلقائيًا 3 مرات متتالية. ربما تغيّرت قائمة Gemini. يمكنك إيقاف هذه الميزة في الوقت الحالي.",
+    "description": "Toast body when the model locker hits its consecutive-failure threshold"
+  },
+  "defaultModelAutoApplyFailedAction": {
+    "message": "إيقافها من الإعدادات",
+    "description": "Action button label on the auto-apply failure toast"
+  },
+  "defaultModelAutoApplyFailedFallback": {
+    "message": "انقر على أيقونة Voyager في شريط الأدوات لفتح الإعدادات، ثم أوقف «النموذج الافتراضي» ضمن «المحادثات».",
+    "description": "Fallback message shown when programmatic popup open fails (e.g. Firefox)"
+  },
+  "setAsDefaultThinkingLevel": {
+    "message": "Set as default thinking level",
+    "description": "Tooltip for setting default thinking level"
+  },
+  "cancelDefaultThinkingLevel": {
+    "message": "Cancel default thinking level",
+    "description": "Tooltip for cancelling default thinking level"
+  },
+  "defaultThinkingLevelSet": {
+    "message": "Default thinking level set: $1",
+    "description": "Toast message when default thinking level is set"
+  },
+  "defaultThinkingLevelCleared": {
+    "message": "Default thinking level cleared",
+    "description": "Toast message when default thinking level is cleared"
+  },
   "sidebarAutoHide": {
     "message": "إخفاء الشريط الجانبي تلقائياً",
     "description": "Auto-hide sidebar toggle label"
@@ -1196,7 +2030,7 @@
     "description": "Fully hide sidebar toggle label"
   },
   "sidebarFullHideHint": {
-    "message": "إخفاء الشريط الجانبي المطوي بالكامل، مرر الماوس على الحافة اليسرى لإظهاره",
+    "message": "إخفاء الشريط الجانبي المطوي بالكامل",
     "description": "Fully hide sidebar feature hint"
   },
   "folderSpacing": {
@@ -1223,6 +2057,82 @@
     "message": "أوسع",
     "description": "Wide subfolder indentation label"
   },
+  "gemsSidebarSectionTitle": {
+    "message": "Gems",
+    "description": "Header of the Recent Gems section Voyager adds below the Gemini sidebar's top nav, now that Gemini keeps Gems in its More menu. Use the name Gemini shows for Gems in this language."
+  },
+  "gemsSidebarCount": {
+    "message": "عدد Gems الحديثة في الشريط الجانبي",
+    "description": "Popup slider label — how many recent gems to show in the sidebar above Notebooks. 0 hides the section entirely."
+  },
+  "gemsSidebarCountHidden": {
+    "message": "مخفي",
+    "description": "The 0 end of the popup's recent Gems count slider: the list is hidden, the feature stays on"
+  },
+  "gemsSidebarCountMany": {
+    "message": "كثيرة",
+    "description": "Wide-end label on the gems count slider (count up to 10)."
+  },
+  "usageStatusTitle": {
+    "message": "حدود استخدام Gemini",
+    "description": "Accessible label / tooltip for the usage status pill near the composer."
+  },
+  "usageStatusDaily": {
+    "message": "5h",
+    "description": "Label for the rolling 5-hour usage window bar in the usage status pill."
+  },
+  "usageStatusWeekly": {
+    "message": "أسبوعي",
+    "description": "Label for the weekly usage limit bar in the usage status pill."
+  },
+  "usageStatusResets": {
+    "message": "إعادة التعيين",
+    "description": "Tooltip prefix shown before the reset time on a usage bar."
+  },
+  "usageStatusRemaining": {
+    "message": "متبقٍ {n}%",
+    "description": "Accessible label and tooltip of a usage bar's percent in remaining view (the bar itself shows only the number); {n} is the percent left. Keep the {n} placeholder literal."
+  },
+  "usageStatusUsed": {
+    "message": "مستخدم {n}%",
+    "description": "Accessible label and tooltip of a usage bar's percent in used view; {n} is the percent used. Keep the {n} placeholder literal."
+  },
+  "usageStatusRefresh": {
+    "message": "تحديث",
+    "description": "Tooltip/aria-label for the refresh button on the usage status pill."
+  },
+  "usageStatusOpenHint": {
+    "message": "فتح حدود الاستخدام",
+    "description": "Tooltip on the usage status pill; clicking opens the Gemini usage page."
+  },
+  "usageStatusEmptyHint": {
+    "message": "انقر لتحميل بيانات الاستخدام",
+    "description": "Placeholder shown before the usage pill has loaded its first snapshot."
+  },
+  "usageStatusJustUpdated": {
+    "message": "تم التحديث للتو",
+    "description": "Freshness stamp on the usage status pill when data is under a minute old."
+  },
+  "usageStatusMinutesAgo": {
+    "message": "تم التحديث قبل {n} دقيقة",
+    "description": "Freshness stamp; {n} is a number of minutes. Keep the {n} placeholder literal."
+  },
+  "usageStatusHoursAgo": {
+    "message": "تم التحديث قبل {n} ساعة",
+    "description": "Freshness stamp; {n} is a number of hours. Keep the {n} placeholder literal."
+  },
+  "usageStatusDaysAgo": {
+    "message": "تم التحديث قبل {n} يوم",
+    "description": "Freshness stamp; {n} is a number of days. Keep the {n} placeholder literal."
+  },
+  "usageStatusToggle": {
+    "message": "شريط حالة الاستخدام",
+    "description": "Popup toggle label to enable the usage status pill."
+  },
+  "usageStatusToggleHint": {
+    "message": "إظهار حدود الاستخدام لكل 5h والأسبوعية بجوار مربع المحادثة",
+    "description": "Popup helper text under the usage status bar toggle."
+  },
   "export_select_mode_select_all": {
     "message": "تحديد الكل",
     "description": "Selection mode select all toggle"
@@ -1235,10 +2145,6 @@
     "message": "Select message",
     "description": "Selection mode per-message toggle tooltip"
   },
-  "export_select_mode_select_below": {
-    "message": "Select messages below",
-    "description": "Selection mode top-left button to select messages below current line"
-  },
   "export_select_mode_empty": {
     "message": "Please select at least one message to export.",
     "description": "Selection mode validation when nothing is selected"
@@ -1247,12 +2153,8 @@
     "message": "صورة PNG واحدة، مناسبة للمشاركة عبر الهاتف.",
     "description": "Description for Image export format"
   },
-  "export_image_progress": {
-    "message": "Generating image...",
-    "description": "Progress message while generating image export"
-  },
   "deepResearchSaveReport": {
-    "message": "Save Report",
+    "message": "حفظ التقرير",
     "description": "Deep Research save report button"
   },
   "deepResearchSaveReportTooltip": {
@@ -1267,6 +2169,38 @@
     "message": "نص عربي لمعاينة حجم الخط في التصدير.",
     "description": "Preview text for font size slider in export dialog"
   },
+  "export_markdown_prompt_heading": {
+    "message": "استخدام المطالبات كعناوين للأدوار",
+    "description": "Toggle label for putting user prompts in Markdown turn headings"
+  },
+  "export_markdown_prompt_heading_hint": {
+    "message": "يضيف مطالبة كل مستخدم إلى عنوان الدور ويحذف قسم المستخدم المكرر.",
+    "description": "Hint for the Markdown prompt heading toggle"
+  },
+  "export_markdown_text_only": {
+    "message": "نص فقط",
+    "description": "Label for the Markdown export switch that leaves out images"
+  },
+  "export_markdown_text_only_hint": {
+    "message": "يستبعد الصور، فيكون التصدير ملف .md واحدًا.",
+    "description": "Hint for the Markdown text-only switch: images are left out, so the export is one .md file instead of a zip"
+  },
+  "export_image_width_label": {
+    "message": "عرض الصورة",
+    "description": "Label for image width selection in export dialog"
+  },
+  "export_image_width_narrow": {
+    "message": "ضيق (هاتف)",
+    "description": "Narrow width option (e.g. mobile)"
+  },
+  "export_image_width_medium": {
+    "message": "متوسط (تابلت)",
+    "description": "Medium width option (e.g. tablet)"
+  },
+  "export_image_width_wide": {
+    "message": "عريض (كمبيوتر)",
+    "description": "Wide width option (e.g. desktop)"
+  },
   "export_error_generic": {
     "message": "فشل التصدير: {error}",
     "description": "رسالة فشل تصدير عامة مع السبب التفصيلي"
@@ -1278,6 +2212,26 @@
   "export_md_include_source_confirm": {
     "message": "يحتوي المحتوى المُصدَّر على صور من نتائج البحث. هل تريد تضمين روابط مصدر الصور في Markdown؟",
     "description": "Confirm dialog when exporting markdown with web search images"
+  },
+  "export_md_include_source_include": {
+    "message": "تضمين الروابط",
+    "description": "Confirm choice that keeps the source links of web search images in the Markdown export"
+  },
+  "export_md_include_source_exclude": {
+    "message": "استبعادها",
+    "description": "Confirm choice that leaves the source links of web search images out of the Markdown export"
+  },
+  "export_history_partial": {
+    "message": "هذه المحادثة طويلة جدًا، لذا حُمِّل للتصدير أحدث جزء منها فقط.",
+    "description": "Export warning toast when a very long conversation hit the history loading limit and only its most recent part is offered for export"
+  },
+  "export_error_conversation_not_found": {
+    "message": "تعذّر العثور على المحادثة المحددة. افتحها أولًا ثم صدّرها.",
+    "description": "Export error toast when the sidebar menu's conversation cannot be located"
+  },
+  "export_error_conversation_open_failed": {
+    "message": "تعذّر فتح المحادثة المحددة للتصدير. يُرجى المحاولة مرة أخرى.",
+    "description": "Export error toast when the sidebar menu's conversation fails to open"
   },
   "deepResearch_exportedAt": {
     "message": "وقت التصدير",
@@ -1295,6 +2249,22 @@
     "message": "المواقع المبحوثة",
     "description": "عنوان قسم المواقع المبحوثة في Deep Research"
   },
+  "deepResearch_embedFigures": {
+    "message": "تضمين الأشكال التفاعلية",
+    "description": "مفتاح في تصدير Deep Research بصيغة Markdown يكتب HTML كل شكل تفاعلي داخل الملاحظة"
+  },
+  "deepResearch_embedFiguresHint": {
+    "message": "يكتب HTML كل شكل داخل ملف .md نفسه بدلًا من حفظه في ملف .html منفصل.",
+    "description": "تلميح مفتاح الأشكال: عند إيقافه يُحفظ كل شكل في ملف zip كملف .html مستقل"
+  },
+  "deepResearch_figureLink": {
+    "message": "الشكل التفاعلي {number}",
+    "description": "نص الرابط في ملاحظة Deep Research المُصدَّرة إلى شكل محفوظ كملف .html مستقل؛ {number} هو ترتيب الشكل في التقرير"
+  },
+  "deepResearch_figureNotIncluded": {
+    "message": "لم يُضمَّن الشكل التفاعلي {number}: لم يتمكن Voyager من قراءته من بيئة Gemini المعزولة.",
+    "description": "يُكتب في ملاحظة Deep Research المُصدَّرة مكان شكل لا يستطيع Voyager قراءته؛ {number} هو ترتيب الشكل في التقرير"
+  },
   "visualEffect": {
     "message": "المؤثرات البصرية",
     "description": "Visual effect selector label"
@@ -1303,24 +2273,60 @@
     "message": "أضف أجواء موسمية للصفحة",
     "description": "Visual effect feature hint"
   },
-  "visualEffectOff": {
-    "message": "إيقاف",
-    "description": "Visual effect off option"
-  },
   "visualEffectSnow": {
     "message": "ثلج",
     "description": "Visual effect snow option"
   },
   "visualEffectSakura": {
-    "message": "ساكورا",
+    "message": "أزهار الكرز",
     "description": "Visual effect sakura option"
   },
   "visualEffectRain": {
     "message": "مطر",
     "description": "Visual effect rain option"
   },
+  "watermarkNotice_title": {
+    "message": "يمكن لـ Gemini الآن إخفاء العلامة المائية المرئية",
+    "description": "Title of the notice about Gemini's native media watermark switch"
+  },
+  "watermarkNotice_body": {
+    "message": "يوفر Gemini الآن إعدادًا رسميًا لإخفاء العلامة المائية المرئية. إذا ظهر Media watermark في حسابك، فاضبطه على Off واستخدم ميزة Gemini المدمجة، ثم أوقف إزالة العلامة المائية في Voyager. ميزة Gemini الرسمية أكثر موثوقية، ولن تتأثر ميزات Voyager الأخرى.",
+    "description": "Body text explaining Gemini's native watermark switch"
+  },
+  "watermarkNotice_detected": {
+    "message": "صورك الأخيرة لا تحمل علامة مائية مرئية",
+    "description": "Shown when Voyager has observed several watermark-free images in a row"
+  },
+  "watermarkNotice_path": {
+    "message": "الإعدادات ← Media watermark ← Off",
+    "description": "Breadcrumb of where Gemini's media-watermark switch lives"
+  },
+  "watermarkNotice_caveat": {
+    "message": "لا ترى Media watermark؟ لا يزال الإعداد يُطرح تدريجيًا، لذا يمكنك مواصلة استخدام إزالة العلامة المائية في Voyager. تبقى SynthID وبيانات C2PA في الحالتين.",
+    "description": "Caveats about SynthID, gradual rollout and account restrictions"
+  },
+  "watermarkNotice_disableCta": {
+    "message": "تم ضبطه على Off، أوقف الإزالة في Voyager",
+    "description": "Primary button: disable Voyager's watermark removal"
+  },
+  "watermarkNotice_keepCta": {
+    "message": "الإعداد غير متاح، واصل استخدام Voyager",
+    "description": "Secondary button: keep Voyager's watermark removal on"
+  },
+  "watermarkNotice_done": {
+    "message": "تم إيقاف إزالة العلامة المائية في Voyager. ستظل الميزات الأخرى تعمل.",
+    "description": "Confirmation shown after Voyager's watermark removal is disabled"
+  },
+  "watermarkNotice_error": {
+    "message": "تعذّر تحديث الإعداد. حاول مرة أخرى.",
+    "description": "Error shown when Voyager cannot disable watermark removal"
+  },
+  "watermarkNotice_imageAlt": {
+    "message": "إعدادات Gemini مع ضبط Media watermark على Off",
+    "description": "Alt text for the annotated Gemini settings screenshot"
+  },
   "changelog_title": {
-    "message": "الجديد",
+    "message": "Voyager · الجديد",
     "description": "Changelog modal title"
   },
   "changelog_close": {
@@ -1331,33 +2337,61 @@
     "message": "المستندات",
     "description": "Changelog modal documentation link text"
   },
-  "changelog_recommendation": {
-    "message": "إذا ساعدك Voyager، شاركه مع أصدقائك أو على وسائل التواصل الاجتماعي — لا تنسَ الإشارة إلى المطور!",
-    "description": "Changelog modal recommendation message"
-  },
-  "changelog_social_xiaohongshu": {
-    "message": "Xiaohongshu",
-    "description": "Xiaohongshu platform name for social links"
-  },
-  "changelog_social_zhihu": {
-    "message": "Zhihu",
-    "description": "Zhihu platform name for social links"
+  "changelog_follow_cta": {
+    "message": "تُعلَن الميزات الجديدة والإصلاحات هنا أولاً.",
+    "description": "Changelog modal follow-me CTA headline"
   },
   "changelog_docs_hint": {
     "message": "التفاصيل في المستندات",
     "description": "Changelog annotation pointing to docs icon"
   },
+  "changelog_switch_hint": {
+    "message": "يغيّر هذا الإعداد في Voyager فورًا",
+    "description": "Tooltip and screen-reader description of a setting switch embedded in the changelog modal"
+  },
+  "changelog_choice_off_hint": {
+    "message": "شغّل {name} أولًا",
+    "description": "Shown beside a plugin setting embedded in the changelog modal while that plugin is off; {name} is the plugin's name"
+  },
   "changelog_rate_chrome": {
-    "message": "هل أعجبك Voyager؟ تقييمك على متجر Chrome الإلكتروني يساعد الآخرين على اكتشافه!",
+    "message": "إذا كان Voyager مفيدًا لك، فإن تقييمك على متجر Chrome الإلكتروني يساعد الآخرين على اكتشافه.",
     "description": "Chrome Web Store rating prompt in changelog modal"
   },
   "changelog_rate_chrome_cta": {
-    "message": "تقييم الآن",
+    "message": "تقييم",
     "description": "Chrome Web Store rating CTA button text"
   },
-  "changelog_badge_mode": {
-    "message": "الإشعار عبر شارة NEW على الزر العائم بدلاً من هذه النافذة",
-    "description": "Changelog notification mode toggle label"
+  "changelog_rate_edge": {
+    "message": "إذا كان Voyager مفيدًا لك، فإن تقييمك على متجر إضافات Edge يساعد الآخرين على اكتشافه.",
+    "description": "Edge Add-ons store rating prompt in changelog modal"
+  },
+  "changelog_rate_edge_cta": {
+    "message": "تقييم",
+    "description": "Edge Add-ons store rating CTA button text"
+  },
+  "changelog_notify_mode": {
+    "message": "التنبيه بالتحديثات",
+    "description": "Popup General Options: label of the choice of how a new release is announced"
+  },
+  "changelog_notify_mode_hint": {
+    "message": "طريقة إعلامك بالإصدار الجديد. يفتح النقر على رقم الإصدار في مدير المطالبات سجل التغييرات في أي وقت.",
+    "description": "Popup General Options: hint under the update-announcement choice"
+  },
+  "changelog_notify_mode_popup": {
+    "message": "نافذة",
+    "description": "Update-announcement choice: open the changelog automatically (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_badge": {
+    "message": "علامة NEW",
+    "description": "Update-announcement choice: show a NEW mark on the floating ball (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_off": {
+    "message": "بلا تنبيه",
+    "description": "Update-announcement choice: no reminder at all (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_footer_hint": {
+    "message": "لا تريد أن تظهر هذه النافذة تلقائياً؟ من إعدادات Voyager ← خيارات عامة يمكنك التبديل إلى علامة NEW أو إيقاف التنبيه.",
+    "description": "Muted one-line footnote in an auto-opened changelog, naming the popup section where the announcement mode is changed"
   },
   "forkConversation": {
     "message": "Fork",
@@ -1371,29 +2405,25 @@
     "message": "Fork",
     "description": "Fork confirmation button"
   },
-  "forkCancel": {
-    "message": "Cancel",
-    "description": "Fork cancel button"
+  "forkMarkdownBtn": {
+    "message": "تنزيل MD",
+    "description": "Fork confirmation button for downloading a Markdown file"
   },
   "forkBranch": {
     "message": "Branch",
     "description": "Fork branch label"
   },
-  "forkOriginal": {
-    "message": "Original",
-    "description": "Original fork branch tag"
-  },
   "forkCurrent": {
     "message": "Current",
     "description": "Current fork branch tag"
   },
-  "forkPreparing": {
-    "message": "Preparing fork...",
-    "description": "Fork preparation status"
+  "forkManualUploadHint": {
+    "message": "اسحب {filename} إلى Gemini وأرسله خلال دقيقتين لإنشاء التفرع.",
+    "description": "Fork manual Markdown upload hint text"
   },
-  "forkPasteHint": {
-    "message": "Press Enter to send and create the fork",
-    "description": "Fork paste hint text"
+  "forkManualUploadPrompt": {
+    "message": "أرفقت {filename}؛ وهو سياق من المحادثة السابقة. استخدم المرفق كخلفية وأجب عن طلبي الجديد أدناه.\n\nالطلب الجديد:\n",
+    "description": "Prefilled prompt for manual Markdown upload forks"
   },
   "forkDeleteData": {
     "message": "حذف هذا التفرع",
@@ -1451,28 +2481,21 @@
     "message": "تنظيم AI",
     "description": "زر لنسخ هيكل المجلدات والمحادثات لتنظيم AI"
   },
-  "aiOrgCopied": { "message": "تم النسخ!", "description": "تأكيد بعد نسخ موجه تنظيم AI" },
+  "aiOrgCopied": {
+    "message": "تم النسخ!",
+    "description": "تأكيد بعد نسخ موجه تنظيم AI"
+  },
   "aiOrgError": {
-    "message": "فشل — افتح Gemini أولاً",
+    "message": "فشل. افتح Gemini أولاً",
     "description": "خطأ عند فشل نسخ موجه تنظيم AI"
+  },
+  "aiOrgNoConversations": {
+    "message": "لم يتم العثور على محادثات. افتح قائمة محادثاتك ومرّرها ثم أعد المحاولة",
+    "description": "نص الزر عند تعذّر قراءة أي محادثة لأجل التنظيم بالذكاء الاصطناعي"
   },
   "aiOrgCopyHint": {
     "message": "ينسخ جميع المحادثات وهيكل المجلدات كموجه. الصقه في Gemini للحصول على خطة مجلدات قابلة للاستيراد.",
     "description": "نص تلميح أسفل زر نسخ تنظيم AI"
-  },
-  "aiOrgCurrentFolders": {
-    "message": "هيكل المجلدات الحالي",
-    "description": "عنوان في موجه تنظيم AI"
-  },
-  "aiOrgUnfiledConversations": {
-    "message": "محادثات غير مصنفة",
-    "description": "عنوان للمحادثات غير الموجودة في أي مجلد"
-  },
-  "aiOrgEmpty": { "message": "فارغ", "description": "تسمية للمجلدات الفارغة في موجه تنظيم AI" },
-  "aiOrgInstructions": { "message": "التعليمات", "description": "عنوان قسم تعليمات AI" },
-  "aiOrgInstructionsBody": {
-    "message": "بناءً على المحادثات وهيكل المجلدات أعلاه، يرجى إعادة تنظيمها في تسلسل هرمي منطقي للمجلدات. أخرج ملف JSON باستخدام التنسيق أدناه يمكن استيراده مباشرة إلى إضافة Gemini Voyager (استخدم استراتيجية الاستيراد \"دمج\"). احتفظ بالمجلدات المنظمة جيداً الحالية، وأنشئ مجلدات جديدة حسب الحاجة، وانقل المحادثات غير المصنفة إلى مجلدات مناسبة. يحتاج كل مجلد إلى معرف فريد (استخدم سلسلة عشوائية قصيرة)، ويجب أن تحتفظ كل محادثة بـ conversationId و url الأصليين.",
-    "description": "نص التعليمات لـ AI لإنشاء هيكل مجلدات قابل للاستيراد"
   },
   "showMessageTimestamps": {
     "message": "إظهار طوابع وقت الرسائل",
@@ -1489,5 +2512,2130 @@
   "moveSectionDown": {
     "message": "تحريك لأسفل",
     "description": "Tooltip for moving a settings section down in popup"
+  },
+  "folderAsProject_enable": {
+    "message": "تمكين المجلد كمشروع",
+    "description": "Toggle label for the Folder-as-Project feature"
+  },
+  "folderAsProject_description": {
+    "message": "إظهار منتقي المجلدات في المحادثات الجديدة وتعيين المحادثة تلقائياً للمجلد المحدد عند الإرسال الأول",
+    "description": "Hint for the Folder-as-Project feature toggle"
+  },
+  "folderAsProject_selectFolder": {
+    "message": "اختر مجلداً…",
+    "description": "Placeholder text for the folder picker chip when no folder is selected"
+  },
+  "folderAsProject_noFolder": {
+    "message": "بدون مجلد",
+    "description": "Option in the folder picker dropdown to clear the selection"
+  },
+  "folderAsProject_setInstructions": {
+    "message": "تعيين التعليمات",
+    "description": "Folder context menu item to open the instructions editor"
+  },
+  "folderAsProject_editInstructions": {
+    "message": "تحرير التعليمات",
+    "description": "Folder context menu item to edit existing instructions"
+  },
+  "folderAsProject_expand": {
+    "message": "توسيع",
+    "description": "Aria-label for the expand button (screen readers)"
+  },
+  "folderAsProject_collapse": {
+    "message": "طي",
+    "description": "Aria-label for the collapse button (screen readers)"
+  },
+  "canvasExportCopyMarkdown": {
+    "message": "نسخ بصيغة Markdown",
+    "description": "عنصر قائمة مشاركة Canvas: نسخ محتوى Canvas بصيغة Markdown إلى الحافظة"
+  },
+  "canvasExportCopyMarkdownTooltip": {
+    "message": "نسخ محتوى Canvas بصيغة Markdown",
+    "description": "تلميح عنصر قائمة نسخ بصيغة Markdown"
+  },
+  "canvasExportCopied": {
+    "message": "تم نسخ Canvas بصيغة Markdown",
+    "description": "إشعار بعد النسخ الناجح"
+  },
+  "canvasExportEmpty": {
+    "message": "محتوى Canvas فارغ",
+    "description": "إشعار عندما لا يكون هناك محتوى للنسخ"
+  },
+  "canvasExportFailed": {
+    "message": "فشل نسخ محتوى Canvas",
+    "description": "إشعار عند فشل نسخ Markdown إلى الحافظة"
+  },
+  "floatingPanelCreateFolder": {
+    "message": "إنشاء مجلد",
+    "description": "Floating folder panel create folder action"
+  },
+  "floatingPanelCreateSubfolder": {
+    "message": "إنشاء مجلد فرعي",
+    "description": "Floating folder panel create subfolder action"
+  },
+  "floatingPanelFolderNamePlaceholder": {
+    "message": "اسم المجلد",
+    "description": "Floating folder panel folder name input placeholder"
+  },
+  "floatingPanelRenameFolder": {
+    "message": "إعادة التسمية",
+    "description": "Floating folder panel rename folder action"
+  },
+  "floatingPanelDeleteFolder": {
+    "message": "حذف",
+    "description": "Floating folder panel delete folder action"
+  },
+  "floatingPanelCancel": {
+    "message": "إلغاء",
+    "description": "Floating folder panel cancel action"
+  },
+  "floatingPanelSave": {
+    "message": "حفظ",
+    "description": "Floating folder panel save action"
+  },
+  "floatingPanelPinFolder": {
+    "message": "تثبيت",
+    "description": "Floating folder panel pin folder action"
+  },
+  "floatingPanelUnpinFolder": {
+    "message": "إلغاء التثبيت",
+    "description": "Floating folder panel unpin folder action"
+  },
+  "floatingPanelRemoveConversation": {
+    "message": "إزالة من المجلد",
+    "description": "Floating folder panel remove conversation action"
+  },
+  "floatingPanelStarConversation": {
+    "message": "تمييز بنجمة",
+    "description": "Floating folder panel star conversation action"
+  },
+  "floatingPanelUnstarConversation": {
+    "message": "إزالة النجمة",
+    "description": "Floating folder panel unstar conversation action"
+  },
+  "floatingPanelColor": {
+    "message": "اللون",
+    "description": "Floating folder panel color section label"
+  },
+  "floatingPanelExpandFolder": {
+    "message": "توسيع",
+    "description": "Floating folder panel expand folder aria label"
+  },
+  "floatingPanelCollapseFolder": {
+    "message": "طي",
+    "description": "Floating folder panel collapse folder aria label"
+  },
+  "floatingPanelCloudUpload": {
+    "message": "رفع إلى السحابة",
+    "description": "Floating folder panel cloud upload button tooltip"
+  },
+  "floatingPanelCloudSync": {
+    "message": "مزامنة من السحابة",
+    "description": "Floating folder panel cloud sync button tooltip"
+  },
+  "floatingPanelMoveHint": {
+    "message": "لإضافة محادثة: افتح قائمة ⋮ للمحادثة ← \"نقل إلى مجلد\".",
+    "description": "Floating folder panel hint explaining how to add conversations through the native conversation menu"
+  },
+  "floatingPanelGestureHint": {
+    "message": "نقر مزدوج لإعادة التسمية · زر الفأرة الأيمن للتثبيت واللون والحذف.",
+    "description": "Floating folder panel hint explaining folder gestures and context menu actions"
+  },
+  "floatingPanelAddCurrentHere": {
+    "message": "إضافة المحادثة الحالية",
+    "description": "Folder menu item that files the open conversation into this folder"
+  },
+  "floatingPanelAlreadyInFolder": {
+    "message": "موجودة بالفعل في هذا المجلد",
+    "description": "Disabled folder menu item, shown in place of the add-current item when the open conversation is already in this folder"
+  },
+  "chatgptFoldersHint": {
+    "message": "لحفظ محادثة في مجلد: افتحها، ثم انقر زر الإشارة المرجعية أو انقر بزر الفأرة الأيمن على مجلد.",
+    "description": "ChatGPT folder panel hint explaining how to file a conversation"
+  },
+  "chatgptFoldersNoConversation": {
+    "message": "افتح محادثة محفوظة أولاً. لا يمكن حفظ المحادثات المؤقتة في مجلد.",
+    "description": "ChatGPT folder panel status when no saved conversation is open to add"
+  },
+  "chatgptFoldersAdded": {
+    "message": "تمت الإضافة إلى المجلد.",
+    "description": "ChatGPT folder panel status after filing the open conversation"
+  },
+  "chatgptFoldersAlreadyFiled": {
+    "message": "موجودة بالفعل في هذا المجلد.",
+    "description": "ChatGPT folder panel status when the open conversation is already in that folder"
+  },
+  "chatgptFoldersCoachmarkTitle": {
+    "message": "مجلداتك في الشريط الجانبي",
+    "description": "Title of the one-time guide pointing at the folder section in the ChatGPT sidebar"
+  },
+  "chatgptFoldersCoachmarkBody": {
+    "message": "أصبحت المجلدات هنا في الشريط الجانبي لـ ChatGPT. استخدم + لإنشاء مجلد، أو اختر «نقل إلى مجلد» من قائمة المحادثة لحفظها فيه.",
+    "description": "Body of the one-time guide pointing at the folder section in the ChatGPT sidebar; quotes the Move to folder menu label"
+  },
+  "folder_import_wrong_site": {
+    "message": "يحتوي هذا الملف على مجلدات من موقع آخر، لذلك لم يتم استيراد أي شيء.",
+    "description": "ChatGPT folder import error when the file holds conversations from another site"
+  },
+  "chatgptFoldersUntitled": {
+    "message": "محادثة بلا عنوان",
+    "description": "Title used for a filed ChatGPT conversation whose title could not be read"
+  },
+  "siteFoldersNoConversation": {
+    "message": "افتح محادثة محفوظة أولاً.",
+    "description": "Folder panel status on Claude or DeepSeek when no saved conversation is open to add"
+  },
+  "claudeFoldersCoachmarkBody": {
+    "message": "أصبحت المجلدات هنا في الشريط الجانبي لـ Claude. استخدم + لإنشاء مجلد، أو اختر «نقل إلى مجلد» من قائمة المحادثة لحفظها فيه.",
+    "description": "Body of the one-time guide pointing at the folder section in the Claude sidebar; quotes the Move to folder menu label"
+  },
+  "deepseekFoldersCoachmarkBody": {
+    "message": "أصبحت المجلدات هنا في الشريط الجانبي لـ DeepSeek. استخدم + لإنشاء مجلد، ثم اسحب محادثة من القائمة إلى مجلد لحفظها فيه.",
+    "description": "Body of the one-time guide pointing at the folder section in the DeepSeek sidebar"
+  },
+  "folder_new_chat_in_folder": {
+    "message": "محادثة جديدة",
+    "description": "Folder context menu item to create a new chat and auto-assign it to this folder"
+  },
+  "folder_new_chat_unavailable": {
+    "message": "تعذّر العثور على زر «محادثة جديدة» في هذا الموقع. افتح محادثة جديدة، ثم حاول مرة أخرى.",
+    "description": "Toast when \"New chat in this folder\" cannot find the site's own new-chat control"
+  },
+  "responseCompleteNotification": {
+    "message": "إشعارات اكتمال رد Gemini",
+    "description": "Gemini response completion notification toggle"
+  },
+  "responseCompleteNotificationHint": {
+    "message": "إرسال إشعار نظام عندما ينهي Gemini الرد.",
+    "description": "Gemini response completion notification hint"
+  },
+  "responseCompleteNotificationHintSafari": {
+    "message": "في Safari، يرسل تطبيق Voyager لنظام macOS إشعار النظام هذا.",
+    "description": "Safari-specific hint for response completion notifications"
+  },
+  "responseCompleteNotificationMessage": {
+    "message": "اكتمل رد {site}",
+    "description": "نص إشعار النظام عندما ينهي موقع الرد؛ {site} هو اسم الموقع (Gemini أو ChatGPT)"
+  },
+  "responseCompleteForegroundToast": {
+    "message": "اكتمل الرد الجديد",
+    "description": "نص التنبيه الأمامي عندما يكتمل رد Gemini خارج الشاشة"
+  },
+  "remoteAnnouncementNotification": {
+    "message": "الإعلانات البعيدة",
+    "description": "تسمية مفتاح إشعارات الإعلانات البعيدة من المشرف"
+  },
+  "remoteAnnouncementNotificationHint": {
+    "message": "يتحقق Voyager محليًا من ملف JSON عام على GitHub ويعرض تنبيهات نصية/روابط فقط. لا يمكنه حقن أو تشغيل كود بعيد، ولا التحكم في جهازك.",
+    "description": "شرح إشعارات الإعلانات البعيدة وحدود الأمان"
+  },
+  "remoteAnnouncementSystemPermissionCta": {
+    "message": "تفعيل تنبيهات النظام",
+    "description": "زر منح إذن إشعارات النظام الاختياري للإعلانات البعيدة"
+  },
+  "remoteAnnouncementDefaultTitle": {
+    "message": "إعلان Voyager",
+    "description": "عنوان احتياطي لإشعارات الإعلانات البعيدة داخل الصفحة"
+  },
+  "remoteAnnouncementOpen": {
+    "message": "فتح",
+    "description": "زر رابط الإعلان البعيد"
+  },
+  "remoteAnnouncementDismiss": {
+    "message": "إغلاق",
+    "description": "زر إغلاق الإعلان البعيد"
+  },
+  "pluginsTitle": {
+    "message": "الإضافات",
+    "description": "Popup section title for the plugin list"
+  },
+  "pluginsDescription": {
+    "message": "فعّل الإضافات التي تحسّن مواقع الذكاء الاصطناعي الأخرى. تفعيل إضافة يطلب إذن الوصول إلى ذلك الموقع. تبحث الإضافات المفعّلة عن التحديثات في voyager.nagi.fun.",
+    "description": "Popup subtitle explaining the plugin list"
+  },
+  "pluginsNativeDescription": {
+    "message": "شغّل ميزات Voyager أو أوقفها. تظهر خيارات الميزة بعد تشغيلها.",
+    "description": "Popup subtitle of the official plugin list on Gemini and AI Studio"
+  },
+  "pluginRowOptions": {
+    "message": "الخيارات",
+    "description": "Button under the timeline plugin's row in the popup on sites other than Gemini and AI Studio (such as ChatGPT or Claude); shows or hides the timeline options"
+  },
+  "pluginRowOptionsFor": {
+    "message": "خيارات {name}",
+    "description": "Accessible name of a plugin's options: the timeline row's Options button and panel on sites other than Gemini and AI Studio, and the group of options shown under an official plugin row while it is on. {name} is the plugin name"
+  },
+  "pluginRowNeedsSetting": {
+    "message": "فعّل أولًا {card} ← {setting}.",
+    "description": "Under an official plugin row in one of the popup's topic cards, when its feature needs another setting that is off; the row's switch stays disabled until then. {setting} is that setting's label; {card} is the settings card that holds it."
+  },
+  "pluginTopicLayout": {
+    "message": "تخطيط الصفحة",
+    "description": "Title of the popup card for page layout features (widths, font size, spacing, effects)"
+  },
+  "pluginTopicLayoutShort": {
+    "message": "التخطيط",
+    "description": "Table-of-contents link to the page layout card"
+  },
+  "pluginTopicSidebar": {
+    "message": "الشريط الجانبي",
+    "description": "Title of the popup card for sidebar features"
+  },
+  "pluginTopicSidebarShort": {
+    "message": "الشريط الجانبي",
+    "description": "Table-of-contents link to the sidebar card"
+  },
+  "pluginTopicTimeline": {
+    "message": "الجدول الزمني",
+    "description": "Title of the popup card for timeline features"
+  },
+  "pluginTopicTimelineShort": {
+    "message": "الجدول الزمني",
+    "description": "Table-of-contents link to the timeline card"
+  },
+  "pluginTopicContent": {
+    "message": "محتوى الإجابات",
+    "description": "Title of the popup card for features that change how answers display"
+  },
+  "pluginTopicContentShort": {
+    "message": "المحتوى",
+    "description": "Table-of-contents link to the answer content card"
+  },
+  "pluginTopicCharts": {
+    "message": "المخططات",
+    "description": "Title of the popup card for chart and diagram rendering"
+  },
+  "pluginTopicChartsShort": {
+    "message": "المخططات",
+    "description": "Table-of-contents link to the charts card"
+  },
+  "pluginTopicExport": {
+    "message": "التصدير والصور",
+    "description": "Title of the popup card for export, copy and image features"
+  },
+  "pluginTopicExportShort": {
+    "message": "التصدير",
+    "description": "Table-of-contents link to the export and images card"
+  },
+  "pluginTopicInput": {
+    "message": "الإدخال",
+    "description": "Title of the popup card for input box features"
+  },
+  "pluginTopicInputShort": {
+    "message": "الإدخال",
+    "description": "Table-of-contents link to the input card"
+  },
+  "pluginTopicConversations": {
+    "message": "المحادثات",
+    "description": "Title of the popup card for conversation management features"
+  },
+  "pluginTopicConversationsShort": {
+    "message": "المحادثات",
+    "description": "Table-of-contents link to the conversations card"
+  },
+  "popupTocLabel": {
+    "message": "انتقل إلى",
+    "description": "Accessible name of the popup row of links that jump to each settings card"
+  },
+  "popupTocShortcuts": {
+    "message": "الاختصارات",
+    "description": "Table-of-contents link to the keyboard shortcuts card"
+  },
+  "popupTocPrompts": {
+    "message": "المطالبات",
+    "description": "Table-of-contents link to the Prompt Manager card"
+  },
+  "popupTocGeneral": {
+    "message": "عام",
+    "description": "Table-of-contents link to the General Options card"
+  },
+  "pluginToggleToastOn": {
+    "message": "تم تشغيل «{name}»",
+    "description": "Toast after the user turns a feature on in the popup; {name} is the feature name"
+  },
+  "pluginToggleToastOff": {
+    "message": "تم إيقاف «{name}»",
+    "description": "Toast after the user turns a feature off in the popup; {name} is the feature name"
+  },
+  "pluginToggleUndo": {
+    "message": "تراجع",
+    "description": "Button in the toast that puts the switch back"
+  },
+  "pluginViewSource": {
+    "message": "المصدر",
+    "description": "Link label to a plugin source/repo"
+  },
+  "pluginPermissionDenied": {
+    "message": "تم رفض إذن الموقع، ولا يمكن تشغيل الإضافة بدونه.",
+    "description": "Shown when the user denies the site permission for a plugin"
+  },
+  "pluginGrantRequiredAccess": {
+    "message": "منح إذن الوصول المطلوب إلى الموقع",
+    "description": "Button that repairs missing optional site access for an enabled plugin"
+  },
+  "pluginUnsupportedPlatform": {
+    "message": "غير مدعوم في هذا المتصفّح. لا يمكن منح إذن الموقع الذي تحتاجه الإضافة.",
+    "description": "Shown when a plugin can't be enabled because the browser can't grant the site access it needs (e.g. Safari)"
+  },
+  "chatgptExportCardTitle": {
+    "message": "تصدير هذه المحادثة",
+    "description": "Title of the popup card that exports the current ChatGPT conversation"
+  },
+  "chatgptExportCardOffHint": {
+    "message": "فعّل تصدير المحادثات لحفظ محادثات ChatGPT بصيغة Markdown أو JSON أو PDF أو كصورة. سيظهر بعدها زر التصدير أعلى كل محادثة.",
+    "description": "Popup hint shown while ChatGPT conversation export is turned off"
+  },
+  "chatgptExportTurnOn": {
+    "message": "تفعيل",
+    "description": "Popup button that turns on ChatGPT conversation export"
+  },
+  "chatgptExportCardOnHint": {
+    "message": "احفظ بصيغة Markdown أو JSON أو PDF أو كصورة. يوجد زر التصدير نفسه أعلى كل محادثة.",
+    "description": "Popup hint shown while ChatGPT conversation export is on"
+  },
+  "chatgptExportNoConversation": {
+    "message": "افتح محادثة أولًا، فلا يوجد في هذه الصفحة ما يمكن تصديره.",
+    "description": "Shown when the ChatGPT tab has no conversation to export"
+  },
+  "chatgptExportReloadTab": {
+    "message": "أعد تحميل علامة تبويب ChatGPT هذه، ثم حاول مرة أخرى.",
+    "description": "Shown when the ChatGPT tab has not loaded Voyager yet"
+  },
+  "pluginsLoading": {
+    "message": "جارٍ تحميل الإضافات…",
+    "description": "Shown while the plugin catalog is loading"
+  },
+  "pluginsEmpty": {
+    "message": "لا توجد إضافات متاحة.",
+    "description": "Shown when no plugins are available"
+  },
+  "pluginsRefresh": {
+    "message": "التحقق من التحديثات الآن",
+    "description": "Label and tooltip for the manual catalog update check button"
+  },
+  "pluginSourceBuiltin": {
+    "message": "مدمجة",
+    "description": "Source label for a plugin built into Voyager itself"
+  },
+  "pluginSourceBundled": {
+    "message": "مرفقة",
+    "description": "Source label for a plugin from the catalog snapshot shipped with this build"
+  },
+  "pluginSourceOnline": {
+    "message": "كتالوج عبر الإنترنت",
+    "description": "Source label for a plugin fetched from the online catalog for this site"
+  },
+  "pluginSourceLocal": {
+    "message": "محلي",
+    "description": "Source label for a plugin the user imported locally"
+  },
+  "localPluginsTitle": {
+    "message": "إبداعاتي",
+    "description": "Popup: title of the My creations card, the user's own plugins and Create mode"
+  },
+  "localPluginsDescription": {
+    "message": "وضع الإبداع: قل ما الذي تريد تغييره، وسيكتبه الذكاء الاصطناعي كإضافة. يفحصها Voyager ثم يستوردها متوقفة.",
+    "description": "Popup My creations card: what Create mode does, in one or two short sentences"
+  },
+  "localPluginsImportFiles": {
+    "message": "استيراد ملفات",
+    "description": "Popup plugin page: button that opens the file picker for a local plugin"
+  },
+  "localPluginsPasteJson": {
+    "message": "لصق JSON",
+    "description": "Popup plugin page: button that opens a text box to paste a plugin manifest"
+  },
+  "localPluginsPasteLabel": {
+    "message": "ملف JSON لبيان الإضافة",
+    "description": "Popup plugin page: accessible label of the paste text box"
+  },
+  "localPluginsCheckAndImport": {
+    "message": "تحقق واستورد",
+    "description": "Popup plugin page: validate the pasted manifest and import it"
+  },
+  "localPluginsCancel": {
+    "message": "إلغاء",
+    "description": "Popup plugin page: close the paste text box"
+  },
+  "localPluginsEmpty": {
+    "message": "لم تُنشئ شيئًا بعد.",
+    "description": "Popup My creations card: shown when the user has no creations yet"
+  },
+  "localPluginsImported": {
+    "message": "تم استيراد {name} {version}. الإضافة معطّلة: راجع ما تفعله أدناه، ثم فعّلها من قائمة الإضافات.",
+    "description": "Popup plugin page: import succeeded; {name} and {version} are placeholders"
+  },
+  "localPluginsRejected": {
+    "message": "لم يتم الاستيراد. أصلح هذه المشكلات ثم حاول مجددًا:",
+    "description": "Popup plugin page: import failed validation; the issues follow"
+  },
+  "localPluginsPreviousKept": {
+    "message": "يبقى الإصدار المثبّت {version} دون تغيير.",
+    "description": "Popup plugin page: a failed re-import kept the installed version; {version} is a placeholder"
+  },
+  "localPluginsInspect": {
+    "message": "فحص",
+    "description": "Popup plugin page: show what a local plugin does"
+  },
+  "localPluginsHideDetails": {
+    "message": "إخفاء",
+    "description": "Popup plugin page: hide the details of a local plugin"
+  },
+  "localPluginsRemove": {
+    "message": "إزالة",
+    "description": "Popup plugin page: delete a local plugin"
+  },
+  "localPluginsConfirmRemove": {
+    "message": "تأكيد الإزالة",
+    "description": "Popup plugin page: second click that confirms removing a local plugin"
+  },
+  "localPluginsStoredInvalid": {
+    "message": "لم يعد هذا الإصدار من Voyager يقبل هذه الإضافة، لذا لن تعمل:",
+    "description": "Popup plugin page: a stored local plugin fails this build's checks; issues follow"
+  },
+  "localPluginChangedBeforeEnable": {
+    "message": "أُعيد استيراد هذه الإضافة أثناء تشغيلها، لذا بقيت متوقفة. راجع الإصدار الجديد ثم شغّلها مرة أخرى.",
+    "description": "A local plugin was re-imported while the user was enabling it, so it was not enabled"
+  },
+  "localPluginDescribeRequestLabel": {
+    "message": "ما الذي تريد تغييره؟",
+    "description": "Label of the one-sentence request field"
+  },
+  "localPluginDescribeRequestPlaceholder": {
+    "message": "مثال: اجعل رسائلي أضيق وأخفِ الشريط الجانبي",
+    "description": "Example request in the one-sentence field"
+  },
+  "localPluginDescribeSiteLabel": {
+    "message": "الموقع",
+    "description": "Label of the target-site picker"
+  },
+  "localPluginDescribeCopied": {
+    "message": "تم النسخ",
+    "description": "Shown after the prompt was copied"
+  },
+  "localPluginDescribeCopyFailed": {
+    "message": "تعذّر النسخ. حدّد النص أدناه وانسخه بنفسك.",
+    "description": "Shown when the clipboard refused a Create mode copy; the text is shown below to select"
+  },
+  "createModeCopyForChat": {
+    "message": "انسخ لهذه المحادثة",
+    "description": "Create mode button: copies the message for the AI chat on the current site"
+  },
+  "createModeCopyForAgent": {
+    "message": "انسخ لوكيل محلي",
+    "description": "Create mode button: copies the instructions for a coding agent on the user's computer"
+  },
+  "createModeChatHint": {
+    "message": "الصقه في محادثة الذكاء الاصطناعي على هذا الموقع. سيقرأ صفحة Voyager ويرد بالإضافة.",
+    "description": "Create mode hint under the copy buttons: what to do with the chat message"
+  },
+  "createModeAgentHint": {
+    "message": "أعطه لوكيل البرمجة لديك، ثم أضف الملفات التي يعيدها عبر «{importFiles}» ضمن «{more}».",
+    "description": "Create mode hint after copying for an agent. Keep {more} (the More ways to add label) and {importFiles} (the Import files label)"
+  },
+  "createModeMoreWays": {
+    "message": "طرق أخرى للإضافة",
+    "description": "Disclosure in the My creations card that reveals Import files and Paste JSON"
+  },
+  "createModeCtaLead": {
+    "message": "لم تجد ما تريد؟",
+    "description": "Line at the end of the plugin list, before the Create your own link"
+  },
+  "createModeCtaAction": {
+    "message": "أنشئ إضافتك",
+    "description": "Link at the end of the plugin list: scrolls to the Create mode field"
+  },
+  "createModeChatMessage": {
+    "message": "اقرأ {pageUrl} أولًا، ثم اكتب إضافة Voyager لموقع {site} تنفّذ ما أطلبه أدناه. إصدار Voyager لديّ هو {engine}، فلا تستخدم شيئًا أحدث منه. أجب بكتلة شيفرة json واحدة فقط تحتوي الإضافة كاملة. اكتب اسمها ووصفها بالعربية.\n\nطلبي:\n{request}",
+    "description": "Create mode: the message Voyager puts in the chat composer. Keep {pageUrl}, {site}, {engine} and {request} unchanged, and write no triple backtick: ChatGPT's composer turns one into a code box that swallows the rest"
+  },
+  "createModeChatMessageInline": {
+    "message": "اكتب إضافة Voyager لموقع {site} تنفّذ ما أطلبه في آخر هذه الرسالة. تعليماتك هي الصفحة {pageUrl}، منسوخة كاملة بين سطري ===== أدناه، فلا حاجة إلى فتحها. إصدار Voyager لديّ هو {engine}، فلا تستخدم شيئًا أحدث منه. أجب بكتلة شيفرة json واحدة فقط تحتوي الإضافة كاملة. اكتب اسمها ووصفها بالعربية.\n\n===== التعليمات =====\n\n{page}\n\n===== نهاية التعليمات =====\n\nطلبي:\n{request}",
+    "description": "Create mode on a site whose chat AI cannot open links (Gemini): the message Voyager puts in the chat composer, carrying the instructions page itself. Keep {pageUrl}, {site}, {engine}, {page}, {request} and ===== unchanged, and write no triple backtick"
+  },
+  "createModeAgentHandoff": {
+    "message": "اكتب إضافة Voyager لموقع {site} تنفّذ ما أطلبه أدناه، متّبعًا الـ skill في {skillUrl}. إصدار Voyager لديّ هو {engine}، فلا تستخدم شيئًا أحدث منه. قبل أن تسلّمني النتيجة، شغّل `{checkCommand}` حتى ينجح. ثم أعطني plugin.json وstyle.css لأضيفهما عبر «{importFiles}» في نافذة Voyager المنبثقة.\n\nطلبي:\n{request}",
+    "description": "Create mode: the text the user copies to a local coding agent. Keep {site}, {skillUrl}, {engine}, {checkCommand}, {importFiles} and {request} unchanged"
+  },
+  "createModeFilled": {
+    "message": "طلبك في مربع الرسالة. اقرأه ثم أرسله بنفسك.",
+    "description": "Create mode toast on the page: the creation message is in the composer, unsent"
+  },
+  "createModeComposerBusy": {
+    "message": "مربع الرسالة يحتوي على نص بالفعل. أرسله أو امسحه، ثم أعد المحاولة.",
+    "description": "Create mode: refused because the composer already has text; nothing was changed"
+  },
+  "createModeNoNewChat": {
+    "message": "تعذّر على Voyager فتح محادثة جديدة هنا. افتح واحدة بنفسك، ثم أعد المحاولة.",
+    "description": "Create mode: Voyager could not open a new chat on this site; nothing was added"
+  },
+  "createModeNoComposer": {
+    "message": "تعذّر على Voyager العثور على مربع الرسالة. لم تتم إضافة شيء.",
+    "description": "Create mode: the composer was not found in time; nothing was added"
+  },
+  "createModePreviewInstall": {
+    "message": "معاينة وتثبيت",
+    "description": "Create mode control under a plugin code block in an AI reply: open the review in the Voyager panel"
+  },
+  "createModePreviewUpdate": {
+    "message": "معاينة التحديث",
+    "description": "Create mode control under a code block that changes a plugin already installed"
+  },
+  "createModeInstalledChip": {
+    "message": "مثبّتة",
+    "description": "Create mode label under a code block whose plugin is installed exactly as written"
+  },
+  "createModeEarlierVersion": {
+    "message": "نسخة سابقة",
+    "description": "Create mode label under a code block that a later block in the chat replaces"
+  },
+  "createModeRejectedNote": {
+    "message": "لا يمكن تثبيت هذه بعد. {reason}",
+    "description": "Create mode note under a plugin code block that the import gate refuses"
+  },
+  "createModeReasonNotPlugin": {
+    "message": "لم تُكتب بصيغة إضافات Voyager.",
+    "description": "Create mode: why a reply's JSON cannot be installed; it is in a format of the AI's own, not a Voyager plugin"
+  },
+  "createModeReasonNoSite": {
+    "message": "لا تحدد الموقع الذي تعمل عليه.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no matches (the sites it runs on)"
+  },
+  "createModeReasonBadSite": {
+    "message": "تستهدف موقعًا لا يدعمه Voyager.",
+    "description": "Create mode: why a reply's plugin cannot be installed; its matches name a site Voyager does not support"
+  },
+  "createModeReasonNoChange": {
+    "message": "لا تحدد ما الذي تغيّره في الصفحة.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no contributes (what it changes)"
+  },
+  "createModeReasonBadChange": {
+    "message": "أحد تغييراتها غير مسموح به.",
+    "description": "Create mode: why a reply's plugin cannot be installed; something under contributes breaks a rule"
+  },
+  "createModeReasonOther": {
+    "message": "بعض بياناتها ناقصة أو خاطئة.",
+    "description": "Create mode: why a reply's plugin cannot be installed, when no more specific reason applies"
+  },
+  "createModeSendProblems": {
+    "message": "اطلب منه إصلاحها",
+    "description": "Create mode button: put the gate's problems in the composer for the AI; nothing is sent"
+  },
+  "createModeProblemsFilled": {
+    "message": "طلب الإصلاح في مربع الرسالة. أرسله عندما تكون جاهزًا.",
+    "description": "Create mode toast: the problems are in the composer, unsent"
+  },
+  "createModeFixIntro": {
+    "message": "تعذّر على Voyager تثبيت تلك الإضافة. أصلح هذه المشكلات، ثم أعد إرسال الإضافة كاملة في كتلة شيفرة json واحدة فقط:",
+    "description": "Create mode: first line of the message to the AI listing the gate's problems. Write no triple backtick: it goes into the chat composer"
+  },
+  "createModePageOutlineIntro": {
+    "message": "هذه بنية الصفحة التي بدأت منها كما قرأها Voyager (البنية فقط، دون أي نص منها). اكتب الإضافة لهذه البنية بدل التخمين، واجعلها لا تغيّر شيئًا في صفحة تخلو من هذه العناصر.",
+    "description": "Create mode: the lines before the page structure Voyager puts at the top of the creation message (tags and attributes only, no text from the page). Write no triple backtick: it goes into the chat composer"
+  },
+  "createModeFixInstalledIntro": {
+    "message": "اقرأ {pageUrl} أولًا. إضافة Voyager هذه مثبّتة لكنها لا تعمل في الصفحة التي أنا فيها. في الأسفل ما رآه Voyager في هذه الصفحة والإضافة كما هي مثبّتة. أصلحها، ثم أعد إرسال الإضافة كاملة في كتلة شيفرة json واحدة فقط.",
+    "description": "Create mode: first lines of the message My creations' Ask it to fix puts in a new chat. What Voyager saw on the page and the plugin's JSON follow it. Keep {pageUrl} unchanged and write no triple backtick: it goes into the chat composer"
+  },
+  "localPluginDescribeReplyLabel": {
+    "message": "الصق رد الذكاء الاصطناعي",
+    "description": "Label of the field where the user pastes the AI reply"
+  },
+  "localPluginDescribeReplyPlaceholder": {
+    "message": "الصق الرد كاملًا أو جزء JSON فقط",
+    "description": "Placeholder of the AI reply field"
+  },
+  "localPluginDescribeCheck": {
+    "message": "افحص الرد",
+    "description": "Button that checks the pasted reply"
+  },
+  "localPluginDescribeImport": {
+    "message": "استيراد",
+    "description": "Button that imports the previewed plugin"
+  },
+  "localPluginReplyEmpty": {
+    "message": "الصق رد الذكاء الاصطناعي أولًا.",
+    "description": "The reply field is empty"
+  },
+  "localPluginReplyTooLong": {
+    "message": "هذا الرد أطول من أن يكون إضافة.",
+    "description": "The pasted reply is too large"
+  },
+  "localPluginReplyNoJson": {
+    "message": "لم يُعثر على JSON. اطلب من الذكاء الاصطناعي أن يجيب بكتلة ```json واحدة.",
+    "description": "No JSON manifest found in the reply"
+  },
+  "localPluginReplyMultipleJson": {
+    "message": "يحتوي الرد على أكثر من كتلة JSON. أبقِ كتلة الإضافة فقط ثم الصقه مجددًا.",
+    "description": "The reply holds more than one JSON block"
+  },
+  "localPluginPreviewTitle": {
+    "message": "قبل الاستيراد",
+    "description": "Heading of the preview shown before import"
+  },
+  "localPluginPreviewChanges": {
+    "message": "ما الذي يغيّره",
+    "description": "Heading of the list of changes in the preview"
+  },
+  "localPluginPreviewWarnings": {
+    "message": "تحقّق أولًا",
+    "description": "Heading of the warnings in the preview"
+  },
+  "localPluginPreviewLandsOff": {
+    "message": "يُستورد وهو متوقف. شغّله من قائمة الإضافات عندما تكون جاهزًا.",
+    "description": "Explains that the import lands turned off"
+  },
+  "localPluginChangeCss": {
+    "message": "يضيف أنماطه الخاصة ({chars} حرفًا من CSS)",
+    "description": "Preview line: the plugin adds CSS; {chars} is a character count"
+  },
+  "localPluginChangeAddClass": {
+    "message": "يميّز {target} لتطبيق أنماطه ({className})",
+    "description": "Preview line: the plugin tags elements so its CSS applies"
+  },
+  "localPluginChangeHide": {
+    "message": "يخفي {target}",
+    "description": "Preview line: the plugin hides elements"
+  },
+  "localPluginChangeSetStyle": {
+    "message": "يغيّر نمط {target}: {styles}",
+    "description": "Preview line: the plugin sets inline styles"
+  },
+  "localPluginChangeSetAttribute": {
+    "message": "يضبط {name}=\"{value}\" على {target}",
+    "description": "Preview line: the plugin sets an attribute"
+  },
+  "localPluginChangeNative": {
+    "message": "يشغّل ميزة Voyager المضمّنة {handler}",
+    "description": "Preview line: the plugin runs a Voyager built-in feature"
+  },
+  "localPluginChangeSetting": {
+    "message": "يضيف إعدادًا: {label}",
+    "description": "Preview line: the plugin adds a setting"
+  },
+  "localPluginChangeTheme": {
+    "message": "يغيّر لون التمييز في Voyager إلى {color}",
+    "description": "Preview line: the plugin changes the accent color"
+  },
+  "localPluginTargetSelector": {
+    "message": "العناصر المطابقة لـ {selector}",
+    "description": "Preview target described by a raw CSS selector"
+  },
+  "localPluginTargetUserTurn": {
+    "message": "رسائلك",
+    "description": "Preview target: the user's messages"
+  },
+  "localPluginTargetAssistantTurn": {
+    "message": "ردود الذكاء الاصطناعي",
+    "description": "Preview target: the AI's replies"
+  },
+  "localPluginTargetThinkingBlock": {
+    "message": "أقسام التفكير",
+    "description": "Preview target: reasoning sections"
+  },
+  "localPluginTargetCodeBlock": {
+    "message": "كتل الشيفرة",
+    "description": "Preview target: code blocks"
+  },
+  "localPluginTargetComposer": {
+    "message": "مربع الرسالة",
+    "description": "Preview target: the message input box"
+  },
+  "localPluginTargetSidebar": {
+    "message": "الشريط الجانبي",
+    "description": "Preview target: the sidebar"
+  },
+  "localPluginTargetSidePanel": {
+    "message": "اللوحة الجانبية",
+    "description": "Preview target: the secondary side panel"
+  },
+  "localPluginTargetHeaderActions": {
+    "message": "الأزرار أعلى اليمين",
+    "description": "Preview target: top-right action buttons"
+  },
+  "localPluginTargetScrollContainer": {
+    "message": "منطقة المحادثة",
+    "description": "Preview target: the scrolling conversation area"
+  },
+  "localPluginTargetComposerRoot": {
+    "message": "مربع الرسالة وأزراره",
+    "description": "Preview target: the message box together with its action buttons"
+  },
+  "localPluginTargetSendButton": {
+    "message": "زر الإرسال",
+    "description": "Preview target: the button that sends the message"
+  },
+  "localPluginChangedSinceReview": {
+    "message": "تغيّرت هذه الإضافة في Voyager أثناء مراجعتك لها، لذا لم يُستبدل أي شيء. راجع المعاينة المحدَّثة ثم استوردها مجددًا.",
+    "description": "Shown when the previewed plugin id was installed, changed or removed before Import; nothing was written"
+  },
+  "localPluginWarnCss": {
+    "message": "يمكن لـ CSS الخاص به تغيير أي شيء في الصفحة، بما في ذلك إخفاء المحتوى. لا يلخّص Voyager الـ CSS، فاقرأه أدناه.",
+    "description": "Warning: the plugin has CSS, which the preview shows but does not summarize"
+  },
+  "localPluginWarnSelector": {
+    "message": "يحدد العناصر بمحدِّد CSS، وقد يتوقف عن العمل عند تحديث الموقع.",
+    "description": "Warning: the plugin targets raw CSS selectors"
+  },
+  "localPluginWarnHides": {
+    "message": "قد يخفي جزءًا من الصفحة. أوقف الإضافة لإعادته.",
+    "description": "Warning: the plugin may hide part of the page (also shown when a hiding style cannot be read with confidence)"
+  },
+  "localPluginWarnNotOnSite": {
+    "message": "لا يعمل على {site}، الموقع الذي اخترته.",
+    "description": "Warning: the plugin does not run on the site the user picked"
+  },
+  "localPluginWarnTheme": {
+    "message": "يغيّر لون التمييز في Voyager، مع أن Voyager طلب من الذكاء الاصطناعي ألا يفعل ذلك.",
+    "description": "Warning: the plugin changes the accent color although the prompt asked not to"
+  },
+  "localPluginWarnReplaces": {
+    "message": "يستبدل الإصدار {version} المثبّت ويوقفه حتى تشغّله مجددًا.",
+    "description": "Warning: importing replaces an installed version and turns it off"
+  },
+  "localPluginInspectSites": {
+    "message": "المواقع",
+    "description": "Inspect view: sites the plugin runs on"
+  },
+  "localPluginInspectCss": {
+    "message": "CSS",
+    "description": "Inspect view: injected stylesheet size label"
+  },
+  "localPluginInspectCssChars": {
+    "message": "{chars} حرفًا",
+    "description": "Inspect view: injected CSS size; {chars} is a number"
+  },
+  "localPluginInspectDomOps": {
+    "message": "تغييرات الصفحة",
+    "description": "Inspect view: reversible DOM operations the plugin applies"
+  },
+  "localPluginInspectPrimitives": {
+    "message": "ميزات Voyager المدمجة التي تستدعيها",
+    "description": "Inspect view: first-party Voyager primitives the plugin invokes"
+  },
+  "localPluginInspectSettings": {
+    "message": "الإعدادات",
+    "description": "Inspect view: settings the plugin declares"
+  },
+  "localPluginInspectNone": {
+    "message": "لا شيء",
+    "description": "Inspect view: the plugin has nothing in this category"
+  },
+  "localPluginInspectNoCode": {
+    "message": "لا يُنفَّذ أي كود من الإضافة: فقط CSS وتغييرات قابلة للتراجع في الصفحة وميزات Voyager المدمجة.",
+    "description": "Inspect view: reassurance that a declarative plugin cannot run its own code"
+  },
+  "pluginUpdateNeedsNewerVoyager": {
+    "message": "يتطلب التحديث {version} إصدارًا أحدث من Voyager.",
+    "description": "Note shown when a plugin update is held back because it needs a newer Voyager; {version} is the held-back version"
+  },
+  "pluginsOnlineUpdates": {
+    "message": "التحديثات عبر الإنترنت",
+    "description": "Label for the shared online catalog updates switch"
+  },
+  "pluginsOnlineUpdatesHint": {
+    "message": "يتحقق من تحديثات الإضافات وإصلاحات التعرّف على صفحات المواقع المدعومة عبر voyager.nagi.fun. يرسل اسم الموقع فقط، دون ملفات ارتباط أو محتوى الصفحة. إيقافه يوقف التحقق التلقائي. يظل التحقق اليدوي متاحًا.",
+    "description": "Explains shared catalog updates, supported-site page detection fixes, request contents and the off setting"
+  },
+  "pluginsCheckInterval": {
+    "message": "التحقق كل",
+    "description": "Label for the automatic plugin update check frequency selector"
+  },
+  "pluginsIntervalHourly": {
+    "message": "ساعة واحدة",
+    "description": "Check for plugin updates once an hour"
+  },
+  "pluginsIntervalSixHours": {
+    "message": "6 ساعات",
+    "description": "Check for plugin updates every six hours"
+  },
+  "pluginsIntervalDaily": {
+    "message": "24 ساعة",
+    "description": "Check for plugin updates once a day"
+  },
+  "pluginsIntervalManual": {
+    "message": "يدويًا فقط",
+    "description": "Never check automatically; only the manual button checks"
+  },
+  "pluginsLastChecked": {
+    "message": "آخر تحقق: {time}",
+    "description": "Time of the last plugin update check; {time} is a localized date and time"
+  },
+  "pluginsNeverChecked": {
+    "message": "لم يتم التحقق بعد",
+    "description": "Shown when no plugin update check has run yet"
+  },
+  "pluginsNoOnlineCatalog": {
+    "message": "لا يوجد كتالوج عبر الإنترنت لهذا الموقع بعد.",
+    "description": "Shown when the online catalog has no entry for the current site"
+  },
+  "pluginNeedsNewerVoyager": {
+    "message": "يتطلب Voyager {engine}",
+    "description": "Note on a plugin this build cannot run because it needs a newer Voyager; {engine} is the required Voyager version range"
+  },
+  "pluginNeedsVoyagerUpdate": {
+    "message": "يتطلب إصدارًا أحدث من Voyager لكي يعمل",
+    "description": "Note on a plugin that uses a capability this build of Voyager does not ship"
+  },
+  "pluginUnavailableOnMobile": {
+    "message": "غير متاح على الهاتف حاليًا",
+    "description": "Note on a plugin that does not run on phones (Firefox for Android); the user's on/off choice is kept for their other devices"
+  },
+  "folderUnavailableOnMobile": {
+    "message": "المجلدات غير متاحة على الهواتف بعد. تحتفظ هذه الإعدادات بقيمها وتظل سارية على حاسوبك.",
+    "description": "Shown in the Folders settings card on phones (Firefox for Android), where the folder plugins do not run; the card's switches are disabled but keep their values for the user's computer"
+  },
+  "pluginNeedsSiteAdapterUpdate": {
+    "message": "يتطلب محوّل {site} محدَّثًا",
+    "description": "Note on a plugin whose site adapter lacks something it relies on; {site} is the current site name"
+  },
+  "pluginNoEffectOnPage": {
+    "message": "لم يجد أي عنصر يعمل عليه في هذه الصفحة",
+    "description": "Note on an enabled plugin that found no matching elements on this page"
+  },
+  "pluginOpsFoundOnPage": {
+    "message": "ما عُثر عليه في هذه الصفحة: {ops}",
+    "description": "Per-change match counts in a plugin's expanded details; {ops} lists each change's target with the number of elements it found now, e.g. 'sidebar · 0, body · 1'"
+  },
+  "pluginOpsPartlyFound": {
+    "message": "لم يُعثر على شيء في هذه الصفحة لـ {count} من أصل {total} من التغييرات: {targets}",
+    "description": "Warning on a running plugin when some of its changes found nothing on this page; {count} is how many, {total} all its changes, {targets} names their targets (e.g. 'sidebar')"
+  },
+  "pluginUpdateAfterReload": {
+    "message": "يسري التحديث {version} بعد إعادة تحميل الصفحة",
+    "description": "Note that a newer plugin version takes effect on the next page load; {version} is the pending version"
+  },
+  "pluginBlockedByPlugin": {
+    "message": "متوقفة مؤقتًا هنا: «{name}» يؤدي المهمة نفسها بالفعل. أوقف ما لا تحتاج إليه.",
+    "description": "Note on a plugin that is on but paused because another plugin already runs the same feature on this page; {name} is that plugin's name"
+  },
+  "pluginBlockedReleasing": {
+    "message": "في انتظار توقف التشغيل السابق…",
+    "description": "Note on a plugin that is about to start once the previous run of the same feature has shut down"
+  },
+  "pluginBlockedUnavailableHere": {
+    "message": "لا يشغّلها هذا الإصدار من Voyager على هذا الموقع. يبقى إعدادك محفوظًا.",
+    "description": "Note on a plugin this version of Voyager does not run on the current site; the user's on/off choice is kept"
+  },
+  "pluginBlockedDuplicateClaim": {
+    "message": "تبدأ الميزة نفسها مرتين، لذا لا يمكن تشغيلها. احذف النسخة المكررة لاستخدامها.",
+    "description": "Note on a plugin that cannot run because it starts the same page-wide feature more than once"
+  },
+  "officialFeaturePausedByLocal": {
+    "message": "متوقفة مؤقتًا في هذه الصفحة: إبداعك «{name}» يؤدي المهمة نفسها بالفعل. أوقف ما لا تحتاج إليه.",
+    "description": "Note under a Gemini / AI Studio setting (formula copy, Vim mode) that is on but paused because a local plugin already runs the same feature; {name} is that plugin's name"
+  },
+  "pluginBlockedByOfficialSetting": {
+    "message": "متوقفة مؤقتًا هنا: مفتاح «{setting}» الخاص بـ Voyager (ضمن «{card}») يؤدي المهمة نفسها بالفعل. أوقفه هناك لاستخدام هذه الإضافة.",
+    "description": "Note on a plugin paused because a Voyager setting (formula copy, Vim mode) on this page already runs the same feature; {setting} is that switch's label and {card} the settings card holding it"
+  },
+  "pluginBlockedPending": {
+    "message": "جارٍ التحقق مما إذا كان «{name}» مفعّلًا في هذه الصفحة… سيتم التحديث تلقائيًا.",
+    "description": "Note on a plugin that waits while Voyager reads whether its own matching setting is on for this page; it updates by itself. {name} is that setting's label"
+  },
+  "pluginChangelogLabel": {
+    "message": "الجديد:",
+    "description": "Prefix for the plugin's one-line changelog in the popup"
+  },
+  "pluginUpdatedBadge": {
+    "message": "محدَّث",
+    "description": "Chip next to a plugin whose version changed since it was last shown"
+  },
+  "usageCoachmarkTitle": {
+    "message": "جديد: حدود الاستخدام",
+    "description": "Coachmark title introducing the usage pill"
+  },
+  "usageCoachmarkBody": {
+    "message": "تابِع ما تبقّى من حدود Gemini (كل 5 ساعات وأسبوعيًا) بجوار مربع الدردشة مباشرةً.",
+    "description": "Coachmark body text introducing the usage pill"
+  },
+  "usageCoachmarkToggle": {
+    "message": "إظهار شارة الاستخدام",
+    "description": "Inline toggle label in the usage-pill coachmark"
+  },
+  "folderSearchCoachmarkTitle": {
+    "message": "جديد: بحث المجلدات",
+    "description": "Coachmark title introducing folder search"
+  },
+  "folderSearchCoachmarkBody": {
+    "message": "ابحث عن عناوين المجلدات والمحادثات مباشرة من قسم المجلدات.",
+    "description": "Coachmark body text introducing folder search"
+  },
+  "folderSearchCoachmarkToggle": {
+    "message": "إظهار بحث المجلدات",
+    "description": "Inline toggle label in the folder-search coachmark"
+  },
+  "conversationSortCoachmarkTitle": {
+    "message": "جديد: ترتيب المحادثات",
+    "description": "Coachmark title introducing conversation sorting"
+  },
+  "conversationSortCoachmarkBody": {
+    "message": "يحافظ الترتيب اليدوي على التنظيم الذي تحدده بالسحب والإفلات. ويعيد خيار المفتوحة مؤخرًا المحادثات التي تزورها إلى الأعلى. يمكنك التبديل في أي وقت من إعدادات المجلدات.",
+    "description": "Coachmark body explaining manual and recently opened conversation sorting"
+  },
+  "timelineRulerCoachmarkTitle": {
+    "message": "جديد: المخطط الزمني المدرّج",
+    "description": "Coachmark title introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkBody": {
+    "message": "تتبع مجموعة إشارات مدمجة موضع قراءتك. مرّر المؤشر فوق أي علامة لمعاينة السؤال والرد فورًا.",
+    "description": "Coachmark body text introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkToggle": {
+    "message": "استخدام المخطط الزمني المدرّج",
+    "description": "Inline toggle label in the ruler-timeline coachmark"
+  },
+  "folderActivityCoachmarkTitle": {
+    "message": "جديد: عرض النشاط",
+    "description": "Coachmark title introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkBody": {
+    "message": "ركّز على المحادثات الجارية: ذات الأولوية واليوم والأيام الأخيرة، من دون نقلها من مجلداتها.",
+    "description": "Coachmark body text introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkToggle": {
+    "message": "استخدام عرض النشاط",
+    "description": "Inline toggle label in the folder-Activity coachmark"
+  },
+  "timelineCoachmarkTitle": {
+    "message": "جديد: مخطط زمني مضغوط",
+    "description": "Coachmark title introducing the compact timeline style"
+  },
+  "timelineCoachmarkBody": {
+    "message": "حافظ على بساطة الحافة اليمنى. مرّر المؤشر فوق الفهرس المضغوط لعرض جميع الرسائل في لوحة واحدة.",
+    "description": "Coachmark body text introducing the compact timeline style"
+  },
+  "timelineCoachmarkToggle": {
+    "message": "استخدام المخطط الزمني المضغوط",
+    "description": "Inline toggle label in the compact-timeline coachmark"
+  },
+  "slashPromptCoachmarkTitle": {
+    "message": "جديد: إدراج المطالبات باستخدام /",
+    "description": "Coachmark title introducing slash prompt insertion"
+  },
+  "promptReorderCoachmarkTitle": {
+    "message": "جديد: رتّب مطالباتك",
+    "description": "Reorder onboarding title"
+  },
+  "promptReorderCoachmarkBody": {
+    "message": "اسحب الصف من المقبض لإعادة ترتيب القائمة، أو استخدم النجمة لتثبيت مطالبة في الأعلى.",
+    "description": "Reorder onboarding body"
+  },
+  "slashPromptCoachmarkBody": {
+    "message": "اكتب / في مربع كتابة Gemini لإدراج مطالبة محفوظة بسرعة.",
+    "description": "Coachmark body text introducing slash prompt insertion"
+  },
+  "slashPromptCoachmarkToggle": {
+    "message": "تمكين إدراج المطالبات باستخدام /",
+    "description": "Inline toggle label in the slash-prompt coachmark"
+  },
+  "coachmarkDismiss": {
+    "message": "تم",
+    "description": "Generic confirmation label for feature coachmarks"
+  },
+  "coachmarkNext": {
+    "message": "التالي",
+    "description": "Button label for advancing to the next feature coachmark"
+  },
+  "coachmarkClose": {
+    "message": "إغلاق",
+    "description": "Accessible label for the feature coachmark close button"
+  },
+  "themeColor": {
+    "message": "لون التمييز",
+    "description": "Accent/theme colour picker title"
+  },
+  "themeColorDesc": {
+    "message": "خصّص لون تمييز Voyager لهذا الموقع.",
+    "description": "Accent colour picker description"
+  },
+  "themeColorReset": {
+    "message": "إعادة التعيين إلى الافتراضي",
+    "description": "Reset accent colour to default"
+  },
+  "pmPanelTheme": {
+    "message": "مظهر Prompt Manager",
+    "description": "Theme popover: Prompt Manager panel theme heading"
+  },
+  "pmPanelThemeAuto": {
+    "message": "مطابقة الصفحة",
+    "description": "Theme popover: panel theme follows the page"
+  },
+  "pmPanelThemeLight": {
+    "message": "فاتح",
+    "description": "Theme popover: fixed light panel theme"
+  },
+  "pmPanelThemeDark": {
+    "message": "داكن",
+    "description": "Theme popover: fixed dark panel theme"
+  },
+  "promptCloudPull": {
+    "message": "سحب (دمج)",
+    "description": "Button: pull (merge) prompts from Google Drive into local"
+  },
+  "promptCloudPush": {
+    "message": "رفع (دمج)",
+    "description": "Button: push (merge) local prompts up to Google Drive"
+  },
+  "promptCloudPullSuccess": {
+    "message": "تم دمج {count} من الموجّهات من السحابة",
+    "description": "Toast: prompts merged from cloud (with {count})"
+  },
+  "promptCloudPushSuccess": {
+    "message": "تم رفع {count} من الموجّهات المدموجة إلى السحابة",
+    "description": "Toast: merged prompts uploaded to cloud (with {count})"
+  },
+  "promptCloudPullEmpty": {
+    "message": "لا توجد موجّهات في السحابة بعد",
+    "description": "Toast: no prompts in the cloud yet"
+  },
+  "promptCloudError": {
+    "message": "فشلت المزامنة السحابية. تأكد من تسجيل الدخول إلى Google Drive.",
+    "description": "Toast: cloud prompt sync failed / not signed in"
+  },
+  "promptCloudFailed": {
+    "message": "فشلت المزامنة السحابية.",
+    "description": "Prompt Manager card: cloud pull or push failed; the reason is shown on the line below"
+  },
+  "storageQuotaTitle": {
+    "message": "مساحة التخزين"
+  },
+  "storageQuotaManage": {
+    "message": "إدارة التخزين"
+  },
+  "storageQuotaLocal": {
+    "message": "بيانات الإضافة المحلية"
+  },
+  "storageQuotaSync": {
+    "message": "الإعدادات المتزامنة"
+  },
+  "storageQuotaHealthy": {
+    "message": "مساحة كافية"
+  },
+  "storageQuotaAttention": {
+    "message": "قريب من الحد"
+  },
+  "storageQuotaCritical": {
+    "message": "ممتلئ تقريبًا"
+  },
+  "storageQuotaWarningToast": {
+    "message": "تم استخدام {percent}% من مساحة تخزين Voyager. افتح نافذة الإضافة لمراجعة البيانات أو تنظيفها."
+  },
+  "storageQuotaUnknown": {
+    "message": "تعذّر قراءة الاستخدام"
+  },
+  "storageQuotaBreakdown": {
+    "message": "تفاصيل التخزين"
+  },
+  "storageQuotaSoftLimit": {
+    "message": "الحد المرن لـ Voyager"
+  },
+  "storageQuotaEffectiveLimit": {
+    "message": "الحد الفعلي الحالي: {size}. يطبق Voyager القيمة الأقل بينه وبين الحد المرن المحدد."
+  },
+  "storageQuotaCache": {
+    "message": "ذاكرة مؤقتة قابلة لإعادة الإنشاء"
+  },
+  "storageQuotaHighlights": {
+    "message": "النصوص المميزة"
+  },
+  "storageQuotaOther": {
+    "message": "أخرى"
+  },
+  "storageQuotaUnlock": {
+    "message": "توسيع التخزين المحلي"
+  },
+  "storageQuotaSafariLimit": {
+    "message": "يستطيع Safari 15 رفع التخزين المحلي من نحو 5 ميجابايت إلى نحو 10 ميجابايت فقط، وقد يمتلئ مع ذلك."
+  },
+  "storageQuotaUnknownLimit": {
+    "message": "تعذّر تحديد إصدار Safari. قد يظل التوسيع محدودًا في الإصدارات القديمة."
+  },
+  "storageQuotaClearConfirm": {
+    "message": "هل تريد مسح «{category}»؟ ستُحذف بيانات هذه الفئة فقط."
+  },
+  "storageQuotaHighlightClearConfirm": {
+    "message": "هل تريد حذف كل النصوص المميزة والتعليقات المحفوظة؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "storageQuotaDraftClearConfirm": {
+    "message": "هل تريد حذف كل المسودات غير المرسلة؟ لا يمكن التراجع عن هذا الإجراء."
+  },
+  "highlightAction": {
+    "message": "تمييز"
+  },
+  "highlightSaved": {
+    "message": "تم حفظ التمييز"
+  },
+  "highlightConfirmationPending": {
+    "message": "ما زلنا ننتظر التأكيد. يمكنك إغلاق هذا المحرر؛ سنحتفظ بمسودتك."
+  },
+  "highlightSaveFailed": {
+    "message": "تعذر حفظ التمييز"
+  },
+  "highlightDeleteFailed": {
+    "message": "تعذر حذف التمييز"
+  },
+  "highlightNotePlaceholder": {
+    "message": "إضافة ملاحظة (اختياري)"
+  },
+  "highlightDeleteConfirm": {
+    "message": "ستُحذف الملاحظة أيضًا",
+    "description": "Highlight editor, after Delete on a highlight with a note: says the note goes too, beside Keep and Delete"
+  },
+  "highlightDeleteKeep": {
+    "message": "إبقاء",
+    "description": "Highlight editor button that cancels deleting a highlight with a note"
+  },
+  "highlightColor": {
+    "message": "لون التمييز"
+  },
+  "highlightCustomColor": {
+    "message": "اختيار لون مخصص"
+  },
+  "highlightTooLong": {
+    "message": "التحديد طويل جدًا. حدد مقطعًا أقصر."
+  },
+  "highlightAriaLabel": {
+    "message": "تمييز محفوظ. فتح التعليق التوضيحي."
+  },
+  "highlightTimelineAriaLabel": {
+    "message": "فتح التمييز المحفوظ"
+  },
+  "savedLibraryAll": {
+    "message": "الكل"
+  },
+  "savedLibraryStars": {
+    "message": "المفضلة"
+  },
+  "savedLibraryHighlights": {
+    "message": "التمييزات"
+  },
+  "savedLibraryEmpty": {
+    "message": "لا توجد عناصر محفوظة بعد"
+  },
+  "savedLibraryNoHighlights": {
+    "message": "لا توجد تمييزات بعد"
+  },
+  "savedLibrarySearchPlaceholder": {
+    "message": "البحث في المفضلة والتمييزات"
+  },
+  "highlightImportSuccess": {
+    "message": "تم استيراد {count} من التمييزات"
+  },
+  "highlightCloudSync": {
+    "message": "مزامنة التمييزات"
+  },
+  "highlightCloudSyncHint": {
+    "message": "يحفظ التمييزات في ملف Drive منفصل لكل حساب. تُضمّن افتراضيًا عند تشغيل مزامنة Drive وتُدمج دائمًا بأمان."
+  },
+  "diagnosticsTitle": {
+    "message": "تشخيص المشكلة"
+  },
+  "diagnosticsHint": {
+    "message": "عاين معلومات البيئة وإعدادات الإضافات المنقّحة لإرفاقها بتقرير المشكلة."
+  },
+  "diagnosticsPreview": {
+    "message": "معاينة"
+  },
+  "diagnosticsPreviewTitle": {
+    "message": "معاينة معلومات التشخيص"
+  },
+  "diagnosticsPrivacyNote": {
+    "message": "راجعها قبل المشاركة. لا تتضمن المطالبات أو المحادثات أو الحسابات أو بيانات الاعتماد أو الروابط الخاصة."
+  },
+  "diagnosticsClose": {
+    "message": "إغلاق"
+  },
+  "diagnosticsCopyMarkdown": {
+    "message": "نسخ Markdown"
+  },
+  "diagnosticsCopying": {
+    "message": "جارٍ النسخ…"
+  },
+  "diagnosticsCopied": {
+    "message": "تم النسخ"
+  },
+  "diagnosticsCopyFailed": {
+    "message": "الحافظة غير متاحة. حدّد نص المعاينة يدويًا أو نزّل ملف JSON."
+  },
+  "diagnosticsDownloadJson": {
+    "message": "تنزيل JSON"
+  },
+  "promptHistoryTitle": {
+    "message": "سجل المطالبات",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEnabledHint": {
+    "message": "حفظ المطالبات المرسلة والمحدّثة على هذا الجهاز بشكل منفصل لكل حساب Gemini.",
+    "description": "Prompt History setting hint (#923)"
+  },
+  "promptHistoryEmpty": {
+    "message": "لا يوجد سجل بعد",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistorySent": {
+    "message": "أُرسل",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEdited": {
+    "message": "تم التعديل",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopy": {
+    "message": "نسخ",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsert": {
+    "message": "إدراج",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryDelete": {
+    "message": "حذف",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClear": {
+    "message": "مسح",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopied": {
+    "message": "تم النسخ",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInserted": {
+    "message": "تم الإدراج",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsertFailed": {
+    "message": "فشل الإدراج",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopyFailed": {
+    "message": "فشل النسخ",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClearConfirm": {
+    "message": "هل تريد مسح سجل المطالبات لحساب Gemini هذا؟",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryCancel": {
+    "message": "إلغاء",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryStorageFailed": {
+    "message": "تعذّر حفظ سجل المطالبات. تحقّق من مساحة تخزين الإضافة.",
+    "description": "Prompt History storage error (#923)"
+  },
+  "welcomeTitle": {
+    "message": "مرحبًا بك في Voyager",
+    "description": "Welcome page heading"
+  },
+  "welcomeSubtitle": {
+    "message": "خطوتان سريعتان وتكون جاهزًا.",
+    "description": "Welcome page subheading"
+  },
+  "welcomeStepPinTitle": {
+    "message": "ثبّت Voyager في شريط الأدوات",
+    "description": "Welcome page: title of the pin-to-toolbar step"
+  },
+  "welcomeStepPinBody": {
+    "message": "إعدادات Voyager خلف أيقونته في شريط الأدوات. تثبيتها يوفر عليك نقرة في كل مرة.",
+    "description": "Welcome page: why pinning helps"
+  },
+  "welcomePinStepsChrome": {
+    "message": "انقر أيقونة الإضافات (قطعة الأحجية) في أعلى النافذة، ثم انقر الدبوس بجوار Voyager.",
+    "description": "Welcome page: how to pin on Chrome-like browsers"
+  },
+  "welcomePinStepsEdge": {
+    "message": "انقر زر الإضافات في أعلى النافذة، ثم انقر أيقونة العين بجوار Voyager.",
+    "description": "Welcome page: how to pin on Microsoft Edge"
+  },
+  "welcomePinStepsFirefox": {
+    "message": "انقر زر الإضافات في أعلى النافذة، وافتح قائمة الترس بجوار Voyager واختر «تثبيت في شريط الأدوات».",
+    "description": "Welcome page: how to pin on Firefox"
+  },
+  "welcomePinWaiting": {
+    "message": "في انتظار التثبيت…",
+    "description": "Welcome page: live status while the icon is not pinned yet"
+  },
+  "welcomePinDone": {
+    "message": "تم التثبيت. Voyager في شريط الأدوات الآن.",
+    "description": "Welcome page: live status once the icon is pinned"
+  },
+  "welcomeArrowLabel": {
+    "message": "هنا في الأعلى",
+    "description": "Welcome page: label beside the arrow pointing at the browser toolbar"
+  },
+  "welcomeStepOpenTitle": {
+    "message": "افتح Gemini",
+    "description": "Welcome page: title of the open-Gemini step"
+  },
+  "welcomeStepOpenBody": {
+    "message": "يعمل Voyager داخل صفحة المحادثة. افتح Gemini وستأخذك جولة قصيرة في الميزات.",
+    "description": "Welcome page: why to open Gemini"
+  },
+  "welcomeOpenGemini": {
+    "message": "افتح Gemini",
+    "description": "Welcome page: primary button"
+  },
+  "welcomeOtherSites": {
+    "message": "يتم تفعيل Claude وChatGPT وDeepSeek من نافذة Voyager المنبثقة.",
+    "description": "Welcome page: note under the supported-sites list"
+  },
+  "welcomeStepDone": {
+    "message": "تم",
+    "description": "Welcome page: badge on a completed step"
+  },
+  "popupPinHint": {
+    "message": "ثبّت Voyager في شريط الأدوات لتوفير نقرة في المرة القادمة.",
+    "description": "Popup: reminder to pin the extension icon"
+  },
+  "popupPinHintDismiss": {
+    "message": "إغلاق",
+    "description": "Popup: dismiss the pin reminder"
+  },
+  "nativeHealthTimeline": {
+    "message": "لا يعثر الجدول الزمني على أدوار المحادثة في هذه الصفحة.",
+    "description": "Popup: Gemini health notice when the timeline finds no conversation turns"
+  },
+  "nativeHealthChatWidth": {
+    "message": "لا يعثر ضبط عرض الدردشة على أدوار المحادثة في هذه الصفحة.",
+    "description": "Popup: Gemini health notice when chat width finds no conversation turns"
+  },
+  "nativeHealthFolders": {
+    "message": "تعذّر وضع المجلدات في الشريط الجانبي لـ Gemini، لذا فُتحت في لوحة عائمة.",
+    "description": "Popup: Gemini health notice when folders fell back to the floating panel"
+  },
+  "nativeHealthExport": {
+    "message": "لا يعثر التصدير على أي رسائل في هذه الصفحة.",
+    "description": "Popup: Gemini health notice when export finds no messages"
+  },
+  "nativeHealthComposer": {
+    "message": "لا يعثر Voyager على مربع الرسائل في Gemini لإدراج المطالبات.",
+    "description": "Popup: Gemini health notice when Gemini's message box is missing"
+  },
+  "nativeHealthCause": {
+    "message": "ربما غيّر Gemini صفحته.",
+    "description": "Popup: likely cause shown under a Gemini health notice"
+  },
+  "nativeHealthReport": {
+    "message": "الإبلاغ عن المشكلة",
+    "description": "Popup: link that opens a prefilled GitHub bug report"
+  },
+  "nativeHealthDismiss": {
+    "message": "إغلاق",
+    "description": "Popup: dismiss the Gemini health notice"
+  },
+  "researchPackEnable": {
+    "message": "حزمة البحث",
+    "description": "Popup: research pack toggle label"
+  },
+  "researchPackEnableHint": {
+    "message": "يضيف زرًا إلى إجابات Gemini. اجمع الإجابات ومصادرها في ملف Markdown واحد لنسخه أو تنزيله أو إدراجه في محادثة أخرى.",
+    "description": "Popup: research pack toggle hint"
+  },
+  "researchPackAdd": {
+    "message": "إضافة إلى حزمة البحث (أو حدّد جزءًا من الإجابة أولًا)",
+    "description": "Research pack: per-answer add button tooltip"
+  },
+  "researchPackAdded": {
+    "message": "تمت الإضافة إلى الحزمة",
+    "description": "Research pack: item added"
+  },
+  "researchPackDuplicate": {
+    "message": "موجود بالفعل في الحزمة",
+    "description": "Research pack: item already present"
+  },
+  "researchPackFull": {
+    "message": "الحزمة ممتلئة. أزل عنصرًا أولًا.",
+    "description": "Research pack: item limit reached"
+  },
+  "researchPackCaptureFailed": {
+    "message": "تعذّرت قراءة هذه الإجابة",
+    "description": "Research pack: answer could not be read"
+  },
+  "researchPackSaveFailed": {
+    "message": "تعذّر حفظ الحزمة",
+    "description": "Research pack: storage write failed"
+  },
+  "researchPackTitle": {
+    "message": "حزمة البحث",
+    "description": "Research pack: panel title"
+  },
+  "researchPackShortTitle": {
+    "message": "الحزمة",
+    "description": "Research pack: short launcher label"
+  },
+  "researchPackOpen": {
+    "message": "فتح حزمة البحث",
+    "description": "Research pack: launcher tooltip"
+  },
+  "researchPackClose": {
+    "message": "إغلاق",
+    "description": "Research pack: close panel"
+  },
+  "researchPackEmpty": {
+    "message": "الحزمة فارغة. استخدم زر الحزمة أسفل إجابة، أو حدّد جزءًا من إجابة أولًا.",
+    "description": "Research pack: empty state"
+  },
+  "researchPackItemCount": {
+    "message": "العناصر: {count}",
+    "description": "Research pack: item count, {count} is a number"
+  },
+  "researchPackSourceCount": {
+    "message": "المصادر: {count}",
+    "description": "Research pack: cited link count, {count} is a number"
+  },
+  "researchPackUntitledSource": {
+    "message": "محادثة بلا عنوان",
+    "description": "Research pack: fallback conversation title"
+  },
+  "researchPackExcerptBadge": {
+    "message": "مقتطف",
+    "description": "Research pack: badge for a selected part of an answer"
+  },
+  "researchPackMoveUp": {
+    "message": "نقل لأعلى",
+    "description": "Research pack: move item up"
+  },
+  "researchPackMoveDown": {
+    "message": "نقل لأسفل",
+    "description": "Research pack: move item down"
+  },
+  "researchPackRemove": {
+    "message": "إزالة من الحزمة",
+    "description": "Research pack: remove item"
+  },
+  "researchPackInstructionLabel": {
+    "message": "تعليمات للنموذج التالي",
+    "description": "Research pack: instruction field label"
+  },
+  "researchPackInstructionPlaceholder": {
+    "message": "مثال: قارن هذه الإجابات، وبيّن مواضع الاختلاف، وتحقق من كل ادعاء في المصادر.",
+    "description": "Research pack: instruction placeholder"
+  },
+  "researchPackPreview": {
+    "message": "معاينة Markdown",
+    "description": "Research pack: markdown preview toggle"
+  },
+  "researchPackInsert": {
+    "message": "إدراج في المحادثة",
+    "description": "Research pack: insert into composer button"
+  },
+  "researchPackInsertHint": {
+    "message": "يضع الحزمة في مربع الرسالة. لا يُرسل شيء حتى ترسله بنفسك.",
+    "description": "Research pack: insert button tooltip"
+  },
+  "researchPackCopy": {
+    "message": "نسخ Markdown",
+    "description": "Research pack: copy markdown button"
+  },
+  "researchPackDownload": {
+    "message": "تنزيل ‎.md",
+    "description": "Research pack: download button"
+  },
+  "researchPackClear": {
+    "message": "مسح",
+    "description": "Research pack: clear all items"
+  },
+  "researchPackClearConfirm": {
+    "message": "إزالة كل العناصر من الحزمة؟ تبقى التعليمات كما هي.",
+    "description": "Research pack: clear confirmation"
+  },
+  "researchPackCopied": {
+    "message": "تم نسخ Markdown",
+    "description": "Research pack: copy succeeded"
+  },
+  "researchPackCopyFailed": {
+    "message": "تعذّر النسخ. استخدم التنزيل بدلًا من ذلك.",
+    "description": "Research pack: copy failed"
+  },
+  "researchPackInserted": {
+    "message": "تم إدراج الحزمة. راجعها ثم أرسلها بنفسك.",
+    "description": "Research pack: inserted into composer"
+  },
+  "researchPackNoComposer": {
+    "message": "لا يوجد مربع رسالة في هذه الصفحة",
+    "description": "Research pack: no composer found"
+  },
+  "researchPackLoadFailed": {
+    "message": "تعذّر تحميل الحزمة",
+    "description": "Research pack: the stored pack could not be read; shown with a retry button"
+  },
+  "researchPackRetry": {
+    "message": "إعادة المحاولة",
+    "description": "Research pack: button that reads the pack again after a failure"
+  },
+  "researchPackContinueIn": {
+    "message": "المتابعة في {target}",
+    "description": "Research pack: button that opens a new chat on another model ({target} is ChatGPT or Claude)"
+  },
+  "researchPackContinueHint": {
+    "message": "يفتح محادثة جديدة في {target} مع هذه الحزمة في مربع الرسالة. لا يُرسَل أي شيء.",
+    "description": "Research pack: tooltip of the continue-in button"
+  },
+  "researchPackContinueOpening": {
+    "message": "جارٍ فتح {target}. ستظهر الحزمة في مربع الرسالة دون إرسالها.",
+    "description": "Research pack: the new chat is opening and the pack will be filled in"
+  },
+  "researchPackContinueCopied": {
+    "message": "تم نسخ الحزمة. الصقها في محادثة {target} الجديدة.",
+    "description": "Research pack: Voyager cannot run on the target, so the pack was copied for pasting"
+  },
+  "researchPackContinueRetry": {
+    "message": "لا يستطيع Voyager تعبئة {target} الآن. انقر مرة أخرى لنسخ الحزمة وفتح {target}.",
+    "description": "Research pack: the target stopped being available since the panel opened"
+  },
+  "researchPackContinueFailed": {
+    "message": "تعذّر فتح {target}. استخدم نسخ Markdown بدلًا من ذلك.",
+    "description": "Research pack: the new chat could not be opened"
+  },
+  "researchPackHandoffReady": {
+    "message": "تمت إضافة حزمة البحث من Gemini. راجعها ثم أرسلها بنفسك.",
+    "description": "Research pack: toast on ChatGPT/Claude after the pack was put in the message box"
+  },
+  "researchPackHandoffFailed": {
+    "message": "تعذّرت إضافة حزمة البحث هنا. ارجع إلى Gemini وانسخها.",
+    "description": "Research pack: toast on ChatGPT/Claude when the pack could not be put in the message box"
+  },
+  "chatgptHandoffPoweredBy": {
+    "message": "مدعوم من {name}",
+    "description": "Footer credit in the ChatGPT temporary-chat handoff dialog; {name} is replaced in code with the service's name"
+  },
+  "researchPackTemplates": {
+    "message": "القوالب",
+    "description": "Research pack: templates section toggle"
+  },
+  "researchPackTemplatesHint": {
+    "message": "القالب تعليمات قابلة لإعادة الاستخدام، محفوظة في مدير المطالبات بالوسم research-pack. عند تصديره لا يُشارَك إلا اسمه وتعليماته، وليس حزمتك أبدًا.",
+    "description": "Research pack: what a template is and what exporting shares"
+  },
+  "researchPackTemplatePick": {
+    "message": "اختر قالبًا",
+    "description": "Research pack: template picker placeholder and label"
+  },
+  "researchPackTemplateNone": {
+    "message": "لا توجد قوالب بعد",
+    "description": "Research pack: template picker when no template is saved"
+  },
+  "researchPackTemplateUse": {
+    "message": "استخدام",
+    "description": "Research pack: put the chosen template into the instruction"
+  },
+  "researchPackTemplateUseConfirm": {
+    "message": "هل تريد استبدال التعليمات الحالية بهذا القالب؟",
+    "description": "Research pack: confirm replacing a typed instruction with a template"
+  },
+  "researchPackTemplateReplace": {
+    "message": "استبدال",
+    "description": "Research pack: confirm button that replaces the instruction"
+  },
+  "researchPackTemplateExport": {
+    "message": "تصدير",
+    "description": "Research pack: download the chosen template as a file"
+  },
+  "researchPackTemplateName": {
+    "message": "اسم القالب",
+    "description": "Research pack: name field for a new template"
+  },
+  "researchPackTemplateSave": {
+    "message": "حفظ التعليمات كقالب",
+    "description": "Research pack: save the typed instruction as a template"
+  },
+  "researchPackTemplateSaved": {
+    "message": "حُفظ القالب في مدير المطالبات",
+    "description": "Research pack: a template was saved"
+  },
+  "researchPackTemplateNeedName": {
+    "message": "سمِّ القالب أولًا",
+    "description": "Research pack: saving a template without a name"
+  },
+  "researchPackTemplateNeedInstruction": {
+    "message": "اكتب تعليمات لحفظها",
+    "description": "Research pack: saving a template with an empty instruction"
+  },
+  "researchPackTemplateInvalid": {
+    "message": "استخدم اسمًا من سطر واحد لا يتجاوز 100 حرف، وتعليمات لا تتجاوز 4000 حرف.",
+    "description": "Research pack: template name or instruction breaks a limit"
+  },
+  "researchPackTemplateDuplicate": {
+    "message": "هذه التعليمات موجودة بالفعل في مدير المطالبات",
+    "description": "Research pack: the library already has this instruction text"
+  },
+  "researchPackTemplateNameTaken": {
+    "message": "يوجد في مدير المطالبات مطالبة بهذا الاسم بالفعل",
+    "description": "Research pack: the library already has a prompt with this name"
+  },
+  "researchPackTemplateImport": {
+    "message": "استيراد ملف…",
+    "description": "Research pack: choose a template file to import"
+  },
+  "researchPackTemplateImportInvalid": {
+    "message": "هذا الملف ليس ملف قوالب صالحًا لحزمة البحث.",
+    "description": "Research pack: the chosen file is not a valid template file"
+  },
+  "researchPackTemplatePreviewTitle": {
+    "message": "القوالب في هذا الملف. راجعها قبل الحفظ.",
+    "description": "Research pack: heading of the import preview"
+  },
+  "researchPackTemplateStatusNew": {
+    "message": "جديد",
+    "description": "Research pack: import preview badge for a template that will be saved"
+  },
+  "researchPackTemplateStatusDuplicate": {
+    "message": "محفوظ بالفعل",
+    "description": "Research pack: import preview badge for an instruction that is already saved"
+  },
+  "researchPackTemplateStatusNameTaken": {
+    "message": "الاسم مستخدم، سيُتخطّى",
+    "description": "Research pack: import preview badge for a template skipped because its name is in use"
+  },
+  "researchPackTemplateImportSave": {
+    "message": "حفظ القوالب الجديدة",
+    "description": "Research pack: save the new templates from the import preview"
+  },
+  "researchPackTemplateImported": {
+    "message": "القوالب المحفوظة في مدير المطالبات: {count}",
+    "description": "Research pack: templates were imported; {count} is how many"
+  },
+  "researchPackTemplateImportNothing": {
+    "message": "لا شيء جديد للحفظ",
+    "description": "Research pack: an import had nothing new to save"
+  },
+  "researchPackTemplateFailed": {
+    "message": "تعذّر تحديث القوالب. حاول مرة أخرى.",
+    "description": "Research pack: reading or writing templates failed"
+  },
+  "savedLibraryOpenFull": {
+    "message": "فتح المكتبة الكاملة"
+  },
+  "savedLibrarySite": {
+    "message": "الموقع"
+  },
+  "savedLibraryAllSites": {
+    "message": "كل المواقع"
+  },
+  "savedLibraryUnknownSite": {
+    "message": "موقع غير معروف"
+  },
+  "savedLibraryAccount": {
+    "message": "الحساب"
+  },
+  "savedLibraryAllAccounts": {
+    "message": "كل الحسابات"
+  },
+  "savedLibraryAccountNumber": {
+    "message": "الحساب {number}"
+  },
+  "savedLibraryUnassigned": {
+    "message": "غير معيّن"
+  },
+  "savedLibraryRemoveStarConfirm": {
+    "message": "إزالة هذه النجمة؟"
+  },
+  "savedLibraryDeleteHighlightConfirm": {
+    "message": "حذف هذا التمييز وملاحظته؟"
+  },
+  "savedLibraryOpenFailed": {
+    "message": "تعذّر فتح المكتبة"
+  },
+  "savedLibraryExpandText": {
+    "message": "عرض النص الكامل"
+  },
+  "savedLibraryCollapseText": {
+    "message": "طي النص"
+  },
+  "savedLibraryConversationOpenFailed": {
+    "message": "تعذّر فتح هذه المحادثة"
+  },
+  "savedLibraryChatGptSwitchAccount": {
+    "message": "حُفظت هذه النجمة في {account}. بدّل إلى ذلك الحساب في ChatGPT، ثم حاول فتحها مرة أخرى."
+  },
+  "savedLibraryChatGptSwitchHint": {
+    "message": "لا يمكنك فتح هذه المحادثة؟ بدّل إلى الحساب الذي استخدمته في ChatGPT، ثم حاول فتحها مرة أخرى."
+  },
+  "savedLibraryOpenAnyway": {
+    "message": "فتح على أي حال"
+  },
+  "savedLibraryFilters": {
+    "message": "مرشحات المكتبة"
+  },
+  "savedLibraryTypeFilter": {
+    "message": "نوع العنصر المحفوظ"
+  },
+  "savedLibraryRefresh": {
+    "message": "تحديث"
+  },
+  "bridgeCardTitle": {
+    "message": "الجسر المحلي",
+    "description": "Title of the popup card that pairs ChatGPT with the local voyager CLI"
+  },
+  "bridgeCardHint": {
+    "message": "يتيح للأدوات على هذا الكمبيوتر استخدام ChatGPT في هذا المتصفح. شغّل voyager pair في الطرفية، ثم أدخل الرمز الذي يظهر.",
+    "description": "Bridge card hint shown before pairing"
+  },
+  "bridgeCodeLabel": {
+    "message": "رمز الاقتران",
+    "description": "Label of the pairing code field"
+  },
+  "bridgePortLabel": {
+    "message": "المنفذ",
+    "description": "Label of the local server port field"
+  },
+  "bridgeAdvanced": {
+    "message": "متقدم",
+    "description": "Toggle that shows the bridge's advanced options"
+  },
+  "bridgePair": {
+    "message": "اقتران",
+    "description": "Button that pairs the browser with the local server"
+  },
+  "bridgePairing": {
+    "message": "جارٍ الاقتران…",
+    "description": "Pair button label while pairing is in progress"
+  },
+  "bridgeUnpair": {
+    "message": "إلغاء الاقتران",
+    "description": "Button that removes the pairing"
+  },
+  "bridgeUnpairConfirm": {
+    "message": "هل تريد إلغاء اقتران هذا المتصفح؟ لن تتمكن الأدوات على هذا الكمبيوتر من استخدام ChatGPT هنا حتى تعيد الاقتران.",
+    "description": "Confirmation before removing the pairing"
+  },
+  "bridgeStatusChecking": {
+    "message": "جارٍ التحقق من الجسر…",
+    "description": "Shown while the popup waits for the bridge status"
+  },
+  "bridgeStatusConnected": {
+    "message": "متصل بالخادم {server}",
+    "description": "Bridge status when the local server answers; {server} is the start of its id"
+  },
+  "bridgeStatusWaiting": {
+    "message": "مقترن بالخادم {server}. في انتظار voyager serve…",
+    "description": "Bridge status when paired but the first contact has not happened yet; {server} is the start of its id"
+  },
+  "bridgeStatusOffline": {
+    "message": "تعذّر الوصول إلى voyager serve. شغّله في الطرفية.",
+    "description": "Bridge status when the paired local server stopped answering"
+  },
+  "bridgeLastContact": {
+    "message": "آخر اتصال {time}",
+    "description": "When the local server last answered; {time} is a local time"
+  },
+  "bridgeNeedsAccess": {
+    "message": "لم يعد لدى Voyager إذن الوصول إلى 127.0.0.1، لذا لا يمكنه الوصول إلى voyager serve.",
+    "description": "Shown when the paired bridge lost its 127.0.0.1 permission"
+  },
+  "bridgeAllowAccess": {
+    "message": "السماح بالوصول",
+    "description": "Button that asks again for 127.0.0.1 access"
+  },
+  "bridgeAllowMediaDownloads": {
+    "message": "السماح بتنزيل الفيديو والصوت",
+    "description": "Button on the Local Bridge card that asks for the optional hosts Google AI sites serve generated video and audio from"
+  },
+  "bridgeMediaAccessHint": {
+    "message": "يمكن تنزيل الفيديو والصوت اللذين تنشئهما مواقع Google AI عبر الجسر المحلي بعد السماح بذلك.",
+    "description": "Line above the button that allows the Local Bridge to download generated video and audio"
+  },
+  "bridgePolicyDenied": {
+    "message": "أوقف Voyager الجسر مؤقتًا. تحقّق مجددًا بعد التحديث القادم.",
+    "description": "Shown when Voyager's remote rules switched the bridge off"
+  },
+  "bridgePolicyStale": {
+    "message": "قواعد الجسر قديمة. سيحدّثها Voyager قريبًا.",
+    "description": "Shown when the bridge rules are outdated and a refresh is pending"
+  },
+  "bridgePolicyNeedsUpdates": {
+    "message": "قواعد الجسر قديمة والتحديثات عبر الإنترنت متوقفة. فعّلها، أو تحقّق من التحديثات مرة واحدة، لمواصلة استخدام الجسر.",
+    "description": "Shown when the bridge rules are outdated and online updates are off"
+  },
+  "bridgeTurnOnUpdates": {
+    "message": "تفعيل التحديثات عبر الإنترنت",
+    "description": "Button that turns online updates on so the bridge rules can refresh"
+  },
+  "bridgePolicyChecking": {
+    "message": "جارٍ التحقق من قواعد الجسر…",
+    "description": "Shown while the bridge rules have not been checked yet"
+  },
+  "bridgeActiveTask": {
+    "message": "جارٍ تنفيذ {op} للمهمة {job}",
+    "description": "The step the bridge is running now; {op} is a step name, {job} a job id"
+  },
+  "bridgeParallelLabel": {
+    "message": "تشغيل المهام بالتوازي",
+    "description": "Switch in the ChatGPT bridge card that lets jobs run side by side"
+  },
+  "bridgeParallelHint": {
+    "message": "تعمل كل مهمة في علامة تبويب ChatGPT خاصة بها؛ وتبقى الكتابة والنقر بالتناوب. يتطلب إصدارًا من voyager CLI أحدث من 0.4.0؛ ومع إصدار أقدم تظل المهام تعمل واحدة تلو الأخرى.",
+    "description": "Explains the parallel jobs switch in the ChatGPT bridge card"
+  },
+  "bridgeParallelJobsLabel": {
+    "message": "عدد المهام في الوقت نفسه",
+    "description": "Number field under the parallel jobs switch in the ChatGPT bridge card: how many jobs may run at once (2 to 10)"
+  },
+  "bridgeUnsupportedSafari": {
+    "message": "الجسر المحلي غير متاح في Safari بعد.",
+    "description": "Shown in Safari, which the local bridge does not support yet"
+  },
+  "bridgeUnsupportedFirefox": {
+    "message": "يتطلب الجسر المحلي Firefox 128 أو أحدث.",
+    "description": "Shown in Firefox older than 128, which cannot grant 127.0.0.1 access"
+  },
+  "bridgeErrorCode": {
+    "message": "أدخل الرمز المكوّن من 8 أرقام الذي يعرضه voyager pair.",
+    "description": "Pairing error: the code is not eight digits"
+  },
+  "bridgeErrorPort": {
+    "message": "أدخل منفذًا من 1024 إلى 65535.",
+    "description": "Pairing error: the port is not a valid number"
+  },
+  "bridgeErrorPermission": {
+    "message": "يحتاج الاقتران إلى الوصول إلى 127.0.0.1. حاول مجددًا واسمح به.",
+    "description": "Pairing error: the 127.0.0.1 permission was refused"
+  },
+  "bridgeErrorUnreachable": {
+    "message": "تعذّر الوصول إلى voyager serve على هذا المنفذ. تأكّد من تشغيله، ثم حاول مجددًا.",
+    "description": "Pairing error: nothing answered on the given port"
+  },
+  "bridgeErrorRejected": {
+    "message": "لم يعمل هذا الرمز. شغّل voyager pair للحصول على رمز جديد.",
+    "description": "Pairing error: the server refused the code"
+  },
+  "bridgeErrorUpgradeExtension": {
+    "message": "يحتاج voyager CLI هذا إلى إصدار أحدث من Voyager. حدّث الإضافة، ثم أعد الاقتران.",
+    "description": "Pairing error: the CLI needs a newer extension"
+  },
+  "bridgeErrorUpgradeCli": {
+    "message": "يحتاج Voyager هذا إلى إصدار أحدث من voyager CLI. حدّث CLI، ثم أعد الاقتران.",
+    "description": "Pairing error: the extension needs a newer CLI"
+  },
+  "bridgeErrorNoResponse": {
+    "message": "لم يستجب Voyager. أعد فتح هذه النافذة لمعرفة ما إذا اكتمل الاقتران.",
+    "description": "Pairing error: the background did not answer"
+  },
+  "bridgeErrorGeneric": {
+    "message": "لم ينجح ذلك. شغّل voyager pair للحصول على رمز جديد وحاول مجددًا.",
+    "description": "Bridge error with no more specific message"
+  },
+  "bridgeErrorAction": {
+    "message": "لم ينجح ذلك. حاول مجددًا.",
+    "description": "Error after unpairing or turning on updates failed"
+  },
+  "chatgptProUsageResets": {
+    "message": "يُعاد التعيين {time}",
+    "description": "Appended to the Pro usage card's second line. {time} is a short local date and time."
+  },
+  "chatgptProUsageNoneLeft": {
+    "message": "نفد رصيد Pro",
+    "description": "First line of the Pro usage card while ChatGPT says Pro is used up."
+  },
+  "chatgptProUsageUsed": {
+    "message": "استُخدم {used} / {limit} من رسائل Pro هذا الأسبوع",
+    "description": "First line of the card over the ChatGPT Pro usage ring. {used} and {limit} are numbers."
+  },
+  "chatgptProUsageScope": {
+    "message": "يُحتسب في هذا المتصفح فقط",
+    "description": "Second line of the Pro usage card: the count only covers this browser."
+  },
+  "chatgptProUsageWeeklyLimit": {
+    "message": "حصة Pro الأسبوعية",
+    "description": "Label of the ChatGPT Pro usage plugin setting: Pro messages per week."
+  },
+  "chatgptProUsageWeeklyLimitHint": {
+    "message": "اتركه 0 ليُضبط تلقائيًا: الحد الذي يذكره ChatGPT عندما يذكره، وإلا فالحصة المعتادة لخطتك (Pro Lite ‏50؛ Pro ‏200، ثم 100 بدءًا من 30 أكتوبر 2026). لا توجد قيمة افتراضية لـ Pro Max. وأي رقم آخر يُستخدم بدلًا من ذلك إلى أن يذكر ChatGPT حده.",
+    "description": "Hint under the weekly Pro allowance setting."
+  },
+  "chatgptProUsageUsedCount": {
+    "message": "استُخدم {used} من رسائل Pro هذا الأسبوع",
+    "description": "First line of the Pro usage card when no weekly allowance is known. {used} is a number."
+  },
+  "export_read_incomplete": {
+    "message": "قد يكون هذا التصدير غير مكتمل. تعذّر تأكيد بداية المحادثة أو نهايتها أو ترتيب الرسائل."
+  },
+  "export_read_interrupted": {
+    "message": "توقف التصدير لأن المحادثة تغيّرت أو بدأ إنشاء رد. انتظر اكتمال الرد ثم حاول مرة أخرى."
+  },
+  "export_read_history_unavailable": {
+    "message": "تعذّرت قراءة سجل المحادثة كاملًا. مرّر لأعلى لتحميل الرسائل الأقدم، ثم حاول مرة أخرى."
+  },
+  "update_refresh_title": {
+    "message": "تم تحديث Voyager",
+    "description": "Title of the card shown in an open tab after Voyager updates, while the tab still runs the previous version"
+  },
+  "update_refresh_body": {
+    "message": "أعد تحميل هذه الصفحة لاستخدام الإصدار الجديد في علامة التبويب هذه. حتى ذلك الحين، قد لا تعمل بعض ميزات Voyager.",
+    "description": "Body of the post-update refresh card: the tab must reload for the new version to work"
+  },
+  "update_refresh_reload": {
+    "message": "إعادة التحميل",
+    "description": "Button on the post-update refresh card that reloads the page"
+  },
+  "update_refresh_later": {
+    "message": "لاحقًا",
+    "description": "Button on the post-update refresh card that closes it without reloading"
+  },
+  "scriptedBadge": {
+    "message": "يشغّل شيفرة",
+    "description": "Badge on a creation that runs JavaScript, in its review and its row"
+  },
+  "scriptedWarning": {
+    "message": "يشغّل هذا الإبداع شيفرة على {sites}. يمكنه قراءة كل ما في تلك الصفحات، بما فيها محادثاتك، ولا يستطيع Voyager منعه من إرسال ما يقرؤه إلى مكان آخر. لا تشغّله إلا إذا كنت تثق به.",
+    "description": "The one warning shown above the full source of a creation that runs code; {sites} is a list of site names"
+  },
+  "scriptedSourceLabel": {
+    "message": "شيفرته كاملة",
+    "description": "Label above the full source code of a creation that runs code"
+  },
+  "scriptedInstallNote": {
+    "message": "يعمل فورًا، على هذا الجهاز فقط. يمكنك إيقاف كل الإبداعات التي تشغّل شيفرة في أي وقت من «إبداعاتي».",
+    "description": "Under the review of a creation that runs code, before Install and turn on"
+  },
+  "scriptedInstallAndTurnOn": {
+    "message": "تثبيت وتشغيل",
+    "description": "Button under the review of a pasted reply that runs code"
+  },
+  "scriptedReviewAndTurnOn": {
+    "message": "راجِع ثم شغّل",
+    "description": "Button on an off creation that runs code: opens its full code before it can be turned on"
+  },
+  "scriptedTurnOn": {
+    "message": "تشغيل",
+    "description": "Button that turns on a creation that runs code after its review"
+  },
+  "scriptedTurnOff": {
+    "message": "إيقاف",
+    "description": "Button on a creation that runs code and is on"
+  },
+  "scriptedTurnedOn": {
+    "message": "يعمل الآن، على هذا الجهاز فقط.",
+    "description": "After installing a creation that runs code from a pasted reply"
+  },
+  "scriptedTurnOnDenied": {
+    "message": "يحتاج إلى إذن بالوصول إلى هذا الموقع ليعمل، ولم يمنحه المتصفح. سيبقى متوقفًا.",
+    "description": "The browser did not grant site access, so a creation that runs code stays off"
+  },
+  "scriptedTurnOnFailed": {
+    "message": "تعذّر على Voyager تشغيله. حاول مرة أخرى.",
+    "description": "Voyager could not save the on state of a creation that runs code"
+  },
+  "scriptedChangedSinceReview": {
+    "message": "تغيّر أثناء مراجعتك له، لذلك لم يُشغَّل شيء. راجِع الشيفرة المعروضة الآن قبل أن تحاول مجددًا.",
+    "description": "A creation that runs code changed after its review opened, so nothing was turned on"
+  },
+  "scriptedStateOn": {
+    "message": "يعمل، على هذا الجهاز فقط",
+    "description": "Row state of a creation that runs code and is running"
+  },
+  "scriptedStateOff": {
+    "message": "متوقف",
+    "description": "Row state of a creation that runs code and is off"
+  },
+  "scriptedStatePaused": {
+    "message": "متوقف مؤقتًا",
+    "description": "Row state of a creation that runs code and cannot run now; a reason follows after a colon"
+  },
+  "scriptedPausedUserScriptsOff": {
+    "message": "خيار «السماح بالنصوص البرمجية للمستخدم» (Allow User Scripts) متوقف لـ Voyager",
+    "description": "Pause reason: the browser toggle that lets extensions run code is off"
+  },
+  "scriptedPausedUnsupported": {
+    "message": "لا يستطيع هذا المتصفح تشغيل شيفرة الإبداعات",
+    "description": "Pause reason: this browser cannot run creations that use code"
+  },
+  "scriptedPausedStopped": {
+    "message": "كل الإبداعات التي تشغّل شيفرة متوقفة",
+    "description": "Pause reason: the user stopped every creation that runs code"
+  },
+  "scriptedPausedCrash": {
+    "message": "أوقفه Voyager لأن صفحة توقفت عن الاستجابة أثناء تشغيله",
+    "description": "Pause reason: Voyager turned it off because a page stopped responding while it ran"
+  },
+  "scriptedPausedReview": {
+    "message": "تغيّر منذ أن شغّلته؛ راجِعه مرة أخرى",
+    "description": "Pause reason: its code or sites changed since the user turned it on"
+  },
+  "scriptedPausedWorldSetup": {
+    "message": "رفض المتصفح تجهيز مساحته المعزولة، لذا لا يعمل",
+    "description": "Pause reason: the browser would not set up the isolated world the creation's code runs in, so Voyager did not register it"
+  },
+  "scriptedSetupTitle": {
+    "message": "خطوة واحدة قبل أن تعمل الإبداعات التي تشغّل شيفرة",
+    "description": "Title of the card that explains the one-time browser toggle for creations that run code"
+  },
+  "scriptedSetupStepOpen": {
+    "message": "افتح صفحة تفاصيل Voyager في إعدادات الإضافات بالمتصفح.",
+    "description": "Setup step 1 for creations that run code"
+  },
+  "scriptedSetupStepAllow": {
+    "message": "فعّل خيار «السماح بالنصوص البرمجية للمستخدم» (Allow User Scripts).",
+    "description": "Setup step 2 from Chrome 138: the per-extension toggle; keep the English name in parentheses"
+  },
+  "scriptedSetupStepDevMode": {
+    "message": "فعّل «وضع المطوّر» (Developer mode) أعلى صفحة الإضافات.",
+    "description": "Setup step 2 before Chrome 138: the Developer mode switch on the Extensions page; keep the English name in parentheses"
+  },
+  "scriptedSetupStepBack": {
+    "message": "عُد إلى هنا واضغط «فعّلته».",
+    "description": "Setup step 3 for creations that run code"
+  },
+  "scriptedSetupOpen": {
+    "message": "افتح صفحة تفاصيل Voyager",
+    "description": "Button that opens Voyager’s page in the browser’s extension settings"
+  },
+  "scriptedSetupOpenFailed": {
+    "message": "لم يفتحها المتصفح. انسخ هذا العنوان في علامة تبويب جديدة:",
+    "description": "Shown when the browser refused to open the details page; the address follows"
+  },
+  "scriptedSetupDone": {
+    "message": "فعّلته",
+    "description": "Button the user presses after turning on the browser toggle; checks again"
+  },
+  "scriptedSetupChecking": {
+    "message": "جارٍ التحقق…",
+    "description": "Button text while Voyager checks the browser toggle again"
+  },
+  "scriptedSetupStillOff": {
+    "message": "ما زال Voyager لا يستطيع تشغيل الشيفرة هنا. تأكد من أن المفتاح مفعّل. إن كان مفعّلًا، أغلق هذه النافذة وافتحها من جديد.",
+    "description": "After “I turned it on”, the browser still does not let Voyager run code"
+  },
+  "scriptedUnsupported": {
+    "message": "لا يستطيع هذا المتصفح تشغيل الإبداعات التي تستخدم شيفرة.",
+    "description": "This browser (Safari, Firefox for now, or a phone) cannot run creations that use code"
+  },
+  "scriptedUnsupportedOld": {
+    "message": "تحتاج الإبداعات التي تستخدم شيفرة إلى Chrome أو Edge بالإصدار 133 أو أحدث.",
+    "description": "Chrome or Edge is older than 133 and cannot run creations that use code"
+  },
+  "scriptedUnsupportedHint": {
+    "message": "اطلب من الذكاء الاصطناعي نسخة تغيّر شكل الصفحة فقط.",
+    "description": "Next step when this browser cannot run code: ask the AI for a declarative version"
+  },
+  "scriptedStopAll": {
+    "message": "أوقف كل الإبداعات التي تشغّل شيفرة",
+    "description": "Kill switch button at the end of My creations, in the popup and the panel’s Features tab"
+  },
+  "scriptedStoppedAll": {
+    "message": "الإبداعات التي تشغّل شيفرة متوقفة.",
+    "description": "State after the kill switch: no creation that runs code runs"
+  },
+  "scriptedStoppedReload": {
+    "message": "تستمر الصفحات المفتوحة حاليًا في تشغيلها حتى تعيد تحميلها.",
+    "description": "Right after stopping: pages already open keep running the code until reloaded"
+  },
+  "scriptedReloadPage": {
+    "message": "أعِد تحميل هذه الصفحة",
+    "description": "Button that reloads the current page after stopping creations that run code"
+  },
+  "scriptedResume": {
+    "message": "استئناف",
+    "description": "Button that undoes Stop all creations that run code"
+  },
+  "scriptedCrashOne": {
+    "message": "أوقف Voyager «{name}» لأن هذه الصفحة توقفت عن الاستجابة أثناء تشغيله. راجِعه في «إبداعاتي» قبل أن تشغّله مجددًا.",
+    "description": "Page notice after a freeze: one creation that runs code was turned off; {name} is its name"
+  },
+  "scriptedCrashMany": {
+    "message": "أوقف Voyager ‏{names} لأن هذه الصفحة توقفت عن الاستجابة أثناء تشغيلها. قد يكون أي منها هو السبب. راجِعها في «إبداعاتي» قبل أن تشغّلها مجددًا.",
+    "description": "Page notice after a freeze: several creations that run code were turned off; {names} lists them"
   }
 }

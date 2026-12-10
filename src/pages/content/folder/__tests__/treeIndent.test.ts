@@ -1,12 +1,13 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import {
-  FolderManager,
-  calculateFolderConversationPaddingLeft,
-  calculateFolderDialogPaddingLeft,
-  calculateFolderHeaderPaddingLeft,
-  clampFolderTreeIndent,
-} from '../manager';
+import { StorageKeys } from '@/core/types/common';
+
+import { FOLDER_INDENT_PROPERTY } from '../folderDisplay';
+import { SIDEBAR_TREE_HOST_CLASS } from '../sidebarTree';
+import { createFolderViewHarness, resetFolderViewBrowserMocks } from './folderViewHarness';
+import { sidebarTree } from './sidebarTreeDriver';
+
+vi.mock('webextension-polyfill', () => ({ default: chrome }));
 
 vi.mock('@/utils/i18n', () => ({
   getTranslationSync: (key: string) => key,
@@ -15,48 +16,67 @@ vi.mock('@/utils/i18n', () => ({
 }));
 
 describe('folder tree indentation', () => {
-  let manager: FolderManager | null = null;
+  let harness: Awaited<ReturnType<typeof createFolderViewHarness>>;
+
+  beforeEach(async () => {
+    vi.useFakeTimers();
+    resetFolderViewBrowserMocks();
+    harness = await createFolderViewHarness({
+      folders: ['root', 'child', 'legacy-deep'].map((id, index, ids) => ({
+        id,
+        name: id,
+        parentId: index ? ids[index - 1] : null,
+        isExpanded: true,
+        createdAt: 1,
+        updatedAt: 1,
+      })),
+      folderContents: {
+        child: [{ conversationId: 'a', title: 'A', url: '/app/a', addedAt: 1 }],
+        'legacy-deep': [{ conversationId: 'b', title: 'B', url: '/app/b', addedAt: 1 }],
+      },
+    });
+  });
 
   afterEach(() => {
-    manager?.destroy();
-    manager = null;
+    harness?.destroy();
     document.body.innerHTML = '';
+    localStorage.clear();
+    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
-  it('clamps configured indent into [-8, 32] and defaults to -8 for invalid values', () => {
-    expect(clampFolderTreeIndent(-40)).toBe(-8);
-    expect(clampFolderTreeIndent(64)).toBe(32);
-    expect(clampFolderTreeIndent(0)).toBe(0);
-    expect(clampFolderTreeIndent(16)).toBe(16);
-    expect(clampFolderTreeIndent('invalid')).toBe(-8);
+  /** The indent each tree level adds to its rows' padding. */
+  const indent = () =>
+    harness.runtime
+      .panel!.querySelector<HTMLElement>(`.${SIDEBAR_TREE_HOST_CLASS}`)!
+      .style.getPropertyValue(FOLDER_INDENT_PROPERTY);
+
+  it('starts at the default -8px indent', () => {
+    expect(indent()).toBe('-8px');
   });
 
-  it('calculates folder and conversation paddings from indent and level', () => {
-    expect(calculateFolderHeaderPaddingLeft(2, 16)).toBe(40); // 2 * 16 + 8
-    expect(calculateFolderConversationPaddingLeft(2, 16)).toBe(56); // 2 * 16 + 24
-    expect(calculateFolderDialogPaddingLeft(2, 16)).toBe(44); // 2 * 16 + 12
-    expect(calculateFolderHeaderPaddingLeft(2, -16)).toBe(0);
-    expect(calculateFolderConversationPaddingLeft(3, -16)).toBe(0);
-    expect(calculateFolderDialogPaddingLeft(2, -16)).toBe(0);
-  });
+  // The setting runs from -8 to 32.
+  it.each([
+    [-40, '-8px'],
+    [64, '32px'],
+    [0, '0px'],
+    [16, '16px'],
+    ['invalid', '-8px'],
+  ])('clamps indent %s to %s without touching data', (setting, expected) => {
+    const originalData = structuredClone(harness.store.data);
+    harness.treeView.applySettings(
+      { [StorageKeys.GV_FOLDER_TREE_INDENT]: { newValue: setting } },
+      'sync',
+    );
 
-  it('updates indent and refreshes render when setting changes', () => {
-    manager = new FolderManager();
-    const typedManager = manager as unknown as {
-      folderEnabled: boolean;
-      containerElement: HTMLElement | null;
-      folderTreeIndent: number;
-      renderAllFolders: () => void;
-      applyFolderTreeIndentSetting: (value: unknown) => void;
-    };
-
-    typedManager.folderEnabled = true;
-    typedManager.containerElement = document.createElement('div');
-    typedManager.folderTreeIndent = 16;
-    const renderSpy = vi.spyOn(typedManager, 'renderAllFolders').mockImplementation(() => {});
-
-    typedManager.applyFolderTreeIndentSetting(28);
-    expect(typedManager.folderTreeIndent).toBe(28);
-    expect(renderSpy).toHaveBeenCalledTimes(1);
+    expect(indent()).toBe(expected);
+    expect(sidebarTree(harness.runtime.panel).outline()).toEqual([
+      'root',
+      '  child',
+      '    legacy-deep',
+      '      · B',
+      '    · A',
+    ]);
+    expect(harness.store.data).toEqual(originalData);
   });
 });

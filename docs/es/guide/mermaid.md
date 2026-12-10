@@ -13,6 +13,10 @@ Cuando Gemini™ genera un bloque de código Mermaid (como diagramas de flujo, d
 - **Vista en Pantalla Completa**: Haz clic en el gráfico para entrar en el modo de pantalla completa, con soporte para zoom con la rueda y arrastre para desplazar.
 - **Modo Oscuro**: Se adapta automáticamente al tema de la página.
 
+## Activar o Desactivar
+
+El renderizado de Mermaid está activado por defecto en Gemini. Para desactivarlo, abre el popup de Voyager y desactiva **Gráficos** → **Diagramas Mermaid**. No está disponible en AI Studio.
+
 ## Cómo Usar
 
 1. Pídele a Gemini que genere cualquier código de gráfico Mermaid.
@@ -33,7 +37,7 @@ Cuando Gemini™ genera un bloque de código Mermaid (como diagramas de flujo, d
 
 ::: warning Nota
 
-- **Limitación de Firefox**: Debido a restricciones del entorno, Firefox usa la versión 9.2.2 y no admite funciones nuevas como **Timeline** o **Sankey**.
+- **Limitación de Firefox**: Debido a restricciones del entorno, Firefox usa Mermaid 9.2.2, que no admite funciones nuevas como **Timeline** o **Sankey**.
 - **Errores de sintaxis**: Los fallos de renderizado suelen deberse a errores de sintaxis en la salida de Gemini. Estamos recopilando "bad cases" para implementar parches automáticos en futuras actualizaciones.
   :::
 

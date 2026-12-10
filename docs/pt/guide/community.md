@@ -10,7 +10,7 @@ Siga a nossa conta no X (Twitter) para obter os últimos progressos de desenvolv
 - **Próximas Funcionalidades**: Espreite o que está para vir.
 
 <div style="margin: 2rem 0;">
-  <a href="https://x.com/Nag1ovo/status/2012609459663634589" target="_blank" style="text-decoration: none;">
+  <a href="https://x.com/Nag1ovo/status/2012610584722731188" target="_blank" style="text-decoration: none;">
     <img src="https://img.shields.io/badge/Seguir-𝕏-000000?style=for-the-badge&logo=x&logoColor=white" alt="Seguir X">
   </a>
 </div>
@@ -29,11 +29,24 @@ Junte-se ao nosso servidor Discord e troque ideias com outros Voyagers!
   </a>
 </div>
 
+## 📱 Outras Plataformas Sociais
+
+Também pode encontrar-me nestas plataformas:
+
+<div style="margin: 1rem 0; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="https://www.xiaohongshu.com/user/profile/5d366136000000001101950a" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Xiaohongshu-@卡普迪姆-FF2442?style=for-the-badge" alt="Xiaohongshu">
+  </a>
+  <a href="https://space.bilibili.com/312249633" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Bilibili-@卡普迪姆-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili">
+  </a>
+</div>
+
 ## 🐙 GitHub Issues
 
-Se encontrou um erro no programa (Bug) ou tem um pedido de funcionalidade claro (Feature Request), recomendamos submeter um Issue no GitHub:
+Se encontrou um erro (Bug) reproduzível, submeta um Issue no GitHub. Pedidos de funcionalidades, ideias e perguntas pertencem às Discussions, não aos Issues:
 
-- [Submeter Relatório de Bug](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=bug_report.yml)
-- [Submeter Pedido de Funcionalidade](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=feature_request.yml)
+- [Submeter Relatório de Bug](https://github.com/voyager-crew/voyager/issues/new?template=bug_report.yml)
+- [Propor uma funcionalidade ou ideia (Discussions)](https://github.com/voyager-crew/voyager/discussions)
 
 Obrigado pelo seu apoio ao Voyager! ❤️

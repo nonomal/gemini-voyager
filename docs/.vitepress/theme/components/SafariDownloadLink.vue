@@ -8,9 +8,12 @@ const error = ref(false);
 const CACHE_KEY = 'gemini-voyager-latest-version';
 const CACHE_DURATION = 10 * 60 * 1000; // 10 minutes in milliseconds
 
-const downloadUrl = computed(() => {
-  return `https://github.com/Nagi-ovo/gemini-voyager/releases/v${latestVersion.value}`;
-});
+// A failed lookup would otherwise point at the stale fallback version's release.
+const downloadUrl = computed(() =>
+  error.value
+    ? 'https://github.com/voyager-crew/voyager/releases/latest'
+    : `https://github.com/voyager-crew/voyager/releases/tag/v${latestVersion.value}`,
+);
 
 onMounted(async () => {
   try {
@@ -30,7 +33,7 @@ onMounted(async () => {
 
     // Fetch from API if cache is stale or missing
     const response = await fetch(
-      'https://api.github.com/repos/Nagi-ovo/gemini-voyager/releases/latest',
+      'https://api.github.com/repos/voyager-crew/voyager/releases/latest',
     );
     if (!response.ok) throw new Error('Failed to fetch');
 

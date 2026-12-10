@@ -2,13 +2,15 @@
  * ConversationExportService unit tests
  */
 import { toBlob } from 'html-to-image';
-import { JSDOM } from 'jsdom';
 import JSZip from 'jszip';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+
+import { resolveExportAdapter } from '@/pages/content/export/adapter/platformAdapters';
 
 import type { ChatTurn, ConversationMetadata, ExportLayout } from '../../types/export';
 import { ExportFormat } from '../../types/export';
 import { ConversationExportService } from '../ConversationExportService';
+import { createContentExtractor, extractTurnContent } from '../DOMContentExtractor';
 import { DeepResearchPDFPrintService } from '../DeepResearchPDFPrintService';
 import { ImageExportService } from '../ImageExportService';
 import { MarkdownFormatter } from '../MarkdownFormatter';
@@ -20,11 +22,9 @@ vi.mock('html-to-image', () => {
   };
 });
 
-// Setup DOM environment
-
-const dom = new JSDOM('<!DOCTYPE html><html><body></body></html>');
-global.document = dom.window.document as unknown as Document;
-global.window = dom.window as unknown as Window & typeof globalThis;
+const extractor = createContentExtractor(resolveExportAdapter());
+const extracted = (turns: ChatTurn[]): ChatTurn[] =>
+  turns.map((turn) => extractTurnContent(turn, extractor));
 
 function setUserAgentVendor(userAgent: string, vendor: string): void {
   Object.defineProperty(global.navigator, 'userAgent', {
@@ -105,6 +105,34 @@ describe('ConversationExportService', () => {
       expect(result.filename).toBe('Premier-League-Fantasy.md');
     });
 
+    it('applies prompt headings only when requested for Markdown', async () => {
+      const downloadSpy = vi.spyOn(MarkdownFormatter, 'download').mockImplementation(() => {});
+
+      await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.MARKDOWN,
+        usePromptAsTurnHeading: true,
+      });
+
+      const markdown = downloadSpy.mock.calls[0][0];
+      expect(markdown).toContain('## Turn 1: Test question');
+      expect(markdown).not.toContain('### 👤 User');
+    });
+
+    it('passes custom speaker labels to Markdown formatting', async () => {
+      const formatSpy = vi.spyOn(MarkdownFormatter, 'format');
+      const speakerLabels = { user: 'Erik', assistant: 'Nova' };
+
+      await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.MARKDOWN,
+        speakerLabels,
+      });
+
+      expect(formatSpy).toHaveBeenCalledWith(mockTurns, mockMetadata, {
+        usePromptAsTurnHeading: undefined,
+        speakerLabels,
+      });
+    });
+
     it('should export as PDF', async () => {
       const result = await ConversationExportService.export(mockTurns, mockMetadata, {
         format: ExportFormat.PDF,
@@ -126,6 +154,22 @@ describe('ConversationExportService', () => {
       expect((global.window as Window & { print: () => void }).print).toHaveBeenCalled();
     });
 
+    it('passes custom speaker labels to PDF export', async () => {
+      const exportSpy = vi.spyOn(PDFPrintService, 'export').mockResolvedValue(undefined);
+      const speakerLabels = { user: 'Erik', assistant: 'Nova' };
+
+      await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.PDF,
+        fontSize: 14,
+        speakerLabels,
+      });
+
+      expect(exportSpy).toHaveBeenCalledWith(mockTurns, mockMetadata, {
+        fontSize: 14,
+        speakerLabels,
+      });
+    });
+
     it('should export as Image', async () => {
       (toBlob as unknown as ReturnType<typeof vi.fn>).mockResolvedValue(
         new Blob(['x'], { type: 'image/png' }),
@@ -138,6 +182,25 @@ describe('ConversationExportService', () => {
       expect(result.success).toBe(true);
       expect(result.format).toBe('image');
       expect(result.filename).toBe('Premier-League-Fantasy.png');
+    });
+
+    it('passes custom speaker labels to image export', async () => {
+      const exportSpy = vi.spyOn(ImageExportService, 'export').mockResolvedValue(undefined);
+      const speakerLabels = { user: 'Erik', assistant: 'Nova' };
+
+      await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.IMAGE,
+        fontSize: 22,
+        imageWidth: 960,
+        speakerLabels,
+      });
+
+      expect(exportSpy).toHaveBeenCalledWith(mockTurns, mockMetadata, {
+        filename: 'Premier-League-Fantasy.png',
+        fontSize: 22,
+        imageWidth: 960,
+        speakerLabels,
+      });
     });
 
     it('should export report markdown without turn wrappers in document layout', async () => {
@@ -233,21 +296,24 @@ describe('ConversationExportService', () => {
       const deepResearchPdfSpy = vi
         .spyOn(DeepResearchPDFPrintService as unknown as { export: () => Promise<void> }, 'export')
         .mockResolvedValue(undefined);
-      const pdfDocumentSpy = vi
-        .spyOn(
-          PDFPrintService as unknown as { exportDocument: () => Promise<void> },
-          'exportDocument',
-        )
-        .mockResolvedValue(undefined);
 
       const result = await ConversationExportService.export(mockTurns, mockMetadata, {
         format: ExportFormat.PDF,
         layout: 'document' as ExportLayout,
+        fontSize: 15,
+        speakerLabels: { user: 'Erik', assistant: 'Nova' },
       });
 
       expect(result.success).toBe(true);
       expect(deepResearchPdfSpy).toHaveBeenCalledOnce();
-      expect(pdfDocumentSpy).not.toHaveBeenCalled();
+      expect(deepResearchPdfSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: mockMetadata.title,
+          url: mockMetadata.url,
+          exportedAt: mockMetadata.exportedAt,
+        }),
+        { fontSize: 15 },
+      );
     });
 
     it('should use document image export path when layout is document', async () => {
@@ -261,10 +327,25 @@ describe('ConversationExportService', () => {
       const result = await ConversationExportService.export(mockTurns, mockMetadata, {
         format: ExportFormat.IMAGE,
         layout: 'document' as ExportLayout,
+        fontSize: 24,
+        imageWidth: 1360,
+        speakerLabels: { user: 'Erik', assistant: 'Nova' },
       });
 
       expect(result.success).toBe(true);
       expect(imageDocumentSpy).toHaveBeenCalledOnce();
+      expect(imageDocumentSpy).toHaveBeenCalledWith(
+        expect.objectContaining({
+          title: mockMetadata.title,
+          url: mockMetadata.url,
+          exportedAt: mockMetadata.exportedAt,
+        }),
+        {
+          filename: 'Premier-League-Fantasy.png',
+          fontSize: 24,
+          imageWidth: 1360,
+        },
+      );
     });
 
     it('should handle unsupported format', async () => {
@@ -312,6 +393,24 @@ describe('ConversationExportService', () => {
 
       // Restore
       JSON.stringify = originalStringify;
+    });
+
+    it('does not download after the export is cancelled', async () => {
+      const downloadSpy = vi.spyOn(
+        ConversationExportService as unknown as { downloadJSON: (...args: unknown[]) => unknown },
+        'downloadJSON',
+      );
+      const controller = new AbortController();
+      controller.abort();
+
+      const result = await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.JSON,
+        signal: controller.signal,
+      });
+
+      expect(result).toMatchObject({ success: false });
+      expect(result.error).toContain('Export cancelled');
+      expect(downloadSpy).not.toHaveBeenCalled();
     });
 
     it('normalizes image export Event errors for UI handling', async () => {
@@ -386,13 +485,63 @@ describe('ConversationExportService', () => {
       expect(items[0].userElement).toBeUndefined();
     });
 
-    // Note: Testing DOMContentExtractor integration is skipped per ROI testing strategy.
-    // DOM operations (Content Scripts) are in the "Fragile" category.
-    // The extractUserContent/extractAssistantContent calls are covered by defensive programming.
+    it('keeps JSON roles and object shape unchanged when speaker labels are provided', async () => {
+      const downloadSpy = vi.spyOn(
+        ConversationExportService as unknown as { downloadJSON: (...args: unknown[]) => unknown },
+        'downloadJSON',
+      );
+
+      await ConversationExportService.export(mockTurns, mockMetadata, {
+        format: ExportFormat.JSON,
+        speakerLabels: { user: 'Erik', assistant: 'Nova' },
+      });
+
+      const payload = downloadSpy.mock.calls[0][0] as {
+        items: Array<Record<string, unknown>>;
+      };
+      expect(payload.items[0]).toEqual({
+        user: 'Test question',
+        assistant: 'Test answer',
+        starred: false,
+      });
+      expect(payload.items[0]).not.toHaveProperty('speakerLabels');
+    });
+
+    it('includes structured attachment metadata without serializing DOM elements', async () => {
+      const userElement = document.createElement('div');
+      userElement.innerHTML = `
+        <user-query-file-preview>
+          <div data-test-id="uploaded-file">
+            <button class="new-file-preview-file" aria-label="research.pdf">PDF</button>
+          </div>
+        </user-query-file-preview>
+        <p class="query-text-line">Summarize this</p>
+      `;
+      const downloadSpy = vi.spyOn(
+        ConversationExportService as unknown as { downloadJSON: (...args: unknown[]) => unknown },
+        'downloadJSON',
+      );
+
+      const result = await ConversationExportService.export(
+        extracted([{ user: '', assistant: 'Done', starred: false, userElement }]),
+        mockMetadata,
+        { format: ExportFormat.JSON },
+      );
+
+      expect(result.success).toBe(true);
+      const payload = downloadSpy.mock.calls[0][0] as {
+        items: Array<Record<string, unknown>>;
+      };
+      expect(payload.items[0]).toMatchObject({
+        user: '📎 research.pdf\n\nSummarize this',
+        attachments: [{ name: 'research.pdf', type: 'pdf' }],
+      });
+      expect(payload.items[0].userElement).toBeUndefined();
+    });
   });
 
   describe('markdown zip packaging', () => {
-    it('degrades image markdown to text placeholders on Safari instead of zip packaging', async () => {
+    it('uses the normal image-packaging path on Safari', async () => {
       setUserAgentVendor(
         'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_7_1) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15',
         'Apple Computer, Inc.',
@@ -421,13 +570,13 @@ describe('ConversationExportService', () => {
       });
 
       expect(result.success).toBe(true);
-      expect(result.filename).toMatch(/\.md$/);
-      expect(downloadSpy).toHaveBeenCalledOnce();
-      expect(fetchSpy).not.toHaveBeenCalled();
-
-      const markdown = String(downloadSpy.mock.calls[0][0] ?? '');
-      expect(markdown).toContain('[Image unavailable in Safari export: chart]');
-      expect(markdown).not.toContain('![chart](https://example.com/chart.png)');
+      expect(result.filename).toMatch(/\.zip$/);
+      expect(downloadSpy).not.toHaveBeenCalled();
+      expect(fetchSpy).toHaveBeenCalledWith(
+        'https://example.com/chart.png',
+        expect.objectContaining({ remainingBytes: expect.any(Number) }),
+        undefined,
+      );
     });
 
     it('should assign image filenames in source order even when fetch resolves out of order', async () => {
@@ -468,43 +617,80 @@ describe('ConversationExportService', () => {
       expect(mapping.get('https://example.com/fast.png')).toBe('assets/img-002.png');
     });
 
-    it('stores markdown image assets as base64 payloads for Firefox JSZip compatibility', async () => {
-      const imageUrl = 'https://example.com/photo.jpg';
-      vi.spyOn(MarkdownFormatter, 'extractImageUrls').mockReturnValue([imageUrl]);
-      vi.spyOn(MarkdownFormatter, 'rewriteImageUrls').mockImplementation((markdown) => markdown);
+    it('stores image bytes in the zip without a 40-image cutoff', async () => {
+      const imageUrls = Array.from(
+        { length: 41 },
+        (_, index) => `https://example.com/photo-${index}.jpg`,
+      );
+      vi.spyOn(MarkdownFormatter, 'extractImageUrls').mockReturnValue(imageUrls);
+      vi.spyOn(MarkdownFormatter, 'rewriteImageUrls').mockImplementation(
+        (markdown, mapping) => `${markdown}\n${mapping.size}`,
+      );
 
       vi.spyOn(
         ConversationExportService as unknown as {
           fetchImageForMarkdownPackaging: () => Promise<unknown>;
         },
         'fetchImageForMarkdownPackaging',
-      ).mockResolvedValue({
+      ).mockImplementation(async () => ({
         blob: new Blob(['jpeg-bytes'], { type: 'image/jpeg' }),
         contentType: 'image/jpeg',
-      });
+      }));
 
-      let capturedAssetPayload: unknown;
-      let capturedAssetOptions: unknown;
-      type JSZipFileFn = (name: unknown, data?: unknown, options?: unknown) => unknown;
-      const originalFile = (JSZip.prototype as unknown as { file: JSZipFileFn }).file;
-      vi.spyOn(JSZip.prototype as unknown as { file: JSZipFileFn }, 'file').mockImplementation(
-        function (this: unknown, name: unknown, data?: unknown, options?: unknown) {
-          if (typeof name === 'string' && name.startsWith('img-')) {
-            capturedAssetPayload = data;
-            capturedAssetOptions = options;
-          }
-          return originalFile.call(this, name, data, options);
-        },
-      );
-
-      const finalFilename = await (
+      const archived = (await (
         ConversationExportService as unknown as Record<string, (...args: unknown[]) => unknown>
-      ).downloadMarkdownOrZip(`![photo](${imageUrl})`, 'chat.md', 'chat.md');
+      ).downloadMarkdownOrZip(
+        imageUrls.map((url) => `![](${url})`).join('\n'),
+        'chat.md',
+        'chat.md',
+      )) as { filename: string; omittedImageCount: number };
 
-      expect(finalFilename).toBe('chat.zip');
-      expect(typeof capturedAssetPayload).toBe('string');
-      expect(capturedAssetPayload).toBeTruthy();
-      expect(capturedAssetOptions).toMatchObject({ base64: true });
+      expect(archived).toEqual({ filename: 'chat.zip', omittedImageCount: 0 });
+      const createObjectURLMock = global.URL.createObjectURL as unknown as {
+        mock: { calls: Array<[Blob]> };
+      };
+      const zip = await JSZip.loadAsync(createObjectURLMock.mock.calls[0][0]);
+      expect(Object.keys(zip.files).filter((name) => name.startsWith('assets/'))).toHaveLength(41);
+      expect(await zip.file('assets/img-041.jpg')?.async('string')).toBe('jpeg-bytes');
+    });
+
+    it('packages inline data images as zip assets instead of leaving base64 in markdown', async () => {
+      const dataUrl = 'data:image/png;base64,aGVsbG8=';
+
+      const archived = (await (
+        ConversationExportService as unknown as Record<string, (...args: unknown[]) => unknown>
+      ).downloadMarkdownOrZip(`![Interactive UI](${dataUrl})`, 'chat.md', 'chat.md')) as {
+        filename: string;
+      };
+
+      expect(archived.filename).toBe('chat.zip');
+
+      const createObjectURLMock = global.URL.createObjectURL as unknown as {
+        mock: { calls: Array<[Blob]> };
+      };
+      const zipBlob = createObjectURLMock.mock.calls[0][0];
+      const zip = await JSZip.loadAsync(zipBlob);
+      const packagedMarkdown = await zip.file('chat.md')?.async('string');
+      const imageFile = zip.file('assets/img-001.png');
+
+      expect(packagedMarkdown).toBe('![Interactive UI](assets/img-001.png)');
+      expect(packagedMarkdown).not.toContain('data:image');
+      expect(imageFile).not.toBeNull();
+      expect(await imageFile?.async('string')).toBe('hello');
+    });
+
+    it('does not append -s0 to Google authuser query params', () => {
+      const toOriginalSizeUrl = (
+        ConversationExportService as unknown as Record<string, (url: string) => string>
+      ).toOriginalSizeUrl;
+      const result = toOriginalSizeUrl(
+        'https://lh3.googleusercontent.com/gg/export-image?authuser=2',
+      );
+      const parsed = new URL(result);
+
+      expect(result).not.toContain('authuser=2-s0');
+      expect(parsed.searchParams.get('authuser')).toBe('2');
+      expect(parsed.searchParams.get('s')).toBe('0');
     });
 
     it('should fallback to gv.fetchImageViaPage when direct and background fetch fail', async () => {
@@ -550,7 +736,7 @@ describe('ConversationExportService', () => {
       );
     });
 
-    it('should skip gv.fetchImageViaPage for blob urls', async () => {
+    it('should skip extension-runtime fetching for blob urls', async () => {
       const blobUrl = 'blob:https://gemini.google.com/abc-123';
       vi.spyOn(globalThis, 'fetch').mockRejectedValue(new Error('blob fetch blocked'));
 
@@ -573,14 +759,7 @@ describe('ConversationExportService', () => {
       ).fetchImageForMarkdownPackaging(blobUrl);
 
       expect(fetched).toBeNull();
-      expect(sendMessageMock).toHaveBeenCalledWith(
-        { type: 'gv.fetchImage', url: blobUrl },
-        expect.any(Function),
-      );
-      expect(sendMessageMock).not.toHaveBeenCalledWith(
-        { type: 'gv.fetchImageViaPage', url: blobUrl },
-        expect.any(Function),
-      );
+      expect(sendMessageMock).not.toHaveBeenCalled();
     });
   });
 });

@@ -4,8 +4,28 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "타임라인 탐색, 폴더 관리, 프롬프트 저장소 및 채팅 내보내기 기능을 통해 Gemini™ 환경을 강화하세요.",
+    "message": "Gemini™, Claude™, ChatGPT™, DeepSeek™을 위한 더 나은 작업 공간. 프롬프트, 읽기 도구, 정리, 내보내기 등을 제공합니다.",
     "description": "Extension description"
+  },
+  "timelineStyle": {
+    "message": "타임라인 스타일",
+    "description": "타임라인 시각 스타일 레이블"
+  },
+  "timelineStyleDots": {
+    "message": "노드",
+    "description": "기본 타임라인 노드 스타일"
+  },
+  "timelineStyleCompact": {
+    "message": "컴팩트",
+    "description": "컴팩트 타임라인 인덱스 스타일"
+  },
+  "timelineStyleRuler": {
+    "message": "눈금",
+    "description": "타임라인 눈금 스타일"
+  },
+  "timelineCompactOpenPreview": {
+    "message": "타임라인 미리보기 열기",
+    "description": "컴팩트 타임라인 레일의 접근성 레이블"
   },
   "scrollMode": {
     "message": "스크롤 모드",
@@ -23,9 +43,21 @@
     "message": "외부 컨테이너 숨기기",
     "description": "Hide outer container label"
   },
+  "hideOuterContainerDotsOnly": {
+    "message": "노드 스타일에서만 적용됩니다",
+    "description": "Why the hide outer container toggle is disabled: the ruler and compact timeline styles draw no container"
+  },
   "draggableTimeline": {
     "message": "드래그 가능한 타임라인",
     "description": "Draggable Timeline label"
+  },
+  "pinTimelinePreview": {
+    "message": "미리보기 패널 고정",
+    "description": "Pin timeline preview panel toggle label"
+  },
+  "pinTimelinePreviewHint": {
+    "message": "타임라인 옆 미리보기 패널을 항상 열어 둡니다.",
+    "description": "Pin timeline preview panel feature hint"
   },
   "enableMarkerLevel": {
     "message": "노드 레벨 활성화",
@@ -39,10 +71,6 @@
     "message": "실험적",
     "description": "Experimental feature label"
   },
-  "resetPosition": {
-    "message": "위치 초기화",
-    "description": "Reset Position button"
-  },
   "resetTimelinePosition": {
     "message": "타임라인 위치 초기화",
     "description": "Reset timeline position button in timeline options"
@@ -51,9 +79,9 @@
     "message": "언어",
     "description": "Language label"
   },
-  "pm_title": {
-    "message": "Voyager",
-    "description": "Prompt Manager title"
+  "languageSwitchTo": {
+    "message": "언어 전환: {language}",
+    "description": "Tooltip on the popup's language button; {language} is the target language's native name (e.g. English, 中文)"
   },
   "pm_add": {
     "message": "추가",
@@ -63,6 +91,22 @@
     "message": "프롬프트 또는 태그 검색",
     "description": "Search placeholder"
   },
+  "popupSettingsSearchPlaceholder": {
+    "message": "설정 검색",
+    "description": "Popup settings search input placeholder"
+  },
+  "popupSettingsSearchExamples": {
+    "message": "예: ‘너비’, ‘타임라인’",
+    "description": "Placeholder of the popup settings search, with two example searches"
+  },
+  "popupSettingsSearchClear": {
+    "message": "검색 지우기",
+    "description": "Popup settings search clear button label"
+  },
+  "popupSettingsSearchNoResults": {
+    "message": "일치하는 설정이 없습니다",
+    "description": "Popup settings search empty state"
+  },
   "pm_import": {
     "message": "가져오기",
     "description": "Import button"
@@ -70,6 +114,10 @@
   "pm_export": {
     "message": "내보내기",
     "description": "Export button"
+  },
+  "pm_export_format": {
+    "message": "내보내기 형식",
+    "description": "Saved Library export format menu button"
   },
   "pm_prompt_placeholder": {
     "message": "프롬프트 텍스트",
@@ -103,6 +151,33 @@
     "message": "복사됨",
     "description": "Copied notice"
   },
+  "pm_inserted": {
+    "message": "입력창에 삽입됨",
+    "description": "Prompt inserted into the chat input"
+  },
+  "pm_fill_title": {
+    "message": "변수 입력",
+    "description": "Accessible name of the template variable fill surface"
+  },
+  "pm_fill_insert": {
+    "message": "삽입",
+    "description": "Insert the prompt with the entered variable values"
+  },
+  "pm_fill_copy": {
+    "message": "복사",
+    "description": "Copy the prompt with the entered variable values"
+  },
+  "pm_fill_keep_raw": {
+    "message": "그대로 두기",
+    "description": "Insert the prompt body with its placeholders untouched"
+  },
+  "pm_sent_chip_hint": {
+    "message": "클릭하면 실제로 보낸 내용을 표시합니다"
+  },
+  "pm_convert_braces": {
+    "message": "{name}을 {{name}}으로 변환",
+    "description": "Action that rewrites single-brace placeholders as template variables"
+  },
   "pm_delete": {
     "message": "삭제",
     "description": "Delete prompt"
@@ -123,9 +198,17 @@
     "message": "유효하지 않은 파일 형식",
     "description": "Import invalid"
   },
+  "pm_import_empty": {
+    "message": "가져올 파일에 프롬프트가 없습니다",
+    "description": "Import file is valid but empty"
+  },
   "pm_import_success": {
     "message": "{count}개의 프롬프트를 가져왔습니다",
     "description": "Import success"
+  },
+  "promptNameConflictsDetected": {
+    "message": "모든 프롬프트를 유지했습니다. 이름이 중복된 {count}개는 이름을 바꿀 때까지 / 빠른 삽입에서 사용할 수 없습니다",
+    "description": "가져오기 또는 클라우드 병합에서 중복 이름을 보존할 때 표시하는 비차단 알림"
   },
   "pm_duplicate": {
     "message": "중복 프롬프트",
@@ -134,6 +217,22 @@
   "pm_deleted": {
     "message": "삭제됨",
     "description": "Deleted notice"
+  },
+  "pm_save_failed": {
+    "message": "변경 사항을 저장하지 못해 되돌렸습니다.",
+    "description": "Prompt Manager notice: a change could not be saved and was rolled back"
+  },
+  "pm_edit_target_deleted": {
+    "message": "이 프롬프트는 다른 곳에서 삭제되었습니다. 다시 저장하면 새 프롬프트로 남길 수 있습니다.",
+    "description": "Prompt Manager hint: the prompt being edited was deleted in another tab; saving again adds the draft as a new prompt"
+  },
+  "pm_library_unavailable": {
+    "message": "프롬프트가 응답하지 않습니다. 마지막 변경 사항을 아직 저장하는 중입니다. 잠시 후 다시 시도하세요.",
+    "description": "Prompt Manager notice: an earlier change is still waiting for a reply, so new edits are refused until it arrives"
+  },
+  "pm_library_load_failed": {
+    "message": "프롬프트를 불러오지 못했습니다. 다시 불러오는 중이니 잠시 후 다시 시도하세요.",
+    "description": "Prompt Manager notice: the prompt library could not be read yet, so an edit was refused and a new read started"
   },
   "pm_edit": {
     "message": "편집",
@@ -146,6 +245,18 @@
   "pm_collapse": {
     "message": "접기",
     "description": "Collapse prompt text"
+  },
+  "pm_reorder": {
+    "message": "드래그하여 순서 변경 (↑/↓ 키)",
+    "description": "Prompt list reorder handle"
+  },
+  "pm_pin": {
+    "message": "상단 고정",
+    "description": "Pin a prompt above the rest"
+  },
+  "pm_unpin": {
+    "message": "고정 해제",
+    "description": "Remove a prompt from the pinned group"
   },
   "pm_saved": {
     "message": "저장됨",
@@ -163,45 +274,57 @@
     "message": "브라우저 툴바의 확장 프로그램 아이콘을 클릭하여 설정을 열어주세요",
     "description": "Settings open failed message"
   },
-  "pm_backup": {
-    "message": "로컬 백업",
-    "description": "Local backup button"
-  },
-  "pm_backup_tooltip": {
-    "message": "프롬프트와 폴더를 타임스탬프가 포함된 폴더로 백업합니다",
-    "description": "Backup button tooltip"
-  },
-  "pm_backup_cancelled": {
-    "message": "백업 취소됨",
-    "description": "Backup cancelled hint"
-  },
-  "pm_backup_error": {
-    "message": "✗ 백업 실패",
-    "description": "Backup failed hint"
-  },
-  "pm_backup_hint_options": {
-    "message": "이 기능은 Gemini 페이지의 프롬프트 관리자에 통합되어 있습니다.",
-    "description": "Backup hint in options page"
-  },
-  "pm_backup_step1": {
-    "message": "Gemini 페이지를 엽니다 (gemini.google.com)",
-    "description": "Backup step 1"
-  },
-  "pm_backup_step2": {
-    "message": "우측 하단의 확장 프로그램 아이콘을 클릭하여 프롬프트 관리자를 엽니다",
-    "description": "Backup step 2"
-  },
-  "pm_backup_step3": {
-    "message": "\"💾 로컬 백업\" 버튼을 클릭하고 백업 폴더를 선택합니다",
-    "description": "Backup step 3"
-  },
-  "pm_backup_note": {
-    "message": "백업에는 모든 프롬프트와 폴더가 포함되며, 타임스탬프 폴더 형식 (backup-YYYYMMDD-HHMMSS) 으로 저장됩니다",
-    "description": "Backup feature note"
-  },
   "pm_theme_light": {
     "message": "라이트 모드로 전환",
     "description": "Theme toggle tooltip - switch to light"
+  },
+  "pm_view_compact": {
+    "message": "간결한 목록으로 전환",
+    "description": "View-mode toggle tooltip - switch from comfortable cards to compact single-line rows"
+  },
+  "pm_view_comfortable": {
+    "message": "편안한 보기로 전환",
+    "description": "View-mode toggle tooltip - switch from compact rows to comfortable cards with markdown preview"
+  },
+  "pm_name_placeholder": {
+    "message": "이름",
+    "description": "Placeholder for the required prompt name input"
+  },
+  "pm_name_required": {
+    "message": "프롬프트 이름을 입력해야 합니다",
+    "description": "Validation shown when saving a prompt without a name"
+  },
+  "pm_name_duplicate": {
+    "message": "같은 프롬프트 이름이 이미 있습니다",
+    "description": "Validation shown when saving a prompt with an existing name"
+  },
+  "pm_name_conflict_badge": {
+    "message": "이름 중복. / 사용을 위해 이름 변경",
+    "description": "이름 중복으로 / 자동 완성에서 제외된 프롬프트 배지"
+  },
+  "pm_open_prompt_manager": {
+    "message": "프롬프트 관리자 열기",
+    "description": "Saved Library footer button for returning to Prompt Manager"
+  },
+  "pm_starred_library": {
+    "message": "저장 보관함",
+    "description": "Prompt Manager starred messages library title and entry button"
+  },
+  "pm_starred_no_results": {
+    "message": "검색과 일치하는 별표 메시지가 없습니다",
+    "description": "Empty state when starred search has no matches"
+  },
+  "pm_starred_untitled": {
+    "message": "제목 없는 대화",
+    "description": "Fallback title for starred messages without a conversation title"
+  },
+  "pm_starred_open": {
+    "message": "별표 메시지 열기",
+    "description": "Tooltip for opening a starred message from Prompt Manager"
+  },
+  "pm_starred_load_error": {
+    "message": "별표 메시지를 불러오지 못했습니다",
+    "description": "Error shown when starred messages cannot be loaded"
   },
   "pm_theme_dark": {
     "message": "다크 모드로 전환",
@@ -231,9 +354,17 @@
     "message": "업데이트 소스가 아직 동기화되지 않았습니다. 몇 시간 후에 다시 시도해 주세요",
     "description": "Shown on Safari when the DMG file is not yet available on GitHub releases"
   },
+  "fableVerifiedBadgeAlt": {
+    "message": "Fable 5 Verified",
+    "description": "Alt text for the Fable 5 Verified badge in the popup footer"
+  },
   "starProject": {
-    "message": "지원하기 ⭐",
+    "message": "GitHub에서 스타 주기",
     "description": "Github callout"
+  },
+  "sponsorMe": {
+    "message": "개발자 후원하기",
+    "description": "Sponsor callout"
   },
   "officialDocs": {
     "message": "공식 문서",
@@ -247,33 +378,65 @@
     "message": "폴더",
     "description": "Folder section title"
   },
+  "folder_account_unknown": {
+    "message": "이 페이지에 로그인된 계정을 확인할 수 없어 폴더를 숨겼습니다. 폴더는 그대로 저장되어 있습니다.",
+    "description": "Shown in the folder panel when account isolation cannot read which account the page is signed in to"
+  },
+  "folder_activity_turn_on": {
+    "message": "활동 보기 켜기",
+    "description": "활동 보기를 켭니다"
+  },
+  "folder_activity_turn_off": {
+    "message": "활동 보기 끄기",
+    "description": "활동 보기를 끕니다"
+  },
+  "folder_activity_priority": {
+    "message": "우선순위",
+    "description": "최근 3시간 이내에 활동한 대화"
+  },
+  "folder_activity_today": {
+    "message": "오늘",
+    "description": "오늘 활동한 대화"
+  },
+  "folder_activity_yesterday": {
+    "message": "어제",
+    "description": "어제 활동한 대화"
+  },
+  "folder_activity_empty": {
+    "message": "폴더에 아직 대화가 없습니다",
+    "description": "활동 보기 빈 상태"
+  },
+  "folder_activity_top_level": {
+    "message": "최상위",
+    "description": "이름 있는 폴더 밖 대화"
+  },
   "folder_create": {
     "message": "폴더 생성",
     "description": "Create folder button tooltip"
+  },
+  "folder_search_placeholder": {
+    "message": "폴더 및 채팅 검색",
+    "description": "Folder sidebar search input placeholder"
+  },
+  "folder_search_mode_folder": {
+    "message": "폴더만",
+    "description": "폴더 전용 검색 모드가 활성화될 때 표시되는 배지"
+  },
+  "folder_search_empty": {
+    "message": "일치하는 폴더 또는 채팅이 없습니다",
+    "description": "Folder sidebar empty state when search has no matches"
   },
   "folder_name_prompt": {
     "message": "폴더 이름을 입력하세요:",
     "description": "Create folder name prompt"
   },
-  "folder_rename_prompt": {
-    "message": "새 이름을 입력하세요:",
-    "description": "Rename folder prompt"
-  },
   "folder_delete_confirm": {
     "message": "이 폴더와 모든 내용을 삭제하시겠습니까?",
     "description": "Delete folder confirmation"
   },
-  "folder_create_subfolder": {
-    "message": "하위 폴더 생성",
-    "description": "Create subfolder menu item"
-  },
   "folder_rename": {
     "message": "이름 바꾸기",
     "description": "Rename folder menu item"
-  },
-  "folder_change_color": {
-    "message": "색상 변경",
-    "description": "Change folder color menu item"
   },
   "folder_delete": {
     "message": "삭제",
@@ -307,10 +470,6 @@
     "message": "보라색",
     "description": "Purple folder color name"
   },
-  "folder_color_pink": {
-    "message": "분홍색",
-    "description": "Pink folder color name"
-  },
   "folder_color_custom": {
     "message": "사용자 지정",
     "description": "Custom folder color name"
@@ -319,25 +478,13 @@
     "message": "폴더가 없습니다",
     "description": "Empty state placeholder when no folders exist"
   },
-  "folder_pin": {
-    "message": "폴더 고정",
-    "description": "Pin folder menu item"
-  },
-  "folder_unpin": {
-    "message": "폴더 고정 해제",
-    "description": "Unpin folder menu item"
-  },
-  "folder_remove_conversation": {
-    "message": "폴더에서 제거",
-    "description": "Remove conversation button tooltip"
+  "folder_remove_conversation_action": {
+    "message": "제거",
+    "description": "Short confirmation button label for removing a conversation from a folder"
   },
   "folder_remove_conversation_confirm": {
     "message": "이 폴더에서 \"{title}\"을 (를) 제거하시겠습니까?",
     "description": "Remove conversation confirmation"
-  },
-  "conversation_more": {
-    "message": "추가 옵션",
-    "description": "Conversation more options button tooltip"
   },
   "conversation_move_to_folder": {
     "message": "폴더로 이동",
@@ -359,6 +506,34 @@
     "message": "넓게",
     "description": "Wide chat width label"
   },
+  "chatFontSize": {
+    "message": "대화 글꼴 크기",
+    "description": "Chat message font size adjustment label"
+  },
+  "chatFontSizeSmall": {
+    "message": "작게",
+    "description": "Small font size label"
+  },
+  "chatFontSizeLarge": {
+    "message": "크게",
+    "description": "Large font size label"
+  },
+  "chatLineHeight": {
+    "message": "대화 간격",
+    "description": "Chat message spacing adjustment label"
+  },
+  "chatLineHeightTight": {
+    "message": "좁게",
+    "description": "Tight chat line spacing label"
+  },
+  "chatLineHeightLoose": {
+    "message": "넓게",
+    "description": "Loose chat line spacing label"
+  },
+  "chatParagraphSpacing": {
+    "message": "대화 문단 간격",
+    "description": "Chat message paragraph spacing adjustment label"
+  },
   "sidebarWidth": {
     "message": "사이드바 너비",
     "description": "Sidebar width adjustment label"
@@ -372,12 +547,20 @@
     "description": "Wide sidebar width label"
   },
   "formula_copied": {
-    "message": "✓ 수식 복사됨",
+    "message": "수식 복사됨",
     "description": "Formula copied success message"
   },
   "formula_copy_failed": {
-    "message": "✗ 복사 실패",
+    "message": "복사 실패",
     "description": "Formula copy failed message"
+  },
+  "enableFormulaCopy": {
+    "message": "수식 복사 사용",
+    "description": "Formula copy enable toggle"
+  },
+  "enableFormulaCopyHint": {
+    "message": "수식을 클릭하면 선택한 형식으로 복사합니다.",
+    "description": "Formula copy enable toggle hint"
   },
   "formulaCopyFormat": {
     "message": "수식 복사 형식",
@@ -395,6 +578,18 @@
     "message": "수식을 클릭하여 복사할 때 형식을 선택하세요",
     "description": "Formula copy format hint"
   },
+  "formulaCopyScopeNote": {
+    "message": "이 스위치와 복사 형식은 Gemini와 AI Studio 모두에 적용됩니다.",
+    "description": "Formula copy card: says the switch and the format are shared by Gemini and AI Studio"
+  },
+  "formulaCopySelectionLatex": {
+    "message": "선택 영역을 복사할 때 수식 변환",
+    "description": "수식 복사 형식 옆의 선택 복사 스위치"
+  },
+  "formulaCopySelectionLatexHint": {
+    "message": "답변의 일부를 선택하고 Ctrl/Cmd+C를 누르면 수식이 LaTeX로 복사됩니다.",
+    "description": "선택 복사 스위치 설명"
+  },
   "formulaCopyFormatNoDollar": {
     "message": "LaTeX (달러 기호 없음)",
     "description": "LaTeX format option without dollar signs"
@@ -404,7 +599,7 @@
     "description": "Notion-compatible format with $$ delimiters"
   },
   "folder_filter_current_user": {
-    "message": "계정 분리",
+    "message": "현재 계정만 표시",
     "description": "Show only conversations from the current Google account"
   },
   "folder_export": {
@@ -422,6 +617,90 @@
   "folder_cloud_sync": {
     "message": "클라우드에서 동기화",
     "description": "Cloud sync button tooltip"
+  },
+  "folder_cloud": {
+    "message": "클라우드 동기화",
+    "description": "Tooltip for the merged cloud button that opens an upload/sync popover"
+  },
+  "folder_reload_required": {
+    "message": "Voyager가 업데이트되었습니다. 폴더를 계속 편집하려면 이 탭을 새로고침하세요.",
+    "description": "Shown when a newer Voyager build owns folder writes and this tab must be reloaded"
+  },
+  "folder_cloud_merge_interrupted": {
+    "message": "Google Drive 병합이 중단되었습니다. 다시 실행하세요.",
+    "description": "Shown when a Google Drive merge of folders was interrupted before it was applied"
+  },
+  "folder_settings": {
+    "message": "폴더 설정",
+    "description": "Tooltip for the gear icon that opens folder-scoped settings"
+  },
+  "folder_sort": {
+    "message": "대화 정렬",
+    "description": "Folder header action for choosing conversation order"
+  },
+  "folder_sort_manual": {
+    "message": "수동 정렬",
+    "description": "Conversation order option that follows drag-and-drop positions"
+  },
+  "folder_sort_recent": {
+    "message": "최근에 연 순서",
+    "description": "Conversation order option that shows recently opened chats first"
+  },
+  "folder_sort_recent_drag_hint": {
+    "message": "폴더 안의 대화 순서를 바꾸려면 수동 정렬로 전환하세요.",
+    "description": "Notice shown when attempting an in-folder reorder in recently-opened mode"
+  },
+  "folder_subfolder_placement": {
+    "message": "하위 폴더",
+    "description": "Folder settings row: where an open folder lists its subfolders"
+  },
+  "folder_subfolder_placement_first": {
+    "message": "위에 표시",
+    "description": "Subfolder placement option: subfolders above the folder's conversations"
+  },
+  "folder_subfolder_placement_last": {
+    "message": "아래에 표시",
+    "description": "Subfolder placement option: subfolders below the folder's conversations"
+  },
+  "folder_anchor_move_above_notebooks": {
+    "message": "폴더를 Notebooks 위로 이동",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Recents — clicking moves them above Notebooks instead."
+  },
+  "folder_anchor_move_above_recents": {
+    "message": "폴더를 Recents 위로 이동",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Notebooks — clicking moves them above Recents instead."
+  },
+  "folder_item_font_size": {
+    "message": "글자 크기",
+    "description": "Label for the folder/conversation text size stepper inside folder settings"
+  },
+  "folder_item_font_size_decrease": {
+    "message": "작게",
+    "description": "Tooltip for the minus button on the folder text size stepper"
+  },
+  "folder_item_font_size_increase": {
+    "message": "크게",
+    "description": "Tooltip for the plus button on the folder text size stepper"
+  },
+  "folder_manage_in_library": {
+    "message": "라이브러리에서 관리",
+    "description": "Shortcut button shown in AI Studio sidebar to jump to /library for drag-and-drop conversation management"
+  },
+  "aistudio_hide_archived_nudge_title": {
+    "message": "AI Studio 라이브러리 정리",
+    "description": "Onboarding nudge title inviting the user to hide archived conversations from the AI Studio library table"
+  },
+  "aistudio_hide_archived_nudge_body": {
+    "message": "Voyager는 폴더에 정리한 대화를 라이브러리 목록에서 숨길 수 있어, 미분류 대화만 남길 수 있습니다.",
+    "description": "Onboarding nudge body explaining the hide-archived feature in AI Studio"
+  },
+  "aistudio_hide_archived_nudge_enable": {
+    "message": "활성화",
+    "description": "Primary button on the AI Studio hide-archived nudge"
+  },
+  "aistudio_hide_archived_nudge_dismiss": {
+    "message": "나중에",
+    "description": "Dismiss button on the AI Studio hide-archived nudge"
   },
   "folder_import": {
     "message": "폴더 가져오기",
@@ -448,19 +727,43 @@
     "description": "Import file selection prompt"
   },
   "folder_import_success": {
-    "message": "✓ {folders}개의 폴더, {conversations}개의 대화를 가져왔습니다",
+    "message": "{folders}개의 폴더, {conversations}개의 대화를 가져왔습니다",
     "description": "Import success message"
   },
   "folder_import_success_skipped": {
-    "message": "✓ {folders}개의 폴더, {conversations}개의 대화를 가져왔습니다 ({skipped}개의 중복 항목 건너뜀)",
+    "message": "{folders}개의 폴더, {conversations}개의 대화를 가져왔습니다 ({skipped}개의 중복 항목 건너뜀)",
     "description": "Import success with skipped message"
   },
   "folder_import_error": {
-    "message": "✗ 가져오기 실패: {error}",
+    "message": "가져오기 실패: {error}",
     "description": "Import error message"
   },
+  "conversation_added_to_folder": {
+    "message": "\"{folder}\"에 추가했습니다",
+    "description": "Notification after a prompt is dropped into a folder"
+  },
+  "conversation_saved_to_root": {
+    "message": "미분류에 저장했습니다",
+    "description": "Notification after a prompt is dropped on Uncategorized"
+  },
+  "folder_default_name": {
+    "message": "내 폴더",
+    "description": "Name of the folder created when a prompt is dropped and no folder exists"
+  },
+  "folder_import_in_progress": {
+    "message": "이미 가져오기가 진행 중입니다",
+    "description": "Notice when a folder import is started while another is running"
+  },
+  "folder_export_in_progress": {
+    "message": "이미 내보내기가 진행 중입니다",
+    "description": "Notice when a folder export is started while another is running"
+  },
+  "folder_save_error": {
+    "message": "폴더 변경 사항을 저장하지 못했습니다. 다시 시도해 주세요.",
+    "description": "Shown when folder changes could not be saved"
+  },
   "folder_export_success": {
-    "message": "✓ 폴더를 성공적으로 내보냈습니다",
+    "message": "폴더를 성공적으로 내보냈습니다",
     "description": "Export success message"
   },
   "folder_import_invalid_format": {
@@ -483,13 +786,37 @@
     "message": "대화 내보내기",
     "description": "Export dialog title"
   },
+  "export_speaker_names": {
+    "message": "화자 이름",
+    "description": "Heading for speaker label fields in the export dialog"
+  },
+  "export_speaker_user_label": {
+    "message": "사용자 라벨",
+    "description": "Label for the human speaker name field"
+  },
+  "export_speaker_ai_label": {
+    "message": "AI 라벨",
+    "description": "Label for the AI speaker name field"
+  },
+  "export_speaker_user_default": {
+    "message": "사용자",
+    "description": "Default human speaker label in conversation exports"
+  },
+  "export_speaker_assistant_default": {
+    "message": "어시스턴트",
+    "description": "Default AI speaker label in conversation exports"
+  },
   "export_dialog_select": {
     "message": "내보내기 형식 선택:",
     "description": "Export format selection label"
   },
   "export_dialog_warning": {
-    "message": "⚠️ 내보내기를 클릭하면 모든 내용을 불러오기 위해 첫 번째 메시지로 자동 이동합니다. 이동 중에는 조작하지 마십시오. 이동이 완료되면 내보내기가 자동으로 계속됩니다.",
+    "message": "내보내기를 클릭하면 모든 내용을 불러오기 위해 첫 번째 메시지로 자동 이동합니다. 이동 중에는 조작하지 마십시오. 이동이 완료되면 내보내기가 자동으로 계속됩니다.",
     "description": "Warning about auto-jump and loading completeness"
+  },
+  "export_format_recommended": {
+    "message": "추천",
+    "description": "Tag next to the recommended export format"
   },
   "export_dialog_safari_cmdp_hint": {
     "message": "Safari 팁: 아래 '내보내기'를 클릭하고 잠시 기다린 다음, ⌘P 를 누르고 'PDF 로 저장'을 선택하세요.",
@@ -498,6 +825,10 @@
   "export_toast_safari_pdf_ready": {
     "message": "이제 Command + P 를 눌러 PDF 를 내보낼 수 있습니다.",
     "description": "Safari-specific toast shown after PDF export is prepared"
+  },
+  "export_toast_images_omitted": {
+    "message": "이미지 {count}장은 압축 파일에 넣지 못했습니다. Markdown에는 원래 링크가 남아 있습니다.",
+    "description": "Toast when markdown export leaves some images as remote links"
   },
   "export_dialog_safari_markdown_hint": {
     "message": "안내: Safari 제한으로 인해 채팅 기록의 이미지를 추출할 수 없습니다. 전체 내보내기가 필요하면 PDF 내보내기를 사용하세요.",
@@ -527,6 +858,14 @@
     "message": "넓게",
     "description": "Wide edit input width label"
   },
+  "timelineEnable": {
+    "message": "타임라인 표시",
+    "description": "Show the Gemini timeline"
+  },
+  "timelineEnableHint": {
+    "message": "꺼도 저장된 항목은 유지됩니다. 메시지 시간은 별도 설정으로 표시 여부를 제어합니다.",
+    "description": "Turning off the timeline keeps message timestamps independent and preserves saved items"
+  },
   "timelineOptions": {
     "message": "타임라인 옵션",
     "description": "Timeline options section label"
@@ -539,9 +878,69 @@
     "message": "폴더 기능 활성화",
     "description": "Enable or disable the folder feature"
   },
+  "enableFolderFloatingMode": {
+    "message": "플로팅 폴더 패널 사용",
+    "description": "Popup toggle that renders the folder feature as a floating window instead of injecting into Gemini's sidebar"
+  },
+  "enableFolderFloatingModeHint": {
+    "message": "폴더를 사이드바에 주입하지 않고 드래그 가능한 플로팅 창으로 표시합니다.",
+    "description": "Helper text under the floating folder mode toggle"
+  },
+  "openFloatingFolderOnStartup": {
+    "message": "시작 시 플로팅 패널 열기",
+    "description": "Popup toggle that controls whether floating folder mode opens the panel immediately when Gemini loads"
+  },
+  "openFloatingFolderOnStartupHint": {
+    "message": "끄면 Gemini 진입 시 플로팅 버튼만 표시되고, 버튼을 누르면 폴더가 열립니다.",
+    "description": "Helper text under the floating folder startup toggle"
+  },
   "hideArchivedConversations": {
     "message": "보관된 대화 숨기기",
     "description": "Hide conversations that are in folders from the main list"
+  },
+  "showFolderSearch": {
+    "message": "폴더 검색 표시",
+    "description": "Popup toggle that shows or hides the folder sidebar search box"
+  },
+  "hideArchivedNudgeTitle": {
+    "message": "사이드바 정리하기",
+    "description": "Title of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeBody": {
+    "message": "Voyager는 폴더에 보관된 대화를 메인 목록에서 숨길 수 있습니다. 대화는 삭제되지 않으며, 폴더에서 언제든 확인할 수 있습니다.",
+    "description": "Body text of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeEnable": {
+    "message": "지금 활성화",
+    "description": "Primary button that turns on hide-archived"
+  },
+  "hideArchivedNudgeDismiss": {
+    "message": "나중에",
+    "description": "Secondary button that dismisses the nudge"
+  },
+  "floatingPanelTitle": {
+    "message": "폴더",
+    "description": "Title shown in the floating folder panel header"
+  },
+  "floatingPanelClose": {
+    "message": "닫기",
+    "description": "Aria label for the floating panel close button"
+  },
+  "commonClose": {
+    "message": "닫기",
+    "description": "Generic accessible name and tooltip for a close (X) button"
+  },
+  "floatingPanelEmpty": {
+    "message": "아직 폴더가 없습니다.",
+    "description": "Empty state shown when the user has no folders"
+  },
+  "floatingPanelUntitled": {
+    "message": "제목 없음",
+    "description": "Fallback label for conversations with no title"
+  },
+  "floatingFabLabel": {
+    "message": "플로팅 폴더 열기",
+    "description": "Aria label and tooltip for the persistent floating-mode FAB"
   },
   "conversation_star": {
     "message": "대화 별표 표시",
@@ -555,117 +954,21 @@
     "message": "제목 없음",
     "description": "Fallback title for conversations without a name"
   },
-  "geminiOnlyNotice": {
-    "message": "기본적으로 Gemini (Enterprise 포함) 및 AI Studio 에서 실행됩니다. 다른 사이트에서 프롬프트 관리자를 활성화하려면 아래에 추가하세요.",
-    "description": "Notice that defaults are limited to Gemini/AI Studio"
-  },
   "folderManager_dataLossWarning": {
-    "message": "⚠️ 경고: 폴더 데이터를 로드하지 못했습니다. 폴더가 손상되었을 수 있습니다. 브라우저 콘솔에서 자세한 내용을 확인하고 가능한 경우 백업에서 복원을 시도하십시오.",
+    "message": "경고: 폴더 데이터를 로드하지 못했습니다. 폴더가 손상되었을 수 있습니다. 브라우저 콘솔에서 자세한 내용을 확인하고 가능한 경우 백업에서 복원을 시도하십시오.",
     "description": "Warning shown when folder data fails to load"
   },
-  "backupOptions": {
-    "message": "자동 백업",
-    "description": "Backup options section label"
+  "folderManager_dataRecovered": {
+    "message": "백업에서 폴더 데이터를 복원했습니다.",
+    "description": "Notice when folder data was recovered from backup"
   },
-  "backupEnabled": {
-    "message": "자동 백업 활성화",
-    "description": "Enable auto backup toggle"
+  "folderManager_dataKept": {
+    "message": "폴더 데이터를 불러오지 못했습니다. 현재 폴더는 유지됩니다.",
+    "description": "Notice when current folder data is kept after a failed load"
   },
-  "backupNow": {
-    "message": "지금 백업",
-    "description": "Backup now button"
-  },
-  "backupSelectFolder": {
-    "message": "백업 폴더 선택",
-    "description": "Select backup folder button"
-  },
-  "backupFolderSelected": {
-    "message": "백업 폴더: {folder}",
-    "description": "Shows selected backup folder"
-  },
-  "backupIncludePrompts": {
-    "message": "프롬프트 포함",
-    "description": "Include prompts in backup toggle"
-  },
-  "backupIncludeFolders": {
-    "message": "폴더 포함",
-    "description": "Include folders in backup toggle"
-  },
-  "backupIntervalLabel": {
-    "message": "백업 간격",
-    "description": "Backup interval label"
-  },
-  "backupIntervalManual": {
-    "message": "수동 전용",
-    "description": "Manual backup mode"
-  },
-  "backupIntervalDaily": {
-    "message": "매일",
-    "description": "Daily backup interval"
-  },
-  "backupIntervalWeekly": {
-    "message": "매주 (7 일)",
-    "description": "Weekly backup interval"
-  },
-  "backupLastBackup": {
-    "message": "마지막 백업: {time}",
-    "description": "Last backup timestamp"
-  },
-  "backupNever": {
-    "message": "안 함",
-    "description": "Never backed up"
-  },
-  "backupSuccess": {
-    "message": "✓ 백업 생성됨: {prompts}개의 프롬프트, {folders}개의 폴더, {conversations}개의 대화",
-    "description": "Backup success message"
-  },
-  "backupError": {
-    "message": "✗ 백업 실패: {error}",
-    "description": "Backup error message"
-  },
-  "backupNotSupported": {
-    "message": "⚠️ 자동 백업에는 File System Access API 를 지원하는 최신 브라우저가 필요합니다",
-    "description": "Browser not supported message"
-  },
-  "backupSelectFolderFirst": {
-    "message": "먼저 백업 폴더를 선택하세요",
-    "description": "No folder selected warning"
-  },
-  "backupUserCancelled": {
-    "message": "백업 취소됨",
-    "description": "User cancelled folder selection"
-  },
-  "backupConfigSaved": {
-    "message": "✓ 백업 설정 저장됨",
-    "description": "Config saved message"
-  },
-  "backupPermissionDenied": {
-    "message": "⚠️ 이 디렉토리에 액세스할 수 없습니다. 다른 위치를 선택하세요 (예: 문서, 다운로드 또는 바탕 화면의 폴더)",
-    "description": "Permission denied for restricted directory"
-  },
-  "backupConfigureInOptions": {
-    "message": "백업 구성에는 옵션 페이지가 필요합니다. 아래 버튼을 클릭하여 여세요 (확장 프로그램 아이콘 옆의 세 개의 점 클릭 → 옵션).",
-    "description": "Backup configure in options page explanation"
-  },
-  "openOptionsPage": {
-    "message": "옵션 페이지 열기",
-    "description": "Open options page button"
-  },
-  "optionsPageSubtitle": {
-    "message": "확장 프로그램 옵션",
-    "description": "Options page subtitle"
-  },
-  "optionsComingSoon": {
-    "message": "더 많은 옵션이 곧 추가될 예정입니다...",
-    "description": "Options page placeholder text"
-  },
-  "backupDataAccessNotice": {
-    "message": "데이터 액세스 제한",
-    "description": "Backup data access limitation title"
-  },
-  "backupDataAccessHint": {
-    "message": "브라우저 보안 제한으로 인해, 이 옵션 페이지는 Gemini 페이지의 프롬프트 및 폴더 데이터에 직접 액세스할 수 없습니다. 수동 백업은 Gemini 페이지의 프롬프트 관리자 및 폴더 내보내기 기능을 사용하십시오.",
-    "description": "Backup data access limitation explanation"
+  "folderManager_readFailure": {
+    "message": "폴더 데이터를 불러오지 못했습니다. 현재 폴더는 읽기 전용입니다.",
+    "description": "Notice when folder storage is unreadable and editing is disabled"
   },
   "promptManagerOptions": {
     "message": "프롬프트 관리자",
@@ -679,17 +982,57 @@
     "message": "페이지의 프롬프트 관리자 플로팅 볼을 숨깁니다",
     "description": "Hint for hiding prompt manager feature"
   },
+  "promptTriggerMascotLogo": {
+    "message": "마스코트 로고 사용",
+    "description": "Show the Voyager mascot on the Prompt Manager floating ball"
+  },
+  "promptTriggerMascotLogoHint": {
+    "message": "플로팅 볼에 마스코트를 표시합니다. 인물 밖의 투명 영역은 사이트 테마 색을 따릅니다.",
+    "description": "Hint for the mascot floating-ball logo"
+  },
+  "slashPromptEnabled": {
+    "message": "슬래시로 프롬프트 빠르게 삽입",
+    "description": "Enable slash prompt quick insertion toggle"
+  },
+  "slashPromptEnabledHint": {
+    "message": "Gemini 입력창에 /를 입력하여 저장된 프롬프트를 빠르게 삽입합니다.",
+    "description": "Hint for slash prompt quick insertion"
+  },
+  "promptInsertOnClick": {
+    "message": "클릭 시 프롬프트 바로 삽입",
+    "description": "Enable direct prompt insertion instead of copying"
+  },
+  "promptInsertOnClickHint": {
+    "message": "켜면 프롬프트를 클릭할 때 Gemini 입력창에 바로 삽입합니다. 끄면 기본 복사 동작을 유지합니다.",
+    "description": "Hint for prompt click insertion behavior"
+  },
+  "promptDataMigration": {
+    "message": "프롬프트 데이터",
+    "description": "Prompt Manager prompt import/export setting label"
+  },
+  "promptDataMigrationHint": {
+    "message": "저장된 프롬프트를 로컬 JSON 파일로 내보내거나 가져옵니다.",
+    "description": "Prompt Manager prompt import/export setting hint"
+  },
+  "promptExportSuccess": {
+    "message": "{count}개 프롬프트를 내보냈습니다",
+    "description": "Prompt export success message"
+  },
+  "promptExportError": {
+    "message": "내보내기 실패",
+    "description": "Prompt export error message"
+  },
+  "promptImportError": {
+    "message": "가져오기 실패",
+    "description": "Prompt import error message"
+  },
   "customWebsites": {
     "message": "사용자 지정 웹사이트",
     "description": "Custom websites for prompt manager"
   },
   "customWebsitesPlaceholder": {
-    "message": "웹사이트 URL 입력 (예: chatgpt.com)",
+    "message": "예: example.com",
     "description": "Custom websites input placeholder"
-  },
-  "customWebsitesHint": {
-    "message": "프롬프트 관리자를 사용할 웹사이트를 추가하세요. 이 사이트들에서는 프롬프트 관리자만 활성화됩니다.",
-    "description": "Custom websites hint"
   },
   "addWebsite": {
     "message": "웹사이트 추가",
@@ -703,14 +1046,6 @@
     "message": "유효하지 않은 URL 형식",
     "description": "Invalid URL error message"
   },
-  "websiteAdded": {
-    "message": "웹사이트 추가됨",
-    "description": "Website added success message"
-  },
-  "websiteRemoved": {
-    "message": "웹사이트 제거됨",
-    "description": "Website removed success message"
-  },
   "permissionDenied": {
     "message": "권한이 거부되었습니다. 이 웹사이트에 대한 액세스를 허용하세요.",
     "description": "Permission denied error message"
@@ -720,15 +1055,83 @@
     "description": "Permission request failure message"
   },
   "customWebsitesNote": {
-    "message": "팁: 사이트를 추가할 때 액세스 허용 요청을 받게 됩니다. 권한 부여 후 사이트를 새로 고침하면 프롬프트 관리자가 시작됩니다.",
+    "message": "추가하면 브라우저가 해당 사이트에 대한 접근 권한만 요청합니다.",
     "description": "Custom websites reload/permission note"
   },
+  "siteAccessTitle": {
+    "message": "사이트 접근",
+    "description": "Site access card title"
+  },
+  "siteAccessDescription": {
+    "message": "Voyager는 여기에 표시된 사이트에서만 작동합니다. 사이트에서 첫 기능을 켤 때 브라우저가 한 번 접근 권한을 요청하며, 이후 기능은 이 권한을 함께 씁니다.",
+    "description": "Site access card description: where Voyager runs and how access is asked once per site"
+  },
+  "siteAccessBuiltIn": {
+    "message": "기본 제공",
+    "description": "Badge on Gemini and AI Studio, where Voyager runs without asking for access"
+  },
+  "siteAccessAllFeatures": {
+    "message": "모든 기능",
+    "description": "Detail under a built-in site: every Voyager feature runs there"
+  },
+  "siteAccessAllowed": {
+    "message": "허용됨",
+    "description": "Badge: the browser has granted Voyager access to this site"
+  },
+  "siteAccessNotAllowed": {
+    "message": "허용 안 됨",
+    "description": "Badge: Voyager has no access to this site yet"
+  },
+  "siteAccessOpenToStart": {
+    "message": "{site}에 접속해 기능을 켜세요",
+    "description": "Detail under a supported site without access. {site} is the site name"
+  },
+  "siteAccessPanelGrant": {
+    "message": "{site}의 {name}에는 사이트 접근 권한이 필요하며, 이 브라우저에서는 여기서만 요청할 수 있습니다",
+    "description": "Site access card, when the in-page Voyager panel handed over a feature it could not get site access for: {name} is the feature, {site} the site"
+  },
+  "siteAccessNothingOn": {
+    "message": "켜진 기능 없음",
+    "description": "Detail under a site Voyager can access while none of its features is on"
+  },
+  "siteAccessRemove": {
+    "message": "접근 해제",
+    "description": "Button that removes Voyager's access to a site"
+  },
+  "siteAccessRemoved": {
+    "message": "{site} 접근을 해제했습니다",
+    "description": "Undo toast after access to a site was removed. {site} is the site name or address"
+  },
+  "siteAccessKept": {
+    "message": "{site}은(는) 여전히 허용됩니다. 이 접근 권한은 다른 웹사이트에도 적용됩니다",
+    "description": "Toast after removing access when the site stays allowed, because the permission left also covers other websites (or every site). {site} is the site name or address"
+  },
+  "siteAccessRemoveFailed": {
+    "message": "{site} 접근을 해제하지 못했습니다. 다시 시도하세요.",
+    "description": "Error toast when the browser refused or failed to remove a site's access; nothing changed. {site} is the site name or address"
+  },
+  "siteAccessRestoreFailed": {
+    "message": "{site} 접근을 복원하지 못했습니다",
+    "description": "Error toast when undoing a removal failed: the browser refused or failed the access request, so the site stays without access. {site} is the site name or address"
+  },
+  "siteAccessOtherWebsites": {
+    "message": "기타 웹사이트",
+    "description": "Heading for the websites outside the supported list"
+  },
+  "siteAccessOtherWebsitesHint": {
+    "message": "기타 웹사이트에서는 Voyager가 프롬프트 관리자만 제공합니다.",
+    "description": "Hint under Other websites"
+  },
+  "promptManagerSitesNote": {
+    "message": "사용할 사이트는 '사이트 접근'에서 고를 수 있습니다.",
+    "description": "Note in the Prompt Manager card pointing to the Site access card"
+  },
   "starredHistory": {
-    "message": "별표 표시된 기록",
+    "message": "저장 보관함",
     "description": "Starred history title"
   },
   "viewStarredHistory": {
-    "message": "별표 표시된 기록 보기",
+    "message": "저장 보관함 보기",
     "description": "View starred history button"
   },
   "noStarredMessages": {
@@ -738,6 +1141,10 @@
   "removeFromStarred": {
     "message": "별표 제거",
     "description": "Remove from starred tooltip"
+  },
+  "starredDeleteFailed": {
+    "message": "별표를 제거하지 못했습니다",
+    "description": "Error shown when a star cannot be removed"
   },
   "justNow": {
     "message": "방금 전",
@@ -751,13 +1158,25 @@
     "message": "어제",
     "description": "Yesterday date label"
   },
-  "daysAgo": {
-    "message": "일 전",
-    "description": "Days ago label"
-  },
   "loading": {
     "message": "로드 중...",
     "description": "Loading message"
+  },
+  "export_collecting_title": {
+    "message": "대화를 수집하는 중입니다",
+    "description": "ChatGPT 대화 DOM 수집을 위해 페이지를 스크롤하는 동안 표시되는 배너"
+  },
+  "export_collecting_desc": {
+    "message": "잠시만 기다려 주세요…",
+    "description": "ChatGPT 대화 DOM 수집 중 배너 설명"
+  },
+  "export_reading_conversation_title": {
+    "message": "대화를 읽는 중…",
+    "description": "Progress title while ChatGPT export reads the whole conversation by scrolling it"
+  },
+  "export_reading_conversation_turns": {
+    "message": "읽은 턴: {count}",
+    "description": "Progress detail while ChatGPT export reads the conversation; {count} is the number of turns read so far"
   },
   "keyboardShortcuts": {
     "message": "키보드 단축키",
@@ -775,61 +1194,85 @@
     "message": "다음 노드",
     "description": "Next timeline node shortcut label"
   },
-  "shortcutKey": {
-    "message": "키",
-    "description": "Shortcut key label"
+  "firstNode": {
+    "message": "첫 번째 턴",
+    "description": "First timeline node shortcut label"
   },
-  "shortcutModifiers": {
-    "message": "수정 키",
-    "description": "Shortcut modifiers label"
+  "lastNode": {
+    "message": "마지막 턴",
+    "description": "Last timeline node shortcut label"
+  },
+  "shortcutPressKey": {
+    "message": "키를 누르세요…",
+    "description": "Shown on a keyboard-shortcut button while it is recording the next key press"
+  },
+  "shortcutEscToCancel": {
+    "message": "취소하려면 Esc를 누르세요",
+    "description": "Shown under the keyboard-shortcut buttons while one is recording a key press"
+  },
+  "shortcutPanelToggle": {
+    "message": "Voyager 패널",
+    "description": "Keyboard-shortcut label for opening and closing the Voyager panel on the page"
+  },
+  "shortcutPanelVv": {
+    "message": "대신 vv 사용(입력란 밖에서)",
+    "description": "Switch under the Voyager panel shortcut: two v presses replace Alt+V, outside text fields only"
+  },
+  "shortcutInUse": {
+    "message": "이미 사용 중인 키입니다. 다른 키를 눌러 주세요",
+    "description": "Shown under the keyboard-shortcut buttons when the pressed key is taken by another shortcut"
   },
   "resetShortcuts": {
     "message": "기본값으로 초기화",
     "description": "Reset shortcuts button"
-  },
-  "shortcutsResetSuccess": {
-    "message": "단축키가 기본값으로 초기화되었습니다",
-    "description": "Shortcuts reset success message"
-  },
-  "shortcutsDescription": {
-    "message": "키보드 단축키를 사용하여 타임라인 노드를 탐색합니다",
-    "description": "Shortcuts description"
-  },
-  "modifierNone": {
-    "message": "없음",
-    "description": "No modifier key"
-  },
-  "modifierAlt": {
-    "message": "Alt",
-    "description": "Alt modifier key"
-  },
-  "modifierCtrl": {
-    "message": "Ctrl",
-    "description": "Ctrl modifier key"
-  },
-  "modifierShift": {
-    "message": "Shift",
-    "description": "Shift modifier key"
-  },
-  "modifierMeta": {
-    "message": "Cmd/Win",
-    "description": "Meta/Command/Windows modifier key"
   },
   "preventAutoScroll": {
     "message": "자동 스크롤 방지",
     "description": "Auto-hide sidebar toggle label"
   },
   "preventAutoScrollHint": {
-    "message": "이전 응답을 읽는 동안 Enter 키를 누를 때 Gemini 가 맨 아래로 점프하는 것을 방지합니다.",
-    "description": "Auto-hide sidebar feature hint"
+    "message": "이전 응답을 읽는 동안 현재 위치를 유지합니다. 채팅을 열거나 전환한 직후에는 최신 메시지로 이동할 수 있습니다.",
+    "description": "Hint for prevent auto scroll feature"
   },
   "cloudSync": {
     "message": "클라우드 동기화",
     "description": "Cloud sync section title"
   },
+  "cloudSyncFoldersDescription": {
+    "message": "폴더를 Google Drive에 동기화",
+    "description": "ChatGPT folders-only Google Drive sync description"
+  },
+  "cloudSyncFoldersDescriptionICloud": {
+    "message": "개인 iCloud 저장 공간으로 폴더 동기화",
+    "description": "ChatGPT folders-only iCloud sync description"
+  },
   "cloudSyncDescription": {
     "message": "폴더와 프롬프트를 Google Drive 에 동기화합니다",
     "description": "Cloud sync description"
+  },
+  "cloudSyncDescriptionICloud": {
+    "message": "Voyager 데이터를 개인 iCloud 저장 공간에 동기화합니다",
+    "description": "iCloud sync description"
+  },
+  "syncProvider": {
+    "message": "저장 서비스"
+  },
+  "syncProviderGoogleDrive": {
+    "message": "Google Drive"
+  },
+  "syncGoogleDriveUnavailableAndroid": {
+    "message": "Android에서는 아직 Google Drive 동기화를 사용할 수 없습니다. Firefox for Android에서 Google 로그인 창을 열 수 없기 때문입니다.",
+    "description": "Shown in Cloud Sync on Android, where Firefox cannot run the Google Drive sign-in (no identity.launchWebAuthFlow)"
+  },
+  "syncProviderICloud": {
+    "message": "iCloud"
+  },
+  "syncConnectGoogleDrive": {
+    "message": "Google Drive 연결"
+  },
+  "syncChangeGoogleDriveAccount": {
+    "message": "계정 변경",
+    "description": "Safari: replaces \"Connect Google Drive\" once Drive is connected; opens the Voyager app to sign in with another Google account"
   },
   "syncModeDisabled": {
     "message": "비활성화",
@@ -842,10 +1285,6 @@
   "syncServerPort": {
     "message": "서버 포트",
     "description": "Port number for the sync server"
-  },
-  "syncNow": {
-    "message": "지금 동기화",
-    "description": "Sync now button"
   },
   "lastSynced": {
     "message": "마지막 동기화: {time}",
@@ -864,31 +1303,175 @@
     "description": "Never uploaded message"
   },
   "syncSuccess": {
-    "message": "✓ 성공적으로 동기화되었습니다",
+    "message": "성공적으로 동기화되었습니다",
     "description": "Sync success message"
   },
+  "syncSuccessHighlightsSkipped": {
+    "message": "동기화됨. 하이라이트는 건너뜀. Gemini를 열고 다시 시도하세요",
+    "description": "Sync success message when account-scoped highlights were skipped"
+  },
+  "syncSuccessFoldersMissing": {
+    "message": "다른 데이터는 동기화되었습니다. 폴더 백업을 찾지 못했습니다",
+    "description": "Partial sync message when the cloud has no folders payload"
+  },
   "syncError": {
-    "message": "✗ 동기화 실패: {error}",
+    "message": "동기화 실패: {error}",
     "description": "Sync error message"
   },
-  "syncInProgress": {
-    "message": "동기화 중...",
-    "description": "Sync in progress message"
+  "syncRestorePartial": {
+    "message": "복원이 완료되지 않았습니다. 복원됨: {restored}. 복원되지 않음: {failed}",
+    "description": "Drive restore stopped partway: which parts were restored and which were not"
+  },
+  "syncGuardMessage": {
+    "message": "업로드하면 클라우드 사본이 이 기기의 데이터로 바뀝니다.",
+    "description": "Upload confirmation: an upload would shrink a cloud file or replace one Voyager cannot read"
+  },
+  "syncGuardCount": {
+    "message": "{kind}: 클라우드 {cloud} → {local}",
+    "description": "Upload confirmation line: a kind whose cloud count would drop; {cloud} is the cloud count, {local} this device's count"
+  },
+  "syncGuardUnrecognized": {
+    "message": "{kind}: 클라우드 사본을 인식할 수 없음",
+    "description": "Upload confirmation line: a kind whose cloud file this version cannot read"
+  },
+  "syncGuardSiteKind": {
+    "message": "{site} {kind}",
+    "description": "A per-site kind inside an upload confirmation line, such as Folders (ChatGPT)"
+  },
+  "syncGuardMerge": {
+    "message": "대신 클라우드에서 병합",
+    "description": "Upload confirmation choice: run a merge download instead of uploading"
+  },
+  "syncGuardForce": {
+    "message": "그래도 업로드",
+    "description": "Upload confirmation choice: upload and replace the cloud copy (destructive)"
+  },
+  "syncKindTimelineLevels": {
+    "message": "타임라인 레벨",
+    "description": "Kind label: the timeline hierarchy (levels) of conversations"
+  },
+  "syncSkippedMissing": {
+    "message": "클라우드에 없어 이 기기의 데이터를 유지했습니다: {kinds}",
+    "description": "Sync result line: kinds the cloud has no copy of, left unchanged on this device"
+  },
+  "syncSkippedUnrecognized": {
+    "message": "클라우드 사본을 인식할 수 없어 이 기기의 데이터를 유지했습니다: {kinds}",
+    "description": "Sync result line: kinds whose cloud copy Voyager cannot read, left unchanged on this device"
+  },
+  "syncSkippedEmptyPlugins": {
+    "message": "클라우드 플러그인 목록이 비어 있어 이 기기의 플러그인을 유지했습니다",
+    "description": "Sync result line: an empty cloud plugin list never clears local plugins"
+  },
+  "syncReasonAccountUnconfirmed": {
+    "message": "이 계정을 확인할 수 없습니다",
+    "description": "Sync failure reason: the page has not shown which account is signed in"
+  },
+  "syncReasonAccountChanged": {
+    "message": "동기화 중에 페이지나 계정이 바뀌었습니다",
+    "description": "Sync failure reason: the tab, page or account changed while the sync ran"
+  },
+  "syncReasonLocalRead": {
+    "message": "이 기기의 데이터를 읽지 못했습니다",
+    "description": "Sync failure reason: local data could not be read"
+  },
+  "syncReasonCloudRead": {
+    "message": "클라우드 사본을 읽지 못했습니다",
+    "description": "Sync failure reason: the cloud file could not be read"
+  },
+  "syncReasonSnapshot": {
+    "message": "실행 취소용 사본을 저장하지 못했습니다",
+    "description": "Sync failure reason: the copy that Undo restores could not be saved"
+  },
+  "syncReasonSuperseded": {
+    "message": "이 기기에서 다른 동기화가 시작되었습니다",
+    "description": "Sync failure reason: a newer sync took over this one"
+  },
+  "syncReasonSiteExcluded": {
+    "message": "{site}은(는) 동기화 대상이 아닙니다",
+    "description": "Sync failure reason: the site is turned off in what syncs"
+  },
+  "syncReasonSharedExcluded": {
+    "message": "프롬프트, 설정, 플러그인은 동기화 대상이 아닙니다",
+    "description": "Sync failure reason: shared data is turned off in what syncs"
+  },
+  "syncReasonSignIn": {
+    "message": "Google Drive에 로그인한 후 다시 시도하세요",
+    "description": "Sync failure reason: Google Drive is not signed in"
+  },
+  "syncReasonHighlightsUpload": {
+    "message": "하이라이트가 업로드되지 않았습니다",
+    "description": "Sync result line: the highlights file failed after the other files uploaded"
+  },
+  "syncReasonStatusRecord": {
+    "message": "동기화 상태를 기록하지 못했습니다",
+    "description": "Sync result line: the data synced, but its status could not be recorded"
+  },
+  "syncUploadIncomplete": {
+    "message": "업로드가 완료되지 않았습니다",
+    "description": "Upload result headline: some files uploaded, others did not"
+  },
+  "syncLastFailed": {
+    "message": "지난 동기화가 완료되지 않았습니다. 다시 시도하세요.",
+    "description": "Popup line for a previous sync that failed for an unknown reason"
+  },
+  "syncUndo": {
+    "message": "실행 취소",
+    "description": "Button: undo the download that just ran"
+  },
+  "syncUndoing": {
+    "message": "실행 취소 중…",
+    "description": "Undo button while the undo runs"
+  },
+  "syncUndoDone": {
+    "message": "실행 취소됨: 데이터가 다운로드 전으로 돌아갔습니다",
+    "description": "Undo result: the download was undone"
+  },
+  "syncUndoKept": {
+    "message": "다운로드 후 변경되어 유지됨: {kinds}",
+    "description": "Undo result line: kinds changed after the download, which Undo left as they are"
+  },
+  "syncUndoNothing": {
+    "message": "실행 취소할 내용이 없습니다",
+    "description": "Undo result: nothing was left to undo"
+  },
+  "syncUndoReplaced": {
+    "message": "실행 취소할 수 없음: 이후 다운로드가 이 결과를 대체했습니다",
+    "description": "Undo result: a later download replaced the one this Undo was for"
+  },
+  "syncUndoFailed": {
+    "message": "실행 취소하지 못했습니다. 다시 시도하세요.",
+    "description": "Undo result: the undo failed; Undo stays offered"
+  },
+  "syncUndoAccountChanged": {
+    "message": "실행 취소하지 못했습니다. Drive가 다른 Google 계정으로 로그인되어 있습니다.",
+    "description": "Undo result: the run wrote to a Google account other than the one Drive is signed in to now (Safari); Undo stays offered"
+  },
+  "syncRestoreForks": {
+    "message": "대화 분기",
+    "description": "Drive restore part: conversation fork links"
+  },
+  "syncRestoreCatalogTimeline": {
+    "message": "다른 사이트의 타임라인 별표와 레벨",
+    "description": "Drive restore part: timeline stars and node levels saved on catalog sites such as ChatGPT and Claude"
+  },
+  "syncRestoreListSeparator": {
+    "message": ", ",
+    "description": "Separator between restored or failed part names in the partial-restore message"
   },
   "uploadInProgress": {
-    "message": "Uploading...",
+    "message": "업로드 중...",
     "description": "Upload in progress message"
   },
   "uploadSuccess": {
-    "message": "✓ Uploaded successfully",
+    "message": "업로드했습니다",
     "description": "Upload success message"
   },
   "downloadInProgress": {
-    "message": "Downloading...",
+    "message": "다운로드 중...",
     "description": "Download in progress message"
   },
   "downloadMergeSuccess": {
-    "message": "✓ Downloaded and merged",
+    "message": "다운로드하고 병합했습니다",
     "description": "Download and merge success message"
   },
   "syncUpload": {
@@ -898,6 +1481,29 @@
   "syncMerge": {
     "message": "다운로드 및 병합",
     "description": "Merge button label"
+  },
+  "syncOverwrite": {
+    "message": "덮어쓰기",
+    "description": "Overwrite download button label"
+  },
+  "syncOverwriteConfirm": {
+    "message": "이 기기의 데이터를 클라우드 사본으로 바꿀까요? 클라우드에 있고 Voyager가 읽을 수 있는 데이터만 바뀝니다. 완료 후 바로 실행 취소할 수 있습니다.",
+    "description": "Confirm before an overwrite download: only data the cloud has and Voyager can read is replaced, with Undo after"
+  },
+  "syncDeleteICloudBackup": {
+    "message": "iCloud 백업 삭제"
+  },
+  "syncDeleteICloudConfirm": {
+    "message": "iCloud의 모든 Voyager 백업을 삭제할까요? 이 Mac의 로컬 데이터는 유지됩니다. 이 작업은 취소할 수 없습니다."
+  },
+  "syncDeletingICloudBackup": {
+    "message": "iCloud 백업 삭제 중…"
+  },
+  "syncDeleteICloudSuccess": {
+    "message": "iCloud 백업 파일 {count}개를 삭제했습니다. 로컬 데이터는 그대로입니다"
+  },
+  "syncDeleteICloudFailed": {
+    "message": "iCloud 백업을 삭제하지 못했습니다: {error}"
   },
   "syncMode": {
     "message": "동기화 모드",
@@ -919,10 +1525,6 @@
     "message": "다운로드 실패",
     "description": "Error message when download fails"
   },
-  "syncAuthFailed": {
-    "message": "인증 실패",
-    "description": "Error message when authentication fails"
-  },
   "signOut": {
     "message": "로그아웃",
     "description": "Sign out button"
@@ -932,19 +1534,35 @@
     "description": "Sign in with Google button"
   },
   "nanobananaOptions": {
-    "message": "NanoBanana 옵션",
-    "description": "NanoBanana options section label"
+    "message": "Image Refinement 옵션",
+    "description": "Image Refinement options section label"
   },
-  "enableNanobananaWatermarkRemover": {
-    "message": "NanoBanana 워터마크 제거",
-    "description": "Enable automatic watermark removal for NanoBanana images"
+  "nanobananaDownloadLabel": {
+    "message": "다운로드 시 워터마크 제거",
+    "description": "Toggle: strip the Gemini watermark from images saved via the download button (lightweight, recommended)"
   },
-  "nanobananaWatermarkRemoverHint": {
-    "message": "생성된 이미지에서 가시적인 Gemini 워터마크를 자동으로 제거합니다",
-    "description": "Watermark remover feature hint"
+  "nanobananaDownloadHint": {
+    "message": "다운로드 버튼을 누르면 저장되는 파일에서 워터마크가 제거됩니다.",
+    "description": "Hint for the download-time watermark removal toggle"
+  },
+  "nanobananaPreviewLabel": {
+    "message": "미리보기에서 워터마크 제거",
+    "description": "Toggle: also strip the watermark from images shown in the chat (heavier, may flash while processing)"
+  },
+  "nanobananaPreviewHint": {
+    "message": "화면에 표시되는 이미지도 함께 처리합니다. 처리 속도는 더 느려지며, 처리 중 이미지가 잠깐 깜박일 수 있습니다.",
+    "description": "Hint for the preview-time watermark removal toggle"
+  },
+  "nanobananaBadgeRecommended": {
+    "message": "권장",
+    "description": "Inline badge highlighting the recommended (download-time) watermark removal option"
+  },
+  "nanobananaBadgeUnstable": {
+    "message": "불안정",
+    "description": "Inline badge warning that the preview-time watermark removal option is unstable"
   },
   "nanobananaDownloadTooltip": {
-    "message": "워터마크 없는 이미지 다운로드 (NanoBanana)",
+    "message": "워터마크 없는 이미지 다운로드",
     "description": "Download button tooltip"
   },
   "deepResearchDownload": {
@@ -954,6 +1572,10 @@
   "deepResearchDownloadTooltip": {
     "message": "생각 내용을 Markdown 으로 다운로드",
     "description": "Deep Research download button tooltip"
+  },
+  "deepResearchNoThinkingContent": {
+    "message": "다운로드할 생각 내용이 없습니다.",
+    "description": "Warning when Deep Research has no thinking content to download"
   },
   "folder_uncategorized": {
     "message": "미분류",
@@ -1027,6 +1649,14 @@
     "message": "텍스트나 첨부 파일이 있어도 입력 영역을 접을 수 있습니다",
     "description": "Hint text explaining the collapse when not empty feature"
   },
+  "inputVimMode": {
+    "message": "입력 Vim 모드",
+    "description": "Toggle label for focusing and leaving the question input with Vim-style keys"
+  },
+  "inputVimModeHint": {
+    "message": "질문 입력창 안에서 i/Escape로 입력/일반 모드를 전환하고, v로 선택하며 Vim 이동을 사용합니다",
+    "description": "Hint for input Vim mode shortcuts"
+  },
   "ctrlEnterSend": {
     "message": "{modifier}+Enter 로 전송",
     "description": "Modifier+Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
@@ -1035,16 +1665,52 @@
     "message": "{modifier}+Enter 를 눌러 메시지를 전송하고, Enter 로 줄바꿈을 합니다",
     "description": "Modifier+Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
   },
+  "aistudioEnterSend": {
+    "message": "AI Studio에서 Enter로 전송",
+    "description": "AI Studio Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "aistudioEnterSendHint": {
+    "message": "AI Studio에서 Enter로 메시지를 전송하고, {modifier}+Enter로 줄바꿈을 합니다",
+    "description": "AI Studio Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "safariEnterFix": {
+    "message": "Safari Enter 키 수정",
+    "description": "Safari Enter 키 수정 기능 토글 라벨"
+  },
+  "safariEnterFixHint": {
+    "message": "Enter 한 번으로 메시지 전송 (Safari의 Enter 두 번 눌러야 하는 문제 수정)",
+    "description": "Safari Enter 키 수정 기능 힌트 텍스트"
+  },
+  "draftAutoSave": {
+    "message": "임시 저장 자동 저장",
+    "description": "Toggle label for input draft auto-save feature"
+  },
+  "draftAutoSaveHint": {
+    "message": "페이지를 새로고침하거나 대화를 다시 열 때 전송되지 않은 입력 내용을 자동으로 저장하고 복원합니다",
+    "description": "Hint for draft auto-save feature"
+  },
   "batch_delete_confirm": {
     "message": "{count}개의 대화를 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
     "description": "Batch delete confirmation message"
+  },
+  "folder_batch_remove_confirm": {
+    "message": "선택한 대화({count}개)를 이 폴더에서 제거할까요?",
+    "description": "Confirmation before removing the selected conversations from a folder"
+  },
+  "folder_multi_select_count": {
+    "message": "{count}개 선택됨",
+    "description": "Number of conversations currently selected in multi-select mode"
+  },
+  "folder_multi_select_exit": {
+    "message": "다중 선택 모드 종료",
+    "description": "Tooltip for the button that leaves multi-select mode"
   },
   "batch_delete_in_progress": {
     "message": "삭제 중... ({current}/{total})",
     "description": "Batch delete progress message"
   },
   "batch_delete_success": {
-    "message": "✓ {count}개의 대화를 삭제했습니다",
+    "message": "{count}개의 대화를 삭제했습니다",
     "description": "Batch delete success message"
   },
   "batch_delete_partial": {
@@ -1072,8 +1738,16 @@
     "description": "Enable tab title sync toggle label"
   },
   "enableTabTitleUpdateHint": {
-    "message": "브라우저 탭 제목을 현재 대화 제목과 일치하도록 자동으로 업데이트합니다",
-    "description": "Tab title sync feature hint"
+    "message": "Gemini 공식 기능으로 2026년 6월에 추가되어 Voyager에서는 이 옵션을 비활성화했습니다.",
+    "description": "Retired tab title sync feature note"
+  },
+  "persistentExportToolbar": {
+    "message": "플로팅 내보내기 버튼 표시",
+    "description": "Toggle label for the fallback top-right export toolbar"
+  },
+  "persistentExportToolbarHint": {
+    "message": "Gemini 헤더에 내보내기 항목이 없을 때 오른쪽 상단에 내보내기 버튼을 표시합니다. 끄면 숨겨집니다.",
+    "description": "Hint for the persistent export toolbar toggle"
   },
   "enableMermaidRendering": {
     "message": "Mermaid 다이어그램 렌더링 활성화",
@@ -1083,6 +1757,14 @@
     "message": "코드 블록에서 Mermaid 다이어그램을 자동으로 렌더링합니다",
     "description": "Mermaid rendering feature hint"
   },
+  "mermaidSyntaxError": {
+    "message": "Mermaid 구문 오류",
+    "description": "Title of the card shown in place of a Mermaid diagram whose source fails to parse"
+  },
+  "mermaidErrorHint": {
+    "message": "\"코드\"를 클릭하면 소스를 볼 수 있습니다",
+    "description": "Hint under the Mermaid syntax error title; the quoted label matches diagramCodeButton"
+  },
   "enableQuoteReply": {
     "message": "인용 답장 활성화",
     "description": "Enable quote reply toggle label"
@@ -1091,9 +1773,109 @@
     "message": "대화에서 텍스트를 선택할 때 선택한 텍스트를 인용할 수 있는 플로팅 버튼을 표시합니다",
     "description": "Quote reply feature hint"
   },
+  "enableWaveDromRendering": {
+    "message": "WaveDrom 타이밍 다이어그램 렌더링 사용",
+    "description": "WaveDrom 렌더링 토글 라벨"
+  },
+  "enableWaveDromRenderingHint": {
+    "message": "코드 블록의 WaveJSON을 대화형 타이밍 다이어그램으로 자동 렌더링합니다",
+    "description": "WaveDrom 기능 설명"
+  },
+  "wavedromZoomIn": {
+    "message": "확대",
+    "description": "전체화면 툴바: 확대 버튼 제목"
+  },
+  "wavedromZoomOut": {
+    "message": "축소",
+    "description": "전체화면 툴바: 축소 버튼 제목"
+  },
+  "wavedromResetView": {
+    "message": "초기화",
+    "description": "전체화면 툴바: 보기 초기화 버튼 제목"
+  },
+  "wavedromCloseFullscreen": {
+    "message": "닫기 (ESC)",
+    "description": "전체화면 툴바: 닫기 버튼 제목"
+  },
+  "wavedromFullscreenHint": {
+    "message": "스크롤로 확대/축소 • 드래그로 이동 • ESC로 닫기",
+    "description": "전체화면 오버레이 조작 힌트"
+  },
+  "enableEchartsRendering": {
+    "message": "ECharts 렌더링 사용",
+    "description": "ECharts rendering toggle label"
+  },
+  "enableEchartsRenderingHint": {
+    "message": "ECharts 옵션 코드 블록을 대화형 차트로 자동 렌더링",
+    "description": "ECharts rendering feature hint"
+  },
+  "enableCodeBlockCollapse": {
+    "message": "긴 코드 블록 접기",
+    "description": "Code block collapse toggle label"
+  },
+  "enableCodeBlockCollapseHint": {
+    "message": "긴 코드 블록의 복사 버튼 옆에 접기 버튼을 추가합니다. 직접 접기 전까지는 펼쳐진 상태로 유지됩니다",
+    "description": "Code block collapse feature hint"
+  },
+  "enableUserLatexRendering": {
+    "message": "내 메시지의 LaTeX 렌더링",
+    "description": "User message LaTeX rendering toggle label"
+  },
+  "enableUserLatexRenderingHint": {
+    "message": "입력한 LaTeX 수식을 수학 기호로 표시합니다. 내보내기와 복사에는 원문이 유지됩니다",
+    "description": "User message LaTeX rendering feature hint"
+  },
+  "diagramButton": {
+    "message": "다이어그램",
+    "description": "Diagram toolbar button that shows the rendered diagram (Mermaid, ECharts or WaveDrom)"
+  },
+  "diagramCodeButton": {
+    "message": "코드",
+    "description": "Diagram toolbar button that shows the diagram source code"
+  },
+  "echartsFullscreenButton": {
+    "message": "전체 화면",
+    "description": "Button title to open an ECharts diagram in fullscreen"
+  },
+  "echartsCloseFullscreen": {
+    "message": "닫기(ESC)",
+    "description": "Fullscreen toolbar: close button title"
+  },
+  "echartsFullscreenHint": {
+    "message": "ESC 키로 닫기",
+    "description": "Fullscreen overlay usage hint"
+  },
+  "enableHighlights": {
+    "message": "하이라이트 활성화",
+    "description": "Highlight feature toggle label"
+  },
+  "enableHighlightsHint": {
+    "message": "선택한 답변 텍스트를 강조하고 색상을 선택하며 마지막으로 사용한 색상을 기억합니다.",
+    "description": "Highlight feature hint"
+  },
+  "showHighlightTimelineMarkers": {
+    "message": "타임라인에 하이라이트 위치 표시",
+    "description": "Highlight timeline markers toggle label"
+  },
+  "showHighlightTimelineMarkersHint": {
+    "message": "저장된 각 하이라이트의 위치를 색상 마커로 표시합니다. 꺼도 하이라이트 자체는 유지됩니다.",
+    "description": "Highlight timeline markers toggle hint"
+  },
+  "hideInputHalo": {
+    "message": "입력창 광채 숨기기",
+    "description": "Input halo hider toggle label"
+  },
+  "hideInputHaloHint": {
+    "message": "Gemini 채팅 입력창 뒤의 파란색 방사형 그라데이션 광채를 숨깁니다",
+    "description": "Input halo hider feature hint"
+  },
   "contextSync": {
     "message": "컨텍스트 동기화",
     "description": "Context Sync title"
+  },
+  "contextSyncDisabled": {
+    "message": "컨텍스트 동기화가 꺼져 있습니다.",
+    "description": "Error shown when Context Sync is disabled"
   },
   "contextSyncDescription": {
     "message": "대화 컨텍스트를 로컬 IDE 와 동기화합니다",
@@ -1110,14 +1892,6 @@
   "ideOffline": {
     "message": "IDE 오프라인",
     "description": "IDE Offline status"
-  },
-  "syncing": {
-    "message": "동기화 중...",
-    "description": "Syncing status"
-  },
-  "checkServer": {
-    "message": "VS Code 에서 AI Sync 서버를 시작해 주세요",
-    "description": "Check server hint"
   },
   "capturing": {
     "message": "대화 캡처 중...",
@@ -1151,13 +1925,9 @@
     "message": "실패",
     "description": "Status prefix when download fails"
   },
-  "recentsHide": {
-    "message": "최근 항목 숨기기",
-    "description": "Tooltip for hiding recents preview section"
-  },
-  "recentsShow": {
-    "message": "최근 항목 표시",
-    "description": "Tooltip for showing recents preview section"
+  "googleImageCorrupted": {
+    "message": "Google에서 반환한 원본 이미지가 손상되었습니다(Voyager로 인한 문제가 아닙니다). 다운로드한 이미지가 흐리거나 일부 내용이 누락될 수 있습니다",
+    "description": "Google 다운로드 이미지가 미리보기와 일치하지 않을 때 표시되는 경고"
   },
   "gemsHide": {
     "message": "Gem 숨기기",
@@ -1166,6 +1936,34 @@
   "gemsShow": {
     "message": "Gem 표시",
     "description": "Tooltip for showing Gems list section"
+  },
+  "gemsPinToSidebar": {
+    "message": "사이드바에 고정",
+    "description": "Tooltip on the Gems manager pin button of an unpinned gem: pins it to the sidebar list"
+  },
+  "gemsUnpinFromSidebar": {
+    "message": "사이드바 고정 해제",
+    "description": "Tooltip on the Gems manager pin button of a pinned gem: removes it from the sidebar list"
+  },
+  "gemsPin": {
+    "message": "Gem 고정",
+    "description": "Accessible name of the pin button for an unpinned gem"
+  },
+  "gemsUnpin": {
+    "message": "Gem 고정 해제",
+    "description": "Accessible name of the pin button for a pinned gem"
+  },
+  "sidebarCollapseNudgeTitle": {
+    "message": "접은 섹션은 그대로 남아 있어요",
+    "description": "Title of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeBody": {
+    "message": "사이드바에 얇은 막대가 남습니다. 언제든 클릭하면 이 섹션을 다시 펼칠 수 있습니다.",
+    "description": "Body text of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeDismiss": {
+    "message": "알겠어요",
+    "description": "Dismiss button for the one-time sidebar collapse nudge"
   },
   "setAsDefaultModel": {
     "message": "기본 모델로 설정",
@@ -1183,6 +1981,42 @@
     "message": "기본 모델 해제됨",
     "description": "Toast message when default model is cleared"
   },
+  "enableDefaultModelAutoApply": {
+    "message": "새 대화에서 기본 모델 자동 적용",
+    "description": "Toggle label for the default-model auto-apply kill switch in the popup"
+  },
+  "enableDefaultModelAutoApplyHint": {
+    "message": "새 대화를 시작할 때 즐겨찾기한 기본 모델과 사고 수준으로 자동 전환합니다. Gemini 리디자인으로 자동 선택이 오작동하면 끄세요.",
+    "description": "Hint text under the default-model auto-apply toggle"
+  },
+  "defaultModelAutoApplyFailed": {
+    "message": "기본 모델 자동 적용이 3회 연속 실패했습니다. Gemini 메뉴가 변경됐을 수 있어요. 잠시 이 기능을 꺼두실 수 있습니다.",
+    "description": "Toast body when the model locker hits its consecutive-failure threshold"
+  },
+  "defaultModelAutoApplyFailedAction": {
+    "message": "설정에서 끄기",
+    "description": "Action button label on the auto-apply failure toast"
+  },
+  "defaultModelAutoApplyFailedFallback": {
+    "message": "도구 모음의 Voyager 아이콘을 클릭해 설정을 열고 ‘대화 관리’에서 ‘기본 모델’을 꺼 주세요.",
+    "description": "Fallback message shown when programmatic popup open fails (e.g. Firefox)"
+  },
+  "setAsDefaultThinkingLevel": {
+    "message": "기본 사고 강도로 설정",
+    "description": "Tooltip for setting default thinking level"
+  },
+  "cancelDefaultThinkingLevel": {
+    "message": "기본 사고 강도 취소",
+    "description": "Tooltip for cancelling default thinking level"
+  },
+  "defaultThinkingLevelSet": {
+    "message": "기본 사고 강도 설정됨: $1",
+    "description": "Toast message when default thinking level is set"
+  },
+  "defaultThinkingLevelCleared": {
+    "message": "기본 사고 강도 해제됨",
+    "description": "Toast message when default thinking level is cleared"
+  },
   "sidebarAutoHide": {
     "message": "사이드바 자동 숨김",
     "description": "Auto-hide sidebar toggle label"
@@ -1196,7 +2030,7 @@
     "description": "Fully hide sidebar toggle label"
   },
   "sidebarFullHideHint": {
-    "message": "접힌 사이드바를 완전히 숨기고, 왼쪽 가장자리에 마우스를 올려 표시",
+    "message": "접힌 사이드바를 완전히 숨김",
     "description": "Fully hide sidebar feature hint"
   },
   "folderSpacing": {
@@ -1223,6 +2057,82 @@
     "message": "넓게",
     "description": "Wide subfolder indentation label"
   },
+  "gemsSidebarSectionTitle": {
+    "message": "Gems",
+    "description": "Header of the Recent Gems section Voyager adds below the Gemini sidebar's top nav, now that Gemini keeps Gems in its More menu. Use the name Gemini shows for Gems in this language."
+  },
+  "gemsSidebarCount": {
+    "message": "사이드바의 최근 Gems",
+    "description": "Popup slider label — how many recent gems to show in the sidebar above Notebooks. 0 hides the section entirely."
+  },
+  "gemsSidebarCountHidden": {
+    "message": "숨김",
+    "description": "The 0 end of the popup's recent Gems count slider: the list is hidden, the feature stays on"
+  },
+  "gemsSidebarCountMany": {
+    "message": "많이",
+    "description": "Wide-end label on the gems count slider (count up to 10)."
+  },
+  "usageStatusTitle": {
+    "message": "Gemini 사용 한도",
+    "description": "Accessible label / tooltip for the usage status pill near the composer."
+  },
+  "usageStatusDaily": {
+    "message": "5h",
+    "description": "Label for the rolling 5-hour usage window bar in the usage status pill."
+  },
+  "usageStatusWeekly": {
+    "message": "주간",
+    "description": "Label for the weekly usage limit bar in the usage status pill."
+  },
+  "usageStatusResets": {
+    "message": "재설정",
+    "description": "Tooltip prefix shown before the reset time on a usage bar."
+  },
+  "usageStatusRemaining": {
+    "message": "{n}% 남음",
+    "description": "Accessible label and tooltip of a usage bar's percent in remaining view (the bar itself shows only the number); {n} is the percent left. Keep the {n} placeholder literal."
+  },
+  "usageStatusUsed": {
+    "message": "{n}% 사용함",
+    "description": "Accessible label and tooltip of a usage bar's percent in used view; {n} is the percent used. Keep the {n} placeholder literal."
+  },
+  "usageStatusRefresh": {
+    "message": "새로고침",
+    "description": "Tooltip/aria-label for the refresh button on the usage status pill."
+  },
+  "usageStatusOpenHint": {
+    "message": "사용 한도 열기",
+    "description": "Tooltip on the usage status pill; clicking opens the Gemini usage page."
+  },
+  "usageStatusEmptyHint": {
+    "message": "클릭하여 사용량 가져오기",
+    "description": "Placeholder shown before the usage pill has loaded its first snapshot."
+  },
+  "usageStatusJustUpdated": {
+    "message": "방금 업데이트됨",
+    "description": "Freshness stamp on the usage status pill when data is under a minute old."
+  },
+  "usageStatusMinutesAgo": {
+    "message": "{n}분 전 업데이트",
+    "description": "Freshness stamp; {n} is a number of minutes. Keep the {n} placeholder literal."
+  },
+  "usageStatusHoursAgo": {
+    "message": "{n}시간 전 업데이트",
+    "description": "Freshness stamp; {n} is a number of hours. Keep the {n} placeholder literal."
+  },
+  "usageStatusDaysAgo": {
+    "message": "{n}일 전 업데이트",
+    "description": "Freshness stamp; {n} is a number of days. Keep the {n} placeholder literal."
+  },
+  "usageStatusToggle": {
+    "message": "사용량 상태 바",
+    "description": "Popup toggle label to enable the usage status pill."
+  },
+  "usageStatusToggleHint": {
+    "message": "채팅창 근처에 5h 및 주간 사용 한도를 표시합니다",
+    "description": "Popup helper text under the usage status bar toggle."
+  },
   "export_select_mode_select_all": {
     "message": "전체 선택",
     "description": "Selection mode select all toggle"
@@ -1235,10 +2145,6 @@
     "message": "메시지 선택",
     "description": "Selection mode per-message toggle tooltip"
   },
-  "export_select_mode_select_below": {
-    "message": "아래 메시지 선택",
-    "description": "Selection mode top-left button to select messages below current line"
-  },
   "export_select_mode_empty": {
     "message": "내보낼 메시지를 하나 이상 선택하세요",
     "description": "Selection mode validation when nothing is selected"
@@ -1246,10 +2152,6 @@
   "export_format_image_description": {
     "message": "모바일 공유에 적합한 단일 PNG 이미지.",
     "description": "Description for Image export format"
-  },
-  "export_image_progress": {
-    "message": "이미지 생성 중...",
-    "description": "Progress message while generating image export"
   },
   "deepResearchSaveReport": {
     "message": "보고서 저장",
@@ -1267,6 +2169,38 @@
     "message": "다람쥐 헌 쳇바퀴에 타고파.",
     "description": "Preview text for font size slider in export dialog"
   },
+  "export_markdown_prompt_heading": {
+    "message": "프롬프트를 턴 제목으로 사용",
+    "description": "Toggle label for putting user prompts in Markdown turn headings"
+  },
+  "export_markdown_prompt_heading_hint": {
+    "message": "각 사용자 프롬프트를 턴 제목에 추가하고 중복된 사용자 섹션을 생략합니다.",
+    "description": "Hint for the Markdown prompt heading toggle"
+  },
+  "export_markdown_text_only": {
+    "message": "텍스트만",
+    "description": "Label for the Markdown export switch that leaves out images"
+  },
+  "export_markdown_text_only_hint": {
+    "message": "이미지를 빼고 .md 파일 하나로 내보냅니다.",
+    "description": "Hint for the Markdown text-only switch: images are left out, so the export is one .md file instead of a zip"
+  },
+  "export_image_width_label": {
+    "message": "이미지 너비",
+    "description": "Label for image width selection in export dialog"
+  },
+  "export_image_width_narrow": {
+    "message": "좁게 (모바일)",
+    "description": "Narrow width option (e.g. mobile)"
+  },
+  "export_image_width_medium": {
+    "message": "중간 (태블릿)",
+    "description": "Medium width option (e.g. tablet)"
+  },
+  "export_image_width_wide": {
+    "message": "넓게 (PC)",
+    "description": "Wide width option (e.g. desktop)"
+  },
   "export_error_generic": {
     "message": "내보내기 실패: {error}",
     "description": "상세 원인을 포함한 일반 내보내기 실패 메시지"
@@ -1278,6 +2212,26 @@
   "export_md_include_source_confirm": {
     "message": "내보내기 내용에 웹 검색 이미지가 포함되어 있습니다. Markdown 에 이미지 출처 링크를 포함하시겠습니까？",
     "description": "Confirm dialog when exporting markdown with web search images"
+  },
+  "export_md_include_source_include": {
+    "message": "링크 포함",
+    "description": "Confirm choice that keeps the source links of web search images in the Markdown export"
+  },
+  "export_md_include_source_exclude": {
+    "message": "포함 안 함",
+    "description": "Confirm choice that leaves the source links of web search images out of the Markdown export"
+  },
+  "export_history_partial": {
+    "message": "대화가 너무 길어서 최근 부분만 불러와 내보냅니다.",
+    "description": "Export warning toast when a very long conversation hit the history loading limit and only its most recent part is offered for export"
+  },
+  "export_error_conversation_not_found": {
+    "message": "선택한 대화를 찾을 수 없습니다. 먼저 대화를 연 다음 내보내세요.",
+    "description": "Export error toast when the sidebar menu's conversation cannot be located"
+  },
+  "export_error_conversation_open_failed": {
+    "message": "선택한 대화를 열지 못해 내보낼 수 없습니다. 다시 시도해 주세요.",
+    "description": "Export error toast when the sidebar menu's conversation fails to open"
   },
   "deepResearch_exportedAt": {
     "message": "내보내기 일시",
@@ -1295,6 +2249,22 @@
     "message": "조사한 웹사이트",
     "description": "Deep Research 조사한 웹사이트 섹션 헤더"
   },
+  "deepResearch_embedFigures": {
+    "message": "인터랙티브 그림을 노트에 포함",
+    "description": "Deep Research Markdown 내보내기에서 각 인터랙티브 그림의 HTML을 노트에 넣는 스위치"
+  },
+  "deepResearch_embedFiguresHint": {
+    "message": "각 그림의 HTML을 별도 .html 파일로 저장하지 않고 .md에 직접 넣습니다.",
+    "description": "그림 포함 스위치 설명: 끄면 각 그림이 별도 .html 파일로 zip에 들어감"
+  },
+  "deepResearch_figureLink": {
+    "message": "인터랙티브 그림 {number}",
+    "description": "Deep Research에서 내보낸 노트에서 별도 .html 파일로 저장된 그림을 가리키는 링크 텍스트. {number}는 보고서 안에서의 그림 번호"
+  },
+  "deepResearch_figureNotIncluded": {
+    "message": "인터랙티브 그림 {number}은(는) 포함되지 않았습니다: Voyager가 Gemini 샌드박스에서 읽지 못했습니다.",
+    "description": "Deep Research에서 내보낸 노트에서 읽을 수 없는 그림 대신 들어가는 안내. {number}는 보고서 안에서의 그림 번호"
+  },
   "visualEffect": {
     "message": "시각 효과",
     "description": "Visual effect selector label"
@@ -1302,10 +2272,6 @@
   "visualEffectHint": {
     "message": "페이지에 계절 분위기 연출",
     "description": "Visual effect feature hint"
-  },
-  "visualEffectOff": {
-    "message": "끄기",
-    "description": "Visual effect off option"
   },
   "visualEffectSnow": {
     "message": "눈",
@@ -1319,8 +2285,48 @@
     "message": "비",
     "description": "Visual effect rain option"
   },
+  "watermarkNotice_title": {
+    "message": "이제 Gemini에서 표시 워터마크를 숨길 수 있습니다",
+    "description": "Title of the notice about Gemini's native media watermark switch"
+  },
+  "watermarkNotice_body": {
+    "message": "Gemini에 표시 워터마크를 숨기는 공식 설정이 추가되었습니다. 계정에 Media watermark가 있다면 Off로 설정해 Gemini의 기본 기능을 사용하고 Voyager의 워터마크 제거는 끄는 것이 좋습니다. Gemini의 공식 기능이 더 안정적이며 Voyager의 다른 기능에는 영향을 주지 않습니다.",
+    "description": "Body text explaining Gemini's native watermark switch"
+  },
+  "watermarkNotice_detected": {
+    "message": "최근 이미지에는 표시 워터마크가 없습니다",
+    "description": "Shown when Voyager has observed several watermark-free images in a row"
+  },
+  "watermarkNotice_path": {
+    "message": "설정 → Media watermark → Off",
+    "description": "Breadcrumb of where Gemini's media-watermark switch lives"
+  },
+  "watermarkNotice_caveat": {
+    "message": "Media watermark가 보이지 않나요? 아직 순차적으로 제공 중이므로 Voyager의 워터마크 제거를 계속 사용할 수 있습니다. 어느 쪽을 사용해도 SynthID와 C2PA 메타데이터는 남습니다.",
+    "description": "Caveats about SynthID, gradual rollout and account restrictions"
+  },
+  "watermarkNotice_disableCta": {
+    "message": "Off로 설정함, Voyager 제거 끄기",
+    "description": "Primary button: disable Voyager's watermark removal"
+  },
+  "watermarkNotice_keepCta": {
+    "message": "설정 없음, Voyager 계속 사용",
+    "description": "Secondary button: keep Voyager's watermark removal on"
+  },
+  "watermarkNotice_done": {
+    "message": "Voyager 워터마크 제거를 껐습니다. 다른 기능은 그대로 사용할 수 있습니다.",
+    "description": "Confirmation shown after Voyager's watermark removal is disabled"
+  },
+  "watermarkNotice_error": {
+    "message": "설정을 업데이트하지 못했습니다. 다시 시도하세요.",
+    "description": "Error shown when Voyager cannot disable watermark removal"
+  },
+  "watermarkNotice_imageAlt": {
+    "message": "Media watermark가 Off로 설정된 Gemini 설정 화면",
+    "description": "Alt text for the annotated Gemini settings screenshot"
+  },
   "changelog_title": {
-    "message": "새로운 기능",
+    "message": "Voyager · 새로운 기능",
     "description": "Changelog modal title"
   },
   "changelog_close": {
@@ -1331,33 +2337,61 @@
     "message": "문서",
     "description": "Changelog modal documentation link text"
   },
-  "changelog_recommendation": {
-    "message": "Voyager 가 도움이 되셨다면, 친구나 SNS 에서 공유해 주세요 — 개발자를 태그해 주시면 큰 힘이 됩니다!",
-    "description": "Changelog modal recommendation message"
-  },
-  "changelog_social_xiaohongshu": {
-    "message": "Xiaohongshu",
-    "description": "Xiaohongshu platform name for social links"
-  },
-  "changelog_social_zhihu": {
-    "message": "Zhihu",
-    "description": "Zhihu platform name for social links"
+  "changelog_follow_cta": {
+    "message": "새 기능과 수정 사항은 이곳에서 가장 먼저 알려드립니다.",
+    "description": "Changelog modal follow-me CTA headline"
   },
   "changelog_docs_hint": {
     "message": "자세한 내용은 문서 참조",
     "description": "Changelog annotation pointing to docs icon"
   },
+  "changelog_switch_hint": {
+    "message": "Voyager의 이 설정을 바로 변경합니다",
+    "description": "Tooltip and screen-reader description of a setting switch embedded in the changelog modal"
+  },
+  "changelog_choice_off_hint": {
+    "message": "먼저 ‘{name}’ 기능을 켜세요",
+    "description": "Shown beside a plugin setting embedded in the changelog modal while that plugin is off; {name} is the plugin's name"
+  },
   "changelog_rate_chrome": {
-    "message": "Voyager가 마음에 드시나요? Chrome 웹 스토어에 평점을 남겨 더 많은 분들이 발견할 수 있게 해주세요!",
+    "message": "Voyager가 도움이 되었다면 Chrome 웹 스토어에 평점을 남겨 주세요. 다른 분들이 찾는 데 도움이 됩니다.",
     "description": "Chrome Web Store rating prompt in changelog modal"
   },
   "changelog_rate_chrome_cta": {
-    "message": "평점 주기",
+    "message": "평가하기",
     "description": "Chrome Web Store rating CTA button text"
   },
-  "changelog_badge_mode": {
-    "message": "이 팝업 대신 플로팅 버튼의 NEW 배지로 알림",
-    "description": "Changelog notification mode toggle label"
+  "changelog_rate_edge": {
+    "message": "Voyager가 도움이 되었다면 Edge 부가 기능 스토어에 평점을 남겨 주세요. 다른 분들이 찾는 데 도움이 됩니다.",
+    "description": "Edge Add-ons store rating prompt in changelog modal"
+  },
+  "changelog_rate_edge_cta": {
+    "message": "평가하기",
+    "description": "Edge Add-ons store rating CTA button text"
+  },
+  "changelog_notify_mode": {
+    "message": "업데이트 알림 방식",
+    "description": "Popup General Options: label of the choice of how a new release is announced"
+  },
+  "changelog_notify_mode_hint": {
+    "message": "새 버전이 나왔을 때 알려 주는 방식입니다. 프롬프트 관리자의 버전 번호를 누르면 언제든 변경 기록을 열 수 있습니다.",
+    "description": "Popup General Options: hint under the update-announcement choice"
+  },
+  "changelog_notify_mode_popup": {
+    "message": "팝업",
+    "description": "Update-announcement choice: open the changelog automatically (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_badge": {
+    "message": "NEW 표시",
+    "description": "Update-announcement choice: show a NEW mark on the floating ball (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_off": {
+    "message": "알리지 않음",
+    "description": "Update-announcement choice: no reminder at all (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_footer_hint": {
+    "message": "자동으로 뜨는 게 싫다면 Voyager 설정 → 일반 옵션에서 NEW 표시나 알리지 않음으로 바꿀 수 있습니다.",
+    "description": "Muted one-line footnote in an auto-opened changelog, naming the popup section where the announcement mode is changed"
   },
   "forkConversation": {
     "message": "Fork",
@@ -1371,29 +2405,25 @@
     "message": "Fork",
     "description": "Fork confirmation button"
   },
-  "forkCancel": {
-    "message": "Cancel",
-    "description": "Fork cancel button"
+  "forkMarkdownBtn": {
+    "message": "MD 다운로드",
+    "description": "Fork confirmation button for downloading a Markdown file"
   },
   "forkBranch": {
     "message": "Branch",
     "description": "Fork branch label"
   },
-  "forkOriginal": {
-    "message": "Original",
-    "description": "Original fork branch tag"
-  },
   "forkCurrent": {
     "message": "Current",
     "description": "Current fork branch tag"
   },
-  "forkPreparing": {
-    "message": "Preparing fork...",
-    "description": "Fork preparation status"
+  "forkManualUploadHint": {
+    "message": "{filename} 파일을 2분 안에 Gemini로 끌어다 놓고 보내면 분기가 생성됩니다.",
+    "description": "Fork manual Markdown upload hint text"
   },
-  "forkPasteHint": {
-    "message": "Press Enter to send and create the fork",
-    "description": "Fork paste hint text"
+  "forkManualUploadPrompt": {
+    "message": "{filename}을(를) 첨부했습니다. 이 파일은 이전 대화의 컨텍스트입니다. 첨부 파일을 배경으로 사용해 아래의 새 요청에 답해 주세요.\n\n새 요청:\n",
+    "description": "Prefilled prompt for manual Markdown upload forks"
   },
   "forkDeleteData": {
     "message": "이 분기 삭제",
@@ -1451,25 +2481,21 @@
     "message": "AI 정리",
     "description": "AI 정리를 위해 폴더 구조와 대화를 복사하는 버튼"
   },
-  "aiOrgCopied": { "message": "복사됨!", "description": "AI 정리 프롬프트 복사 후 확인" },
+  "aiOrgCopied": {
+    "message": "복사됨!",
+    "description": "AI 정리 프롬프트 복사 후 확인"
+  },
   "aiOrgError": {
-    "message": "실패 — 먼저 Gemini를 열어주세요",
+    "message": "실패했습니다. 먼저 Gemini를 열어주세요",
     "description": "AI 정리 프롬프트 복사 실패 시 에러"
+  },
+  "aiOrgNoConversations": {
+    "message": "대화를 찾을 수 없습니다. 채팅 목록을 열고 스크롤한 후 다시 시도하세요",
+    "description": "AI 정리에서 대화를 읽지 못했을 때 표시되는 버튼 텍스트"
   },
   "aiOrgCopyHint": {
     "message": "모든 대화와 폴더 구조를 프롬프트로 복사합니다. Gemini에 붙여넣어 가져올 수 있는 폴더 계획을 얻으세요.",
     "description": "AI 정리 복사 버튼 아래 힌트 텍스트"
-  },
-  "aiOrgCurrentFolders": { "message": "현재 폴더 구조", "description": "AI 정리 프롬프트의 제목" },
-  "aiOrgUnfiledConversations": {
-    "message": "분류되지 않은 대화",
-    "description": "폴더에 없는 대화 제목"
-  },
-  "aiOrgEmpty": { "message": "비어 있음", "description": "AI 정리 프롬프트에서 빈 폴더 라벨" },
-  "aiOrgInstructions": { "message": "지시사항", "description": "AI 지시사항 섹션 제목" },
-  "aiOrgInstructionsBody": {
-    "message": "위의 대화와 폴더 구조를 기반으로 논리적인 폴더 계층으로 재정리해주세요. 아래 형식의 JSON 파일을 출력하여 Gemini Voyager 확장 프로그램에 직접 가져올 수 있도록 하세요(\"병합\" 가져오기 전략 사용). 기존의 잘 정리된 폴더는 유지하고, 필요에 따라 새 폴더를 만들고, 분류되지 않은 대화를 적절한 폴더로 이동하세요. 각 폴더에는 고유한 ID(짧은 랜덤 문자열)가 필요하며, 각 대화는 원래의 conversationId와 url을 유지해야 합니다.",
-    "description": "AI가 가져올 수 있는 폴더 구조를 생성하기 위한 지시사항 본문"
   },
   "showMessageTimestamps": {
     "message": "메시지 타임스탬프 표시",
@@ -1486,5 +2512,2130 @@
   "moveSectionDown": {
     "message": "아래로 이동",
     "description": "Tooltip for moving a settings section down in popup"
+  },
+  "folderAsProject_enable": {
+    "message": "폴더를 프로젝트로 사용 활성화",
+    "description": "Toggle label for the Folder-as-Project feature"
+  },
+  "folderAsProject_description": {
+    "message": "새 채팅 화면에서 폴더 선택기를 표시하고 첫 번째 메시지 전송 시 대화를 선택한 폴더에 자동으로 추가합니다",
+    "description": "Hint for the Folder-as-Project feature toggle"
+  },
+  "folderAsProject_selectFolder": {
+    "message": "폴더 선택…",
+    "description": "Placeholder text for the folder picker chip when no folder is selected"
+  },
+  "folderAsProject_noFolder": {
+    "message": "폴더 없음",
+    "description": "Option in the folder picker dropdown to clear the selection"
+  },
+  "folderAsProject_setInstructions": {
+    "message": "지침 설정",
+    "description": "Folder context menu item to open the instructions editor"
+  },
+  "folderAsProject_editInstructions": {
+    "message": "지침 편집",
+    "description": "Folder context menu item to edit existing instructions"
+  },
+  "folderAsProject_expand": {
+    "message": "펼치기",
+    "description": "Aria-label for the expand button (screen readers)"
+  },
+  "folderAsProject_collapse": {
+    "message": "접기",
+    "description": "Aria-label for the collapse button (screen readers)"
+  },
+  "canvasExportCopyMarkdown": {
+    "message": "Markdown으로 복사",
+    "description": "Canvas 공유 메뉴 항목: Canvas 콘텐츠를 Markdown으로 클립보드에 복사"
+  },
+  "canvasExportCopyMarkdownTooltip": {
+    "message": "Canvas 콘텐츠를 Markdown으로 복사",
+    "description": "Canvas Markdown 복사 메뉴 항목의 도구 설명"
+  },
+  "canvasExportCopied": {
+    "message": "Canvas를 Markdown으로 복사했습니다",
+    "description": "복사 성공 시 표시되는 토스트"
+  },
+  "canvasExportEmpty": {
+    "message": "Canvas 콘텐츠가 비어 있습니다",
+    "description": "Canvas에 복사할 내용이 없을 때 표시되는 토스트"
+  },
+  "canvasExportFailed": {
+    "message": "Canvas 콘텐츠를 복사하지 못했습니다",
+    "description": "Markdown 클립보드 복사가 실패했을 때의 토스트"
+  },
+  "floatingPanelCreateFolder": {
+    "message": "폴더 만들기",
+    "description": "Floating folder panel create folder action"
+  },
+  "floatingPanelCreateSubfolder": {
+    "message": "하위 폴더 만들기",
+    "description": "Floating folder panel create subfolder action"
+  },
+  "floatingPanelFolderNamePlaceholder": {
+    "message": "폴더 이름",
+    "description": "Floating folder panel folder name input placeholder"
+  },
+  "floatingPanelRenameFolder": {
+    "message": "이름 바꾸기",
+    "description": "Floating folder panel rename folder action"
+  },
+  "floatingPanelDeleteFolder": {
+    "message": "삭제",
+    "description": "Floating folder panel delete folder action"
+  },
+  "floatingPanelCancel": {
+    "message": "취소",
+    "description": "Floating folder panel cancel action"
+  },
+  "floatingPanelSave": {
+    "message": "저장",
+    "description": "Floating folder panel save action"
+  },
+  "floatingPanelPinFolder": {
+    "message": "고정",
+    "description": "Floating folder panel pin folder action"
+  },
+  "floatingPanelUnpinFolder": {
+    "message": "고정 해제",
+    "description": "Floating folder panel unpin folder action"
+  },
+  "floatingPanelRemoveConversation": {
+    "message": "폴더에서 제거",
+    "description": "Floating folder panel remove conversation action"
+  },
+  "floatingPanelStarConversation": {
+    "message": "별표 표시",
+    "description": "Floating folder panel star conversation action"
+  },
+  "floatingPanelUnstarConversation": {
+    "message": "별표 해제",
+    "description": "Floating folder panel unstar conversation action"
+  },
+  "floatingPanelColor": {
+    "message": "색상",
+    "description": "Floating folder panel color section label"
+  },
+  "floatingPanelExpandFolder": {
+    "message": "펼치기",
+    "description": "Floating folder panel expand folder aria label"
+  },
+  "floatingPanelCollapseFolder": {
+    "message": "접기",
+    "description": "Floating folder panel collapse folder aria label"
+  },
+  "floatingPanelCloudUpload": {
+    "message": "클라우드에 업로드",
+    "description": "Floating folder panel cloud upload button tooltip"
+  },
+  "floatingPanelCloudSync": {
+    "message": "클라우드에서 동기화",
+    "description": "Floating folder panel cloud sync button tooltip"
+  },
+  "floatingPanelMoveHint": {
+    "message": "대화를 추가하려면 대화의 ⋮ 메뉴에서 \"폴더로 이동\"을 선택하세요.",
+    "description": "Floating folder panel hint explaining how to add conversations through the native conversation menu"
+  },
+  "floatingPanelGestureHint": {
+    "message": "더블 클릭으로 이름 변경 · 우클릭으로 고정/색상/삭제.",
+    "description": "Floating folder panel hint explaining folder gestures and context menu actions"
+  },
+  "floatingPanelAddCurrentHere": {
+    "message": "현재 대화 추가",
+    "description": "Folder menu item that files the open conversation into this folder"
+  },
+  "floatingPanelAlreadyInFolder": {
+    "message": "이미 이 폴더에 있음",
+    "description": "Disabled folder menu item, shown in place of the add-current item when the open conversation is already in this folder"
+  },
+  "chatgptFoldersHint": {
+    "message": "대화를 정리하려면: 대화를 연 다음 북마크 버튼을 누르거나 폴더를 우클릭하세요.",
+    "description": "ChatGPT folder panel hint explaining how to file a conversation"
+  },
+  "chatgptFoldersNoConversation": {
+    "message": "먼저 저장된 대화를 여세요. 임시 채팅은 폴더에 넣을 수 없습니다.",
+    "description": "ChatGPT folder panel status when no saved conversation is open to add"
+  },
+  "chatgptFoldersAdded": {
+    "message": "폴더에 추가했습니다.",
+    "description": "ChatGPT folder panel status after filing the open conversation"
+  },
+  "chatgptFoldersAlreadyFiled": {
+    "message": "이미 이 폴더에 있습니다.",
+    "description": "ChatGPT folder panel status when the open conversation is already in that folder"
+  },
+  "chatgptFoldersCoachmarkTitle": {
+    "message": "폴더가 사이드바에 있습니다",
+    "description": "Title of the one-time guide pointing at the folder section in the ChatGPT sidebar"
+  },
+  "chatgptFoldersCoachmarkBody": {
+    "message": "이제 폴더는 ChatGPT 사이드바의 이곳에 있습니다. +로 폴더를 만들거나, 채팅 메뉴에서 ‘폴더로 이동’을 선택해 정리하세요.",
+    "description": "Body of the one-time guide pointing at the folder section in the ChatGPT sidebar; quotes the Move to folder menu label"
+  },
+  "folder_import_wrong_site": {
+    "message": "이 파일에는 다른 사이트의 폴더가 들어 있어 아무것도 가져오지 않았습니다.",
+    "description": "ChatGPT folder import error when the file holds conversations from another site"
+  },
+  "chatgptFoldersUntitled": {
+    "message": "제목 없는 대화",
+    "description": "Title used for a filed ChatGPT conversation whose title could not be read"
+  },
+  "siteFoldersNoConversation": {
+    "message": "먼저 저장된 대화를 여세요.",
+    "description": "Folder panel status on Claude or DeepSeek when no saved conversation is open to add"
+  },
+  "claudeFoldersCoachmarkBody": {
+    "message": "이제 폴더는 Claude 사이드바의 이곳에 있습니다. +로 폴더를 만들거나, 채팅 메뉴에서 ‘폴더로 이동’을 선택해 정리하세요.",
+    "description": "Body of the one-time guide pointing at the folder section in the Claude sidebar; quotes the Move to folder menu label"
+  },
+  "deepseekFoldersCoachmarkBody": {
+    "message": "이제 폴더는 DeepSeek 사이드바의 이곳에 있습니다. +로 폴더를 만든 뒤, 목록의 채팅을 폴더로 끌어다 정리하세요.",
+    "description": "Body of the one-time guide pointing at the folder section in the DeepSeek sidebar"
+  },
+  "folder_new_chat_in_folder": {
+    "message": "새 대화",
+    "description": "Folder context menu item to create a new chat and auto-assign it to this folder"
+  },
+  "folder_new_chat_unavailable": {
+    "message": "이 사이트의 새 채팅 버튼을 찾을 수 없습니다. 새 채팅을 연 다음 다시 시도하세요.",
+    "description": "Toast when \"New chat in this folder\" cannot find the site's own new-chat control"
+  },
+  "responseCompleteNotification": {
+    "message": "Gemini 응답 완료 알림",
+    "description": "Gemini response completion notification toggle"
+  },
+  "responseCompleteNotificationHint": {
+    "message": "Gemini가 답변을 완료하면 시스템 알림을 보냅니다.",
+    "description": "Gemini response completion notification hint"
+  },
+  "responseCompleteNotificationHintSafari": {
+    "message": "Safari에서는 Voyager macOS 앱이 이 시스템 알림을 보냅니다.",
+    "description": "Safari-specific hint for response completion notifications"
+  },
+  "responseCompleteNotificationMessage": {
+    "message": "{site} 응답 완료",
+    "description": "사이트가 답변을 완료했을 때의 시스템 알림 본문. {site}는 사이트 이름(Gemini, ChatGPT)"
+  },
+  "responseCompleteForegroundToast": {
+    "message": "새 응답이 완료되었습니다",
+    "description": "Gemini 응답이 화면 밖에서 완료되었을 때의 전면 토스트 문구"
+  },
+  "remoteAnnouncementNotification": {
+    "message": "원격 공지",
+    "description": "관리자 원격 공지 알림 토글 라벨"
+  },
+  "remoteAnnouncementNotificationHint": {
+    "message": "Voyager는 공개 GitHub JSON 파일을 로컬에서 주기적으로 확인하고 텍스트/링크 공지만 표시합니다. 원격 코드를 주입하거나 실행할 수 없고, 컴퓨터를 제어할 수도 없습니다.",
+    "description": "원격 공지 알림과 안전 경계 설명"
+  },
+  "remoteAnnouncementSystemPermissionCta": {
+    "message": "시스템 알림 켜기",
+    "description": "원격 공지를 위한 선택적 시스템 알림 권한 요청 버튼"
+  },
+  "remoteAnnouncementDefaultTitle": {
+    "message": "Voyager 공지",
+    "description": "페이지 내 원격 공지 알림의 기본 제목"
+  },
+  "remoteAnnouncementOpen": {
+    "message": "열기",
+    "description": "원격 공지 링크 버튼"
+  },
+  "remoteAnnouncementDismiss": {
+    "message": "닫기",
+    "description": "원격 공지 닫기 버튼"
+  },
+  "pluginsTitle": {
+    "message": "플러그인",
+    "description": "Popup section title for the plugin list"
+  },
+  "pluginsDescription": {
+    "message": "다른 AI 사이트를 향상하는 플러그인을 활성화합니다. 켜면 해당 사이트 접근 권한을 요청합니다. 활성화된 플러그인은 voyager.nagi.fun에서 업데이트를 확인합니다.",
+    "description": "Popup subtitle explaining the plugin list"
+  },
+  "pluginsNativeDescription": {
+    "message": "Voyager 기능을 켜고 끕니다. 기능을 켜면 해당 옵션이 나타납니다.",
+    "description": "Popup subtitle of the official plugin list on Gemini and AI Studio"
+  },
+  "pluginRowOptions": {
+    "message": "옵션",
+    "description": "Button under the timeline plugin's row in the popup on sites other than Gemini and AI Studio (such as ChatGPT or Claude); shows or hides the timeline options"
+  },
+  "pluginRowOptionsFor": {
+    "message": "{name} 옵션",
+    "description": "Accessible name of a plugin's options: the timeline row's Options button and panel on sites other than Gemini and AI Studio, and the group of options shown under an official plugin row while it is on. {name} is the plugin name"
+  },
+  "pluginRowNeedsSetting": {
+    "message": "{card} → {setting} 스위치를 켜야 사용할 수 있습니다.",
+    "description": "Under an official plugin row in one of the popup's topic cards, when its feature needs another setting that is off; the row's switch stays disabled until then. {setting} is that setting's label; {card} is the settings card that holds it."
+  },
+  "pluginTopicLayout": {
+    "message": "페이지 레이아웃",
+    "description": "Title of the popup card for page layout features (widths, font size, spacing, effects)"
+  },
+  "pluginTopicLayoutShort": {
+    "message": "레이아웃",
+    "description": "Table-of-contents link to the page layout card"
+  },
+  "pluginTopicSidebar": {
+    "message": "사이드바",
+    "description": "Title of the popup card for sidebar features"
+  },
+  "pluginTopicSidebarShort": {
+    "message": "사이드바",
+    "description": "Table-of-contents link to the sidebar card"
+  },
+  "pluginTopicTimeline": {
+    "message": "타임라인",
+    "description": "Title of the popup card for timeline features"
+  },
+  "pluginTopicTimelineShort": {
+    "message": "타임라인",
+    "description": "Table-of-contents link to the timeline card"
+  },
+  "pluginTopicContent": {
+    "message": "답변 내용",
+    "description": "Title of the popup card for features that change how answers display"
+  },
+  "pluginTopicContentShort": {
+    "message": "답변",
+    "description": "Table-of-contents link to the answer content card"
+  },
+  "pluginTopicCharts": {
+    "message": "차트",
+    "description": "Title of the popup card for chart and diagram rendering"
+  },
+  "pluginTopicChartsShort": {
+    "message": "차트",
+    "description": "Table-of-contents link to the charts card"
+  },
+  "pluginTopicExport": {
+    "message": "내보내기 및 이미지",
+    "description": "Title of the popup card for export, copy and image features"
+  },
+  "pluginTopicExportShort": {
+    "message": "내보내기",
+    "description": "Table-of-contents link to the export and images card"
+  },
+  "pluginTopicInput": {
+    "message": "입력",
+    "description": "Title of the popup card for input box features"
+  },
+  "pluginTopicInputShort": {
+    "message": "입력",
+    "description": "Table-of-contents link to the input card"
+  },
+  "pluginTopicConversations": {
+    "message": "대화 관리",
+    "description": "Title of the popup card for conversation management features"
+  },
+  "pluginTopicConversationsShort": {
+    "message": "대화",
+    "description": "Table-of-contents link to the conversations card"
+  },
+  "popupTocLabel": {
+    "message": "바로 가기",
+    "description": "Accessible name of the popup row of links that jump to each settings card"
+  },
+  "popupTocShortcuts": {
+    "message": "단축키",
+    "description": "Table-of-contents link to the keyboard shortcuts card"
+  },
+  "popupTocPrompts": {
+    "message": "프롬프트",
+    "description": "Table-of-contents link to the Prompt Manager card"
+  },
+  "popupTocGeneral": {
+    "message": "일반",
+    "description": "Table-of-contents link to the General Options card"
+  },
+  "pluginToggleToastOn": {
+    "message": "‘{name}’을(를) 켰습니다",
+    "description": "Toast after the user turns a feature on in the popup; {name} is the feature name"
+  },
+  "pluginToggleToastOff": {
+    "message": "‘{name}’을(를) 껐습니다",
+    "description": "Toast after the user turns a feature off in the popup; {name} is the feature name"
+  },
+  "pluginToggleUndo": {
+    "message": "실행 취소",
+    "description": "Button in the toast that puts the switch back"
+  },
+  "pluginViewSource": {
+    "message": "소스",
+    "description": "Link label to a plugin source/repo"
+  },
+  "pluginPermissionDenied": {
+    "message": "사이트 권한이 거부되어 플러그인을 실행할 수 없습니다.",
+    "description": "Shown when the user denies the site permission for a plugin"
+  },
+  "pluginGrantRequiredAccess": {
+    "message": "필요한 사이트 접근 권한 부여",
+    "description": "Button that repairs missing optional site access for an enabled plugin"
+  },
+  "pluginUnsupportedPlatform": {
+    "message": "이 브라우저에서는 지원되지 않습니다. 플러그인에 필요한 사이트 권한을 부여할 수 없습니다.",
+    "description": "Shown when a plugin can't be enabled because the browser can't grant the site access it needs (e.g. Safari)"
+  },
+  "chatgptExportCardTitle": {
+    "message": "이 대화 내보내기",
+    "description": "Title of the popup card that exports the current ChatGPT conversation"
+  },
+  "chatgptExportCardOffHint": {
+    "message": "대화 내보내기를 켜면 ChatGPT 대화를 Markdown, JSON, PDF 또는 이미지로 저장할 수 있습니다. 각 대화 상단에도 내보내기 버튼이 표시됩니다.",
+    "description": "Popup hint shown while ChatGPT conversation export is turned off"
+  },
+  "chatgptExportTurnOn": {
+    "message": "켜기",
+    "description": "Popup button that turns on ChatGPT conversation export"
+  },
+  "chatgptExportCardOnHint": {
+    "message": "Markdown, JSON, PDF 또는 이미지로 저장합니다. 각 대화 상단에도 같은 내보내기 버튼이 있습니다.",
+    "description": "Popup hint shown while ChatGPT conversation export is on"
+  },
+  "chatgptExportNoConversation": {
+    "message": "먼저 대화를 여세요. 이 페이지에는 내보낼 내용이 없습니다.",
+    "description": "Shown when the ChatGPT tab has no conversation to export"
+  },
+  "chatgptExportReloadTab": {
+    "message": "이 ChatGPT 탭을 새로고침한 뒤 다시 시도하세요.",
+    "description": "Shown when the ChatGPT tab has not loaded Voyager yet"
+  },
+  "pluginsLoading": {
+    "message": "플러그인 불러오는 중…",
+    "description": "Shown while the plugin catalog is loading"
+  },
+  "pluginsEmpty": {
+    "message": "사용 가능한 플러그인이 없습니다.",
+    "description": "Shown when no plugins are available"
+  },
+  "pluginsRefresh": {
+    "message": "지금 업데이트 확인",
+    "description": "Label and tooltip for the manual catalog update check button"
+  },
+  "pluginSourceBuiltin": {
+    "message": "내장",
+    "description": "Source label for a plugin built into Voyager itself"
+  },
+  "pluginSourceBundled": {
+    "message": "기본 포함",
+    "description": "Source label for a plugin from the catalog snapshot shipped with this build"
+  },
+  "pluginSourceOnline": {
+    "message": "온라인 카탈로그",
+    "description": "Source label for a plugin fetched from the online catalog for this site"
+  },
+  "pluginSourceLocal": {
+    "message": "로컬",
+    "description": "Source label for a plugin the user imported locally"
+  },
+  "localPluginsTitle": {
+    "message": "내 창작물",
+    "description": "Popup: title of the My creations card, the user's own plugins and Create mode"
+  },
+  "localPluginsDescription": {
+    "message": "창작 모드: 바꾸고 싶은 점을 말하면 AI가 플러그인으로 만들어 줍니다. Voyager가 검사한 뒤 꺼진 상태로 가져옵니다.",
+    "description": "Popup My creations card: what Create mode does, in one or two short sentences"
+  },
+  "localPluginsImportFiles": {
+    "message": "파일 가져오기",
+    "description": "Popup plugin page: button that opens the file picker for a local plugin"
+  },
+  "localPluginsPasteJson": {
+    "message": "JSON 붙여넣기",
+    "description": "Popup plugin page: button that opens a text box to paste a plugin manifest"
+  },
+  "localPluginsPasteLabel": {
+    "message": "플러그인 매니페스트 JSON",
+    "description": "Popup plugin page: accessible label of the paste text box"
+  },
+  "localPluginsCheckAndImport": {
+    "message": "검사 후 가져오기",
+    "description": "Popup plugin page: validate the pasted manifest and import it"
+  },
+  "localPluginsCancel": {
+    "message": "취소",
+    "description": "Popup plugin page: close the paste text box"
+  },
+  "localPluginsEmpty": {
+    "message": "아직 만든 것이 없습니다.",
+    "description": "Popup My creations card: shown when the user has no creations yet"
+  },
+  "localPluginsImported": {
+    "message": "{name} {version}을(를) 가져왔습니다. 지금은 꺼져 있습니다. 아래에서 동작을 확인한 뒤 플러그인 목록에서 켜세요.",
+    "description": "Popup plugin page: import succeeded; {name} and {version} are placeholders"
+  },
+  "localPluginsRejected": {
+    "message": "가져오지 못했습니다. 다음 문제를 고친 뒤 다시 시도하세요:",
+    "description": "Popup plugin page: import failed validation; the issues follow"
+  },
+  "localPluginsPreviousKept": {
+    "message": "설치된 버전 {version}은(는) 그대로 유지됩니다.",
+    "description": "Popup plugin page: a failed re-import kept the installed version; {version} is a placeholder"
+  },
+  "localPluginsInspect": {
+    "message": "살펴보기",
+    "description": "Popup plugin page: show what a local plugin does"
+  },
+  "localPluginsHideDetails": {
+    "message": "숨기기",
+    "description": "Popup plugin page: hide the details of a local plugin"
+  },
+  "localPluginsRemove": {
+    "message": "제거",
+    "description": "Popup plugin page: delete a local plugin"
+  },
+  "localPluginsConfirmRemove": {
+    "message": "제거 확인",
+    "description": "Popup plugin page: second click that confirms removing a local plugin"
+  },
+  "localPluginsStoredInvalid": {
+    "message": "현재 버전의 Voyager는 이 플러그인을 더 이상 허용하지 않아 실행되지 않습니다:",
+    "description": "Popup plugin page: a stored local plugin fails this build's checks; issues follow"
+  },
+  "localPluginChangedBeforeEnable": {
+    "message": "켜는 도중 이 플러그인을 다시 가져와서 꺼진 상태로 유지됩니다. 새 버전을 확인한 뒤 다시 켜 주세요.",
+    "description": "A local plugin was re-imported while the user was enabling it, so it was not enabled"
+  },
+  "localPluginDescribeRequestLabel": {
+    "message": "무엇을 바꿀까요?",
+    "description": "Label of the one-sentence request field"
+  },
+  "localPluginDescribeRequestPlaceholder": {
+    "message": "예: 내 메시지 폭을 줄이고 사이드바 숨기기",
+    "description": "Example request in the one-sentence field"
+  },
+  "localPluginDescribeSiteLabel": {
+    "message": "사이트",
+    "description": "Label of the target-site picker"
+  },
+  "localPluginDescribeCopied": {
+    "message": "복사됨",
+    "description": "Shown after the prompt was copied"
+  },
+  "localPluginDescribeCopyFailed": {
+    "message": "복사하지 못했습니다. 아래 텍스트를 선택해 직접 복사하세요.",
+    "description": "Shown when the clipboard refused a Create mode copy; the text is shown below to select"
+  },
+  "createModeCopyForChat": {
+    "message": "이 채팅용으로 복사",
+    "description": "Create mode button: copies the message for the AI chat on the current site"
+  },
+  "createModeCopyForAgent": {
+    "message": "로컬 에이전트용으로 복사",
+    "description": "Create mode button: copies the instructions for a coding agent on the user's computer"
+  },
+  "createModeChatHint": {
+    "message": "이 사이트의 AI 채팅에 붙여 넣으세요. AI가 Voyager 페이지를 읽고 플러그인으로 답합니다.",
+    "description": "Create mode hint under the copy buttons: what to do with the chat message"
+  },
+  "createModeAgentHint": {
+    "message": "코딩 에이전트에게 건넨 뒤, 돌려받은 파일을 ‘{more}’의 ‘{importFiles}’로 추가하세요.",
+    "description": "Create mode hint after copying for an agent. Keep {more} (the More ways to add label) and {importFiles} (the Import files label)"
+  },
+  "createModeMoreWays": {
+    "message": "다른 추가 방법",
+    "description": "Disclosure in the My creations card that reveals Import files and Paste JSON"
+  },
+  "createModeCtaLead": {
+    "message": "원하는 기능이 없나요?",
+    "description": "Line at the end of the plugin list, before the Create your own link"
+  },
+  "createModeCtaAction": {
+    "message": "직접 만들기",
+    "description": "Link at the end of the plugin list: scrolls to the Create mode field"
+  },
+  "createModeChatMessage": {
+    "message": "먼저 {pageUrl} 를 읽은 다음, 아래 요청대로 동작하는 {site}용 Voyager 플러그인을 작성해 주세요. 제 Voyager 버전은 {engine}이니 그보다 새로운 기능은 쓰지 마세요. 답장에는 플러그인 전체를 담은 json 코드 블록을 딱 하나만 넣어 주세요. 플러그인 이름과 설명은 한국어로 써 주세요.\n\n요청:\n{request}",
+    "description": "Create mode: the message Voyager puts in the chat composer. Keep {pageUrl}, {site}, {engine} and {request} unchanged, and write no triple backtick: ChatGPT's composer turns one into a code box that swallows the rest"
+  },
+  "createModeChatMessageInline": {
+    "message": "이 메시지 맨 끝의 요청대로 동작하는 {site}용 Voyager 플러그인을 작성해 주세요. 지침은 {pageUrl} 페이지이며, 아래 ===== 줄 사이에 전문을 그대로 붙여 두었으니 열 필요가 없습니다. 제 Voyager 버전은 {engine}이니 그보다 새로운 기능은 쓰지 마세요. 답장에는 플러그인 전체를 담은 json 코드 블록을 딱 하나만 넣어 주세요. 플러그인 이름과 설명은 한국어로 써 주세요.\n\n===== 지침 =====\n\n{page}\n\n===== 지침 끝 =====\n\n요청:\n{request}",
+    "description": "Create mode on a site whose chat AI cannot open links (Gemini): the message Voyager puts in the chat composer, carrying the instructions page itself. Keep {pageUrl}, {site}, {engine}, {page}, {request} and ===== unchanged, and write no triple backtick"
+  },
+  "createModeAgentHandoff": {
+    "message": "{skillUrl} 의 skill을 따라, 아래 요청대로 동작하는 {site}용 Voyager 플러그인을 작성해 주세요. 제 Voyager 버전은 {engine}이니 그보다 새로운 기능은 쓰지 마세요. 넘겨주기 전에 `{checkCommand}` 를 실행해 통과할 때까지 고쳐 주세요. 그런 다음 plugin.json과 style.css를 주시면 Voyager 팝업의 \"{importFiles}\"로 추가하겠습니다.\n\n요청:\n{request}",
+    "description": "Create mode: the text the user copies to a local coding agent. Keep {site}, {skillUrl}, {engine}, {checkCommand}, {importFiles} and {request} unchanged"
+  },
+  "createModeFilled": {
+    "message": "요청을 입력창에 넣었습니다. 확인한 뒤 직접 보내세요.",
+    "description": "Create mode toast on the page: the creation message is in the composer, unsent"
+  },
+  "createModeComposerBusy": {
+    "message": "입력창에 이미 내용이 있습니다. 보내거나 지운 뒤 다시 시도하세요.",
+    "description": "Create mode: refused because the composer already has text; nothing was changed"
+  },
+  "createModeNoNewChat": {
+    "message": "여기서는 새 채팅을 열지 못했습니다. 직접 연 뒤 다시 시도하세요.",
+    "description": "Create mode: Voyager could not open a new chat on this site; nothing was added"
+  },
+  "createModeNoComposer": {
+    "message": "입력창을 찾지 못했습니다. 아무것도 넣지 않았습니다.",
+    "description": "Create mode: the composer was not found in time; nothing was added"
+  },
+  "createModePreviewInstall": {
+    "message": "미리 보고 설치",
+    "description": "Create mode control under a plugin code block in an AI reply: open the review in the Voyager panel"
+  },
+  "createModePreviewUpdate": {
+    "message": "업데이트 미리 보기",
+    "description": "Create mode control under a code block that changes a plugin already installed"
+  },
+  "createModeInstalledChip": {
+    "message": "설치됨",
+    "description": "Create mode label under a code block whose plugin is installed exactly as written"
+  },
+  "createModeEarlierVersion": {
+    "message": "이전 버전",
+    "description": "Create mode label under a code block that a later block in the chat replaces"
+  },
+  "createModeRejectedNote": {
+    "message": "아직 설치할 수 없습니다. {reason}",
+    "description": "Create mode note under a plugin code block that the import gate refuses"
+  },
+  "createModeReasonNotPlugin": {
+    "message": "Voyager 플러그인 형식으로 작성되지 않았습니다.",
+    "description": "Create mode: why a reply's JSON cannot be installed; it is in a format of the AI's own, not a Voyager plugin"
+  },
+  "createModeReasonNoSite": {
+    "message": "어느 사이트에 적용할지 적혀 있지 않습니다.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no matches (the sites it runs on)"
+  },
+  "createModeReasonBadSite": {
+    "message": "Voyager가 지원하지 않는 사이트를 대상으로 합니다.",
+    "description": "Create mode: why a reply's plugin cannot be installed; its matches name a site Voyager does not support"
+  },
+  "createModeReasonNoChange": {
+    "message": "페이지에서 무엇을 바꿀지 적혀 있지 않습니다.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no contributes (what it changes)"
+  },
+  "createModeReasonBadChange": {
+    "message": "변경 사항 중 하나가 허용되지 않습니다.",
+    "description": "Create mode: why a reply's plugin cannot be installed; something under contributes breaks a rule"
+  },
+  "createModeReasonOther": {
+    "message": "일부 정보가 빠졌거나 잘못되었습니다.",
+    "description": "Create mode: why a reply's plugin cannot be installed, when no more specific reason applies"
+  },
+  "createModeSendProblems": {
+    "message": "AI에게 수정 요청",
+    "description": "Create mode button: put the gate's problems in the composer for the AI; nothing is sent"
+  },
+  "createModeProblemsFilled": {
+    "message": "수정 요청을 입력창에 넣었습니다. 준비되면 보내세요.",
+    "description": "Create mode toast: the problems are in the composer, unsent"
+  },
+  "createModeFixIntro": {
+    "message": "Voyager가 그 플러그인을 설치하지 못했습니다. 아래 문제를 고친 뒤 플러그인 전체를 json 코드 블록 하나에 담아 다시 답해 주세요:",
+    "description": "Create mode: first line of the message to the AI listing the gate's problems. Write no triple backtick: it goes into the chat composer"
+  },
+  "createModePageOutlineIntro": {
+    "message": "요청을 시작한 페이지의 구조입니다. Voyager가 읽은 것으로, 구조만 담겨 있고 텍스트는 없습니다. 추측하지 말고 이 구조에 맞춰 플러그인을 작성하고, 이 요소들이 없는 페이지에서는 아무것도 바꾸지 않게 해 주세요.",
+    "description": "Create mode: the lines before the page structure Voyager puts at the top of the creation message (tags and attributes only, no text from the page). Write no triple backtick: it goes into the chat composer"
+  },
+  "createModeFixInstalledIntro": {
+    "message": "먼저 {pageUrl}을(를) 읽어 주세요. 이 Voyager 플러그인은 설치되어 있지만 지금 보고 있는 페이지에서 작동하지 않습니다. 아래는 Voyager가 이 페이지에서 확인한 내용과 설치된 그대로의 플러그인입니다. 고친 뒤 플러그인 전체를 json 코드 블록 하나에 담아 다시 답해 주세요.",
+    "description": "Create mode: first lines of the message My creations' Ask it to fix puts in a new chat. What Voyager saw on the page and the plugin's JSON follow it. Keep {pageUrl} unchanged and write no triple backtick: it goes into the chat composer"
+  },
+  "localPluginDescribeReplyLabel": {
+    "message": "AI 답변 붙여넣기",
+    "description": "Label of the field where the user pastes the AI reply"
+  },
+  "localPluginDescribeReplyPlaceholder": {
+    "message": "답변 전체 또는 JSON 부분만 붙여 넣기",
+    "description": "Placeholder of the AI reply field"
+  },
+  "localPluginDescribeCheck": {
+    "message": "답변 검사",
+    "description": "Button that checks the pasted reply"
+  },
+  "localPluginDescribeImport": {
+    "message": "가져오기",
+    "description": "Button that imports the previewed plugin"
+  },
+  "localPluginReplyEmpty": {
+    "message": "먼저 AI의 답변을 붙여 넣으세요.",
+    "description": "The reply field is empty"
+  },
+  "localPluginReplyTooLong": {
+    "message": "플러그인이라고 보기에는 답변이 너무 깁니다.",
+    "description": "The pasted reply is too large"
+  },
+  "localPluginReplyNoJson": {
+    "message": "JSON을 찾지 못했습니다. AI에게 ```json 코드 블록 하나로 답하라고 요청하세요.",
+    "description": "No JSON manifest found in the reply"
+  },
+  "localPluginReplyMultipleJson": {
+    "message": "답변에 JSON 블록이 여러 개 있습니다. 플러그인 하나만 남기고 다시 붙여 넣으세요.",
+    "description": "The reply holds more than one JSON block"
+  },
+  "localPluginPreviewTitle": {
+    "message": "가져오기 전에 확인",
+    "description": "Heading of the preview shown before import"
+  },
+  "localPluginPreviewChanges": {
+    "message": "바뀌는 내용",
+    "description": "Heading of the list of changes in the preview"
+  },
+  "localPluginPreviewWarnings": {
+    "message": "먼저 확인하세요",
+    "description": "Heading of the warnings in the preview"
+  },
+  "localPluginPreviewLandsOff": {
+    "message": "가져온 뒤에는 꺼진 상태입니다. 준비되면 플러그인 목록에서 켜세요.",
+    "description": "Explains that the import lands turned off"
+  },
+  "localPluginChangeCss": {
+    "message": "자체 스타일 추가 (CSS {chars}자)",
+    "description": "Preview line: the plugin adds CSS; {chars} is a character count"
+  },
+  "localPluginChangeAddClass": {
+    "message": "{target}에 표시를 달아 스타일 적용 ({className})",
+    "description": "Preview line: the plugin tags elements so its CSS applies"
+  },
+  "localPluginChangeHide": {
+    "message": "{target} 숨기기",
+    "description": "Preview line: the plugin hides elements"
+  },
+  "localPluginChangeSetStyle": {
+    "message": "{target} 스타일 변경: {styles}",
+    "description": "Preview line: the plugin sets inline styles"
+  },
+  "localPluginChangeSetAttribute": {
+    "message": "{target}에 {name}=\"{value}\" 설정",
+    "description": "Preview line: the plugin sets an attribute"
+  },
+  "localPluginChangeNative": {
+    "message": "Voyager 기본 제공 기능 {handler} 실행",
+    "description": "Preview line: the plugin runs a Voyager built-in feature"
+  },
+  "localPluginChangeSetting": {
+    "message": "설정 추가: {label}",
+    "description": "Preview line: the plugin adds a setting"
+  },
+  "localPluginChangeTheme": {
+    "message": "Voyager 강조 색상을 {color}(으)로 변경",
+    "description": "Preview line: the plugin changes the accent color"
+  },
+  "localPluginTargetSelector": {
+    "message": "{selector}에 해당하는 요소",
+    "description": "Preview target described by a raw CSS selector"
+  },
+  "localPluginTargetUserTurn": {
+    "message": "내 메시지",
+    "description": "Preview target: the user's messages"
+  },
+  "localPluginTargetAssistantTurn": {
+    "message": "AI 답변",
+    "description": "Preview target: the AI's replies"
+  },
+  "localPluginTargetThinkingBlock": {
+    "message": "추론 과정",
+    "description": "Preview target: reasoning sections"
+  },
+  "localPluginTargetCodeBlock": {
+    "message": "코드 블록",
+    "description": "Preview target: code blocks"
+  },
+  "localPluginTargetComposer": {
+    "message": "입력창",
+    "description": "Preview target: the message input box"
+  },
+  "localPluginTargetSidebar": {
+    "message": "사이드바",
+    "description": "Preview target: the sidebar"
+  },
+  "localPluginTargetSidePanel": {
+    "message": "사이드 패널",
+    "description": "Preview target: the secondary side panel"
+  },
+  "localPluginTargetHeaderActions": {
+    "message": "오른쪽 위 버튼",
+    "description": "Preview target: top-right action buttons"
+  },
+  "localPluginTargetScrollContainer": {
+    "message": "대화 영역",
+    "description": "Preview target: the scrolling conversation area"
+  },
+  "localPluginTargetComposerRoot": {
+    "message": "입력창과 버튼",
+    "description": "Preview target: the message box together with its action buttons"
+  },
+  "localPluginTargetSendButton": {
+    "message": "보내기 버튼",
+    "description": "Preview target: the button that sends the message"
+  },
+  "localPluginChangedSinceReview": {
+    "message": "검토하는 동안 Voyager의 이 플러그인이 바뀌어서 아무것도 덮어쓰지 않았습니다. 업데이트된 미리보기를 확인한 뒤 다시 가져오세요.",
+    "description": "Shown when the previewed plugin id was installed, changed or removed before Import; nothing was written"
+  },
+  "localPluginWarnCss": {
+    "message": "이 CSS는 숨기기를 포함해 페이지의 무엇이든 바꿀 수 있습니다. Voyager는 CSS를 요약하지 않으니 아래 코드를 직접 확인하세요.",
+    "description": "Warning: the plugin has CSS, which the preview shows but does not summarize"
+  },
+  "localPluginWarnSelector": {
+    "message": "CSS 선택자로 요소를 지정하므로 사이트가 바뀌면 동작하지 않을 수 있습니다.",
+    "description": "Warning: the plugin targets raw CSS selectors"
+  },
+  "localPluginWarnHides": {
+    "message": "페이지 일부를 숨길 수 있습니다. 플러그인을 끄면 다시 보입니다.",
+    "description": "Warning: the plugin may hide part of the page (also shown when a hiding style cannot be read with confidence)"
+  },
+  "localPluginWarnNotOnSite": {
+    "message": "선택한 사이트 {site}에서는 동작하지 않습니다.",
+    "description": "Warning: the plugin does not run on the site the user picked"
+  },
+  "localPluginWarnTheme": {
+    "message": "Voyager 강조 색상을 바꿉니다. Voyager는 AI에게 이렇게 하지 말라고 요청했습니다.",
+    "description": "Warning: the plugin changes the accent color although the prompt asked not to"
+  },
+  "localPluginWarnReplaces": {
+    "message": "설치된 버전 {version}을(를) 대체하며, 다시 켤 때까지 꺼진 상태가 됩니다.",
+    "description": "Warning: importing replaces an installed version and turns it off"
+  },
+  "localPluginInspectSites": {
+    "message": "사이트",
+    "description": "Inspect view: sites the plugin runs on"
+  },
+  "localPluginInspectCss": {
+    "message": "CSS",
+    "description": "Inspect view: injected stylesheet size label"
+  },
+  "localPluginInspectCssChars": {
+    "message": "{chars}자",
+    "description": "Inspect view: injected CSS size; {chars} is a number"
+  },
+  "localPluginInspectDomOps": {
+    "message": "페이지 변경",
+    "description": "Inspect view: reversible DOM operations the plugin applies"
+  },
+  "localPluginInspectPrimitives": {
+    "message": "호출하는 Voyager 내장 기능",
+    "description": "Inspect view: first-party Voyager primitives the plugin invokes"
+  },
+  "localPluginInspectSettings": {
+    "message": "설정",
+    "description": "Inspect view: settings the plugin declares"
+  },
+  "localPluginInspectNone": {
+    "message": "없음",
+    "description": "Inspect view: the plugin has nothing in this category"
+  },
+  "localPluginInspectNoCode": {
+    "message": "플러그인 자체 코드는 실행되지 않습니다. CSS, 되돌릴 수 있는 페이지 변경, Voyager 내장 기능만 사용합니다.",
+    "description": "Inspect view: reassurance that a declarative plugin cannot run its own code"
+  },
+  "pluginUpdateNeedsNewerVoyager": {
+    "message": "업데이트 {version}에는 더 새로운 Voyager가 필요합니다.",
+    "description": "Note shown when a plugin update is held back because it needs a newer Voyager; {version} is the held-back version"
+  },
+  "pluginsOnlineUpdates": {
+    "message": "온라인 업데이트",
+    "description": "Label for the shared online catalog updates switch"
+  },
+  "pluginsOnlineUpdatesHint": {
+    "message": "voyager.nagi.fun에서 플러그인 업데이트와 지원 사이트의 페이지 인식 수정을 확인합니다. 사이트 이름만 전송하며 쿠키나 페이지 내용은 보내지 않습니다. 끄면 자동 확인이 중지되며, 수동 확인은 계속 사용할 수 있습니다.",
+    "description": "Explains shared catalog updates, supported-site page detection fixes, request contents and the off setting"
+  },
+  "pluginsCheckInterval": {
+    "message": "확인 주기",
+    "description": "Label for the automatic plugin update check frequency selector"
+  },
+  "pluginsIntervalHourly": {
+    "message": "1시간",
+    "description": "Check for plugin updates once an hour"
+  },
+  "pluginsIntervalSixHours": {
+    "message": "6시간",
+    "description": "Check for plugin updates every six hours"
+  },
+  "pluginsIntervalDaily": {
+    "message": "24시간",
+    "description": "Check for plugin updates once a day"
+  },
+  "pluginsIntervalManual": {
+    "message": "수동으로만",
+    "description": "Never check automatically; only the manual button checks"
+  },
+  "pluginsLastChecked": {
+    "message": "마지막 확인: {time}",
+    "description": "Time of the last plugin update check; {time} is a localized date and time"
+  },
+  "pluginsNeverChecked": {
+    "message": "아직 확인하지 않음",
+    "description": "Shown when no plugin update check has run yet"
+  },
+  "pluginsNoOnlineCatalog": {
+    "message": "이 사이트의 온라인 카탈로그가 아직 없습니다.",
+    "description": "Shown when the online catalog has no entry for the current site"
+  },
+  "pluginNeedsNewerVoyager": {
+    "message": "Voyager {engine}이 필요합니다",
+    "description": "Note on a plugin this build cannot run because it needs a newer Voyager; {engine} is the required Voyager version range"
+  },
+  "pluginNeedsVoyagerUpdate": {
+    "message": "실행하려면 최신 버전의 Voyager가 필요합니다",
+    "description": "Note on a plugin that uses a capability this build of Voyager does not ship"
+  },
+  "pluginUnavailableOnMobile": {
+    "message": "휴대폰에서는 아직 사용할 수 없습니다",
+    "description": "Note on a plugin that does not run on phones (Firefox for Android); the user's on/off choice is kept for their other devices"
+  },
+  "folderUnavailableOnMobile": {
+    "message": "폴더는 아직 휴대폰에서 사용할 수 없습니다. 이 설정은 그대로 유지되며 컴퓨터에서는 계속 적용됩니다.",
+    "description": "Shown in the Folders settings card on phones (Firefox for Android), where the folder plugins do not run; the card's switches are disabled but keep their values for the user's computer"
+  },
+  "pluginNeedsSiteAdapterUpdate": {
+    "message": "업데이트된 {site} 어댑터가 필요합니다",
+    "description": "Note on a plugin whose site adapter lacks something it relies on; {site} is the current site name"
+  },
+  "pluginNoEffectOnPage": {
+    "message": "이 페이지에서 처리할 대상을 찾지 못했습니다",
+    "description": "Note on an enabled plugin that found no matching elements on this page"
+  },
+  "pluginOpsFoundOnPage": {
+    "message": "이 페이지에서 찾은 수: {ops}",
+    "description": "Per-change match counts in a plugin's expanded details; {ops} lists each change's target with the number of elements it found now, e.g. 'sidebar · 0, body · 1'"
+  },
+  "pluginOpsPartlyFound": {
+    "message": "변경 {total}개 중 {count}개는 이 페이지에서 대상을 찾지 못했습니다: {targets}",
+    "description": "Warning on a running plugin when some of its changes found nothing on this page; {count} is how many, {total} all its changes, {targets} names their targets (e.g. 'sidebar')"
+  },
+  "pluginUpdateAfterReload": {
+    "message": "업데이트 {version}은 페이지를 새로고침하면 적용됩니다",
+    "description": "Note that a newer plugin version takes effect on the next page load; {version} is the pending version"
+  },
+  "pluginBlockedByPlugin": {
+    "message": "이 페이지에서 일시 중지됨: ‘{name}’이(가) 이미 같은 일을 하고 있습니다. 필요 없는 쪽을 끄세요.",
+    "description": "Note on a plugin that is on but paused because another plugin already runs the same feature on this page; {name} is that plugin's name"
+  },
+  "pluginBlockedReleasing": {
+    "message": "이전 실행이 멈추기를 기다리는 중…",
+    "description": "Note on a plugin that is about to start once the previous run of the same feature has shut down"
+  },
+  "pluginBlockedUnavailableHere": {
+    "message": "이 버전의 Voyager는 이 사이트에서 실행하지 않습니다. 설정은 그대로 유지됩니다.",
+    "description": "Note on a plugin this version of Voyager does not run on the current site; the user's on/off choice is kept"
+  },
+  "pluginBlockedDuplicateClaim": {
+    "message": "같은 기능을 두 번 시작해서 실행할 수 없습니다. 중복된 항목을 지우면 사용할 수 있습니다.",
+    "description": "Note on a plugin that cannot run because it starts the same page-wide feature more than once"
+  },
+  "officialFeaturePausedByLocal": {
+    "message": "이 페이지에서 일시 중지됨: 내 창작물 ‘{name}’이(가) 이미 같은 일을 하고 있습니다. 필요 없는 쪽을 끄세요.",
+    "description": "Note under a Gemini / AI Studio setting (formula copy, Vim mode) that is on but paused because a local plugin already runs the same feature; {name} is that plugin's name"
+  },
+  "pluginBlockedByOfficialSetting": {
+    "message": "이 페이지에서 일시 중지됨: Voyager 자체의 ‘{setting}’ 스위치(‘{card}’ 안)가 이미 같은 일을 하고 있습니다. 이 플러그인을 쓰려면 그 스위치를 끄세요.",
+    "description": "Note on a plugin paused because a Voyager setting (formula copy, Vim mode) on this page already runs the same feature; {setting} is that switch's label and {card} the settings card holding it"
+  },
+  "pluginBlockedPending": {
+    "message": "이 페이지에서 ‘{name}’이(가) 켜져 있는지 확인하는 중… 확인되면 자동으로 업데이트됩니다.",
+    "description": "Note on a plugin that waits while Voyager reads whether its own matching setting is on for this page; it updates by itself. {name} is that setting's label"
+  },
+  "pluginChangelogLabel": {
+    "message": "새로운 기능:",
+    "description": "Prefix for the plugin's one-line changelog in the popup"
+  },
+  "pluginUpdatedBadge": {
+    "message": "업데이트됨",
+    "description": "Chip next to a plugin whose version changed since it was last shown"
+  },
+  "usageCoachmarkTitle": {
+    "message": "신규: 사용량 한도",
+    "description": "Coachmark title introducing the usage pill"
+  },
+  "usageCoachmarkBody": {
+    "message": "채팅창 옆에서 Gemini의 5시간 및 주간 잔여 사용량을 바로 확인하세요.",
+    "description": "Coachmark body text introducing the usage pill"
+  },
+  "usageCoachmarkToggle": {
+    "message": "사용량 표시줄 보기",
+    "description": "Inline toggle label in the usage-pill coachmark"
+  },
+  "folderSearchCoachmarkTitle": {
+    "message": "신규: 폴더 검색",
+    "description": "Coachmark title introducing folder search"
+  },
+  "folderSearchCoachmarkBody": {
+    "message": "폴더 영역에서 폴더와 채팅 제목을 바로 검색하세요.",
+    "description": "Coachmark body text introducing folder search"
+  },
+  "folderSearchCoachmarkToggle": {
+    "message": "폴더 검색 표시",
+    "description": "Inline toggle label in the folder-search coachmark"
+  },
+  "conversationSortCoachmarkTitle": {
+    "message": "새 기능: 대화 정렬",
+    "description": "Coachmark title introducing conversation sorting"
+  },
+  "conversationSortCoachmarkBody": {
+    "message": "‘수동 정렬’은 드래그하여 정한 순서를 유지합니다. ‘최근에 연 항목’은 방금 방문한 대화를 위로 올립니다. 폴더 설정에서 언제든 전환할 수 있습니다.",
+    "description": "Coachmark body explaining manual and recently opened conversation sorting"
+  },
+  "timelineRulerCoachmarkTitle": {
+    "message": "새 기능: 눈금 타임라인",
+    "description": "Coachmark title introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkBody": {
+    "message": "컴팩트한 신호 묶음이 읽는 위치를 따라 움직입니다. 눈금에 마우스를 올리면 질문과 답변을 즉시 미리 볼 수 있습니다.",
+    "description": "Coachmark body text introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkToggle": {
+    "message": "눈금 타임라인 사용",
+    "description": "Inline toggle label in the ruler-timeline coachmark"
+  },
+  "folderActivityCoachmarkTitle": {
+    "message": "새 기능: Activity 보기",
+    "description": "Coachmark title introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkBody": {
+    "message": "진행 중인 대화를 우선순위, 오늘, 최근 날짜별로 모아 보여 주며 기존 폴더 위치는 바꾸지 않습니다.",
+    "description": "Coachmark body text introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkToggle": {
+    "message": "Activity 보기 사용",
+    "description": "Inline toggle label in the folder-Activity coachmark"
+  },
+  "timelineCoachmarkTitle": {
+    "message": "신규: 컴팩트 타임라인",
+    "description": "Coachmark title introducing the compact timeline style"
+  },
+  "timelineCoachmarkBody": {
+    "message": "오른쪽은 간결하게 유지하고, 컴팩트 인덱스에 마우스를 올리면 모든 메시지를 한 패널에서 확인할 수 있습니다.",
+    "description": "Coachmark body text introducing the compact timeline style"
+  },
+  "timelineCoachmarkToggle": {
+    "message": "컴팩트 타임라인 사용",
+    "description": "Inline toggle label in the compact-timeline coachmark"
+  },
+  "slashPromptCoachmarkTitle": {
+    "message": "새 기능: 슬래시 프롬프트 삽입",
+    "description": "Coachmark title introducing slash prompt insertion"
+  },
+  "promptReorderCoachmarkTitle": {
+    "message": "새 기능: 프롬프트 순서 정리",
+    "description": "Reorder onboarding title"
+  },
+  "promptReorderCoachmarkBody": {
+    "message": "행의 핸들을 끌어 순서를 바꾸고, 별 버튼으로 자주 쓰는 프롬프트를 맨 위에 고정할 수 있습니다.",
+    "description": "Reorder onboarding body"
+  },
+  "slashPromptCoachmarkBody": {
+    "message": "Gemini 입력창에 /를 입력하여 저장된 프롬프트를 빠르게 삽입합니다.",
+    "description": "Coachmark body text introducing slash prompt insertion"
+  },
+  "slashPromptCoachmarkToggle": {
+    "message": "슬래시 프롬프트 삽입 사용",
+    "description": "Inline toggle label in the slash-prompt coachmark"
+  },
+  "coachmarkDismiss": {
+    "message": "완료",
+    "description": "Generic confirmation label for feature coachmarks"
+  },
+  "coachmarkNext": {
+    "message": "다음",
+    "description": "Button label for advancing to the next feature coachmark"
+  },
+  "coachmarkClose": {
+    "message": "닫기",
+    "description": "Accessible label for the feature coachmark close button"
+  },
+  "themeColor": {
+    "message": "테마 색상",
+    "description": "Accent/theme colour picker title"
+  },
+  "themeColorDesc": {
+    "message": "이 사이트에 대한 Voyager 테마 색상을 사용자 지정합니다.",
+    "description": "Accent colour picker description"
+  },
+  "themeColorReset": {
+    "message": "기본값으로 재설정",
+    "description": "Reset accent colour to default"
+  },
+  "pmPanelTheme": {
+    "message": "Prompt Manager 테마",
+    "description": "Theme popover: Prompt Manager panel theme heading"
+  },
+  "pmPanelThemeAuto": {
+    "message": "페이지와 동일",
+    "description": "Theme popover: panel theme follows the page"
+  },
+  "pmPanelThemeLight": {
+    "message": "라이트",
+    "description": "Theme popover: fixed light panel theme"
+  },
+  "pmPanelThemeDark": {
+    "message": "다크",
+    "description": "Theme popover: fixed dark panel theme"
+  },
+  "promptCloudPull": {
+    "message": "가져오기(병합)",
+    "description": "Button: pull (merge) prompts from Google Drive into local"
+  },
+  "promptCloudPush": {
+    "message": "업로드(병합)",
+    "description": "Button: push (merge) local prompts up to Google Drive"
+  },
+  "promptCloudPullSuccess": {
+    "message": "클라우드에서 프롬프트 {count}개를 병합했습니다",
+    "description": "Toast: prompts merged from cloud (with {count})"
+  },
+  "promptCloudPushSuccess": {
+    "message": "병합된 프롬프트 {count}개를 클라우드에 업로드했습니다",
+    "description": "Toast: merged prompts uploaded to cloud (with {count})"
+  },
+  "promptCloudPullEmpty": {
+    "message": "클라우드에 아직 프롬프트가 없습니다",
+    "description": "Toast: no prompts in the cloud yet"
+  },
+  "promptCloudError": {
+    "message": "클라우드 동기화에 실패했습니다. Google Drive에 로그인했는지 확인하세요.",
+    "description": "Toast: cloud prompt sync failed / not signed in"
+  },
+  "promptCloudFailed": {
+    "message": "클라우드 동기화에 실패했습니다.",
+    "description": "Prompt Manager card: cloud pull or push failed; the reason is shown on the line below"
+  },
+  "storageQuotaTitle": {
+    "message": "저장 공간"
+  },
+  "storageQuotaManage": {
+    "message": "저장 공간 관리"
+  },
+  "storageQuotaLocal": {
+    "message": "확장 프로그램 로컬 데이터"
+  },
+  "storageQuotaSync": {
+    "message": "동기화된 설정"
+  },
+  "storageQuotaHealthy": {
+    "message": "공간 충분"
+  },
+  "storageQuotaAttention": {
+    "message": "한도에 가까움"
+  },
+  "storageQuotaCritical": {
+    "message": "거의 가득 참"
+  },
+  "storageQuotaWarningToast": {
+    "message": "Voyager 저장 공간을 {percent}% 사용 중입니다. 확장 프로그램 팝업을 열어 확인하거나 데이터를 정리하세요."
+  },
+  "storageQuotaUnknown": {
+    "message": "사용량을 확인할 수 없음"
+  },
+  "storageQuotaBreakdown": {
+    "message": "저장 공간 세부 정보"
+  },
+  "storageQuotaSoftLimit": {
+    "message": "Voyager 소프트 한도"
+  },
+  "storageQuotaEffectiveLimit": {
+    "message": "현재 적용 한도: {size}. Voyager는 이 값과 선택한 소프트 한도 중 더 낮은 값을 적용합니다."
+  },
+  "storageQuotaCache": {
+    "message": "다시 만들 수 있는 캐시"
+  },
+  "storageQuotaHighlights": {
+    "message": "하이라이트"
+  },
+  "storageQuotaOther": {
+    "message": "기타"
+  },
+  "storageQuotaUnlock": {
+    "message": "로컬 저장 공간 확장"
+  },
+  "storageQuotaSafariLimit": {
+    "message": "Safari 15는 로컬 저장 공간을 약 5MB에서 약 10MB로만 늘릴 수 있으며, 여전히 가득 찰 수 있습니다."
+  },
+  "storageQuotaUnknownLimit": {
+    "message": "Safari 버전을 확인할 수 없습니다. 이전 버전에서는 확장 후에도 제한될 수 있습니다."
+  },
+  "storageQuotaClearConfirm": {
+    "message": "‘{category}’을(를) 정리할까요? 이 카테고리의 데이터만 삭제됩니다."
+  },
+  "storageQuotaHighlightClearConfirm": {
+    "message": "저장된 하이라이트와 주석을 모두 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "storageQuotaDraftClearConfirm": {
+    "message": "전송하지 않은 초안을 모두 삭제할까요? 이 작업은 되돌릴 수 없습니다."
+  },
+  "highlightAction": {
+    "message": "하이라이트"
+  },
+  "highlightSaved": {
+    "message": "하이라이트를 저장했습니다"
+  },
+  "highlightConfirmationPending": {
+    "message": "아직 확인을 기다리고 있어요. 편집기를 닫아도 초안은 유지됩니다."
+  },
+  "highlightSaveFailed": {
+    "message": "하이라이트를 저장하지 못했습니다"
+  },
+  "highlightDeleteFailed": {
+    "message": "하이라이트를 삭제하지 못했습니다"
+  },
+  "highlightNotePlaceholder": {
+    "message": "메모 추가(선택 사항)"
+  },
+  "highlightDeleteConfirm": {
+    "message": "메모도 함께 삭제됩니다",
+    "description": "Highlight editor, after Delete on a highlight with a note: says the note goes too, beside Keep and Delete"
+  },
+  "highlightDeleteKeep": {
+    "message": "유지",
+    "description": "Highlight editor button that cancels deleting a highlight with a note"
+  },
+  "highlightColor": {
+    "message": "하이라이트 색상"
+  },
+  "highlightCustomColor": {
+    "message": "사용자 지정 색상 선택"
+  },
+  "highlightTooLong": {
+    "message": "선택 영역이 너무 깁니다. 더 짧게 선택하세요."
+  },
+  "highlightAriaLabel": {
+    "message": "저장된 하이라이트. 주석 열기."
+  },
+  "highlightTimelineAriaLabel": {
+    "message": "저장된 하이라이트 열기"
+  },
+  "savedLibraryAll": {
+    "message": "전체"
+  },
+  "savedLibraryStars": {
+    "message": "별표"
+  },
+  "savedLibraryHighlights": {
+    "message": "하이라이트"
+  },
+  "savedLibraryEmpty": {
+    "message": "저장된 항목이 없습니다"
+  },
+  "savedLibraryNoHighlights": {
+    "message": "하이라이트가 없습니다"
+  },
+  "savedLibrarySearchPlaceholder": {
+    "message": "별표 및 하이라이트 검색"
+  },
+  "highlightImportSuccess": {
+    "message": "하이라이트 {count}개를 가져왔습니다"
+  },
+  "highlightCloudSync": {
+    "message": "하이라이트 동기화"
+  },
+  "highlightCloudSyncHint": {
+    "message": "하이라이트를 계정별 Drive 파일에 저장합니다. Drive 동기화를 켜면 기본적으로 포함되며 항상 안전하게 병합됩니다."
+  },
+  "diagnosticsTitle": {
+    "message": "문제 진단"
+  },
+  "diagnosticsHint": {
+    "message": "Issue 제보용으로 민감 정보를 제거한 환경 및 플러그인 설정을 미리 봅니다."
+  },
+  "diagnosticsPreview": {
+    "message": "미리 보기"
+  },
+  "diagnosticsPreviewTitle": {
+    "message": "진단 정보 미리 보기"
+  },
+  "diagnosticsPrivacyNote": {
+    "message": "공유 전에 확인하세요. 프롬프트, 대화, 계정, 인증 정보 및 비공개 URL은 포함되지 않습니다."
+  },
+  "diagnosticsClose": {
+    "message": "닫기"
+  },
+  "diagnosticsCopyMarkdown": {
+    "message": "Markdown 복사"
+  },
+  "diagnosticsCopying": {
+    "message": "복사 중…"
+  },
+  "diagnosticsCopied": {
+    "message": "복사됨"
+  },
+  "diagnosticsCopyFailed": {
+    "message": "클립보드를 사용할 수 없습니다. 미리 보기를 직접 선택하거나 JSON을 다운로드하세요."
+  },
+  "diagnosticsDownloadJson": {
+    "message": "JSON 다운로드"
+  },
+  "promptHistoryTitle": {
+    "message": "프롬프트 기록",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEnabledHint": {
+    "message": "전송하거나 업데이트한 프롬프트를 이 기기에 Gemini 계정별로 저장합니다.",
+    "description": "Prompt History setting hint (#923)"
+  },
+  "promptHistoryEmpty": {
+    "message": "아직 기록이 없습니다",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistorySent": {
+    "message": "전송",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEdited": {
+    "message": "수정",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopy": {
+    "message": "복사",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsert": {
+    "message": "삽입",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryDelete": {
+    "message": "삭제",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClear": {
+    "message": "비우기",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopied": {
+    "message": "복사됨",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInserted": {
+    "message": "삽입됨",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsertFailed": {
+    "message": "삽입 실패",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopyFailed": {
+    "message": "복사 실패",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClearConfirm": {
+    "message": "이 Gemini 계정의 프롬프트 기록을 비울까요?",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryCancel": {
+    "message": "취소",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryStorageFailed": {
+    "message": "프롬프트 기록을 저장하지 못했습니다. 확장 프로그램 저장공간을 확인하세요.",
+    "description": "Prompt History storage error (#923)"
+  },
+  "welcomeTitle": {
+    "message": "Voyager에 오신 것을 환영합니다",
+    "description": "Welcome page heading"
+  },
+  "welcomeSubtitle": {
+    "message": "두 단계면 준비 끝입니다.",
+    "description": "Welcome page subheading"
+  },
+  "welcomeStepPinTitle": {
+    "message": "Voyager를 도구 모음에 고정하기",
+    "description": "Welcome page: title of the pin-to-toolbar step"
+  },
+  "welcomeStepPinBody": {
+    "message": "Voyager 설정은 도구 모음 아이콘 뒤에 있습니다. 고정해 두면 매번 클릭 한 번을 아낄 수 있습니다.",
+    "description": "Welcome page: why pinning helps"
+  },
+  "welcomePinStepsChrome": {
+    "message": "오른쪽 위 퍼즐 아이콘을 클릭한 다음 Voyager 옆의 핀을 클릭하세요.",
+    "description": "Welcome page: how to pin on Chrome-like browsers"
+  },
+  "welcomePinStepsEdge": {
+    "message": "오른쪽 위 확장 프로그램 버튼을 클릭한 다음 Voyager 옆의 눈 아이콘을 클릭하세요.",
+    "description": "Welcome page: how to pin on Microsoft Edge"
+  },
+  "welcomePinStepsFirefox": {
+    "message": "오른쪽 위 확장 프로그램 버튼을 클릭하고 Voyager 옆의 톱니바퀴 메뉴에서 “도구 모음에 고정”을 선택하세요.",
+    "description": "Welcome page: how to pin on Firefox"
+  },
+  "welcomePinWaiting": {
+    "message": "고정을 기다리는 중…",
+    "description": "Welcome page: live status while the icon is not pinned yet"
+  },
+  "welcomePinDone": {
+    "message": "고정되었습니다. Voyager가 도구 모음에 있습니다.",
+    "description": "Welcome page: live status once the icon is pinned"
+  },
+  "welcomeArrowLabel": {
+    "message": "여기예요",
+    "description": "Welcome page: label beside the arrow pointing at the browser toolbar"
+  },
+  "welcomeStepOpenTitle": {
+    "message": "Gemini 열기",
+    "description": "Welcome page: title of the open-Gemini step"
+  },
+  "welcomeStepOpenBody": {
+    "message": "Voyager는 채팅 페이지 안에서 동작합니다. Gemini를 열면 짧은 안내가 시작됩니다.",
+    "description": "Welcome page: why to open Gemini"
+  },
+  "welcomeOpenGemini": {
+    "message": "Gemini 열기",
+    "description": "Welcome page: primary button"
+  },
+  "welcomeOtherSites": {
+    "message": "Claude, ChatGPT, DeepSeek는 Voyager 팝업에서 켭니다.",
+    "description": "Welcome page: note under the supported-sites list"
+  },
+  "welcomeStepDone": {
+    "message": "완료",
+    "description": "Welcome page: badge on a completed step"
+  },
+  "popupPinHint": {
+    "message": "Voyager를 도구 모음에 고정하면 다음부터 클릭 한 번을 아낄 수 있습니다.",
+    "description": "Popup: reminder to pin the extension icon"
+  },
+  "popupPinHintDismiss": {
+    "message": "닫기",
+    "description": "Popup: dismiss the pin reminder"
+  },
+  "nativeHealthTimeline": {
+    "message": "타임라인이 이 페이지에서 대화 턴을 찾지 못했습니다.",
+    "description": "Popup: Gemini health notice when the timeline finds no conversation turns"
+  },
+  "nativeHealthChatWidth": {
+    "message": "대화 너비 조절이 이 페이지에서 대화 턴을 찾지 못했습니다.",
+    "description": "Popup: Gemini health notice when chat width finds no conversation turns"
+  },
+  "nativeHealthFolders": {
+    "message": "폴더를 Gemini 사이드바에 붙이지 못해 플로팅 패널로 열었습니다.",
+    "description": "Popup: Gemini health notice when folders fell back to the floating panel"
+  },
+  "nativeHealthExport": {
+    "message": "내보내기가 이 페이지에서 메시지를 찾지 못했습니다.",
+    "description": "Popup: Gemini health notice when export finds no messages"
+  },
+  "nativeHealthComposer": {
+    "message": "Voyager가 Gemini 입력창을 찾지 못해 프롬프트를 넣을 수 없습니다.",
+    "description": "Popup: Gemini health notice when Gemini's message box is missing"
+  },
+  "nativeHealthCause": {
+    "message": "Gemini 페이지 구조가 바뀌었을 수 있습니다.",
+    "description": "Popup: likely cause shown under a Gemini health notice"
+  },
+  "nativeHealthReport": {
+    "message": "문제 신고",
+    "description": "Popup: link that opens a prefilled GitHub bug report"
+  },
+  "nativeHealthDismiss": {
+    "message": "닫기",
+    "description": "Popup: dismiss the Gemini health notice"
+  },
+  "researchPackEnable": {
+    "message": "리서치 팩",
+    "description": "Popup: research pack toggle label"
+  },
+  "researchPackEnableHint": {
+    "message": "Gemini 답변에 팩 버튼을 추가합니다. 답변과 출처를 하나의 Markdown 팩으로 모아 복사, 다운로드하거나 다른 채팅에 삽입하세요.",
+    "description": "Popup: research pack toggle hint"
+  },
+  "researchPackAdd": {
+    "message": "리서치 팩에 추가 (먼저 답변 일부를 선택할 수도 있음)",
+    "description": "Research pack: per-answer add button tooltip"
+  },
+  "researchPackAdded": {
+    "message": "팩에 추가됨",
+    "description": "Research pack: item added"
+  },
+  "researchPackDuplicate": {
+    "message": "이미 팩에 있습니다",
+    "description": "Research pack: item already present"
+  },
+  "researchPackFull": {
+    "message": "팩이 가득 찼습니다. 먼저 항목을 삭제하세요.",
+    "description": "Research pack: item limit reached"
+  },
+  "researchPackCaptureFailed": {
+    "message": "이 답변을 읽을 수 없습니다",
+    "description": "Research pack: answer could not be read"
+  },
+  "researchPackSaveFailed": {
+    "message": "팩을 저장할 수 없습니다",
+    "description": "Research pack: storage write failed"
+  },
+  "researchPackTitle": {
+    "message": "리서치 팩",
+    "description": "Research pack: panel title"
+  },
+  "researchPackShortTitle": {
+    "message": "팩",
+    "description": "Research pack: short launcher label"
+  },
+  "researchPackOpen": {
+    "message": "리서치 팩 열기",
+    "description": "Research pack: launcher tooltip"
+  },
+  "researchPackClose": {
+    "message": "닫기",
+    "description": "Research pack: close panel"
+  },
+  "researchPackEmpty": {
+    "message": "팩이 비어 있습니다. 답변 아래의 팩 버튼을 누르거나 먼저 답변 일부를 선택하세요.",
+    "description": "Research pack: empty state"
+  },
+  "researchPackItemCount": {
+    "message": "{count}개",
+    "description": "Research pack: item count, {count} is a number"
+  },
+  "researchPackSourceCount": {
+    "message": "출처 {count}개",
+    "description": "Research pack: cited link count, {count} is a number"
+  },
+  "researchPackUntitledSource": {
+    "message": "제목 없는 대화",
+    "description": "Research pack: fallback conversation title"
+  },
+  "researchPackExcerptBadge": {
+    "message": "발췌",
+    "description": "Research pack: badge for a selected part of an answer"
+  },
+  "researchPackMoveUp": {
+    "message": "위로 이동",
+    "description": "Research pack: move item up"
+  },
+  "researchPackMoveDown": {
+    "message": "아래로 이동",
+    "description": "Research pack: move item down"
+  },
+  "researchPackRemove": {
+    "message": "팩에서 삭제",
+    "description": "Research pack: remove item"
+  },
+  "researchPackInstructionLabel": {
+    "message": "다음 모델에 줄 지시",
+    "description": "Research pack: instruction field label"
+  },
+  "researchPackInstructionPlaceholder": {
+    "message": "예: 이 답변들을 비교해 불일치를 짚고, 각 주장을 출처와 대조해 주세요.",
+    "description": "Research pack: instruction placeholder"
+  },
+  "researchPackPreview": {
+    "message": "Markdown 미리보기",
+    "description": "Research pack: markdown preview toggle"
+  },
+  "researchPackInsert": {
+    "message": "입력창에 삽입",
+    "description": "Research pack: insert into composer button"
+  },
+  "researchPackInsertHint": {
+    "message": "팩을 입력창에 넣습니다. 직접 보내기 전까지 전송되지 않습니다.",
+    "description": "Research pack: insert button tooltip"
+  },
+  "researchPackCopy": {
+    "message": "Markdown 복사",
+    "description": "Research pack: copy markdown button"
+  },
+  "researchPackDownload": {
+    "message": ".md 다운로드",
+    "description": "Research pack: download button"
+  },
+  "researchPackClear": {
+    "message": "비우기",
+    "description": "Research pack: clear all items"
+  },
+  "researchPackClearConfirm": {
+    "message": "팩의 모든 항목을 삭제할까요? 지시는 유지됩니다.",
+    "description": "Research pack: clear confirmation"
+  },
+  "researchPackCopied": {
+    "message": "Markdown을 복사했습니다",
+    "description": "Research pack: copy succeeded"
+  },
+  "researchPackCopyFailed": {
+    "message": "복사하지 못했습니다. 대신 다운로드하세요.",
+    "description": "Research pack: copy failed"
+  },
+  "researchPackInserted": {
+    "message": "팩을 삽입했습니다. 확인한 뒤 직접 보내세요.",
+    "description": "Research pack: inserted into composer"
+  },
+  "researchPackNoComposer": {
+    "message": "이 페이지에서 입력창을 찾을 수 없습니다",
+    "description": "Research pack: no composer found"
+  },
+  "researchPackLoadFailed": {
+    "message": "팩을 불러올 수 없습니다",
+    "description": "Research pack: the stored pack could not be read; shown with a retry button"
+  },
+  "researchPackRetry": {
+    "message": "다시 시도",
+    "description": "Research pack: button that reads the pack again after a failure"
+  },
+  "researchPackContinueIn": {
+    "message": "{target}에서 계속",
+    "description": "Research pack: button that opens a new chat on another model ({target} is ChatGPT or Claude)"
+  },
+  "researchPackContinueHint": {
+    "message": "새 {target} 채팅을 열고 이 팩을 입력창에 넣습니다. 전송하지 않습니다.",
+    "description": "Research pack: tooltip of the continue-in button"
+  },
+  "researchPackContinueOpening": {
+    "message": "{target}를 여는 중입니다. 팩은 전송되지 않은 채 입력창에 들어갑니다.",
+    "description": "Research pack: the new chat is opening and the pack will be filled in"
+  },
+  "researchPackContinueCopied": {
+    "message": "팩을 복사했습니다. 새 {target} 채팅에 붙여넣으세요.",
+    "description": "Research pack: Voyager cannot run on the target, so the pack was copied for pasting"
+  },
+  "researchPackContinueRetry": {
+    "message": "지금은 {target}에 자동으로 넣을 수 없습니다. 다시 클릭하면 팩을 복사하고 {target}를 엽니다.",
+    "description": "Research pack: the target stopped being available since the panel opened"
+  },
+  "researchPackContinueFailed": {
+    "message": "{target}를 열 수 없습니다. 대신 Markdown 복사를 사용하세요.",
+    "description": "Research pack: the new chat could not be opened"
+  },
+  "researchPackHandoffReady": {
+    "message": "Gemini의 리서치 팩을 넣었습니다. 확인한 뒤 직접 보내세요.",
+    "description": "Research pack: toast on ChatGPT/Claude after the pack was put in the message box"
+  },
+  "researchPackHandoffFailed": {
+    "message": "여기에 리서치 팩을 넣지 못했습니다. Gemini로 돌아가 복사하세요.",
+    "description": "Research pack: toast on ChatGPT/Claude when the pack could not be put in the message box"
+  },
+  "chatgptHandoffPoweredBy": {
+    "message": "{name} 기반",
+    "description": "Footer credit in the ChatGPT temporary-chat handoff dialog; {name} is replaced in code with the service's name"
+  },
+  "researchPackTemplates": {
+    "message": "템플릿",
+    "description": "Research pack: templates section toggle"
+  },
+  "researchPackTemplatesHint": {
+    "message": "템플릿은 다시 쓸 수 있는 지시문으로, 프롬프트 관리자에 research-pack 태그로 저장됩니다. 내보내면 이름과 지시문만 공유되며 팩 내용은 절대 포함되지 않습니다.",
+    "description": "Research pack: what a template is and what exporting shares"
+  },
+  "researchPackTemplatePick": {
+    "message": "템플릿 선택",
+    "description": "Research pack: template picker placeholder and label"
+  },
+  "researchPackTemplateNone": {
+    "message": "아직 템플릿이 없습니다",
+    "description": "Research pack: template picker when no template is saved"
+  },
+  "researchPackTemplateUse": {
+    "message": "사용",
+    "description": "Research pack: put the chosen template into the instruction"
+  },
+  "researchPackTemplateUseConfirm": {
+    "message": "현재 지시문을 이 템플릿으로 바꿀까요?",
+    "description": "Research pack: confirm replacing a typed instruction with a template"
+  },
+  "researchPackTemplateReplace": {
+    "message": "바꾸기",
+    "description": "Research pack: confirm button that replaces the instruction"
+  },
+  "researchPackTemplateExport": {
+    "message": "내보내기",
+    "description": "Research pack: download the chosen template as a file"
+  },
+  "researchPackTemplateName": {
+    "message": "템플릿 이름",
+    "description": "Research pack: name field for a new template"
+  },
+  "researchPackTemplateSave": {
+    "message": "지시문을 템플릿으로 저장",
+    "description": "Research pack: save the typed instruction as a template"
+  },
+  "researchPackTemplateSaved": {
+    "message": "템플릿을 프롬프트 관리자에 저장했습니다",
+    "description": "Research pack: a template was saved"
+  },
+  "researchPackTemplateNeedName": {
+    "message": "먼저 템플릿 이름을 입력하세요",
+    "description": "Research pack: saving a template without a name"
+  },
+  "researchPackTemplateNeedInstruction": {
+    "message": "저장할 지시문을 입력하세요",
+    "description": "Research pack: saving a template with an empty instruction"
+  },
+  "researchPackTemplateInvalid": {
+    "message": "이름은 한 줄 100자 이내, 지시문은 4,000자 이내로 입력하세요.",
+    "description": "Research pack: template name or instruction breaks a limit"
+  },
+  "researchPackTemplateDuplicate": {
+    "message": "프롬프트 관리자에 이미 같은 지시문이 있습니다",
+    "description": "Research pack: the library already has this instruction text"
+  },
+  "researchPackTemplateNameTaken": {
+    "message": "프롬프트 관리자에 같은 이름의 프롬프트가 이미 있습니다",
+    "description": "Research pack: the library already has a prompt with this name"
+  },
+  "researchPackTemplateImport": {
+    "message": "파일 가져오기…",
+    "description": "Research pack: choose a template file to import"
+  },
+  "researchPackTemplateImportInvalid": {
+    "message": "올바른 리서치 팩 템플릿 파일이 아닙니다.",
+    "description": "Research pack: the chosen file is not a valid template file"
+  },
+  "researchPackTemplatePreviewTitle": {
+    "message": "이 파일의 템플릿입니다. 저장하기 전에 확인하세요.",
+    "description": "Research pack: heading of the import preview"
+  },
+  "researchPackTemplateStatusNew": {
+    "message": "새 템플릿",
+    "description": "Research pack: import preview badge for a template that will be saved"
+  },
+  "researchPackTemplateStatusDuplicate": {
+    "message": "이미 저장됨",
+    "description": "Research pack: import preview badge for an instruction that is already saved"
+  },
+  "researchPackTemplateStatusNameTaken": {
+    "message": "이름이 이미 있어 건너뜀",
+    "description": "Research pack: import preview badge for a template skipped because its name is in use"
+  },
+  "researchPackTemplateImportSave": {
+    "message": "새 템플릿 저장",
+    "description": "Research pack: save the new templates from the import preview"
+  },
+  "researchPackTemplateImported": {
+    "message": "프롬프트 관리자에 저장한 템플릿: {count}",
+    "description": "Research pack: templates were imported; {count} is how many"
+  },
+  "researchPackTemplateImportNothing": {
+    "message": "저장할 새 템플릿이 없습니다",
+    "description": "Research pack: an import had nothing new to save"
+  },
+  "researchPackTemplateFailed": {
+    "message": "템플릿을 업데이트하지 못했습니다. 다시 시도하세요.",
+    "description": "Research pack: reading or writing templates failed"
+  },
+  "savedLibraryOpenFull": {
+    "message": "전체 라이브러리 열기"
+  },
+  "savedLibrarySite": {
+    "message": "사이트"
+  },
+  "savedLibraryAllSites": {
+    "message": "모든 사이트"
+  },
+  "savedLibraryUnknownSite": {
+    "message": "알 수 없는 사이트"
+  },
+  "savedLibraryAccount": {
+    "message": "계정"
+  },
+  "savedLibraryAllAccounts": {
+    "message": "모든 계정"
+  },
+  "savedLibraryAccountNumber": {
+    "message": "계정 {number}"
+  },
+  "savedLibraryUnassigned": {
+    "message": "미지정"
+  },
+  "savedLibraryRemoveStarConfirm": {
+    "message": "이 별표를 해제할까요?"
+  },
+  "savedLibraryDeleteHighlightConfirm": {
+    "message": "이 하이라이트와 메모를 삭제할까요?"
+  },
+  "savedLibraryOpenFailed": {
+    "message": "라이브러리를 열 수 없습니다"
+  },
+  "savedLibraryExpandText": {
+    "message": "전체 텍스트 보기"
+  },
+  "savedLibraryCollapseText": {
+    "message": "텍스트 접기"
+  },
+  "savedLibraryConversationOpenFailed": {
+    "message": "이 대화를 열 수 없습니다"
+  },
+  "savedLibraryChatGptSwitchAccount": {
+    "message": "이 별표는 {account}에 저장되었습니다. ChatGPT에서 해당 계정으로 전환한 뒤 다시 열어 주세요."
+  },
+  "savedLibraryChatGptSwitchHint": {
+    "message": "이 대화를 열 수 없나요? ChatGPT에서 저장할 때 사용한 계정으로 전환한 뒤 다시 열어 주세요."
+  },
+  "savedLibraryOpenAnyway": {
+    "message": "그래도 열기"
+  },
+  "savedLibraryFilters": {
+    "message": "라이브러리 필터"
+  },
+  "savedLibraryTypeFilter": {
+    "message": "저장한 항목 유형"
+  },
+  "savedLibraryRefresh": {
+    "message": "새로고침"
+  },
+  "bridgeCardTitle": {
+    "message": "로컬 브리지",
+    "description": "Title of the popup card that pairs ChatGPT with the local voyager CLI"
+  },
+  "bridgeCardHint": {
+    "message": "이 컴퓨터의 도구가 이 브라우저에서 ChatGPT를 사용할 수 있게 합니다. 터미널에서 voyager pair를 실행한 뒤 표시된 코드를 입력하세요.",
+    "description": "Bridge card hint shown before pairing"
+  },
+  "bridgeCodeLabel": {
+    "message": "페어링 코드",
+    "description": "Label of the pairing code field"
+  },
+  "bridgePortLabel": {
+    "message": "포트",
+    "description": "Label of the local server port field"
+  },
+  "bridgeAdvanced": {
+    "message": "고급",
+    "description": "Toggle that shows the bridge's advanced options"
+  },
+  "bridgePair": {
+    "message": "페어링",
+    "description": "Button that pairs the browser with the local server"
+  },
+  "bridgePairing": {
+    "message": "페어링 중…",
+    "description": "Pair button label while pairing is in progress"
+  },
+  "bridgeUnpair": {
+    "message": "페어링 해제",
+    "description": "Button that removes the pairing"
+  },
+  "bridgeUnpairConfirm": {
+    "message": "이 브라우저의 페어링을 해제할까요? 다시 페어링할 때까지 이 컴퓨터의 도구는 여기서 ChatGPT를 사용할 수 없습니다.",
+    "description": "Confirmation before removing the pairing"
+  },
+  "bridgeStatusChecking": {
+    "message": "브리지를 확인하는 중…",
+    "description": "Shown while the popup waits for the bridge status"
+  },
+  "bridgeStatusConnected": {
+    "message": "서버 {server}에 연결됨",
+    "description": "Bridge status when the local server answers; {server} is the start of its id"
+  },
+  "bridgeStatusWaiting": {
+    "message": "서버 {server}와 페어링됨. voyager serve를 기다리는 중…",
+    "description": "Bridge status when paired but the first contact has not happened yet; {server} is the start of its id"
+  },
+  "bridgeStatusOffline": {
+    "message": "voyager serve에 연결할 수 없습니다. 터미널에서 실행하세요.",
+    "description": "Bridge status when the paired local server stopped answering"
+  },
+  "bridgeLastContact": {
+    "message": "마지막 연결 {time}",
+    "description": "When the local server last answered; {time} is a local time"
+  },
+  "bridgeNeedsAccess": {
+    "message": "Voyager에 127.0.0.1 접근 권한이 없어 voyager serve에 연결할 수 없습니다.",
+    "description": "Shown when the paired bridge lost its 127.0.0.1 permission"
+  },
+  "bridgeAllowAccess": {
+    "message": "접근 허용",
+    "description": "Button that asks again for 127.0.0.1 access"
+  },
+  "bridgeAllowMediaDownloads": {
+    "message": "동영상 및 오디오 다운로드 허용",
+    "description": "Button on the Local Bridge card that asks for the optional hosts Google AI sites serve generated video and audio from"
+  },
+  "bridgeMediaAccessHint": {
+    "message": "Google AI 사이트에서 만든 동영상과 오디오는 허용하면 로컬 브리지로 다운로드할 수 있습니다.",
+    "description": "Line above the button that allows the Local Bridge to download generated video and audio"
+  },
+  "bridgePolicyDenied": {
+    "message": "Voyager가 브리지를 잠시 껐습니다. 다음 업데이트 후 다시 확인하세요.",
+    "description": "Shown when Voyager's remote rules switched the bridge off"
+  },
+  "bridgePolicyStale": {
+    "message": "브리지 규칙이 오래되었습니다. Voyager가 곧 새로 고칩니다.",
+    "description": "Shown when the bridge rules are outdated and a refresh is pending"
+  },
+  "bridgePolicyNeedsUpdates": {
+    "message": "브리지 규칙이 오래되었고 온라인 업데이트가 꺼져 있습니다. 브리지를 계속 쓰려면 켜거나 업데이트를 한 번 확인하세요.",
+    "description": "Shown when the bridge rules are outdated and online updates are off"
+  },
+  "bridgeTurnOnUpdates": {
+    "message": "온라인 업데이트 켜기",
+    "description": "Button that turns online updates on so the bridge rules can refresh"
+  },
+  "bridgePolicyChecking": {
+    "message": "브리지 규칙을 확인하는 중…",
+    "description": "Shown while the bridge rules have not been checked yet"
+  },
+  "bridgeActiveTask": {
+    "message": "작업 {job}의 {op} 실행 중",
+    "description": "The step the bridge is running now; {op} is a step name, {job} a job id"
+  },
+  "bridgeParallelLabel": {
+    "message": "작업 병렬 실행",
+    "description": "Switch in the ChatGPT bridge card that lets jobs run side by side"
+  },
+  "bridgeParallelHint": {
+    "message": "작업마다 자기 ChatGPT 탭을 씁니다. 입력과 클릭은 여전히 차례로 진행됩니다. 0.4.0보다 새로운 voyager CLI가 필요하며, 이전 버전에서는 여전히 한 번에 하나씩 실행됩니다.",
+    "description": "Explains the parallel jobs switch in the ChatGPT bridge card"
+  },
+  "bridgeParallelJobsLabel": {
+    "message": "동시에 실행할 작업 수",
+    "description": "Number field under the parallel jobs switch in the ChatGPT bridge card: how many jobs may run at once (2 to 10)"
+  },
+  "bridgeUnsupportedSafari": {
+    "message": "Safari에서는 아직 로컬 브리지를 사용할 수 없습니다.",
+    "description": "Shown in Safari, which the local bridge does not support yet"
+  },
+  "bridgeUnsupportedFirefox": {
+    "message": "로컬 브리지는 Firefox 128 이상이 필요합니다.",
+    "description": "Shown in Firefox older than 128, which cannot grant 127.0.0.1 access"
+  },
+  "bridgeErrorCode": {
+    "message": "voyager pair에 표시된 8자리 코드를 입력하세요.",
+    "description": "Pairing error: the code is not eight digits"
+  },
+  "bridgeErrorPort": {
+    "message": "1024~65535 사이의 포트를 입력하세요.",
+    "description": "Pairing error: the port is not a valid number"
+  },
+  "bridgeErrorPermission": {
+    "message": "페어링하려면 127.0.0.1 접근 권한이 필요합니다. 다시 시도하고 허용하세요.",
+    "description": "Pairing error: the 127.0.0.1 permission was refused"
+  },
+  "bridgeErrorUnreachable": {
+    "message": "이 포트에서 voyager serve에 연결할 수 없습니다. 실행 중인지 확인한 뒤 다시 시도하세요.",
+    "description": "Pairing error: nothing answered on the given port"
+  },
+  "bridgeErrorRejected": {
+    "message": "이 코드는 사용할 수 없습니다. voyager pair를 실행해 새 코드를 받으세요.",
+    "description": "Pairing error: the server refused the code"
+  },
+  "bridgeErrorUpgradeExtension": {
+    "message": "이 voyager CLI에는 최신 Voyager가 필요합니다. 확장 프로그램을 업데이트한 뒤 다시 페어링하세요.",
+    "description": "Pairing error: the CLI needs a newer extension"
+  },
+  "bridgeErrorUpgradeCli": {
+    "message": "이 Voyager에는 최신 voyager CLI가 필요합니다. CLI를 업데이트한 뒤 다시 페어링하세요.",
+    "description": "Pairing error: the extension needs a newer CLI"
+  },
+  "bridgeErrorNoResponse": {
+    "message": "Voyager가 응답하지 않습니다. 팝업을 다시 열어 페어링이 끝났는지 확인하세요.",
+    "description": "Pairing error: the background did not answer"
+  },
+  "bridgeErrorGeneric": {
+    "message": "실패했습니다. voyager pair로 새 코드를 받아 다시 시도하세요.",
+    "description": "Bridge error with no more specific message"
+  },
+  "bridgeErrorAction": {
+    "message": "실패했습니다. 다시 시도하세요.",
+    "description": "Error after unpairing or turning on updates failed"
+  },
+  "chatgptProUsageResets": {
+    "message": "{time} 초기화",
+    "description": "Appended to the Pro usage card's second line. {time} is a short local date and time."
+  },
+  "chatgptProUsageNoneLeft": {
+    "message": "Pro를 모두 사용했습니다",
+    "description": "First line of the Pro usage card while ChatGPT says Pro is used up."
+  },
+  "chatgptProUsageUsed": {
+    "message": "이번 주 Pro {used} / {limit}회 사용",
+    "description": "First line of the card over the ChatGPT Pro usage ring. {used} and {limit} are numbers."
+  },
+  "chatgptProUsageScope": {
+    "message": "이 브라우저에서 보낸 것만 집계",
+    "description": "Second line of the Pro usage card: the count only covers this browser."
+  },
+  "chatgptProUsageWeeklyLimit": {
+    "message": "주간 Pro 한도",
+    "description": "Label of the ChatGPT Pro usage plugin setting: Pro messages per week."
+  },
+  "chatgptProUsageWeeklyLimitHint": {
+    "message": "0으로 두면 자동입니다. ChatGPT가 한도를 알려 주면 그 값을, 아니면 요금제의 일반 한도(Pro Lite 50, Pro 200, 2026년 10월 30일부터 100)를 씁니다. Pro Max는 기본값이 없습니다. 다른 숫자를 넣으면 ChatGPT가 한도를 알려 줄 때까지 그 숫자를 씁니다.",
+    "description": "Hint under the weekly Pro allowance setting."
+  },
+  "chatgptProUsageUsedCount": {
+    "message": "이번 주 Pro {used}회 사용",
+    "description": "First line of the Pro usage card when no weekly allowance is known. {used} is a number."
+  },
+  "export_read_incomplete": {
+    "message": "이 내보내기는 일부 내용이 누락될 수 있습니다. 대화의 시작, 끝 또는 메시지 순서를 확인하지 못했습니다."
+  },
+  "export_read_interrupted": {
+    "message": "대화가 바뀌었거나 응답 생성이 시작되어 내보내기를 중단했습니다. 응답이 끝난 후 다시 시도하세요."
+  },
+  "export_read_history_unavailable": {
+    "message": "전체 대화 기록을 읽지 못했습니다. 위로 스크롤해 이전 메시지를 불러온 후 다시 시도하세요."
+  },
+  "update_refresh_title": {
+    "message": "Voyager가 업데이트되었습니다",
+    "description": "Title of the card shown in an open tab after Voyager updates, while the tab still runs the previous version"
+  },
+  "update_refresh_body": {
+    "message": "이 탭에서 새 버전을 쓰려면 페이지를 새로고침하세요. 그전까지는 일부 기능이 작동하지 않을 수 있습니다.",
+    "description": "Body of the post-update refresh card: the tab must reload for the new version to work"
+  },
+  "update_refresh_reload": {
+    "message": "새로고침",
+    "description": "Button on the post-update refresh card that reloads the page"
+  },
+  "update_refresh_later": {
+    "message": "나중에",
+    "description": "Button on the post-update refresh card that closes it without reloading"
+  },
+  "scriptedBadge": {
+    "message": "코드 실행",
+    "description": "Badge on a creation that runs JavaScript, in its review and its row"
+  },
+  "scriptedWarning": {
+    "message": "이 창작물은 {sites}에서 코드를 실행합니다. 대화를 포함해 그 페이지의 모든 내용을 읽을 수 있으며, 읽은 내용을 다른 곳으로 보내는 것을 Voyager가 막을 수 없습니다. 믿을 수 있을 때만 켜세요.",
+    "description": "The one warning shown above the full source of a creation that runs code; {sites} is a list of site names"
+  },
+  "scriptedSourceLabel": {
+    "message": "전체 코드",
+    "description": "Label above the full source code of a creation that runs code"
+  },
+  "scriptedInstallNote": {
+    "message": "바로 켜지며 이 기기에서만 적용됩니다. 코드를 실행하는 창작물은 내 창작물에서 언제든 모두 멈출 수 있습니다.",
+    "description": "Under the review of a creation that runs code, before Install and turn on"
+  },
+  "scriptedInstallAndTurnOn": {
+    "message": "설치하고 켜기",
+    "description": "Button under the review of a pasted reply that runs code"
+  },
+  "scriptedReviewAndTurnOn": {
+    "message": "확인하고 켜기",
+    "description": "Button on an off creation that runs code: opens its full code before it can be turned on"
+  },
+  "scriptedTurnOn": {
+    "message": "켜기",
+    "description": "Button that turns on a creation that runs code after its review"
+  },
+  "scriptedTurnOff": {
+    "message": "끄기",
+    "description": "Button on a creation that runs code and is on"
+  },
+  "scriptedTurnedOn": {
+    "message": "켜졌습니다. 이 기기에서만 적용됩니다.",
+    "description": "After installing a creation that runs code from a pasted reply"
+  },
+  "scriptedTurnOnDenied": {
+    "message": "실행하려면 이 사이트에 대한 접근 권한이 필요한데 브라우저가 허용하지 않았습니다. 꺼진 상태로 둡니다.",
+    "description": "The browser did not grant site access, so a creation that runs code stays off"
+  },
+  "scriptedTurnOnFailed": {
+    "message": "Voyager가 켜지 못했습니다. 다시 시도하세요.",
+    "description": "Voyager could not save the on state of a creation that runs code"
+  },
+  "scriptedChangedSinceReview": {
+    "message": "확인하는 동안 바뀌어서 아무것도 켜지 않았습니다. 지금 보이는 코드를 확인한 뒤 다시 시도하세요.",
+    "description": "A creation that runs code changed after its review opened, so nothing was turned on"
+  },
+  "scriptedStateOn": {
+    "message": "켜짐, 이 기기에서만",
+    "description": "Row state of a creation that runs code and is running"
+  },
+  "scriptedStateOff": {
+    "message": "꺼짐",
+    "description": "Row state of a creation that runs code and is off"
+  },
+  "scriptedStatePaused": {
+    "message": "일시 중지됨",
+    "description": "Row state of a creation that runs code and cannot run now; a reason follows after a colon"
+  },
+  "scriptedPausedUserScriptsOff": {
+    "message": "Voyager의 ‘사용자 스크립트 허용’(Allow User Scripts)이 꺼져 있습니다",
+    "description": "Pause reason: the browser toggle that lets extensions run code is off"
+  },
+  "scriptedPausedUnsupported": {
+    "message": "이 브라우저에서는 창작물의 코드를 실행할 수 없습니다",
+    "description": "Pause reason: this browser cannot run creations that use code"
+  },
+  "scriptedPausedStopped": {
+    "message": "코드를 실행하는 창작물이 모두 멈춰 있습니다",
+    "description": "Pause reason: the user stopped every creation that runs code"
+  },
+  "scriptedPausedCrash": {
+    "message": "실행 중 페이지가 응답하지 않아 Voyager가 껐습니다",
+    "description": "Pause reason: Voyager turned it off because a page stopped responding while it ran"
+  },
+  "scriptedPausedReview": {
+    "message": "켠 뒤로 바뀌었습니다. 다시 확인하세요",
+    "description": "Pause reason: its code or sites changed since the user turned it on"
+  },
+  "scriptedPausedWorldSetup": {
+    "message": "브라우저가 전용 격리 공간을 준비하지 못해 실행되지 않습니다",
+    "description": "Pause reason: the browser would not set up the isolated world the creation's code runs in, so Voyager did not register it"
+  },
+  "scriptedSetupTitle": {
+    "message": "코드를 실행하는 창작물을 쓰려면 한 단계가 더 필요합니다",
+    "description": "Title of the card that explains the one-time browser toggle for creations that run code"
+  },
+  "scriptedSetupStepOpen": {
+    "message": "브라우저 확장 프로그램 설정에서 Voyager 세부정보 페이지를 엽니다.",
+    "description": "Setup step 1 for creations that run code"
+  },
+  "scriptedSetupStepAllow": {
+    "message": "‘사용자 스크립트 허용’(Allow User Scripts)을 켭니다.",
+    "description": "Setup step 2 from Chrome 138: the per-extension toggle; keep the English name in parentheses"
+  },
+  "scriptedSetupStepDevMode": {
+    "message": "확장 프로그램 페이지 상단의 ‘개발자 모드’(Developer mode)를 켭니다.",
+    "description": "Setup step 2 before Chrome 138: the Developer mode switch on the Extensions page; keep the English name in parentheses"
+  },
+  "scriptedSetupStepBack": {
+    "message": "여기로 돌아와 ‘켰어요’를 누릅니다.",
+    "description": "Setup step 3 for creations that run code"
+  },
+  "scriptedSetupOpen": {
+    "message": "Voyager 세부정보 페이지 열기",
+    "description": "Button that opens Voyager’s page in the browser’s extension settings"
+  },
+  "scriptedSetupOpenFailed": {
+    "message": "브라우저가 열지 않았습니다. 이 주소를 새 탭에 붙여 넣으세요:",
+    "description": "Shown when the browser refused to open the details page; the address follows"
+  },
+  "scriptedSetupDone": {
+    "message": "켰어요",
+    "description": "Button the user presses after turning on the browser toggle; checks again"
+  },
+  "scriptedSetupChecking": {
+    "message": "확인 중…",
+    "description": "Button text while Voyager checks the browser toggle again"
+  },
+  "scriptedSetupStillOff": {
+    "message": "아직 여기서는 코드를 실행할 수 없습니다. 스위치가 켜져 있는지 확인하세요. 켜져 있다면 이 창을 닫았다가 다시 여세요.",
+    "description": "After “I turned it on”, the browser still does not let Voyager run code"
+  },
+  "scriptedUnsupported": {
+    "message": "이 브라우저에서는 코드를 쓰는 창작물을 실행할 수 없습니다.",
+    "description": "This browser (Safari, Firefox for now, or a phone) cannot run creations that use code"
+  },
+  "scriptedUnsupportedOld": {
+    "message": "코드를 쓰는 창작물에는 Chrome 또는 Edge 133 이상이 필요합니다.",
+    "description": "Chrome or Edge is older than 133 and cannot run creations that use code"
+  },
+  "scriptedUnsupportedHint": {
+    "message": "페이지의 모양만 바꾸는 버전을 AI에게 요청하세요.",
+    "description": "Next step when this browser cannot run code: ask the AI for a declarative version"
+  },
+  "scriptedStopAll": {
+    "message": "코드를 실행하는 창작물 모두 멈추기",
+    "description": "Kill switch button at the end of My creations, in the popup and the panel’s Features tab"
+  },
+  "scriptedStoppedAll": {
+    "message": "코드를 실행하는 창작물이 멈춰 있습니다.",
+    "description": "State after the kill switch: no creation that runs code runs"
+  },
+  "scriptedStoppedReload": {
+    "message": "이미 열려 있는 페이지에서는 새로고침할 때까지 계속 실행됩니다.",
+    "description": "Right after stopping: pages already open keep running the code until reloaded"
+  },
+  "scriptedReloadPage": {
+    "message": "이 페이지 새로고침",
+    "description": "Button that reloads the current page after stopping creations that run code"
+  },
+  "scriptedResume": {
+    "message": "다시 시작",
+    "description": "Button that undoes Stop all creations that run code"
+  },
+  "scriptedCrashOne": {
+    "message": "‘{name}’ 실행 중에 이 페이지가 응답하지 않아 Voyager가 껐습니다. 다시 켜기 전에 내 창작물에서 확인하세요.",
+    "description": "Page notice after a freeze: one creation that runs code was turned off; {name} is its name"
+  },
+  "scriptedCrashMany": {
+    "message": "{names} 실행 중에 이 페이지가 응답하지 않아 Voyager가 껐습니다. 이 중 어느 것이 원인인지는 알 수 없습니다. 다시 켜기 전에 내 창작물에서 확인하세요.",
+    "description": "Page notice after a freeze: several creations that run code were turned off; {names} lists them"
   }
 }

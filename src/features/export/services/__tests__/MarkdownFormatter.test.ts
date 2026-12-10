@@ -3,8 +3,15 @@
  */
 import { describe, expect, it } from 'vitest';
 
+import { resolveExportAdapter } from '@/pages/content/export/adapter/platformAdapters';
+
 import type { ChatTurn, ConversationMetadata } from '../../types/export';
+import { createContentExtractor, extractTurnContent } from '../DOMContentExtractor';
 import { MarkdownFormatter } from '../MarkdownFormatter';
+
+const extractor = createContentExtractor(resolveExportAdapter());
+const extracted = (turns: ChatTurn[]): ChatTurn[] =>
+  turns.map((turn) => extractTurnContent(turn, extractor));
 
 describe('MarkdownFormatter', () => {
   const mockMetadata: ConversationMetadata = {
@@ -53,11 +60,127 @@ describe('MarkdownFormatter', () => {
       expect(markdown).toContain('### 🤖 Assistant');
     });
 
+    it('can put prompts in turn headings without repeating User sections', () => {
+      const markdown = MarkdownFormatter.format(mockTurns, mockMetadata, {
+        usePromptAsTurnHeading: true,
+      });
+
+      expect(markdown).toContain('## Turn 1: Hello, how are you?');
+      expect(markdown).toContain('## Turn 2: Can you help me with TypeScript? ⭐');
+      expect(markdown).not.toContain('### 👤 User');
+      expect(markdown).toContain('### 🤖 Assistant');
+    });
+
+    it('uses a safe single-line heading without dropping uploaded media', () => {
+      const markdown = MarkdownFormatter.format(
+        [
+          {
+            user: 'Review this diagram:\n![Architecture](https://example.com/diagram.png)\nBe *brief*.',
+            assistant: 'Done.',
+            starred: false,
+          },
+        ],
+        mockMetadata,
+        { usePromptAsTurnHeading: true },
+      );
+
+      expect(markdown).toContain('## Turn 1: Review this diagram: Architecture Be \\*brief\\*\\.');
+      expect(markdown).toContain('### 👤 User');
+      expect(markdown).toContain('https://example.com/diagram.png');
+    });
+
+    it('keeps uploaded media from a materialized user snapshot when using prompt headings', () => {
+      const markdown = MarkdownFormatter.format(
+        [
+          {
+            user: 'Review this diagram',
+            assistant: 'Done.',
+            starred: false,
+            omitEmptySections: true,
+            userContent: {
+              text: '![Architecture](https://example.com/diagram.png)\n\nReview this diagram',
+              html: '<img src="https://example.com/diagram.png" /><p>Review this diagram</p>',
+              attachments: [],
+              hasImages: true,
+              hasFormulas: false,
+              hasTables: false,
+              hasCode: false,
+            },
+          },
+        ],
+        mockMetadata,
+        { usePromptAsTurnHeading: true },
+      );
+
+      expect(markdown).toContain('## Turn 1: Architecture Review this diagram');
+      expect(markdown).toContain('### 👤 User');
+      expect(markdown).toContain('https://example.com/diagram.png');
+    });
+
     it('should include user content', () => {
       const markdown = MarkdownFormatter.format(mockTurns, mockMetadata);
 
       expect(markdown).toContain('Hello, how are you?');
       expect(markdown).toContain('Can you help me with TypeScript?');
+    });
+
+    it('includes uploaded file names from the live user message DOM', () => {
+      const userElement = document.createElement('div');
+      userElement.innerHTML = `
+        <user-query-file-preview>
+          <div data-test-id="uploaded-file">
+            <button class="new-file-preview-file" aria-label="meeting-notes.pdf">PDF</button>
+          </div>
+        </user-query-file-preview>
+        <p class="query-text-line">Summarize it</p>
+      `;
+
+      const markdown = MarkdownFormatter.format(
+        extracted([{ user: '', assistant: 'Done', starred: false, userElement }]),
+        mockMetadata,
+      );
+
+      expect(markdown).toContain('📎 meeting-notes.pdf');
+      expect(markdown).toContain('Summarize it');
+    });
+
+    it('keeps uploaded file context when using prompt headings', () => {
+      const userElement = document.createElement('div');
+      userElement.innerHTML = `
+        <user-query-file-preview>
+          <div data-test-id="uploaded-file">
+            <button class="new-file-preview-file" aria-label="meeting-notes.pdf">PDF</button>
+          </div>
+        </user-query-file-preview>
+        <p class="query-text-line">Summarize it</p>
+      `;
+
+      const markdown = MarkdownFormatter.format(
+        extracted([{ user: '', assistant: 'Done', starred: false, userElement }]),
+        mockMetadata,
+        { usePromptAsTurnHeading: true },
+      );
+
+      expect(markdown).toContain('## Turn 1: 📎 meeting\\-notes\\.pdf Summarize it');
+      expect(markdown).not.toContain('### 👤 User');
+    });
+
+    it('puts a blank line before a list that follows a paragraph', () => {
+      const markdown = MarkdownFormatter.format(
+        [
+          {
+            user: '问',
+            assistant:
+              '**作者自承问题：**\n- 文档不完善\n- benchmark 不全\n\n```\n- not a list\n```\n参考：\n- https://example.com',
+            starred: false,
+          },
+        ],
+        mockMetadata,
+      );
+
+      expect(markdown).toContain('**作者自承问题：**\n\n- 文档不完善\n- benchmark 不全');
+      expect(markdown).toContain('```\n- not a list\n```');
+      expect(markdown).toContain('参考：\n\n- https://example.com');
     });
 
     it('should include assistant content', () => {
@@ -112,6 +235,56 @@ describe('MarkdownFormatter', () => {
       // Should escape special characters in title but not in content
       expect(markdown).toBeTruthy();
     });
+
+    it('uses custom speaker labels without escaping conversation content', () => {
+      const markdown = MarkdownFormatter.format(mockTurns, mockMetadata, {
+        speakerLabels: {
+          user: 'Erik',
+          assistant: 'Nova',
+        },
+      });
+
+      expect(markdown).toContain('### 👤 Erik');
+      expect(markdown).toContain('### 🤖 Nova');
+      expect(markdown).toContain('Of course! TypeScript is a superset of JavaScript...');
+    });
+
+    it('escapes Markdown-special characters in speaker labels only', () => {
+      const markdown = MarkdownFormatter.format(
+        [
+          {
+            user: '**content stays formatted**',
+            assistant: '`code stays formatted`',
+            starred: false,
+          },
+        ],
+        mockMetadata,
+        {
+          speakerLabels: {
+            user: '# **[User](url)** `root` \\',
+            assistant: '[Assistant](url)',
+          },
+        },
+      );
+
+      expect(markdown).toContain('### 👤 \\# \\*\\*\\[User\\]\\(url\\)\\*\\* \\`root\\` \\\\');
+      expect(markdown).toContain('### 🤖 \\[Assistant\\]\\(url\\)');
+      expect(markdown).toContain('**content stays formatted**');
+      expect(markdown).toContain('`code stays formatted`');
+    });
+
+    it('neutralizes raw HTML in speaker labels', () => {
+      const markdown = MarkdownFormatter.format(mockTurns, mockMetadata, {
+        speakerLabels: {
+          user: '<img src=x onerror="alert(1)">',
+          assistant: 'R&D > Support',
+        },
+      });
+
+      expect(markdown).toContain('### 👤 &lt;img src=x onerror="alert\\(1\\)"&gt;');
+      expect(markdown).toContain('### 🤖 R&amp;D &gt; Support');
+      expect(markdown).not.toContain('<img src=x');
+    });
   });
 
   describe('generateFilename', () => {
@@ -125,6 +298,30 @@ describe('MarkdownFormatter', () => {
       const filename = MarkdownFormatter.generateFilename();
 
       expect(filename.endsWith('.md')).toBe(true);
+    });
+  });
+
+  describe('image URLs', () => {
+    it('extracts and rewrites inline data images', () => {
+      const dataUrl = 'data:image/png;base64,aGVsbG8=';
+      const markdown = `![Interactive UI](${dataUrl})`;
+
+      expect(MarkdownFormatter.extractImageUrls(markdown)).toEqual([dataUrl]);
+
+      const rewritten = MarkdownFormatter.rewriteImageUrls(
+        markdown,
+        new Map([[dataUrl, 'assets/img-001.png']]),
+      );
+
+      expect(rewritten).toBe('![Interactive UI](assets/img-001.png)');
+    });
+
+    it('degrades inline data images for Safari markdown export', () => {
+      const markdown = 'Screenshot: ![Interactive UI](data:image/png;base64,aGVsbG8=)';
+
+      expect(MarkdownFormatter.degradeImageMarkdownForSafari(markdown)).toContain(
+        '[Image unavailable in Safari export: Interactive UI]',
+      );
     });
   });
 });

@@ -1,6 +1,6 @@
 # Cópia de Fórmulas
 
-O Voyager torna fácil a reutilização de fórmulas matemáticas e símbolos científicos. Suporta a cópia com um clique do código-fonte LaTeX e do formato MathML compatível com o Microsoft Word.
+O Voyager torna fácil a reutilização de fórmulas matemáticas e símbolos científicos. Clique numa fórmula para a copiar como LaTeX, MathML pronto para o Word ou um bloco compatível com o Notion.
 
 ## Introdução
 
@@ -8,11 +8,13 @@ Quando pede ao Gemini para derivar fórmulas ou escrever expressões matemática
 
 O Voyager oferece suporte total para isso:
 
-1. **Deteção Automática**: O Voyager identifica automaticamente as fórmulas LaTeX apresentadas na página.
-2. **Botão de Cópia**: Ao passar o rato sobre uma fórmula, aparece um ícone de cópia no lado direito.
-3. **Opções de Formato**: Clique no ícone para escolher:
-   - **Copy LaTeX**: Copia o código-fonte LaTeX padrão, ideal para Overleaf, editores Markdown, etc.
-   - **Copy MathML**: Copia o código-fonte MathML, o melhor formato para colar diretamente no **Microsoft Word**.
+1. **Deteção Automática**: O Voyager identifica automaticamente as fórmulas apresentadas na página. Ao passar o rato sobre uma, percebe que é clicável.
+2. **Clique para Copiar**: Clique numa fórmula inline ou em bloco e ela é copiada de imediato, com uma breve confirmação.
+3. **Opções de Formato**: No popup, ative **Conteúdo das respostas** → **Cópia de fórmulas** e escolha o formato de cópia abaixo da linha:
+   - **LaTeX**: Código-fonte LaTeX padrão com delimitadores de cifrão, ideal para Overleaf, editores Markdown, etc.
+   - **LaTeX (Sem cifrão)**: O código-fonte LaTeX puro, para editores que adicionam os seus próprios delimitadores.
+   - **MathML (Word)**: O melhor formato para colar diretamente no **Microsoft Word**.
+   - **Notion ($$ Formato)**: Envolve cada fórmula em `$$`, que o Notion transforma numa equação.
 
 ![Cópia de Fórmulas](/assets/gemini-math-copy.png)
 
@@ -26,3 +28,7 @@ O Voyager oferece suporte total para isso:
 
 - **Escrita Académica**: Ao escrever artigos no Word, peça ao Gemini para derivar fórmulas e, em seguida, utilize a cópia MathML para evitar o trabalho de introdução manual no Editor de Equações do Word.
 - **Notas**: Ao tirar notas no Obsidian ou Notion, basta copiar a fonte LaTeX diretamente.
+
+## Onde funciona
+
+No Gemini e no AI Studio, ative com **Conteúdo das respostas** → **Cópia de fórmulas** no popup; o formato de cópia aparece abaixo dessa linha quando ela está ativada. Essa opção e o formato de cópia valem para os dois sites. No Claude, ChatGPT, DeepSeek e Grok, a cópia de fórmulas é um plugin: abra o popup nesse site e ative **Cópia de fórmulas** no cartão **Plugins**. Os plugins de cada site estão em [Todos os plugins](/pt/guide/plugins).

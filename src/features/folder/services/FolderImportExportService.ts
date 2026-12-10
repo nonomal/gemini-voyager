@@ -1,11 +1,11 @@
+import { AppError, ErrorCode } from '@/core/errors/AppError';
 /**
  * Service for importing and exporting folder configurations
- * Follows enterprise best practices with proper validation and error handling
  */
-import { AppError, ErrorCode } from '@/core/errors/AppError';
+import { logger } from '@/core/services/LoggerService';
 import type { Result } from '@/core/types/common';
 import type { ConversationReference, Folder, FolderData } from '@/core/types/folder';
-import { LOCK_KEYS, importExportLock } from '@/core/utils/concurrency';
+import { AsyncLockTimeoutError, LOCK_KEYS, importExportLock } from '@/core/utils/concurrency';
 import {
   EXTENSION_VERSION,
   type FormatVersion,
@@ -13,8 +13,15 @@ import {
   getCompatibilityInfo,
   isSupportedFormat,
 } from '@/core/utils/version';
-import { SESSION_BACKUP_KEY, SESSION_BACKUP_TIMESTAMP_KEY } from '@/pages/content/folder/manager';
 
+import { SESSION_BACKUP_KEY, SESSION_BACKUP_TIMESTAMP_KEY } from '../constants';
+import {
+  cutFolderCycles,
+  findInheritedFolderKey,
+  findRepeatedFolderId,
+  ownBucket,
+  setBucket,
+} from '../model/folderData';
 import {
   type FolderExportPayload,
   type ImportOptions,
@@ -43,6 +50,16 @@ export class FolderImportExportService {
         folderContents: data.folderContents,
       },
     };
+  }
+
+  /**
+   * The site a folder file says it came from, or null for an unmarked file.
+   * Gemini and AI Studio write unmarked files; ChatGPT marks its own.
+   */
+  static exportedPlatform(payload: unknown): string | null {
+    if (!payload || typeof payload !== 'object') return null;
+    const platform = (payload as { platform?: unknown }).platform;
+    return typeof platform === 'string' && platform ? platform : null;
   }
 
   /**
@@ -166,10 +183,97 @@ export class FolderImportExportService {
       }
     }
 
+    // An id such as `__proto__` cannot hold a bucket in a plain object, so the
+    // folder would be saved without one and break every later render.
+    const inherited = findInheritedFolderKey(data.folders as Folder[], data.folderContents);
+    if (inherited !== null) {
+      return {
+        success: false,
+        error: {
+          type: ValidationErrorType.CORRUPTED_DATA,
+          message: `Invalid folder id "${inherited}"`,
+          details: inherited,
+        },
+      };
+    }
+
+    const repeated = findRepeatedFolderId(data.folders as Folder[]);
+    if (repeated !== null) {
+      return {
+        success: false,
+        error: {
+          type: ValidationErrorType.CORRUPTED_DATA,
+          message: `Folder id "${repeated}" appears more than once`,
+          details: repeated,
+        },
+      };
+    }
+
+    // Per-entry validation of folderContents — lenient: malformed conversation
+    // entries are dropped (and counted) instead of rejecting the whole import.
+    const { contents: sanitizedContents, skipped } = this.sanitizeFolderContents(
+      data.folderContents as Record<string, unknown>,
+    );
+    if (skipped > 0) {
+      console.warn(
+        `[FolderImportExport] Skipped ${skipped} malformed folderContents entr${skipped === 1 ? 'y' : 'ies'} during import validation`,
+      );
+    }
+
+    // Return a sanitized copy — never hand back (or mutate) the caller's object.
     return {
       success: true,
-      data: payload as FolderExportPayload,
+      data: {
+        ...(payload as FolderExportPayload),
+        data: {
+          // Stored data can hold a parent cycle (a Drive merge of two moves),
+          // so its own export must import. The cut folder lands at the root.
+          folders: cutFolderCycles(data.folders as Folder[]),
+          folderContents: sanitizedContents,
+        },
+      },
     };
+  }
+
+  /**
+   * Sanitize a raw folderContents record. Keeps only entries whose
+   * `conversationId` and `title` are non-empty strings; everything else is
+   * skipped and counted. A non-array folder value is treated as an empty list
+   * (counted once). Pure — never mutates the input.
+   */
+  static sanitizeFolderContents(raw: Record<string, unknown>): {
+    contents: Record<string, ConversationReference[]>;
+    skipped: number;
+  } {
+    const contents: Record<string, ConversationReference[]> = {};
+    let skipped = 0;
+
+    for (const [folderId, value] of Object.entries(raw)) {
+      if (!Array.isArray(value)) {
+        setBucket(contents, folderId, []);
+        skipped++;
+        continue;
+      }
+
+      const valid: ConversationReference[] = [];
+      for (const entry of value) {
+        if (
+          entry &&
+          typeof entry === 'object' &&
+          typeof (entry as Record<string, unknown>).conversationId === 'string' &&
+          (entry as Record<string, unknown>).conversationId !== '' &&
+          typeof (entry as Record<string, unknown>).title === 'string' &&
+          (entry as Record<string, unknown>).title !== ''
+        ) {
+          valid.push(entry as ConversationReference);
+        } else {
+          skipped++;
+        }
+      }
+      setBucket(contents, folderId, valid);
+    }
+
+    return { contents, skipped };
   }
 
   /**
@@ -193,26 +297,28 @@ export class FolderImportExportService {
       }
     }
 
-    // Merge folder contents
+    // Merge folder contents. The spread above is a *shallow* copy — the arrays
+    // are still shared with `existing` — so each folder's list is copied before
+    // any append. mergeData must stay a pure function: mutating the caller's
+    // live data would also poison any backup snapshot taken from it.
     const mergedContents: Record<string, ConversationReference[]> = { ...existing.folderContents };
     let conversationsImported = 0;
     let duplicatesConversationsSkipped = 0;
 
     for (const [folderId, conversations] of Object.entries(imported.folderContents)) {
-      if (!mergedContents[folderId]) {
-        mergedContents[folderId] = [];
-      }
-
-      const existingConvIds = new Set(mergedContents[folderId].map((c) => c.conversationId));
+      const target = [...(ownBucket(mergedContents, folderId) ?? [])];
+      const existingConvIds = new Set(target.map((c) => c.conversationId));
 
       for (const conv of conversations) {
         if (!existingConvIds.has(conv.conversationId)) {
-          mergedContents[folderId].push(conv);
+          target.push(conv);
           conversationsImported++;
         } else {
           duplicatesConversationsSkipped++;
         }
       }
+
+      setBucket(mergedContents, folderId, target);
     }
 
     const merged: FolderData = {
@@ -258,20 +364,22 @@ export class FolderImportExportService {
           migrationsApplied.push(...migrationResult.migrationsApplied);
 
           if (migrationsApplied.length > 0) {
-            console.log('Applied migrations:', migrationsApplied);
+            logger.info('Applied folder import migrations', { migrationsApplied });
           }
         } catch (error) {
           console.warn('Migration failed, using original data:', error);
         }
       }
 
-      // Create backup if requested
+      // Create backup if requested — a deep snapshot taken BEFORE any merge
+      // work. A shallow copy would share array references with the live data,
+      // and any later mutation would silently rewrite the "pre-import" backup.
+      // It is the only copy of the folders an import replaced (the repository's
+      // primary backup is rewritten right after the save); the import guide
+      // restores it by pasting it back into the import dialog.
       let backupData: FolderData | null = null;
       if (createBackup) {
-        backupData = {
-          folders: [...currentData.folders],
-          folderContents: { ...currentData.folderContents },
-        };
+        backupData = JSON.parse(JSON.stringify(currentData)) as FolderData;
       }
 
       let resultData: FolderData;
@@ -340,12 +448,23 @@ export class FolderImportExportService {
     currentData: FolderData,
     options: ImportOptions,
   ): Promise<Result<{ data: FolderData; stats: ImportResult }>> {
-    // Use lock to prevent concurrent imports
-    return await importExportLock.withLock(
-      LOCK_KEYS.FOLDER_IMPORT,
-      () => Promise.resolve(this.importFromPayloadInternal(payload, currentData, options)),
-      30000, // 30 second timeout
-    );
+    try {
+      // Use lock to prevent concurrent imports
+      return await importExportLock.withLock(
+        LOCK_KEYS.FOLDER_IMPORT,
+        () => Promise.resolve(this.importFromPayloadInternal(payload, currentData, options)),
+        30000, // 30 second timeout
+      );
+    } catch (error) {
+      const message =
+        error instanceof AsyncLockTimeoutError
+          ? 'Another folder import is already in progress. Please try again shortly.'
+          : 'Failed to acquire the folder import lock.';
+      return {
+        success: false,
+        error: new AppError(ErrorCode.UNKNOWN_ERROR, message, { originalError: error }),
+      };
+    }
   }
 
   /**
@@ -386,16 +505,44 @@ export class FolderImportExportService {
   }
 
   /**
+   * Parse folder JSON from a file or pasted AI response.
+   */
+  static parseJSONText(text: string): Result<unknown> {
+    const trimmed = text.trim();
+    const candidates = [trimmed];
+    const fenced = trimmed.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    if (fenced?.[1]) candidates.push(fenced[1].trim());
+
+    const firstBrace = trimmed.indexOf('{');
+    const lastBrace = trimmed.lastIndexOf('}');
+    if (firstBrace >= 0 && lastBrace > firstBrace) {
+      candidates.push(trimmed.slice(firstBrace, lastBrace + 1));
+    }
+
+    let lastError: unknown;
+    for (const candidate of candidates) {
+      try {
+        return { success: true, data: JSON.parse(candidate) };
+      } catch (error) {
+        lastError = error;
+      }
+    }
+
+    return {
+      success: false,
+      error: new AppError(ErrorCode.VALIDATION_ERROR, 'Failed to parse JSON text', {
+        originalError: lastError,
+      }),
+    };
+  }
+
+  /**
    * Read and parse JSON file from user upload
    */
   static async readJSONFile(file: File): Promise<Result<unknown>> {
     try {
       const text = await file.text();
-      const parsed = JSON.parse(text);
-      return {
-        success: true,
-        data: parsed,
-      };
+      return this.parseJSONText(text);
     } catch (error) {
       return {
         success: false,
@@ -403,68 +550,6 @@ export class FolderImportExportService {
           originalError: error,
         }),
       };
-    }
-  }
-
-  /**
-   * Restore from backup stored in sessionStorage
-   */
-  static restoreFromBackup(): Result<FolderData> {
-    try {
-      const backupStr = sessionStorage.getItem(SESSION_BACKUP_KEY);
-      if (!backupStr) {
-        return {
-          success: false,
-          error: new AppError(ErrorCode.STORAGE_READ_FAILED, 'No backup found'),
-        };
-      }
-
-      const backup = JSON.parse(backupStr) as FolderData;
-      return {
-        success: true,
-        data: backup,
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: new AppError(ErrorCode.UNKNOWN_ERROR, 'Failed to restore backup', {
-          originalError: error,
-        }),
-      };
-    }
-  }
-
-  /**
-   * Clear backup from sessionStorage
-   */
-  static clearBackup(): void {
-    try {
-      sessionStorage.removeItem(SESSION_BACKUP_KEY);
-      sessionStorage.removeItem(SESSION_BACKUP_TIMESTAMP_KEY);
-    } catch {
-      /* ignore */
-    }
-  }
-
-  /**
-   * Check if backup exists
-   */
-  static hasBackup(): boolean {
-    try {
-      return sessionStorage.getItem(SESSION_BACKUP_KEY) !== null;
-    } catch {
-      return false;
-    }
-  }
-
-  /**
-   * Get backup timestamp
-   */
-  static getBackupTimestamp(): string | null {
-    try {
-      return sessionStorage.getItem(SESSION_BACKUP_TIMESTAMP_KEY);
-    } catch {
-      return null;
     }
   }
 }

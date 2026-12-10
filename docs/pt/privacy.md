@@ -1,39 +1,55 @@
 # Política de Privacidade
 
-Última atualização: 16 de março de 2026
+Última atualização: 26 de outubro de 2026
 
-## Introdução
+## Visão geral
 
-O Voyager ("nós", "nosso" ou "nos") está comprometido em proteger a sua privacidade. Esta Política de Privacidade explica como a nossa extensão de navegador recolhe, utiliza e protege as suas informações.
+O Voyager é uma extensão de navegador que funciona primeiro no seu dispositivo (local-first), feita para organizar e aprimorar os espaços de conversa com IA compatíveis. Ele processa uma quantidade limitada de dados do usuário, apenas para oferecer os recursos que você solicita. O Voyager não mantém um backend que recebe conversas, prompts, atividade de navegação, imagens ou identificadores de conta, e não usa rastreadores de publicidade nem de análise.
 
-## Recolha e Utilização de Dados
+## Dados processados
 
-**Não recolhemos nenhuma informação pessoal.**
+Dependendo dos recursos que você usa, o Voyager pode processar:
 
-O Voyager opera inteiramente dentro do seu navegador. Todos os dados gerados ou geridos pela extensão (como pastas, modelos de prompts, mensagens favoritas e configurações) são armazenados:
+- **Conteúdo de sites e comunicações pessoais**: texto de conversas, prompts, rascunhos, imagens, links e outros conteúdos das páginas compatíveis, usados para pastas, navegação, exportação, gerenciamento de prompts, pesquisa e recursos de interface.
+- **Identificadores de conta**: um serviço compatível do Google pode expor o endereço de e-mail da conta conectada. O Voyager o converte em um identificador local da conta, para que os dados de contas diferentes continuem separados. O Voyager não envia o endereço de e-mail original para nenhum servidor.
+- **Histórico da web e atividade do usuário**: URLs de sites compatíveis, rotas de conversas e eventos limitados de página, interação e rede necessários para navegação, atalhos, indicadores de uso, notificações de conclusão de resposta e outros recursos solicitados. Esses dados não são usados para criar perfis nem para publicidade.
+- **Informações de autenticação**: um token OAuth2 com o escopo `drive.file`, somente quando você ativa explicitamente a sincronização com o Google Drive.
+- **Dados e configurações da extensão**: pastas, modelos de prompts, rascunhos, mensagens favoritas, registros de uso, estado dos plugins e preferências de interface.
 
-1. Localmente no seu dispositivo (`chrome.storage.local`)
-2. No armazenamento sincronizado do seu navegador (`chrome.storage.sync`) se disponível, para sincronizar configurações entre os seus dispositivos.
+Esses dados são armazenados localmente em `chrome.storage.local` ou, para as configurações compatíveis, em `chrome.storage.sync`. Alguns recursos também usam o `localStorage` do próprio site compatível, no seu dispositivo, para cópias de segurança dos dados de pastas e para caches da linha do tempo. Registros de transferência de curta duração usam armazenamento de sessão: o `storage.session` da extensão, na memória do navegador, para a transferência do Research Pack e, na transferência de chats temporários do ChatGPT, um token de aba no `sessionStorage` da página, enquanto a transcrição aguarda no máximo 60 segundos em `chrome.storage.local`. Eles permanecem no seu dispositivo ou na conta de sincronização do navegador, a menos que você use explicitamente uma das transferências descritas abaixo.
 
-Não temos acesso aos seus dados pessoais, histórico de chat ou qualquer outra informação privada. Não rastreamos o seu histórico de navegação.
+## Transferências solicitadas pelo usuário
 
-## Sincronização com Google Drive (Opcional)
+- **Sincronização com o Google Drive (opcional)**: se ativar a sincronização com o Google Drive, Chrome, Edge e Firefox utilizam a API de identidade do navegador; a aplicação Safari de distribuição direta utiliza o Google Sign-In nativo e guarda as credenciais no Porta-chaves do macOS. Ambos os caminhos solicitam apenas o scope limitado `drive.file` e transferem os dados de cópia de segurança selecionados diretamente entre o seu dispositivo e **o seu próprio Google Drive**. Os tokens OAuth não são enviados para nenhum servidor Voyager. Em navegadores Chromium, quando o navegador não consegue emitir um token diretamente (por exemplo, no Brave ou quando esse login falha), o Google devolve o resultado do login para uma página de retransmissão estática em `https://voyager.nagi.fun/oauth/callback/`, cujo script o encaminha para a extensão dentro do navegador. O token fica no fragmento da URL, que os navegadores não enviam ao servidor; como em qualquer página web, o alojamento estático vê o endereço IP e o user agent do navegador que fez o pedido. O Firefox usa, em vez disso, um redirecionamento de loopback (`http://127.0.0.1/mozoauth2/…`) que o navegador interceta antes de qualquer pedido sair, e troca o código de autorização diretamente com o Google usando PKCE.
+- **Sincronização com o iCloud no Safari (opcional)**: os dados de backup selecionados são transferidos pela extensão nativa do Safari diretamente para o seu banco de dados privado do CloudKit, na sua conta do iCloud. O Voyager não recebe o seu Apple ID nem um token de autenticação do iCloud, e o desenvolvedor não tem acesso aos registros desse banco privado.
+- **Exportações e imagens**: quando você pede uma exportação, o Voyager pode buscar imagens das fontes já hospedadas na própria página e pode solicitar o acesso temporário necessário para capturar o conteúdo de interface gerado. O arquivo resultante é criado para você; ele não é enviado para nenhum servidor do Voyager.
+- **Context Sync (opcional)**: quando você clica em sincronizar, o Voyager envia o contexto da conversa capturado para um servidor local no seu próprio computador, em `http://127.0.0.1:<porta>/sync` (porta 3030 por padrão, configurável). Enquanto o recurso está ativado e o popup aberto, ele também consulta esse endereço para mostrar se o servidor local está acessível. Esses dados não saem do dispositivo por meio do Voyager.
+- **Research Pack «Continuar no ChatGPT / Claude»**: quando você escolhe um destino, o Voyager abre um novo chat no site selecionado (ChatGPT ou Claude). Se o Voyager estiver ativo lá, o pacote é entregue pelo `storage.session` em memória do navegador, recolhido uma única vez por essa aba e colocado na caixa de texto sem ser enviado; o registro expira após 60 segundos. Caso contrário, o pacote é copiado para a área de transferência para você colar. O pacote nunca viaja em uma URL.
+- **Transferência de chats temporários do ChatGPT**: quando você decide continuar um chat temporário do ChatGPT, o Voyager baixa uma cópia de segurança em Markdown para o seu dispositivo, sai do modo temporário e coloca a conversa na caixa de texto de um chat normal do ChatGPT sem enviá-la. A transcrição fica no ChatGPT e no seu dispositivo.
+- **Recursos públicos do projeto**: o Voyager pode solicitar recursos públicos de lançamento, comunicados ou documentação. Essas solicitações não incluem conteúdo de conversas ou prompts.
+- **Atualizações do catálogo online**: «Atualizações online» está ativado por predefinição. Nas páginas compatíveis do Gemini (incluindo Enterprise), AI Studio, ChatGPT, Claude, DeepSeek e Kimi, o Voyager pode obter `https://voyager.nagi.fun/catalog/hosts/<host do site>.json` por HTTPS ao abrir a página. Abrir a janela da extensão apenas lê a cache local; o botão pede uma verificação manual. As verificações automáticas seguem o intervalo escolhido desde a última tentativa (6 horas por predefinição; 1 hora, 6 horas, 24 horas ou apenas manual), com maior espera após falhas. As verificações manuais ignoram o intervalo e continuam disponíveis com as atualizações online desativadas. Desativar interrompe os pedidos automáticos ao catálogo. Os plugins e as definições existentes do site em cache, incluindo as regras de reconhecimento de páginas, continuam disponíveis. Ao recarregar com as atualizações desativadas, essas regras mantêm o comportamento anterior; os dados adicionais de reconhecimento de páginas usam a versão incluída. O interruptor e o intervalo são sincronizados pelo navegador e incluídos na cópia de segurança das definições; os catálogos transferidos ficam no dispositivo. Este único canal fornece os dados de reconhecimento próprios de cada site. As correções online abrangem o reconhecimento de páginas para as funcionalidades compatíveis, incluindo conversas, entrada de texto, navegação, menus, exportações, imagens e posicionamento dos controlos do Voyager. Os plugins oficiais e CSS do Gemini e AI Studio, e as regras de identidade, eliminação, cliques e entrada de todos os sites continuam incluídos na extensão. As correções, a sua retirada e a desativação aplicam-se após recarregar a página manualmente; não há recarregamento automático. Com as atualizações online ativadas, as correções que afetam ações do site, dados ou a conversa de destino exigem uma verificação independente na página; se falhar, toda a operação usa os dados incluídos. As correções que apenas posicionam controlos do Voyager confiam no catálogo oficial e usam a posição incluída se não houver correspondências ou se o ponto de inserção estiver numa área editável. Os pedidos GET não enviam cookies, identificadores de conta ou da extensão, nem conteúdo de páginas ou conversas. O servidor vê o IP, User-Agent e o host do site no URL. CSS e JSON são validados antes de serem usados; não é executado JavaScript nem WebAssembly remoto. Os anúncios e a sincronização opcional na nuvem têm definições próprias. voyager.nagi.fun usa alojamento estático atrás de um proxy Cloudflare; o projeto Voyager não regista nem conserva estes pedidos. Os fornecedores de alojamento tratam os metadados de ligação segundo as suas políticas de privacidade.
 
-Se ativar explicitamente a função de sincronização com o Google Drive, a extensão utiliza a API Chrome Identity para obter um token OAuth2 (apenas com o scope `drive.file`) para fazer backup das suas pastas e prompts no **seu próprio Google Drive**. Esta transferência ocorre diretamente entre o seu navegador e os servidores da Google. Não temos acesso a estes dados e nunca são enviados para qualquer servidor que operemos.
+O Voyager não vende dados do usuário nem os transfere para publicidade, avaliação de crédito ou finalidades não relacionadas aos recursos da extensão voltados ao usuário.
 
 ## Permissões
 
-A extensão solicita as permissões mínimas necessárias para funcionar:
+- **Storage (armazenamento)**: salva dados e preferências da extensão localmente e, onde há suporte, pela sincronização do navegador. Chrome, Edge e Firefox também concedem `unlimitedStorage`, para que os dados locais não sejam cortados pela cota padrão do navegador; o Voyager ainda aplica o próprio limite de armazenamento. No Safari, essa permissão é opcional.
+- **Identity (identidade)**: autentica a sincronização opcional com o Google Drive, depois de uma ação explícita sua. A versão para Safari não a solicita: lá, a sincronização com o Google Drive e o iCloud passa pelo app Voyager para macOS.
+- **Scripting (scripts)**: injeta apenas scripts incluídos na própria extensão nos sites compatíveis; nenhum JavaScript ou WebAssembly remoto é executado.
+- **Active tab e declarative content (aba ativa e conteúdo declarativo)**: identifica o site compatível aberto por você e exibe os controles específicos desse site. O declarative content é usado apenas no Chrome e no Edge.
+- **Alarms (alarmes)**: agenda verificações periódicas de comunicados públicos, além de temporizadores em segundo plano que limpam registros de transferência expirados e executam tarefas adiadas.
+- **Notifications (notificações, opcional)**: solicitada somente quando você ativa as notificações de conclusão de resposta ou os alertas do sistema para anúncios remotos. A versão para Safari não a solicita; lá, as notificações de conclusão de resposta são exibidas pelo app Voyager para macOS.
+- **Native messaging (mensagens nativas, somente Safari)**: conecta a extensão do Safari ao app Voyager para macOS para a sincronização com o Google Drive e o iCloud e para as notificações de conclusão de resposta.
+- **Host permissions (permissões de host)**: concedidas na instalação para Gemini, Gemini Enterprise e AI Studio, além dos domínios do Google necessários para as operações de Google Drive e de imagens que você solicita.
+- **Optional host permissions (permissões de host opcionais)**: Claude, ChatGPT, DeepSeek e sites personalizados só são acessados depois que você ativa o Voyager ou um plugin para esse site e aprova o pedido de permissão do navegador. `<all_urls>` também pode ser solicitado temporariamente quando você escolhe uma exportação que captura o conteúdo de interface gerado; se a permissão for negada, a exportação continua sem essa captura.
 
-- **Storage (Armazenamento)**: Para guardar as suas preferências, pastas, prompts, mensagens favoritas e opções de personalização da interface localmente e entre dispositivos.
-- **Identity (Identidade)**: Para a autenticação Google da funcionalidade opcional de sincronização com o Google Drive. Usado apenas quando ativa explicitamente a sincronização na nuvem.
-- **Scripting (Scripts)**: Para injetar dinamicamente scripts de conteúdo nas páginas do Gemini e em sites personalizados especificados pelo utilizador para a funcionalidade Gestor de Prompts. Apenas scripts incluídos na própria extensão são injetados — nenhum código remoto é obtido ou executado.
-- **Host Permissions (Permissões de host)** (gemini.google.com, aistudio.google.com, etc.): Para injetar scripts de conteúdo que melhoram a interface do Gemini com funcionalidades como pastas, exportação, linha do tempo e citação de resposta. Os domínios adicionais da Google (googleapis.com, accounts.google.com) são necessários para a autenticação da sincronização com o Google Drive.
-- **Optional Host Permissions (Permissões de host opcionais)** (todos os URLs): Apenas solicitadas em tempo de execução quando adiciona explicitamente sites personalizados para o Gestor de Prompts. Nunca ativadas sem a sua ação.
+## Retenção e controle pelo usuário
 
-## Serviços de Terceiros
+Os dados locais e os dados de sincronização do navegador permanecem até que você os exclua, limpe o armazenamento da extensão ou desinstale a extensão. As cópias que o Voyager guarda no `localStorage` do próprio site suportado (cópias de segurança das pastas e caches da linha do tempo) não são removidas ao desinstalar; para as apagar, limpe os dados desse site no navegador. Os backups na nuvem permanecem na conta do Google Drive ou do iCloud escolhida até que você os remova dessa conta. Você pode desativar os recursos opcionais e revogar o acesso opcional aos sites ou a autorização do Google pelas configurações do Voyager e do navegador.
 
-O Voyager não partilha nenhuns dados com serviços de terceiros, anunciantes ou fornecedores de análises.
+## Uso limitado das APIs do Google
+
+O uso e a transferência de informações recebidas das APIs do Google pelo Voyager seguem a Política de Dados do Usuário da Chrome Web Store, incluindo os requisitos de Uso Limitado.
 
 ## Alterações a Esta Política
 
@@ -41,4 +57,4 @@ Podemos atualizar a nossa Política de Privacidade ocasionalmente. Iremos notifi
 
 ## Contacte-nos
 
-Se tiver alguma dúvida sobre esta Política de Privacidade, por favor contacte-nos através do nosso [Repositório GitHub](https://github.com/Nagi-ovo/gemini-voyager).
+Se tiver alguma dúvida sobre esta Política de Privacidade, por favor contacte-nos através do nosso [Repositório GitHub](https://github.com/voyager-crew/voyager).

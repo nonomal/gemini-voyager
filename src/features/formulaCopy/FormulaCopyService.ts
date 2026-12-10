@@ -3,26 +3,50 @@
  * Handles copying LaTeX/MathJax formulas from Gemini chat conversations
  * Uses enterprise patterns: Singleton, Service Layer, Event Delegation
  */
-import temml from 'temml';
 import browser from 'webextension-polyfill';
 
 import { logger } from '@/core';
 import { StorageKeys } from '@/core/types/common';
 import type { ILogger } from '@/core/types/common';
+import { createToaster } from '@/core/ui/toast/toaster';
+import {
+  type FormulaCopyFormat,
+  isFormulaCopyFormat,
+  resolveFormulaCopySelectionLatex,
+} from '@/core/utils/formulaCopyValues';
+import { packagedSiteForUrl } from '@/features/plugins/sites/hostPolicy';
+import { getTranslationSyncUnsafe } from '@/utils/i18n';
+
+import { FormulaInteraction } from './FormulaInteraction';
+import { copyFormulaToClipboard } from './formulaClipboard';
+import { type FormulaPayload, formatFormula, preloadTemml } from './formulaCopyPayload';
+import {
+  extractLatexSource,
+  findMathElement,
+  isDisplayMode as isFormulaDisplayMode,
+} from './formulaSource';
+import { writeSelectionCopy } from './selectionCopy';
+
+export type { FormulaCopyFormat };
 
 /**
- * Formula copy format options
+ * The two preferences, as a plugin that declares them (Gemini's and AI Studio's
+ * `format` and `selectionLatex` settings) hands them in.
  */
-export type FormulaCopyFormat = 'latex' | 'unicodemath' | 'no-dollar' | 'notion';
+export interface FormulaCopyPreferences {
+  readonly format: FormulaCopyFormat;
+  readonly selectionLatex: boolean;
+}
 
 /**
  * Configuration for the formula copy service
  */
 export interface FormulaCopyConfig {
   toastDuration?: number;
-  toastOffsetY?: number;
   maxTraversalDepth?: number;
   format?: FormulaCopyFormat;
+  /** Test/embedding override; production defaults to Gemini host detection. */
+  observeGeminiArrows?: boolean;
 }
 
 /**
@@ -31,43 +55,71 @@ export interface FormulaCopyConfig {
  */
 export class FormulaCopyService {
   private static instance: FormulaCopyService | null = null;
-  private static readonly MATHML_NS = 'http://www.w3.org/1998/Math/MathML';
+  private static readonly ACTIVE_ROOT_CLASS = 'gv-formula-copy-enabled';
+  /**
+   * Which service instance set the root class. After an extension update the
+   * retiring content script and its successor each have their own singleton,
+   * and the page DOM is all they share.
+   */
+  private static readonly ROOT_OWNER_ATTRIBUTE = 'data-gv-formula-copy-owner';
+  private readonly rootOwnerToken = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
   private readonly logger: ILogger;
   private readonly config: Required<Omit<FormulaCopyConfig, 'format'>>;
+  private readonly interaction: FormulaInteraction;
   private currentFormat: FormulaCopyFormat = 'latex';
+  /** Missing and anything other than `false` stay on, matching the backup default. */
+  private selectionLatexEnabled = true;
+  /**
+   * Where the preferences come from: storage for a plugin that declares no
+   * such settings (Claude, ChatGPT, DeepSeek, Grok, local plugins), or the
+   * holding plugin's settings, in which case storage is neither read nor watched.
+   */
+  private preferencesFromSettings = false;
 
   // Storage change listener, extracted so it can be removed on destroy
   private readonly handleStorageChange: Parameters<
     typeof browser.storage.onChanged.addListener
   >[0] = (changes, areaName) => {
-    if (areaName === 'sync' && changes[StorageKeys.FORMULA_COPY_FORMAT]) {
-      const newFormat = changes[StorageKeys.FORMULA_COPY_FORMAT].newValue as FormulaCopyFormat;
-      if (
-        newFormat === 'latex' ||
-        newFormat === 'unicodemath' ||
-        newFormat === 'no-dollar' ||
-        newFormat === 'notion'
-      ) {
+    if (areaName !== 'sync') return;
+    if (changes[StorageKeys.FORMULA_COPY_FORMAT]) {
+      const newFormat = changes[StorageKeys.FORMULA_COPY_FORMAT].newValue;
+      if (isFormulaCopyFormat(newFormat)) {
+        this.formatPreferenceChangeVersion += 1;
         this.currentFormat = newFormat;
+        if (newFormat === 'unicodemath') void preloadTemml();
         this.logger.debug('Formula format changed', { format: newFormat });
       }
+    }
+    const selectionChange = changes[StorageKeys.FORMULA_COPY_SELECTION_LATEX];
+    if (selectionChange) {
+      this.formatPreferenceChangeVersion += 1;
+      this.selectionLatexEnabled = resolveFormulaCopySelectionLatex(selectionChange.newValue);
+      this.logger.debug('Formula selection copy changed', {
+        enabled: this.selectionLatexEnabled,
+      });
     }
   };
 
   private isInitialized = false;
-  private copyToast: HTMLDivElement | null = null;
-  private i18nMessages: Record<string, string> = {};
+  private isFormatChangeListenerAttached = false;
+  private formatPreferenceLoadGeneration = 0;
+  private formatPreferenceChangeVersion = 0;
+  private lifecycleGeneration = 0;
+  private copySequence = 0;
+  private readonly toaster = createToaster();
+  private activeRootObserver: MutationObserver | null = null;
 
   private constructor(config: FormulaCopyConfig = {}) {
     this.logger = logger.createChild('FormulaCopy');
     this.config = {
       toastDuration: config.toastDuration ?? 2000,
-      toastOffsetY: config.toastOffsetY ?? 40,
       maxTraversalDepth: config.maxTraversalDepth ?? 10,
+      observeGeminiArrows:
+        config.observeGeminiArrows ?? packagedSiteForUrl(window.location.href) === 'gemini',
     };
+    this.interaction = new FormulaInteraction(this.config.observeGeminiArrows);
     this.currentFormat = config.format ?? 'latex';
-    this.loadI18nMessages();
-    this.loadFormatPreference();
+    if (this.currentFormat === 'unicodemath') void preloadTemml();
   }
 
   /**
@@ -81,45 +133,104 @@ export class FormulaCopyService {
   }
 
   /**
-   * Load i18n messages for toast notifications
+   * Resolve a toast message in the user's selected in-extension language.
+   *
+   * Uses the custom translation layer (getTranslationSyncUnsafe), NOT
+   * browser.i18n.getMessage — the latter follows the BROWSER UI locale, so an
+   * English-browser user who picked Chinese in the popup would see an English
+   * toast while the rest of Voyager's UI is Chinese. Resolving here (at toast
+   * time) also guarantees initI18n() has populated the cached language by the
+   * time the user actually clicks a formula.
    */
-  private loadI18nMessages(): void {
-    try {
-      this.i18nMessages = {
-        copied: browser.i18n.getMessage('formula_copied') || '✓ Formula copied',
-        failed: browser.i18n.getMessage('formula_copy_failed') || '✗ Failed to copy',
-      };
-    } catch (error) {
-      this.logger.warn('Failed to load i18n messages, using defaults', { error });
-      this.i18nMessages = {
-        copied: '✓ Formula copied',
-        failed: '✗ Failed to copy',
-      };
-    }
+  private toastMessage(key: 'formula_copied' | 'formula_copy_failed'): string {
+    return getTranslationSyncUnsafe(key);
   }
 
   /**
    * Load format preference from storage
    */
-  private async loadFormatPreference(): Promise<void> {
+  private async loadFormatPreference(
+    loadGeneration: number,
+    changeVersionAtStart: number,
+  ): Promise<void> {
     try {
-      const result = await browser.storage.sync.get(StorageKeys.FORMULA_COPY_FORMAT);
-      const format = result[StorageKeys.FORMULA_COPY_FORMAT] as FormulaCopyFormat | undefined;
+      const result = await browser.storage.sync.get([
+        StorageKeys.FORMULA_COPY_FORMAT,
+        StorageKeys.FORMULA_COPY_SELECTION_LATEX,
+      ]);
       if (
-        format === 'latex' ||
-        format === 'unicodemath' ||
-        format === 'no-dollar' ||
-        format === 'notion'
-      ) {
+        loadGeneration !== this.formatPreferenceLoadGeneration ||
+        changeVersionAtStart !== this.formatPreferenceChangeVersion
+      )
+        return;
+
+      this.selectionLatexEnabled = resolveFormulaCopySelectionLatex(
+        result[StorageKeys.FORMULA_COPY_SELECTION_LATEX],
+      );
+      const format = result[StorageKeys.FORMULA_COPY_FORMAT];
+      if (isFormulaCopyFormat(format)) {
         this.currentFormat = format;
+        if (format === 'unicodemath') void preloadTemml();
         this.logger.debug('Loaded formula format preference', { format });
       }
     } catch (error) {
-      this.logger.warn('Failed to load format preference, using default', { error });
+      if (loadGeneration === this.formatPreferenceLoadGeneration) {
+        this.logger.warn('Failed to load format preference, using default', { error });
+      }
+    }
+  }
+
+  private startFormatPreferenceSync(): Promise<void> {
+    const loadGeneration = ++this.formatPreferenceLoadGeneration;
+    if (!this.isFormatChangeListenerAttached) {
+      try {
+        browser.storage.onChanged.addListener(this.handleStorageChange);
+        this.isFormatChangeListenerAttached = true;
+      } catch (error) {
+        this.logger.warn('Failed to listen for formula format changes', { error });
+      }
     }
 
-    // Listen for format changes
-    browser.storage.onChanged.addListener(this.handleStorageChange);
+    return this.loadFormatPreference(loadGeneration, this.formatPreferenceChangeVersion);
+  }
+
+  private stopFormatPreferenceSync(): void {
+    this.formatPreferenceLoadGeneration += 1;
+    if (!this.isFormatChangeListenerAttached) return;
+
+    try {
+      browser.storage.onChanged.removeListener(this.handleStorageChange);
+    } catch (error) {
+      this.logger.warn('Failed to remove storage change listener', { error });
+    } finally {
+      this.isFormatChangeListenerAttached = false;
+    }
+  }
+
+  /**
+   * Resolve the current format before click handling becomes active. With
+   * `preferences` (a plugin that declares them) they are used as given and
+   * storage is left alone; later ones arrive through `adoptPreferences`.
+   * Without, the format is read from storage, and the storage listener stays
+   * attached while the interaction feature is toggled off, so an off -> on
+   * transition cannot briefly copy with a stale format.
+   */
+  public prepare(preferences: FormulaCopyPreferences | null = null): Promise<void> {
+    if (preferences) {
+      this.adoptPreferences(preferences);
+      return Promise.resolve();
+    }
+    this.preferencesFromSettings = false;
+    return this.startFormatPreferenceSync();
+  }
+
+  /** The holding plugin's settings changed: copy with them from now on, without reading storage. */
+  public adoptPreferences(preferences: FormulaCopyPreferences): void {
+    this.preferencesFromSettings = true;
+    this.stopFormatPreferenceSync();
+    this.currentFormat = preferences.format;
+    if (preferences.format === 'unicodemath') void preloadTemml();
+    this.selectionLatexEnabled = preferences.selectionLatex;
   }
 
   /**
@@ -131,8 +242,22 @@ export class FormulaCopyService {
       return;
     }
 
+    // Production entry points await prepare(); keep direct callers and older
+    // integrations compatible while still subscribing synchronously here.
+    if (!this.preferencesFromSettings && !this.isFormatChangeListenerAttached) void this.prepare();
+
+    this.interaction.start();
     document.addEventListener('click', this.handleClick, true);
+    document.addEventListener('mouseover', this.handleMouseOver, true);
+    document.addEventListener('copy', this.handleCopy, true);
     this.isInitialized = true;
+    this.lifecycleGeneration += 1;
+    document.documentElement.setAttribute(
+      FormulaCopyService.ROOT_OWNER_ATTRIBUTE,
+      this.rootOwnerToken,
+    );
+    document.documentElement.classList.add(FormulaCopyService.ACTIVE_ROOT_CLASS);
+    this.startActiveRootObserver();
     this.logger.info('Formula copy service initialized');
   }
 
@@ -140,532 +265,165 @@ export class FormulaCopyService {
    * Clean up the service (for extension unloading)
    */
   public destroy(): void {
-    // Always detach storage change listener
-    try {
-      browser.storage.onChanged.removeListener(this.handleStorageChange);
-    } catch (error) {
-      this.logger.warn('Failed to remove storage change listener', { error });
-    }
+    // Never initialized: the root class, if present, belongs to someone else
+    // (a successor content script whose late predecessor is cleaning up).
+    if (!this.isInitialized) return;
 
-    if (!this.isInitialized) {
-      this.logger.warn('Service not initialized, cannot destroy');
-      return;
-    }
-
+    // Decided before releaseRootClass() drops the owner mark it reads.
+    const ownsPage = this.ownsRootClass();
+    this.stopActiveRootObserver();
+    this.releaseRootClass();
     document.removeEventListener('click', this.handleClick, true);
-    this.removeCopyToast();
+    document.removeEventListener('mouseover', this.handleMouseOver, true);
+    document.removeEventListener('copy', this.handleCopy, true);
+    // A successor that took the page over owns the shared arrow markers now.
+    this.interaction.stop({ clearMarkers: ownsPage });
+    this.toaster.clear();
     this.isInitialized = false;
+    this.lifecycleGeneration += 1;
     this.logger.info('Formula copy service destroyed');
   }
+
+  /** Fully release long-lived preference synchronization on page teardown. */
+  public dispose(): void {
+    this.destroy();
+    this.stopFormatPreferenceSync();
+  }
+
+  /** A selection copy while the service is running. Destroy removes this listener. */
+  private handleCopy = (event: Event): void => {
+    if (!this.selectionLatexEnabled) return;
+    writeSelectionCopy(event, document.getSelection());
+  };
 
   /**
    * Handle click events using event delegation
    */
   private handleClick = (event: MouseEvent): void => {
-    const target = event.target as HTMLElement;
-    const mathElement = this.findMathElement(target);
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const mathElement = findMathElement(target);
 
     if (!mathElement) {
       return;
     }
 
+    const selection = window.getSelection();
+    if (selection && !selection.isCollapsed && selection.containsNode(mathElement, true)) return;
+
     // Try to extract LaTeX: first from data-math (Gemini), then from annotation (AI Studio)
-    const latexSource = this.extractLatexSource(mathElement);
+    const latexSource = extractLatexSource(mathElement);
     if (!latexSource) {
       this.logger.warn('Math element found but no LaTeX source available');
       return;
     }
 
-    // Wrap formula with delimiters based on display type
-    const isDisplayMode = this.isDisplayMode(mathElement);
-    const { text, html } = this.wrapFormula(latexSource, isDisplayMode);
+    const isPresentationalArrow = this.interaction.mark(mathElement, latexSource);
+    if (isPresentationalArrow) {
+      this.logger.debug('Ignoring presentational inline arrow rendered as Gemini math', {
+        latexSource,
+      });
+      return;
+    }
 
-    this.copyFormula(text, html, event.clientX, event.clientY);
+    // Wrap formula with delimiters based on display type
+    const isDisplayMode = isFormulaDisplayMode(mathElement);
+    const generation = this.lifecycleGeneration;
+    const formatted = formatFormula(latexSource, isDisplayMode, this.currentFormat, this.logger);
+    const sequence = ++this.copySequence;
+    void this.copyFormula(
+      formatted,
+      () =>
+        this.isInitialized &&
+        generation === this.lifecycleGeneration &&
+        sequence === this.copySequence,
+    );
     event.stopPropagation();
   };
 
   /**
-   * Extract LaTeX source from a math element
-   * Supports both Gemini (data-math attribute) and AI Studio (annotation element)
+   * Mouseover fallback for host DOM that is assembled in an unusual order after
+   * the initial scan/observer pass.
    */
-  private extractLatexSource(element: HTMLElement): string | null {
-    // 1. Try Gemini's data-math attribute
-    const dataMath = element.getAttribute('data-math');
-    if (dataMath) {
-      return dataMath;
-    }
+  private handleMouseOver = (event: MouseEvent): void => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    const mathElement = findMathElement(target);
+    if (!mathElement) return;
+    const latexSource = extractLatexSource(mathElement);
+    if (!latexSource) return;
 
-    // 2. Try AI Studio's annotation element with encoding="application/x-tex"
-    const annotation = element.querySelector('annotation[encoding="application/x-tex"]');
-    if (annotation?.textContent) {
-      return annotation.textContent.trim();
-    }
+    this.interaction.mark(mathElement, latexSource);
+  };
 
-    // 3. Fallback: try any annotation element
-    const anyAnnotation = element.querySelector('annotation');
-    if (anyAnnotation?.textContent) {
-      return anyAnnotation.textContent.trim();
-    }
+  /** False once a later instance has marked the page as its own. */
+  private ownsRootClass(): boolean {
+    const owner = document.documentElement.getAttribute(FormulaCopyService.ROOT_OWNER_ATTRIBUTE);
+    return owner === null || owner === this.rootOwnerToken;
+  }
 
-    return null;
+  /** Remove the root class unless a later instance has taken it over. */
+  private releaseRootClass(): void {
+    if (!this.ownsRootClass()) return;
+    const root = document.documentElement;
+    root.removeAttribute(FormulaCopyService.ROOT_OWNER_ATTRIBUTE);
+    root.classList.remove(FormulaCopyService.ACTIVE_ROOT_CLASS);
+  }
+
+  private startActiveRootObserver(): void {
+    if (this.activeRootObserver) return;
+    this.activeRootObserver = new MutationObserver(() => {
+      if (
+        this.isInitialized &&
+        !document.documentElement.classList.contains(FormulaCopyService.ACTIVE_ROOT_CLASS)
+      ) {
+        document.documentElement.classList.add(FormulaCopyService.ACTIVE_ROOT_CLASS);
+      }
+    });
+    this.activeRootObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class'],
+    });
+  }
+
+  private stopActiveRootObserver(): void {
+    this.activeRootObserver?.disconnect();
+    this.activeRootObserver = null;
   }
 
   /**
    * Copy formula to clipboard and show notification
    */
   private async copyFormula(
-    text: string,
-    html: string | undefined,
-    x: number,
-    y: number,
+    payload: FormulaPayload | Promise<FormulaPayload>,
+    current: () => boolean,
   ): Promise<void> {
     try {
-      const success = await this.copyToClipboard(text, html);
+      const success = await copyFormulaToClipboard(payload, this.logger, current);
+      if (!current()) return;
 
       if (success) {
-        this.showToast(this.i18nMessages.copied, x, y, true);
-        this.logger.debug('Formula copied successfully', { length: text.length, hasHtml: !!html });
+        this.showToast(this.toastMessage('formula_copied'), true);
+        this.logger.debug('Formula copied successfully');
       } else {
-        this.showToast(this.i18nMessages.failed, x, y, false);
+        this.showToast(this.toastMessage('formula_copy_failed'), false);
         this.logger.error('Failed to copy formula');
       }
     } catch (error) {
-      this.showToast(this.i18nMessages.failed, x, y, false);
+      if (!current()) return;
+      this.showToast(this.toastMessage('formula_copy_failed'), false);
       this.logger.error('Error copying formula', { error });
     }
   }
 
-  /**
-   * Copy text to clipboard using modern API with fallback
-   */
-  private async copyToClipboard(text: string, html?: string): Promise<boolean> {
-    // Try modern Clipboard API first (supports MIME types)
-    if (navigator.clipboard?.write) {
-      const items: Record<string, Blob> = {
-        'text/plain': new Blob([text], { type: 'text/plain' }),
-      };
-
-      if (html) {
-        items['text/html'] = new Blob([html], { type: 'text/html' });
-        if (html.includes(`xmlns:mml="${FormulaCopyService.MATHML_NS}"`)) {
-          items['application/mathml+xml'] = new Blob([text], { type: 'application/mathml+xml' });
-        }
-      }
-
-      try {
-        await navigator.clipboard.write([new ClipboardItem(items)]);
-        return true;
-      } catch (error) {
-        if (this.isMathMLClipboardUnsupported(error)) {
-          return this.copyToClipboardLegacy(text);
-        }
-
-        this.logger.error('Clipboard API failed, trying fallback', { error });
-        return this.copyToClipboardLegacy(text);
-      }
-    }
-
-    // Fallback: If only writeText is available (no MIME support)
-    if (navigator.clipboard?.writeText && !html) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch (error) {
-        this.logger.error('Clipboard API failed, trying fallback', { error });
-        return this.copyToClipboardLegacy(text);
-      }
-    }
-
-    // Fallback to execCommand for older browsers (text only)
-    return this.copyToClipboardLegacy(text);
-  }
-
-  /**
-   * Legacy clipboard copy method using execCommand
-   */
-  private copyToClipboardLegacy(text: string): boolean {
-    try {
-      const textarea = document.createElement('textarea');
-      textarea.value = text;
-      textarea.style.position = 'fixed';
-      textarea.style.opacity = '0';
-      textarea.style.pointerEvents = 'none';
-
-      document.body.appendChild(textarea);
-      textarea.select();
-
-      const success = document.execCommand('copy');
-      document.body.removeChild(textarea);
-
-      return success;
-    } catch (error) {
-      this.logger.error('Legacy clipboard copy failed', { error });
-      return false;
-    }
-  }
-
-  private isMathMLClipboardUnsupported(error: unknown): boolean {
-    const name = this.getErrorName(error);
-    const nameMatches = name === 'notallowederror' || name === 'notsupportederror';
-    if (!nameMatches) {
-      return false;
-    }
-
-    const message = this.getErrorMessage(error);
-    if (!message) {
-      return true;
-    }
-
-    const lowerMessage = message.toLowerCase();
-    return lowerMessage.includes('mathml') || lowerMessage.includes('application/mathml+xml');
-  }
-
-  private getErrorMessage(error: unknown): string | null {
-    if (error instanceof Error) {
-      return error.message;
-    }
-
-    return typeof error === 'string' ? error : null;
-  }
-
-  private getErrorName(error: unknown): string | null {
-    if (error instanceof DOMException) {
-      return error.name.toLowerCase();
-    }
-
-    if (error instanceof Error) {
-      return error.name.toLowerCase();
-    }
-
-    return null;
-  }
-
-  /**
-   * Find the nearest math element in the DOM tree
-   * Supports both Gemini (data-math attribute) and AI Studio (ms-katex container)
-   */
-  private findMathElement(target: HTMLElement): HTMLElement | null {
-    // 1. Try Gemini's data-math attribute (direct)
-    const direct = target.closest('[data-math]');
-    if (direct instanceof HTMLElement) {
-      return direct;
-    }
-
-    // 2. Try Gemini's .math-inline, .math-block containers
-    const geminiContainer = target.closest('.math-inline, .math-block');
-    if (geminiContainer instanceof HTMLElement) {
-      return this.findDataMathInSubtree(geminiContainer);
-    }
-
-    // 3. Try AI Studio's ms-katex container
-    const aiStudioContainer = target.closest('ms-katex');
-    if (aiStudioContainer instanceof HTMLElement) {
-      return aiStudioContainer;
-    }
-
-    // 4. Try AI Studio: clicked inside .katex element
-    const katexElement = target.closest('.katex');
-    if (katexElement instanceof HTMLElement) {
-      // Find the parent ms-katex container
-      const parentMsKatex = katexElement.closest('ms-katex');
-      if (parentMsKatex instanceof HTMLElement) {
-        return parentMsKatex;
-      }
-    }
-
-    return null;
-  }
-
-  /**
-   * Check if element is a math container
-   */
-  private isMathContainer(element: HTMLElement): boolean {
-    return element.classList.contains('math-inline') || element.classList.contains('math-block');
-  }
-
-  /**
-   * Check if formula is in display mode (block formula)
-   * Supports both Gemini (.math-block class) and AI Studio (math display="block" attribute)
-   */
-  private isDisplayMode(element: HTMLElement): boolean {
-    // 1. Gemini: check for .math-block container
-    if (element.closest('.math-block') !== null) {
-      return true;
-    }
-
-    // 2. AI Studio: check for math element with display="block" attribute
-    const mathElement = element.querySelector('math[display="block"]');
-    if (mathElement) {
-      return true;
-    }
-
-    // 3. AI Studio: check if ms-katex container has block-like styling
-    // (display formulas are typically block-level in AI Studio)
-    if (element.tagName.toLowerCase() === 'ms-katex') {
-      const style = window.getComputedStyle(element);
-      if (style.display === 'block' || style.display === 'flex') {
-        return true;
-      }
-    }
-
-    return false;
-  }
-
-  /**
-   * Wrap formula with appropriate delimiters based on format
-   * @param formula - Raw LaTeX formula
-   * @param isDisplayMode - Whether formula is in display mode
-   * @returns Object containing text and optional html
-   */
-  private wrapFormula(formula: string, isDisplayMode: boolean): { text: string; html?: string } {
-    if (this.currentFormat === 'unicodemath') {
-      // Convert to Word-friendly MathML (replaces previous UnicodeMath)
-      try {
-        const strippedFormula = this.stripMathDelimiters(formula);
-        const rawMathML = temml.renderToString(strippedFormula, {
-          displayMode: isDisplayMode,
-          xml: true,
-          annotate: false,
-          throwOnError: true,
-          colorIsTextColor: true,
-          trust: false,
-        });
-        const sanitizedMathML = this.stripMathMLAnnotations(rawMathML);
-        const namespacedMathML = this.ensureMathMLNamespace(sanitizedMathML);
-        const wordMathML = this.toWordMathML(namespacedMathML);
-        const htmlWrapped = this.wrapMathMLForWordHtml(wordMathML);
-
-        return { text: wordMathML, html: htmlWrapped };
-      } catch (error) {
-        this.logger.error('MathML conversion failed', { error });
-        return { text: formula };
-      }
-    }
-
-    if (this.currentFormat === 'no-dollar') {
-      return { text: formula };
-    }
-
-    if (this.currentFormat === 'notion') {
-      // Notion format: always use $$ for both inline and display formulas
-      const wrapped = `$$${formula}$$`;
-      return { text: wrapped };
-    }
-
-    // Default: LaTeX format with delimiters
-    const wrapped = isDisplayMode ? `$$${formula}$$` : `$${formula}$`;
-    return { text: wrapped };
-  }
-
-  private ensureMathMLNamespace(mathML: string): string {
-    if (mathML.includes('xmlns=')) {
-      return mathML;
-    }
-
-    return mathML.replace('<math', `<math xmlns="${FormulaCopyService.MATHML_NS}"`);
-  }
-
-  private toWordMathML(mathML: string): string {
-    const parsed = new DOMParser().parseFromString(mathML, 'application/xml');
-    if (parsed.getElementsByTagName('parsererror').length > 0) {
-      return this.stripMathMLAnnotations(mathML);
-    }
-
-    const root = parsed.documentElement;
-    if (root.localName !== 'math') {
-      return this.stripMathMLAnnotations(mathML);
-    }
-
-    // Remove annotations (<annotation> and <annotation-xml>)
-    for (const annotation of Array.from(root.getElementsByTagName('annotation'))) {
-      annotation.parentNode?.removeChild(annotation);
-    }
-    for (const annotationXml of Array.from(root.getElementsByTagName('annotation-xml'))) {
-      annotationXml.parentNode?.removeChild(annotationXml);
-    }
-
-    // Unwrap <semantics> if present at root
-    const semantics = Array.from(root.getElementsByTagName('semantics')).find(
-      (node) => node.parentElement === root,
-    );
-    if (semantics) {
-      const presentation = semantics.firstElementChild;
-      if (presentation) {
-        while (root.firstChild) {
-          root.removeChild(root.firstChild);
-        }
-        root.appendChild(presentation);
-      }
-    }
-
-    this.stripPresentationAttributes(root);
-
-    const output = document.implementation.createDocument(
-      FormulaCopyService.MATHML_NS,
-      'mml:math',
-      null,
-    );
-    const outputRoot = output.documentElement;
-
-    // Copy root attributes (display, etc.), excluding namespace declarations
-    for (const attr of Array.from(root.attributes)) {
-      if (attr.name.startsWith('xmlns')) {
-        continue;
-      }
-      outputRoot.setAttribute(attr.name, attr.value);
-    }
-
-    for (const child of Array.from(root.childNodes)) {
-      outputRoot.appendChild(this.cloneNodeWithMathMLPrefix(output, child));
-    }
-
-    return new XMLSerializer().serializeToString(outputRoot);
-  }
-
-  private cloneNodeWithMathMLPrefix(targetDocument: Document, sourceNode: Node): Node {
-    if (sourceNode.nodeType === Node.TEXT_NODE) {
-      return targetDocument.createTextNode(sourceNode.nodeValue ?? '');
-    }
-
-    if (sourceNode.nodeType !== Node.ELEMENT_NODE) {
-      return targetDocument.importNode(sourceNode, true);
-    }
-
-    const sourceElement = sourceNode as Element;
-    const namespaceUri = sourceElement.namespaceURI;
-    const localName = sourceElement.localName;
-
-    const isMathMl = namespaceUri === FormulaCopyService.MATHML_NS || namespaceUri === null;
-    const qualifiedName = isMathMl ? `mml:${localName}` : sourceElement.tagName;
-    const element = isMathMl
-      ? targetDocument.createElementNS(FormulaCopyService.MATHML_NS, qualifiedName)
-      : targetDocument.createElement(qualifiedName);
-
-    for (const attr of Array.from(sourceElement.attributes)) {
-      if (attr.name.startsWith('xmlns')) {
-        continue;
-      }
-      element.setAttribute(attr.name, attr.value);
-    }
-
-    for (const child of Array.from(sourceElement.childNodes)) {
-      element.appendChild(this.cloneNodeWithMathMLPrefix(targetDocument, child));
-    }
-
-    return element;
-  }
-
-  private wrapMathMLForWordHtml(mathML: string): string {
-    // Word's HTML importer is sensitive to fragments; include Start/End markers.
-    return [
-      `<html xmlns:mml="${FormulaCopyService.MATHML_NS}">`,
-      '<head><meta charset="utf-8"></head>',
-      '<body><!--StartFragment-->',
-      mathML,
-      '<!--EndFragment--></body></html>',
-    ].join('');
-  }
-
-  private stripMathMLAnnotations(mathML: string): string {
-    return mathML
-      .replace(/<annotation(?:-xml)?[\s\S]*?<\/annotation(?:-xml)?>/g, '')
-      .replace(/<semantics>\s*([\s\S]*?)\s*<\/semantics>/g, '$1');
-  }
-
-  private stripPresentationAttributes(root: Element): void {
-    if (root.hasAttribute('class')) {
-      root.removeAttribute('class');
-    }
-    if (root.hasAttribute('style')) {
-      root.removeAttribute('style');
-    }
-
-    for (const element of Array.from(root.getElementsByTagName('*'))) {
-      if (element.hasAttribute('class')) {
-        element.removeAttribute('class');
-      }
-      if (element.hasAttribute('style')) {
-        element.removeAttribute('style');
-      }
-    }
-  }
-
-  private stripMathDelimiters(formula: string): string {
-    const trimmed = formula.trim();
-
-    if (trimmed.startsWith('$$') && trimmed.endsWith('$$')) {
-      return trimmed.slice(2, -2);
-    }
-
-    if (trimmed.startsWith('\\[') && trimmed.endsWith('\\]')) {
-      return trimmed.slice(2, -2);
-    }
-
-    if (trimmed.startsWith('\\(') && trimmed.endsWith('\\)')) {
-      return trimmed.slice(2, -2);
-    }
-
-    if (trimmed.startsWith('$') && trimmed.endsWith('$')) {
-      return trimmed.slice(1, -1);
-    }
-
-    return formula;
-  }
-
-  /**
-   * Search for data-math attribute in element subtree
-   */
-  private findDataMathInSubtree(root: HTMLElement): HTMLElement | null {
-    const direct = root.querySelector('[data-math]');
-    return direct instanceof HTMLElement ? direct : null;
-  }
-
-  /**
-   * Show toast notification
-   */
-  private showToast(message: string, x: number, y: number, isSuccess: boolean): void {
-    if (!this.copyToast) {
-      this.copyToast = this.createCopyToast();
-    }
-
-    this.copyToast.textContent = message;
-    this.copyToast.style.left = `${x}px`;
-    this.copyToast.style.top = `${y - this.config.toastOffsetY}px`;
-
-    // Update toast style based on success/failure
-    if (isSuccess) {
-      this.copyToast.classList.remove('gv-copy-toast-error');
-      this.copyToast.classList.add('gv-copy-toast-success');
-    } else {
-      this.copyToast.classList.remove('gv-copy-toast-success');
-      this.copyToast.classList.add('gv-copy-toast-error');
-    }
-
-    this.copyToast.classList.add('gv-copy-toast-show');
-
-    setTimeout(() => {
-      this.copyToast?.classList.remove('gv-copy-toast-show');
-    }, this.config.toastDuration);
-  }
-
-  /**
-   * Create toast element
-   */
-  private createCopyToast(): HTMLDivElement {
-    const toast = document.createElement('div');
-    toast.className = 'gv-copy-toast';
-    document.body.appendChild(toast);
-    return toast;
-  }
-
-  /**
-   * Remove toast element from DOM
-   */
-  private removeCopyToast(): void {
-    if (this.copyToast?.parentElement) {
-      this.copyToast.parentElement.removeChild(this.copyToast);
-      this.copyToast = null;
-    }
+  /** One channel: a quick second copy replaces the first note instead of stacking. */
+  private showToast(message: string, isSuccess: boolean): void {
+    this.toaster.show({
+      message,
+      tone: isSuccess ? 'success' : 'error',
+      channel: 'formula-copy',
+      durationMs: this.config.toastDuration,
+    });
   }
 
   /**

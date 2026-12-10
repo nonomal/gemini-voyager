@@ -1,28 +1,27 @@
 /**
  * Export Dialog UI
- * Material Design styled format selection dialog
+ * Format selection dialog
  */
 import { isSafari } from '@/core/utils/browser';
 
 import { ConversationExportService } from '../services/ConversationExportService';
-import type { ExportFormat } from '../types/export';
+import {
+  DEFAULT_IMAGE_EXPORT_WIDTH,
+  type ExportFormat,
+  type ExportSpeakerLabelOverrides,
+  type ExportSpeakerLabels,
+  IMAGE_EXPORT_WIDTH_MEDIUM,
+  IMAGE_EXPORT_WIDTH_NARROW,
+  IMAGE_EXPORT_WIDTH_WIDE,
+  type ImageExportWidth,
+  normalizeImageExportWidth,
+  normalizeSpeakerLabelOverrides,
+} from '../types/export';
+import type { ExportDialogOptions } from './exportDialogOptions';
+import { createSpeakerNamesSection } from './exportSpeakerFields';
+import { createMarkdownSwitchSection } from './markdownSwitchSection';
 
-export interface ExportDialogOptions {
-  onExport: (format: ExportFormat, fontSize?: number) => void;
-  onCancel: () => void;
-  translations: {
-    title: string;
-    selectFormat: string;
-    warning: string;
-    safariCmdpHint: string;
-    safariMarkdownHint: string;
-    cancel: string;
-    export: string;
-    fontSizeLabel: string;
-    fontSizePreview: string;
-    formatDescriptions: Record<ExportFormat, string>;
-  };
-}
+export type { ExportDialogOptions };
 
 /**
  * Export format selection dialog
@@ -37,13 +36,32 @@ const IMAGE_MAX = 28;
 
 export class ExportDialog {
   private overlay: HTMLElement | null = null;
+  private onKeyDown: ((e: KeyboardEvent) => void) | null = null;
+  private returnFocus: HTMLElement | null = null;
   private selectedFormat: ExportFormat = 'markdown' as ExportFormat;
   private fontSize: number = PDF_DEFAULT_FONT_SIZE;
+  private imageWidth: ImageExportWidth = DEFAULT_IMAGE_EXPORT_WIDTH;
+  private usePromptAsTurnHeading = false;
+  private markdownTextOnly = false;
+  private speakerLabelOverrides: ExportSpeakerLabelOverrides | null = null;
 
   /**
    * Show export dialog
    */
   show(options: ExportDialogOptions): void {
+    this.hide();
+    this.returnFocus =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    this.imageWidth = normalizeImageExportWidth(options.initialImageWidth);
+    this.usePromptAsTurnHeading = false;
+    this.markdownTextOnly = false;
+    if (options.speakerNames && options.speakerLabelsEnabled !== false) {
+      this.speakerLabelOverrides = normalizeSpeakerLabelOverrides(
+        options.initialSpeakerLabelOverrides,
+      );
+    } else {
+      this.speakerLabelOverrides = null;
+    }
     this.overlay = this.createDialog(options);
     document.body.appendChild(this.overlay);
 
@@ -56,9 +74,22 @@ export class ExportDialog {
    * Hide and cleanup dialog
    */
   hide(): void {
+    if (this.onKeyDown) {
+      document.removeEventListener('keydown', this.onKeyDown);
+      this.onKeyDown = null;
+    }
     if (this.overlay) {
       this.overlay.remove();
       this.overlay = null;
+    }
+    const opener = this.returnFocus;
+    this.returnFocus = null;
+    if (opener?.isConnected) {
+      try {
+        opener.focus({ preventScroll: true });
+      } catch {
+        opener.focus();
+      }
     }
   }
 
@@ -72,9 +103,13 @@ export class ExportDialog {
     const dialog = document.createElement('div');
     dialog.className = 'gv-export-dialog';
     dialog.tabIndex = -1;
+    dialog.setAttribute('role', 'dialog');
+    dialog.setAttribute('aria-modal', 'true');
+    dialog.setAttribute('aria-labelledby', 'gv-export-dialog-title');
 
     // Title
     const title = document.createElement('div');
+    title.id = 'gv-export-dialog-title';
     title.className = 'gv-export-dialog-title';
     title.textContent = options.translations.title;
 
@@ -96,6 +131,7 @@ export class ExportDialog {
         { ...formatInfo, description: localizedDescription },
         options.translations.safariCmdpHint,
         options.translations.safariMarkdownHint,
+        options.translations.formatRecommended,
       );
       formatsList.appendChild(option);
     });
@@ -103,11 +139,36 @@ export class ExportDialog {
     // Font size section (visible only for PDF/Image)
     const fontSizeSection = this.createFontSizeSection(options);
 
+    // Image width section (visible only for Image)
+    const imageWidthSection = this.createImageWidthSection(options);
+
+    // Prompt heading section (visible only for chat Markdown exports)
+    const promptHeadingSection = createMarkdownSwitchSection(
+      'gv-export-prompt-heading-section',
+      options.showPromptHeadingOption === true,
+      options.translations.promptHeadingLabel,
+      options.translations.promptHeadingHint,
+      (checked) => {
+        this.usePromptAsTurnHeading = checked;
+      },
+    );
+    const textOnlySection = createMarkdownSwitchSection(
+      'gv-export-text-only-section',
+      options.showTextOnlyOption === true,
+      options.translations.textOnlyLabel ?? '',
+      options.translations.textOnlyHint ?? '',
+      (checked) => {
+        this.markdownTextOnly = checked;
+      },
+    );
+    const speakerNamesSection = createSpeakerNamesSection(options, this.speakerLabelOverrides);
+
     // Buttons
     const buttons = document.createElement('div');
     buttons.className = 'gv-export-dialog-buttons';
 
     const cancelBtn = document.createElement('button');
+    cancelBtn.type = 'button';
     cancelBtn.className = 'gv-export-dialog-btn gv-export-dialog-btn-secondary';
     cancelBtn.textContent = options.translations.cancel;
     cancelBtn.addEventListener('click', () => {
@@ -116,13 +177,51 @@ export class ExportDialog {
     });
 
     const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
     exportBtn.className = 'gv-export-dialog-btn gv-export-dialog-btn-primary';
     exportBtn.textContent = options.translations.export;
     exportBtn.addEventListener('click', () => {
-      const isPdfOrImage =
-        this.selectedFormat === ('pdf' as ExportFormat) ||
-        this.selectedFormat === ('image' as ExportFormat);
-      options.onExport(this.selectedFormat, isPdfOrImage ? this.fontSize : undefined);
+      const isPdf = this.selectedFormat === ('pdf' as ExportFormat);
+      const isImage = this.selectedFormat === ('image' as ExportFormat);
+      const isMarkdown = this.selectedFormat === ('markdown' as ExportFormat);
+      const fontSize = isPdf || isImage ? this.fontSize : undefined;
+      const imageWidth = isImage ? this.imageWidth : undefined;
+      const usePromptAsTurnHeading = isMarkdown ? this.usePromptAsTurnHeading : undefined;
+      // Passed only where the switch is offered, so other callers see the same arguments as before.
+      const markdownTextOnly =
+        isMarkdown && options.showTextOnlyOption ? this.markdownTextOnly : undefined;
+      if (
+        this.selectedFormat !== ('json' as ExportFormat) &&
+        this.speakerLabelOverrides &&
+        options.speakerNames
+      ) {
+        const speakerLabelOverrides = { ...this.speakerLabelOverrides };
+        const speakerLabels: ExportSpeakerLabels = {
+          user: speakerLabelOverrides.user ?? options.speakerNames.userDefault,
+          assistant: speakerLabelOverrides.assistant ?? options.speakerNames.assistantDefault,
+        };
+        options.onExport(
+          this.selectedFormat,
+          fontSize,
+          imageWidth,
+          usePromptAsTurnHeading,
+          speakerLabels,
+          speakerLabelOverrides,
+          ...(markdownTextOnly === undefined ? [] : ([markdownTextOnly] as const)),
+        );
+      } else if (markdownTextOnly !== undefined) {
+        options.onExport(
+          this.selectedFormat,
+          fontSize,
+          imageWidth,
+          usePromptAsTurnHeading,
+          undefined,
+          undefined,
+          markdownTextOnly,
+        );
+      } else {
+        options.onExport(this.selectedFormat, fontSize, imageWidth, usePromptAsTurnHeading);
+      }
       this.hide();
     });
 
@@ -139,7 +238,14 @@ export class ExportDialog {
       dialog.appendChild(warning);
     }
     dialog.appendChild(formatsList);
+    dialog.appendChild(promptHeadingSection);
+    dialog.appendChild(textOnlySection);
+    options.markdownSections?.forEach((section) => dialog.appendChild(section));
+    if (speakerNamesSection) {
+      dialog.appendChild(speakerNamesSection);
+    }
     dialog.appendChild(fontSizeSection);
+    dialog.appendChild(imageWidthSection);
     dialog.appendChild(buttons);
     overlay.appendChild(dialog);
 
@@ -151,15 +257,30 @@ export class ExportDialog {
       }
     });
 
-    // Close on Escape key
-    const handleEscape = (e: KeyboardEvent) => {
+    // Close on Escape and trap Tab focus within the modal dialog
+    this.onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault();
         options.onCancel();
         this.hide();
-        document.removeEventListener('keydown', handleEscape);
+        return;
+      }
+      if (e.key === 'Tab') {
+        // The formats form one Tab stop, including when arrow keys move focus within the group.
+        if (
+          e.shiftKey &&
+          (formatsList.contains(document.activeElement) || document.activeElement === dialog)
+        ) {
+          e.preventDefault();
+          exportBtn.focus();
+        } else if (!e.shiftKey && document.activeElement === exportBtn) {
+          e.preventDefault();
+          const checked = formatsList.querySelector<HTMLInputElement>('input:checked');
+          (checked ?? dialog).focus();
+        }
       }
     };
-    document.addEventListener('keydown', handleEscape);
+    document.addEventListener('keydown', this.onKeyDown);
 
     return overlay;
   }
@@ -176,6 +297,7 @@ export class ExportDialog {
     },
     safariCmdpHint: string,
     safariMarkdownHint: string,
+    recommendedLabel: string,
   ): HTMLElement {
     const option = document.createElement('label');
     option.className = 'gv-export-format-option';
@@ -193,7 +315,7 @@ export class ExportDialog {
     radio.addEventListener('change', () => {
       if (radio.checked) {
         this.selectedFormat = formatInfo.format;
-        this.updateFontSizeSection();
+        this.updateOptionalSections();
       }
     });
 
@@ -207,7 +329,7 @@ export class ExportDialog {
     if (formatInfo.recommended) {
       const badge = document.createElement('span');
       badge.className = 'gv-export-format-badge';
-      badge.textContent = 'Recommended';
+      badge.textContent = recommendedLabel;
       labelDiv.appendChild(badge);
     }
 
@@ -291,46 +413,124 @@ export class ExportDialog {
   }
 
   /**
-   * Update font size section visibility and slider range based on selected format
+   * Create image width selection section
    */
-  private updateFontSizeSection(): void {
+  private createImageWidthSection(options: ExportDialogOptions): HTMLElement {
+    const section = document.createElement('div');
+    section.className = 'gv-export-imagewidth-section';
+    section.style.display = 'none';
+
+    const label = document.createElement('div');
+    label.className = 'gv-export-fontsize-label';
+    label.style.marginBottom = '8px';
+    label.textContent = options.translations.imageWidthLabel;
+
+    const group = document.createElement('div');
+    group.className = 'gv-export-width-group';
+    group.style.display = 'flex';
+    group.style.gap = '8px';
+
+    const widths = [
+      {
+        value: IMAGE_EXPORT_WIDTH_NARROW,
+        label: options.translations.imageWidthNarrow,
+      },
+      {
+        value: IMAGE_EXPORT_WIDTH_MEDIUM,
+        label: options.translations.imageWidthMedium,
+      },
+      { value: IMAGE_EXPORT_WIDTH_WIDE, label: options.translations.imageWidthWide },
+    ];
+
+    widths.forEach((w) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gv-export-width-btn';
+      btn.textContent = w.label;
+      if (w.value === this.imageWidth) {
+        btn.classList.add('active');
+      }
+
+      btn.addEventListener('click', () => {
+        this.imageWidth = w.value;
+        group.querySelectorAll('.gv-export-width-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+
+      group.appendChild(btn);
+    });
+
+    section.appendChild(label);
+    section.appendChild(group);
+
+    return section;
+  }
+
+  /**
+   * Update optional sections visibility and slider range based on selected format
+   */
+  private updateOptionalSections(): void {
     if (!this.overlay) return;
 
-    const section = this.overlay.querySelector('.gv-export-fontsize-section') as HTMLElement | null;
-    if (!section) return;
+    const fontSizeSection = this.overlay.querySelector(
+      '.gv-export-fontsize-section',
+    ) as HTMLElement | null;
+    const imageWidthSection = this.overlay.querySelector(
+      '.gv-export-imagewidth-section',
+    ) as HTMLElement | null;
+    const markdownSwitchSections = this.overlay.querySelectorAll<HTMLElement>(
+      '.gv-export-markdown-switch-section',
+    );
+    const speakerNamesSection = this.overlay.querySelector(
+      '.gv-export-speakers-section',
+    ) as HTMLElement | null;
+
+    if (!fontSizeSection || !imageWidthSection) return;
 
     const isPdf = this.selectedFormat === ('pdf' as ExportFormat);
     const isImage = this.selectedFormat === ('image' as ExportFormat);
+    const isMarkdown = this.selectedFormat === ('markdown' as ExportFormat);
 
-    if (!isPdf && !isImage) {
-      section.style.display = 'none';
-      return;
+    fontSizeSection.style.display = isPdf || isImage ? 'block' : 'none';
+    imageWidthSection.style.display = isImage ? 'block' : 'none';
+    markdownSwitchSections.forEach((section) => {
+      section.style.display = isMarkdown && section.dataset.enabled === 'true' ? 'flex' : 'none';
+    });
+    if (speakerNamesSection) {
+      speakerNamesSection.style.display =
+        this.selectedFormat === ('json' as ExportFormat) ? 'none' : 'block';
     }
 
-    section.style.display = 'block';
+    if (isPdf || isImage) {
+      const slider = fontSizeSection.querySelector(
+        '.gv-export-fontsize-slider',
+      ) as HTMLInputElement | null;
+      const value = fontSizeSection.querySelector(
+        '.gv-export-fontsize-value',
+      ) as HTMLElement | null;
+      const preview = fontSizeSection.querySelector(
+        '.gv-export-fontsize-preview',
+      ) as HTMLElement | null;
 
-    const slider = section.querySelector('.gv-export-fontsize-slider') as HTMLInputElement | null;
-    const value = section.querySelector('.gv-export-fontsize-value') as HTMLElement | null;
-    const preview = section.querySelector('.gv-export-fontsize-preview') as HTMLElement | null;
-
-    if (isPdf) {
-      this.fontSize = PDF_DEFAULT_FONT_SIZE;
-      if (slider) {
-        slider.min = String(PDF_MIN);
-        slider.max = String(PDF_MAX);
-        slider.value = String(this.fontSize);
+      if (isPdf) {
+        this.fontSize = PDF_DEFAULT_FONT_SIZE;
+        if (slider) {
+          slider.min = String(PDF_MIN);
+          slider.max = String(PDF_MAX);
+          slider.value = String(this.fontSize);
+        }
+        if (value) value.textContent = `${this.fontSize}pt`;
+        if (preview) preview.style.fontSize = `${this.fontSize}pt`;
+      } else {
+        this.fontSize = IMAGE_DEFAULT_FONT_SIZE;
+        if (slider) {
+          slider.min = String(IMAGE_MIN);
+          slider.max = String(IMAGE_MAX);
+          slider.value = String(this.fontSize);
+        }
+        if (value) value.textContent = `${this.fontSize}px`;
+        if (preview) preview.style.fontSize = `${this.fontSize}px`;
       }
-      if (value) value.textContent = `${this.fontSize}pt`;
-      if (preview) preview.style.fontSize = `${this.fontSize}pt`;
-    } else {
-      this.fontSize = IMAGE_DEFAULT_FONT_SIZE;
-      if (slider) {
-        slider.min = String(IMAGE_MIN);
-        slider.max = String(IMAGE_MAX);
-        slider.value = String(this.fontSize);
-      }
-      if (value) value.textContent = `${this.fontSize}px`;
-      if (preview) preview.style.fontSize = `${this.fontSize}px`;
     }
   }
 }

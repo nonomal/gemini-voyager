@@ -11,8 +11,8 @@ The biggest pain for developers: after discussing a solution thoroughly on the w
 ## Three Simple Steps to Synchronize
 
 1. **Install and Wake Up CoBridge**:
-   Install the **CoBridge** extension in VS Code. It serves as the core bridge connecting the web interface and your local IDE.
-   - **[Install via VS Code Marketplace](https://open-vsx.org/extension/windfall/co-bridge)**
+   Install the **CoBridge** extension in VS Code or a compatible editor. It serves as the core bridge connecting the web interface and your local IDE.
+   - **[Install from Open VSX](https://open-vsx.org/extension/windfall/co-bridge)**
 
    ![CoBridge Extension](/assets/CoBridge-extension.png)
 
@@ -20,8 +20,8 @@ The biggest pain for developers: after discussing a solution thoroughly on the w
    ![CoBridge Server On](/assets/CoBridge-on.png)
 
 2. **Handshake Connection**:
-   - Enable "Context Sync" in Voyager settings.
-   - Align the port numbers. When you see "IDE Online," they are connected.
+   - In the Voyager popup, turn on **Conversations** → **Context sync**.
+   - Once the row is on, use the settings below it to make **Server Port** match the port CoBridge is using. When you see "IDE Online," they are connected.
 
    ![Context Sync Console](/assets/context-sync-console.png)
 
@@ -51,7 +51,7 @@ your-project/
 
 - **Zero Pollution**: CoBridge automatically handles `.gitignore`, ensuring your private conversations are never pushed to Git repositories.
 - **Industry Savvy**: Full Markdown format, making it as smooth for the AI in your IDE to read as an instruction manual.
-- **Pro Tip**: If the conversation is from a while ago, scroll up using the [Timeline] first to let the web "remember" the context for better sync results.
+- **Pro Tip**: If the conversation is from a while ago, scroll up using the [Timeline](/en/guide/timeline) first to let the web "remember" the context for better sync results.
 
 ---
 

@@ -1,0 +1,394 @@
+{
+  "panelTabFeatures": {
+    "message": "기능",
+    "description": "Panel tab that lists the features of the site being viewed"
+  },
+  "panelTabSites": {
+    "message": "사이트",
+    "description": "Panel tab that lists the sites Voyager can reach"
+  },
+  "panelTabCreate": {
+    "message": "만들기",
+    "description": "Panel tab where the user asks the page's AI to write a plugin (Create mode)"
+  },
+  "panelCreateIntro": {
+    "message": "이 사이트에서 바꾸고 싶은 점을 적으세요. 여기의 AI가 플러그인을 쓰고, Voyager가 답변에서 바로 설치를 제안합니다.",
+    "description": "Create tab: what Create mode does, above the request field"
+  },
+  "panelCreateUnsupported": {
+    "message": "창작 모드는 아직 이 사이트에서 쓸 수 없습니다.",
+    "description": "Create tab on a website where Create mode does not run"
+  },
+  "panelCreateHint": {
+    "message": "‘이 페이지에서 만들기’를 누르면 여기서 새 채팅을 열고 요청을 입력창에 넣습니다. 확인한 뒤 직접 보내세요.",
+    "description": "Create tab: what the Create on this page button does; nothing is sent"
+  },
+  "panelCreateOnPage": {
+    "message": "이 페이지에서 만들기",
+    "description": "Create tab button: open a new chat on this page with the creation message"
+  },
+  "panelCreateWeakModel": {
+    "message": "{site}의 {model}은(는) 대개 플러그인을 쓰지 못합니다.",
+    "description": "Create tab warning title: {site} is the chat site (Gemini), {model} the model it shows (Flash), which usually cannot write a plugin"
+  },
+  "panelCreateWeakModelThinking": {
+    "message": "{site}의 {model}(사고 수준 {thinking})은(는) 대개 플러그인을 쓰지 못합니다.",
+    "description": "Create tab warning title with the thinking level: {site} the chat site, {model} the model, {thinking} its thinking level as the site names it (Low)"
+  },
+  "panelCreateWeakModelAdvice": {
+    "message": "{site}의 모델 메뉴에서 {suggested} 이상의 모델을 고르거나, 요청을 로컬 코딩 에이전트에게 맡기세요. 이 페이지에서 그대로 만들 수도 있습니다.",
+    "description": "Create tab warning: the two ways out; {suggested} is a stronger model on the site (Argon), {site} the chat site. Creating on the page stays possible"
+  },
+  "panelCreateCheckModel": {
+    "message": "다시 확인",
+    "description": "Create tab warning button: read the model the page shows again, after the user changed it"
+  },
+  "panelCreateStructure": {
+    "message": "이 페이지의 구조를 텍스트 없이 덧붙여 AI가 실제 페이지에 맞게 작성하도록 하기",
+    "description": "Create tab: label of the switch (on by default) that adds the structure of this page, without its text, to the request"
+  },
+  "panelCreateStructureShow": {
+    "message": "덧붙는 내용 보기",
+    "description": "Create tab: fold that shows the exact page structure text added to the request"
+  },
+  "panelCreateStructureReading": {
+    "message": "이 페이지를 읽는 중…",
+    "description": "Create tab: the page structure is being read from the page"
+  },
+  "panelCreateStructureUnavailable": {
+    "message": "이 페이지가 응답하지 않았습니다. 새로고침하면 덧붙는 내용을 볼 수 있습니다.",
+    "description": "Create tab: the page did not answer when asked for its structure"
+  },
+  "panelCreateUnavailable": {
+    "message": "이 페이지가 응답하지 않았습니다. 새로고침한 뒤 다시 시도하세요.",
+    "description": "Create tab: the page's content script did not answer the request"
+  },
+  "panelCreateReviewTitle": {
+    "message": "이 채팅의 플러그인",
+    "description": "Create tab: heading of the review of a plugin picked under an AI reply"
+  },
+  "panelCreateChecking": {
+    "message": "플러그인을 확인하는 중…",
+    "description": "Create tab: the picked reply is being checked"
+  },
+  "panelCreateInstalling": {
+    "message": "설치하는 중…",
+    "description": "Create tab: the reviewed plugin is being installed and turned on"
+  },
+  "panelCreateInstallNote": {
+    "message": "바로 켜집니다. 언제든 기능에서 끌 수 있습니다.",
+    "description": "Create tab: what the install button does"
+  },
+  "panelCreateInstall": {
+    "message": "설치하고 켜기",
+    "description": "Create tab button: install the reviewed plugin and turn it on"
+  },
+  "panelCreateUpdate": {
+    "message": "업데이트하고 켜기",
+    "description": "Create tab button: replace the installed plugin with the reviewed version and turn it on"
+  },
+  "panelCreateRejectedHint": {
+    "message": "답변 아래의 ‘문제점을 AI에게 돌려보내기’를 쓰면, 고친 버전이 오는 대로 Voyager가 제안합니다.",
+    "description": "Create tab: where to send the problems of a refused plugin"
+  },
+  "panelCreateInstalledOn": {
+    "message": "{name}이(가) 켜졌습니다.",
+    "description": "Create tab: the plugin is installed and on. Keep {name}"
+  },
+  "panelCreateInstalledOff": {
+    "message": "{name}을(를) 설치했지만 아직 꺼져 있습니다. 브라우저가 필요한 사이트 접근을 허용하지 않았습니다.",
+    "description": "Create tab: installed, but the browser did not grant the site access it needs. Keep {name}"
+  },
+  "panelCreateTurnOn": {
+    "message": "켜기",
+    "description": "Create tab button: try again to turn on the installed plugin"
+  },
+  "panelCreateReload": {
+    "message": "이전 버전이 실행 중이었다면 페이지를 새로고침해야 이 버전이 적용됩니다.",
+    "description": "Create tab: an earlier version with a native op keeps running until reload"
+  },
+  "panelCreateChangeAgain": {
+    "message": "바꾸고 싶으면 이 채팅에서 AI에게 말하세요. 새 버전을 Voyager가 답변 아래에서 제안합니다.",
+    "description": "Create tab: how to change the installed plugin again"
+  },
+  "panelCreateFoundIn": {
+    "message": "{features}의 {creations}에 있습니다.",
+    "description": "Create tab, after an install: where the creation is now; {features} is the Features tab name, {creations} the My creations group name"
+  },
+  "panelCreateFailed": {
+    "message": "설치하지 못했습니다. 아무것도 바뀌지 않았습니다.",
+    "description": "Create tab: the install failed; nothing was installed"
+  },
+  "panelTabsLabel": {
+    "message": "패널 구역",
+    "description": "Accessible name of the panel tab list"
+  },
+  "panelSearch": {
+    "message": "기능 검색",
+    "description": "Search field and button that filter the feature rows"
+  },
+  "panelFullSettings": {
+    "message": "전체 설정",
+    "description": "Button that opens the full Voyager settings (toolbar popup)"
+  },
+  "panelEntryGroup": {
+    "message": "실행",
+    "description": "Group label above the floating button row: ways to open Voyager on the page"
+  },
+  "panelFloatingButton": {
+    "message": "플로팅 버튼",
+    "description": "Row for Prompt Manager's floating button on the page"
+  },
+  "panelShortcutHint": {
+    "message": "버튼을 숨겨도 이 단축키로 패널을 열 수 있어요",
+    "description": "Tooltip on the shortcut key cap beside the floating button switch"
+  },
+  "panelThisPage": {
+    "message": "이 페이지",
+    "description": "Mark beside the page's own site in the site menu"
+  },
+  "panelNotThisPage": {
+    "message": "{site} · 지금 페이지가 아니라서 변경 사항이 미리 보이지 않아요",
+    "description": "Tooltip of the site switcher while another site is viewed; {site} is the site name"
+  },
+  "panelNoMatches": {
+    "message": "일치하는 기능이 없어요",
+    "description": "Shown when a feature search finds nothing"
+  },
+  "panelSupportedSites": {
+    "message": "지원 사이트",
+    "description": "Group label above the supported sites card"
+  },
+  "panelOtherWebsitesGroup": {
+    "message": "{websites} · 프롬프트만",
+    "description": "Label above added websites, where only Prompt Manager runs; {websites} is the popup's \"Other websites\" title"
+  },
+  "panelFeaturesOn_one": {
+    "message": "{count}개 켜짐",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_few": {
+    "message": "{count}개 켜짐",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_many": {
+    "message": "{count}개 켜짐",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_other": {
+    "message": "{count}개 켜짐",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelNotEnabled": {
+    "message": "사용 안 함",
+    "description": "Under a supported site Voyager cannot reach yet"
+  },
+  "panelWaitingForBrowser": {
+    "message": "브라우저 승인 대기 중",
+    "description": "Under a supported site while the browser's permission prompt is open"
+  },
+  "panelAllowAccess": {
+    "message": "{site} 접근 허용",
+    "description": "Accessible name of a site's access switch; {site} is the site name"
+  },
+  "panelRemoveWebsite": {
+    "message": "{site} 삭제",
+    "description": "Accessible name of the remove button of an added website; {site} is its host"
+  },
+  "panelCreationRemove": {
+    "message": "{name} 제거",
+    "description": "Accessible name of the remove button on a creation in the Features tab; {name} is the creation"
+  },
+  "panelCreationNothingMatches": {
+    "message": "켜져 있지만 이 페이지에서 일치하는 요소가 없습니다",
+    "description": "My creations row: the creation is on, but none of its style rules or page changes match anything on the page being viewed"
+  },
+  "panelCreationAskFix": {
+    "message": "수정 요청하기",
+    "description": "My creations row button: open a new chat on this page with a request to the AI to fix this creation (filled, not sent)"
+  },
+  "panelCreationRemoveAsk": {
+    "message": "이 브라우저에서 {name}을(를) 제거할까요? 되돌릴 수 없습니다.",
+    "description": "Features tab: asked under a creation before removing it; {name} is the creation"
+  },
+  "panelRemoveCreationFailed": {
+    "message": "Voyager가 {name}을(를) 제거하지 못했습니다. 다시 시도하세요.",
+    "description": "Toast: storage refused to remove a creation; {name} is the creation"
+  },
+  "panelSyncShared": {
+    "message": "공통",
+    "description": "Sync sheet row for data shared by every site"
+  },
+  "panelSyncSharedDetail": {
+    "message": "프롬프트 · 설정 · 플러그인",
+    "description": "Sub-line under the Shared row: what it contains"
+  },
+  "panelSyncStatusSynced": {
+    "message": "동기화됨",
+    "description": "Sync row status: cloud and this device match"
+  },
+  "panelSyncStatusNewerHere": {
+    "message": "이 기기가 최신",
+    "description": "Sync row status: this device has changes the cloud lacks"
+  },
+  "panelSyncStatusNewerInCloud": {
+    "message": "클라우드가 최신",
+    "description": "Sync row status: the cloud has changes this device lacks"
+  },
+  "panelSyncStatusNotUploaded": {
+    "message": "업로드 안 됨",
+    "description": "Sync row status: never uploaded"
+  },
+  "panelSyncStatusToMerge": {
+    "message": "병합 필요",
+    "description": "Sync row status after first connecting: cloud and local need a merge"
+  },
+  "panelSyncStatusSyncing": {
+    "message": "동기화 중",
+    "description": "Sync row status and primary button while a sync runs"
+  },
+  "panelSyncStatusFailed": {
+    "message": "확인할 수 없음",
+    "description": "Sync row status when its state could not be read"
+  },
+  "panelSyncInCloud": {
+    "message": "클라우드에 데이터 있음",
+    "description": "Status of a site that is off here but has data in the cloud"
+  },
+  "panelSyncEnable": {
+    "message": "사용",
+    "description": "Button beside such a site: opens the Sites tab to turn it on"
+  },
+  "panelSyncRun_one": {
+    "message": "{count}개 동기화",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_few": {
+    "message": "{count}개 동기화",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_many": {
+    "message": "{count}개 동기화",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_other": {
+    "message": "{count}개 동기화",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncMerge_one": {
+    "message": "{count}개 병합",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_few": {
+    "message": "{count}개 병합",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_many": {
+    "message": "{count}개 병합",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_other": {
+    "message": "{count}개 병합",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncUpToDate": {
+    "message": "최신 상태",
+    "description": "Disabled primary button when nothing is pending"
+  },
+  "panelSyncMore": {
+    "message": "더보기",
+    "description": "Accessible name of the sheet's more-actions button"
+  },
+  "panelSyncUploadAll": {
+    "message": "모두 클라우드에 업로드",
+    "description": "Menu item: upload every row to the cloud"
+  },
+  "panelSyncMergeAll": {
+    "message": "모두 클라우드에서 병합",
+    "description": "Menu item: merge every row from the cloud into this device"
+  },
+  "panelSyncRestorePrevious": {
+    "message": "이전 버전 복원",
+    "description": "Menu item and confirm button: put the cloud files back to their previous version"
+  },
+  "panelSyncRestoreAsk": {
+    "message": "클라우드를 이전 버전으로 되돌릴까요?",
+    "description": "Inline question before restoring the previous cloud version"
+  },
+  "panelSyncDisconnect": {
+    "message": "Google Drive 연결 해제",
+    "description": "Menu item: sign out of Google Drive"
+  },
+  "panelSyncDone_one": {
+    "message": "{count}개 동기화됨",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_few": {
+    "message": "{count}개 동기화됨",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_many": {
+    "message": "{count}개 동기화됨",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_other": {
+    "message": "{count}개 동기화됨",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncRestored": {
+    "message": "이전 버전을 복원했습니다",
+    "description": "Toast after restoring the previous cloud version"
+  },
+  "panelSyncRestoredPartial": {
+    "message": "이전 버전을 일부 복원했습니다",
+    "description": "Toast when only some files had a previous version"
+  },
+  "panelSyncRestoreNone": {
+    "message": "클라우드에 이전 버전이 없습니다",
+    "description": "Toast when the cloud has no previous version to restore"
+  },
+  "panelSyncConnectLine": {
+    "message": "폴더, 프롬프트, 설정을 여러 기기에서 동기화",
+    "description": "Line in the sheet before Google Drive is connected"
+  },
+  "panelSyncConnecting": {
+    "message": "연결 중…",
+    "description": "Connect button while the sign-in is open"
+  },
+  "panelSyncFirstHint": {
+    "message": "먼저 클라우드와 이 기기를 병합합니다. 어느 쪽도 덮어쓰지 않습니다",
+    "description": "Hint after first connecting, above the rows"
+  },
+  "panelSyncSiteAdded": {
+    "message": "{site}을(를) 클라우드 동기화에 추가했습니다",
+    "description": "Toast after turning a site on: {site} is the site name"
+  },
+  "panelSyncAgo": {
+    "message": "{time} 동기화",
+    "description": "Footer: when the last sync happened; {time} is a relative time such as \"12 min ago\""
+  },
+  "panelSyncJustNow": {
+    "message": "방금 동기화",
+    "description": "Footer right after a sync"
+  },
+  "panelSyncNever": {
+    "message": "아직 동기화하지 않음",
+    "description": "Footer before anything was synced"
+  },
+  "panelSyncRowSwitch": {
+    "message": "{site} 동기화",
+    "description": "Accessible name of a row's sync switch; {site} is the row name"
+  },
+  "panelSyncRestoreFailed": {
+    "message": "이전 버전으로 복원하지 못했습니다",
+    "description": "Toast: restoring the previous cloud version failed for every file"
+  },
+  "panelSyncUndone": {
+    "message": "동기화를 실행 취소했습니다",
+    "description": "Toast after undoing a sync"
+  },
+  "panelSyncUndonePartial": {
+    "message": "실행 취소했습니다. 이후 바뀐 항목은 그대로 두었습니다",
+    "description": "Toast after undo when items changed since the sync were kept"
+  }
+}

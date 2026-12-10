@@ -1,0 +1,175 @@
+/* ============================================================================
+   Platform-adaptive accent. On a themed platform (Claude / ChatGPT, or any
+   plugin that declares `theme.brand`), src/pages/content/platformTheme injects
+   --gv-pm-brand on the document root (<html>) + adds .gv-platform-themed there.
+   We derive the hover / soft / foreground shades from that ONE variable via
+   color-mix; the rules below repaint Voyager UI with !important so they win over
+   every per-theme variant — including the high-specificity
+   .gv-pm-panel[data-gv-theme=...] ones that a body-scoped override couldn't beat.
+   Single source of truth for the colour is data (per-site user override →
+   adapter.brandColor / plugin theme), not this file. Gemini / AI Studio with no
+   override get no inline variable/class → the theme-aware Everforest sage
+   default defined on :root.
+   ============================================================================ */
+/* --gv-pm-brand / -hover / -soft / -fg are defined once on :root (theme-aware
+   sage default) and re-derived automatically; applyBrandTheme() only overrides
+   --gv-pm-brand and --gv-pm-brand-fg inline per site, so no per-class derivation
+   is needed here. The .gv-platform-themed class still gates the !important
+   surface repaints below so themed sites win over per-theme panel variants. */
+
+/* Solid accent surfaces (filled Add/Save buttons + floating trigger): brand
+   background and foreground; only the floating trigger keeps a soft neutral
+   shadow, the buttons sit flat like every other control. */
+:root.gv-platform-themed .gv-pm-add,
+:root.gv-platform-themed .gv-pm-save,
+:root.gv-platform-themed .gv-pm-trigger {
+  background: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  color: var(--gv-pm-brand-fg, var(--gv-pm-brand-fg-default)) !important;
+  box-shadow: none !important;
+}
+:root.gv-platform-themed .gv-pm-trigger {
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18) !important;
+}
+:root.gv-platform-themed .gv-pm-add:hover,
+:root.gv-platform-themed .gv-pm-save:hover,
+:root.gv-platform-themed .gv-pm-trigger:hover {
+  background: var(--gv-pm-brand-hover) !important;
+  border-color: var(--gv-pm-brand-hover) !important;
+}
+:root.gv-platform-themed .gv-pm-trigger.gv-pm-trigger--mascot {
+  border: none !important;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18) !important;
+}
+:root.gv-platform-themed .gv-pm-trigger.gv-pm-trigger--mascot:hover {
+  border: none !important;
+  box-shadow:
+    0 10px 32px rgb(0 0 0 / 0.22),
+    0 4px 12px rgb(0 0 0 / 0.16) !important;
+}
+
+/* Ghost / soft accent surfaces (footer Starred-Library button and compact-view grid toggle). */
+:root.gv-platform-themed .gv-pm-backup-btn,
+:root.gv-platform-themed .gv-pm-view-mode.gv-pm-view-mode-compact {
+  background: var(--gv-pm-brand-soft) !important;
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+}
+:root.gv-platform-themed .gv-pm-backup-btn:hover,
+:root.gv-platform-themed .gv-pm-backup-btn:active {
+  background: color-mix(
+    in srgb,
+    var(--gv-pm-brand, var(--gv-pm-brand-default)) 22%,
+    transparent
+  ) !important;
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+}
+
+/* Hover hints that only tint a border (view-mode toggle, lock button). */
+:root.gv-platform-themed .gv-pm-view-mode:hover,
+:root.gv-platform-themed .gv-pm-lock:hover {
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+}
+
+/* Search field focus ring. */
+:root.gv-platform-themed .gv-pm-search input[type='search']:focus {
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  box-shadow: 0 0 0 3px var(--gv-pm-brand-soft) !important;
+}
+
+/* Version + language pickers: brand-tint their hover/focus highlight. */
+:root.gv-platform-themed .gv-pm-version:hover,
+:root.gv-platform-themed .gv-pm-version-outdated,
+:root.gv-platform-themed .gv-pm-lang:hover,
+:root.gv-platform-themed .gv-pm-lang:focus,
+:root.gv-platform-themed .gv-pm-lang:focus-within {
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+}
+
+/* Accent text + faint brand pill on the panel surface (list tag chips). */
+:root.gv-platform-themed .gv-pm-chip {
+  color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  background: var(--gv-pm-brand-soft) !important;
+}
+:root.gv-platform-themed .gv-pm-chip:hover {
+  background: color-mix(
+    in srgb,
+    var(--gv-pm-brand, var(--gv-pm-brand-default)) 24%,
+    transparent
+  ) !important;
+}
+
+/* Active filter tag + active lock: brand text on a faint brand pill. */
+:root.gv-platform-themed .gv-pm-tag.active,
+:root.gv-platform-themed .gv-pm-lock.active {
+  background: var(--gv-pm-brand-soft) !important;
+  border-color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+  color: var(--gv-pm-brand, var(--gv-pm-brand-default)) !important;
+}
+
+/* Active lock's focus-ring glow follows the brand too. */
+:root.gv-platform-themed .gv-pm-lock.active {
+  box-shadow: 0 0 0 3px var(--gv-pm-brand-soft) !important;
+}
+
+/* Response action copy image menu: the timeline context menu's look
+   (src/features/timeline/timelineContextMenu.css). Rows inset in the card with
+   a neutral hover wash; a solid brand row under white text was unreadable on
+   dark's pale sage. */
+.gv-response-image-menu {
+  position: fixed;
+  box-sizing: border-box;
+  min-width: 148px;
+  padding: 4px;
+  border: 1px solid var(--gv-theme-border, var(--gv-ui-border, var(--timeline-tooltip-border)));
+  border-radius: 12px;
+  background: var(--gv-theme-surface, var(--gv-ui-surface, var(--timeline-tooltip-bg)));
+  color: var(--gv-theme-text, var(--gv-ui-text, var(--timeline-tooltip-text)));
+  box-shadow: var(--gv-ui-shadow, var(--timeline-tooltip-shadow));
+  font-family: var(--gv-ui-font, ui-sans-serif, system-ui, sans-serif);
+  font-size: 13px;
+  line-height: 18px;
+  z-index: 2147483647;
+  animation: gv-menu-in 0.12s ease-out;
+}
+
+@keyframes gv-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gv-response-image-menu {
+    animation: none;
+  }
+}
+
+.gv-response-image-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 0.1s ease;
+}
+
+.gv-response-image-menu-item:hover {
+  background-color: var(--gv-theme-hover, var(--gv-ui-hover, oklch(0.14 0.004 285 / 0.06)));
+}
+
+.gv-response-image-menu-item:focus-visible {
+  outline: 2px solid var(--gv-ui-focus-ring, var(--timeline-dot-active-color));
+  outline-offset: -2px;
+}

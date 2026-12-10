@@ -1,92 +1,166 @@
-# Pastas Bem Feitas
+# Pastas
 
-Por que organizar chats de IA é tão difícil?
-Nós resolvemos isso. Construímos um sistema de arquivos para seus pensamentos.
+Guarde as suas conversas em pastas na barra lateral: arraste uma para uma pasta e fica arquivada, encaixe pastas até três níveis e recupere as mesmas em outro dispositivo. As pastas funcionam no computador e em celulares Android.
 
-<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; margin-bottom: 40px;">
-  <div style="flex: 1; min-width: 300px; text-align: center;">
-    <p><b>Gemini™</b></p>
-    <img src="/assets/gemini-folders.png" alt="Pastas Gemini" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"/>
-  </div>
-  <div style="flex: 1; min-width: 300px; text-align: center;">
-    <p><b>AI Studio</b></p>
-    <img src="/assets/aistudio-folders.png" alt="Pastas AI Studio" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"/>
-  </div>
-</div>
+<SiteSupport feature="folders" :labels="{ folders: 'Pastas na barra lateral', 'hide-filed': 'Ocultar conversas arquivadas', activity: 'Vista Activity', 'account-isolation': 'Isolamento de contas', projects: 'Pastas como projetos', 'ai-organize': 'Organizar com IA', 'move-menu': '**Mover para pasta** no menu da conversa', 'library-drag': 'Arrastar da tabela da Library', 'gem-icons': 'Ícones conforme o tipo de Gem' }" :only="[{ id: 'move-menu', sites: ['gemini', 'chatgpt', 'claude'] }, { id: 'library-drag', sites: ['aistudio'] }, { id: 'gem-icons', sites: ['gemini'] }]" />
 
-## A física da organização
+<GuideHero src="/assets/gemini-folders.png" alt="A secção de pastas na barra lateral">
 
-Simplesmente parece certo.
+A secção de pastas fica por cima da lista de conversas, na barra lateral. Com a barra lateral fechada, as mesmas pastas continuam disponíveis num painel flutuante.
 
-- **Arrastar e Soltar**: Pegue um chat. Solte-o em uma pasta. É tátil.
-- **Hierarquia Aninhada**: Projetos têm subprojetos. Crie pastas dentro de pastas. Estruture do _seu_ jeito.
-- **Espaçamento de pastas**: Ajuste a densidade da barra lateral, de compacto a espaçoso.
-  > _Nota: No Mac Safari, os ajustes podem não ser em tempo real; atualize a página para ver o efeito._
-- **Sincronização Instantânea**: Organize no seu desktop. Veja no seu laptop.
+</GuideHero>
 
-## Dicas Profissionais
+## Arquivar uma conversa
 
-- **Multi-Seleção**: Pressione e segure uma conversa para entrar no modo de multi-seleção, depois selecione vários chats e mova todos de uma vez.
-- **Renomear**: Clique duas vezes em qualquer pasta para renomeá-la.
-- **Ícones**: Detectamos automaticamente o tipo de Gem (Programação, Criativo, etc.) e atribuímos o ícone correto. Você não precisa fazer nada.
+<GuideOp>
 
-## Diferenças de recursos por plataforma
+Qualquer conversa da barra lateral pode ir para uma pasta, e a mesma conversa pode estar em várias.
 
-### Recursos comuns
+- **Arrastar**: arraste uma conversa da barra lateral para cima de uma pasta.
+- **Menu da conversa**: nos sites que o permitem, abra o menu da conversa e escolha **Mover para pasta**.
+- **Seleção múltipla**: prima longamente uma conversa dentro de uma pasta para selecionar várias e movê-las de uma vez.
+- **AI Studio**: a barra lateral ainda não suporta seleção múltipla; pode arrastar conversas da tabela da Library para uma pasta.
 
-- **Gestão básica**: Arrastar e soltar, renomear, seleção múltipla.
-- **Reconhecimento inteligente**: Detecta automaticamente tipos de chat e atribui ícones.
-- **Hierarquia Aninhada**: Suporte para aninhamento de pastas.
-- **Adaptação para AI Studio**: Os recursos avançados estarão disponíveis em breve no AI Studio.
-- **Sincronização com Google Drive**: Sincroniza a estrutura de pastas com o Google Drive.
+</GuideOp>
 
-### Exclusivo para Gemini
+## Encaixar e mudar o nome
 
-#### Cores personalizadas
+<GuideOp side="end">
 
-Clique no ícone da pasta para personalizar sua cor. Escolha entre 7 cores padrão ou use o seletor de cores para escolher qualquer cor.
+<GuideShot src="/assets/folders-nested-en.png" alt="Pastas encaixadas em três níveis" :width="240" />
 
-<img src="/assets/folder-color.png" alt="Cores das pastas" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 10px; max-width: 600px;"/>
+As pastas vão até três níveis: uma pasta de topo pode ter mais dois níveis de subpastas.
 
-#### Isolamento de conta
+- **Subpasta**: clique com o botão direito numa pasta e crie uma subpasta a partir do menu.
+- **Mudar o nome**: faça duplo clique no nome da pasta, ou escolha **Renomear** no menu de contexto.
+- **Recolher**: clique na seta antes de uma pasta para recolher ou expandir o que tem dentro.
 
-Clique no ícone "pessoa" no cabeçalho para filtrar instantaneamente os chats de outras contas do Google. Mantenha seu espaço de trabalho limpo ao usar várias contas.
+</GuideOp>
 
-<img src="/assets/current-user-only.png" alt="Isolamento de conta" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 10px; max-width: 600px;"/>
+### Menu e cores
 
-#### Organização Automática com IA
+<GuideOp side="end">
 
-Chats demais, preguiça de organizar? Deixe o Gemini pensar por você.
+<GuideShot src="/assets/folders-menu-en.png" alt="O menu de contexto de uma pasta e as suas cores" :width="254" />
 
-Um clique copia sua estrutura de conversas atual, cole no Gemini, e ele gera um plano de pastas pronto para importar — organização instantânea.
+Clique com o botão direito numa pasta e tudo o que pode fazer com ela está no menu.
 
-**Passo 1: Copie sua estrutura de conversas**
+- **Afixar**: mantém a pasta no topo.
+- **Cor**: escolha uma de 7 cores.
+- **Eliminar**: apaga a pasta e tudo o que tem dentro, depois de confirmar.
 
-Na parte inferior da seção de pastas no popup da extensão, clique no botão **AI Organize**. Ele coleta automaticamente todas as suas conversas não classificadas e a estrutura de pastas existente, gera um prompt e copia para a área de transferência.
+</GuideOp>
 
-<img src="/assets/ai-auto-folder.png" alt="AI Organize Button" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px;"/>
+<GuideNote>
 
-**Passo 2: Deixe o Gemini classificar**
+**Visualização**: a roda dentada do cabeçalho das pastas muda a ordem das conversas (ordem manual ou abertas recentemente) e a posição das subpastas (no topo ou no final), e ajusta o tamanho do texto, o espaçamento das pastas e o recuo das subpastas; a opção **Espaçamento de pastas** da janela também o faz. No Safari para Mac, pode ser preciso atualizar a página para ver a alteração.
 
-Cole o conteúdo da área de transferência em uma conversa do Gemini. Ele vai analisar os títulos dos seus chats e gerar um plano de pastas em JSON.
+</GuideNote>
 
-**Passo 3: Importe os resultados**
+## Ocultar conversas arquivadas
 
-Clique em **Importar pastas** no menu do painel de pastas, selecione **Ou colar JSON diretamente**, cole o JSON que o Gemini retornou e clique em **Importar**.
+<GuideOp>
 
-<div style="display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; margin-bottom: 24px;">
-  <div style="text-align: center;">
-    <img src="/assets/ai-auto-folder-2.png" alt="Import Menu" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 240px;"/>
-  </div>
-  <div style="text-align: center;">
-    <img src="/assets/ai-auto-folder-3.png" alt="Paste JSON Import" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px;"/>
-  </div>
-</div>
+Depois de pôr uma conversa numa pasta, pode tirá-la da lista principal para lá ficarem só as conversas em curso.
 
-- **Mesclagem incremental**: Usa a estratégia de "Mesclar" por padrão — apenas adiciona novas pastas e atribuições, nunca destrói sua organização existente.
-- **Multilíngue**: O prompt usa automaticamente o idioma configurado, e os nomes das pastas também são gerados nesse idioma.
+- **Gemini e AI Studio**: abra a janela → **Opções de Pasta** → **Ocultar conversas arquivadas**. Cada site guarda a sua própria definição; no AI Studio, ficam ocultas as linhas da tabela da Library.
+- **Primeiro arquivo**: nestes dois sites, na primeira vez que arquiva uma conversa, um cartão na secção de pastas oferece ativá-lo com um clique. Escolha **Agora não** e não volta a perguntar.
+- **Outros sites**: o interruptor está nas definições do plugin de pastas, na área **Plugins** da janela, e vem desativado.
+- **Nada é eliminado**: as conversas arquivadas continuam nas suas pastas, e pode desativar isto quando quiser.
 
-### Exclusivo para AI Studio
+</GuideOp>
 
-- **Ajuste da barra lateral**: Arraste para redimensionar a largura da barra lateral.
-- **Integração com Library**: Arraste diretamente de sua Library para pastas.
+## Sincronizar e mudar
+
+<GuideFacts>
+<GuideFact title="Importar e exportar">
+
+O ícone de pasta do cabeçalho tem **Importar pastas** e **Exportar pastas**. Exportar guarda um ficheiro JSON; importar junta-o às pastas que já tem, por isso o que já organizou fica como está.
+
+<GuideShot src="/assets/folders-transfer-en.png" alt="Importar e exportar pastas" :width="160" />
+
+</GuideFact>
+<GuideFact title="Isolamento de contas">
+
+O botão com forma de pessoa na barra lateral do Gemini mostra temporariamente só as conversas da conta Google atual; vem desativado. **Enable Hard Isolation**, em **Opções de Pasta** na janela, separa as pastas e os dados de sincronização por conta, e o botão esconde-se sozinho.
+
+</GuideFact>
+<GuideFact title="Sincronização na nuvem">
+
+Todos os sites com pastas podem usar a sincronização na nuvem para ter as mesmas pastas noutro computador. As pastas de cada site são guardadas e sincronizadas em separado.
+
+[Configurar a sincronização](/pt/guide/cloud-sync)
+
+</GuideFact>
+<GuideFact title="Vista Activity">
+
+O sino do cabeçalho troca a árvore por uma vista Activity só de leitura, com as conversas dos últimos dias ordenadas pela última atividade real; prima-o outra vez para voltar à árvore. Nunca move, copia nem reclassifica conversas.
+
+[Leia o guia completo da vista Activity](/pt/guide/activity-view)
+
+</GuideFact>
+</GuideFacts>
+
+## Organizar com IA
+
+Demasiadas conversas para organizar à mão? Deixe o Gemini propor um plano de pastas.
+
+<GuideSteps>
+<GuideStep>
+
+Abra a janela no Gemini e clique em **Organizar com IA** no fundo de **Opções de Pasta**. As conversas por arquivar e a estrutura atual de pastas são copiadas como um prompt; o prompt e os nomes das pastas usam o seu idioma.
+
+<GuideShot kind="panel" src="/assets/ai-auto-folder.png" alt="O botão Organizar com IA na janela" :width="326" />
+
+</GuideStep>
+<GuideStep>
+
+Cole o prompt no Gemini. Ele responde com um plano de pastas em JSON.
+
+</GuideStep>
+<GuideStep>
+
+Clique em **Importar pastas** no cabeçalho, escolha **Ou colar JSON diretamente**, cole e clique em **Importar**. **Mesclar com pastas existentes** é a opção predefinida: só acrescenta pastas novas e novas atribuições, sem mexer nas que já tem.
+
+</GuideStep>
+</GuideSteps>
+
+## Pastas como projetos
+
+Dê a uma pasta instruções para o primeiro turno e uma conversa nova arquiva-se sozinha nela depois da primeira mensagem. A ideia vem dos Claude Projects, mas o Voyager só acrescenta instruções do primeiro turno e arquivo automático; não é um espaço de trabalho com contexto partilhado.
+
+<GuideSteps>
+<GuideStep>
+
+Ative **Habilitar Pasta como Projeto** na janela.
+
+</GuideStep>
+<GuideStep>
+
+Clique com o botão direito numa pasta e escolha **Definir instruções** ou **Editar instruções**.
+
+</GuideStep>
+<GuideStep>
+
+Abra uma conversa nova do Gemini e escolha a pasta no seletor ao lado da caixa de texto.
+
+</GuideStep>
+<GuideStep>
+
+Envie a primeira mensagem.
+
+</GuideStep>
+</GuideSteps>
+
+<GuideNote>
+
+**A seguir**
+
+- Depois do primeiro envio, a conversa é arquivada nessa pasta.
+- Se a pasta tiver instruções, o Voyager só as junta a esse primeiro envio. Sem instruções, a pasta serve de atalho para arquivar conversas novas.
+- As conversas da mesma pasta **não** partilham memória nem leem o conteúdo umas das outras.
+- O guardar automático do rascunho só mantém o que escreveu, nunca as instruções ocultas.
+
+</GuideNote>
+
+Para a largura da barra lateral, veja [Largura da barra lateral](/pt/guide/sidebar).

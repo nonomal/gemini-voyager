@@ -1,0 +1,45 @@
+/**
+ * Plugin ecosystem — shared constants.
+ *
+ * Single source of truth for the magic strings/numbers used across the engine,
+ * host, sources and tests. Anything injected into the page uses the `gv-`
+ * prefix (lint: voyager/gv-class-prefix); plugin-scoped artifacts
+ * add a `plugin-` segment so they never clash with first-party Voyager classes.
+ */
+
+import { version } from '../../../package.json';
+
+/**
+ * The plugin engine ships inside the extension, so its version is Voyager's:
+ * package.json, which `bun run bump` advances and the build copies into the
+ * manifest. Releases up to 2.3.1 reported a separate engine number (last
+ * 1.11.0); floors and `sinceEngine` values in that 1.x range keep their meaning
+ * and every later Voyager satisfies them. Contributors write `next` for the
+ * coming release. Runtime checks use EFFECTIVE_PLUGIN_ENGINE_VERSION from
+ * verbs/contracts.ts.
+ */
+export const PLUGIN_ENGINE_VERSION: string = version;
+
+/** Manifest format major this engine understands (D9). */
+export const PLUGIN_MANIFEST_FORMAT = 1;
+
+/** Plugin-scoped CSS class prefix. Authors should namespace classes under this. */
+export const PLUGIN_CLASS_PREFIX = 'gv-plugin-';
+
+/** Class toggled by the declarative `hide` op; backed by the engine base stylesheet. */
+export const PLUGIN_HIDDEN_CLASS = 'gv-plugin-hidden';
+
+/** id of the single base stylesheet the engine injects once (hosts the `hide` rule). */
+export const PLUGIN_BASE_STYLE_ID = 'gv-plugin-base-style';
+
+/** Prefix for a per-plugin injected <style> element id. */
+export const PLUGIN_STYLE_ID_PREFIX = 'gv-plugin-style-';
+
+/** Marker attribute placed on per-plugin injected elements (debugging + teardown). */
+export const PLUGIN_MARKER_ATTR = 'data-gv-plugin';
+
+/** Safety ceiling: a single plugin may not declare more DOM ops than this. */
+export const MAX_DOM_OPS = 500;
+
+/** Safety ceiling on a single injected stylesheet length (chars), to bound abuse. */
+export const MAX_STYLE_LENGTH = 200_000;

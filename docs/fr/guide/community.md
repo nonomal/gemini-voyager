@@ -29,11 +29,24 @@ Rejoignez notre serveur Discord pour discuter avec d'autres Voyageurs !
   </a>
 </div>
 
+## 📱 Autres Plateformes Sociales
+
+Vous pouvez aussi me retrouver sur ces plateformes :
+
+<div style="margin: 1rem 0; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="https://www.xiaohongshu.com/user/profile/5d366136000000001101950a" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Xiaohongshu-@卡普迪姆-FF2442?style=for-the-badge" alt="Xiaohongshu">
+  </a>
+  <a href="https://space.bilibili.com/312249633" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Bilibili-@卡普迪姆-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili">
+  </a>
+</div>
+
 ## 🐙 GitHub Issues
 
-Si vous avez trouvé un bug ou avez une demande de fonctionnalité spécifique, veuillez ouvrir une issue sur GitHub :
+Si vous avez trouvé un bug reproductible, veuillez ouvrir une issue sur GitHub. Les demandes de fonctionnalités, les idées et les questions vont dans les Discussions, pas dans les issues :
 
-- [Signaler un Bug](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=bug_report.yml)
-- [Suggérer une Fonctionnalité](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=feature_request.yml)
+- [Signaler un Bug](https://github.com/voyager-crew/voyager/issues/new?template=bug_report.yml)
+- [Proposer une fonctionnalité ou une idée (Discussions)](https://github.com/voyager-crew/voyager/discussions)
 
 Merci de soutenir Voyager ! ❤️

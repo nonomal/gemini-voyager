@@ -1,232 +1,134 @@
 /**
- * Gems Hider - Elegant hide/show toggle for Gems list section in sidebar
+ * Sidebar section hider for legacy Gemini Gems.
  *
- * Design Philosophy:
- * Similar to recentsHider, we use a contextual "hover reveal" pattern where
- * a subtle hide button appears on hover. When hidden, a minimal "peek bar"
- * allows users to restore the section.
+ * Gemini keeps shipping new sidebar section shells for project-like content.
+ * This module keeps the same hide/show affordance across those variants while
+ * persisting state independently for each section.
  */
-import browser from 'webextension-polyfill';
+import { type StorageKey, StorageKeys } from '@/core/types/common';
 
-import { StorageKeys } from '@/core/types/common';
+import { getTranslationSync, onCachedLanguageChange } from '../../../utils/i18n';
+import {
+  type RemoveSidebarCollapseNudge,
+  removeSidebarCollapseNudge,
+  showSidebarCollapseNudgeOnce,
+} from '../sidebarCollapseNudge';
+import {
+  ARROW_ICON_SELECTOR,
+  HIDDEN_CLASS,
+  PEEK_BAR_CLASS,
+  STYLE_ID,
+  TARGET_CLASS,
+  TOGGLE_BTN_CLASS,
+  injectStyles,
+} from './styles';
+import { hideTooltip, removeTooltip, showTooltip } from './tooltip';
 
-import { getTranslationSync } from '../../../utils/i18n';
+const PROCESSED_ATTR = 'data-gv-sidebar-section-hider';
+const SECTION_ID_ATTR = 'data-gv-sidebar-section-id';
 
-// Constants
-const STYLE_ID = 'gv-gems-hider-style';
-const HIDDEN_CLASS = 'gv-gems-hidden';
-const PEEK_BAR_CLASS = 'gv-gems-peek-bar';
-const TOGGLE_BTN_CLASS = 'gv-gems-toggle-btn';
-const STORAGE_KEY = 'gvGemsHidden';
+type SectionId = 'gems';
+type TranslationKey = Parameters<typeof getTranslationSync>[0];
 
-// Selectors - targeting the gems list container
-const GEMS_CONTAINER_SELECTOR = '.gems-list-container';
-const ARROW_ICON_SELECTOR = '[data-test-id="arrow-icon"]';
+interface HidableSectionConfig {
+  id: SectionId;
+  containerSelector: string;
+  requiredDescendantSelector?: string;
+  storageKey: StorageKey;
+  hideTranslationKey: TranslationKey;
+  showTranslationKey: TranslationKey;
+  hideFallback: string;
+  showFallback: string;
+  toggleHostSelector?: string;
+  /**
+   * Where the hide-toggle button gets mounted.
+   *
+   * `'inline'` (default) inserts a real `<button>` into the toggle host element.
+   *
+   * `'absolute'` mounts a `<span role="button">` directly on the section
+   * element and positions it via CSS in the top-right corner. Used for Gemini's
+   * 2026 `<expandable-section>` shells, where the natural host
+   * `.expandable-section-header` is itself a `<button>` — nested interactive
+   * elements are invalid HTML and confuse keyboard navigation.
+   */
+  placement?: 'inline' | 'absolute';
+}
+
+const SECTION_CONFIGS: readonly HidableSectionConfig[] = [
+  {
+    // Gemini's 2026 redesign removed the Gems section from the sidebar. We
+    // keep the config so older layouts still get the affordance; the new
+    // selector never matches on current Gemini.
+    id: 'gems',
+    containerSelector: '.gems-list-container',
+    storageKey: StorageKeys.GEMS_HIDDEN,
+    hideTranslationKey: 'gemsHide',
+    showTranslationKey: 'gemsShow',
+    hideFallback: 'Hide Gems',
+    showFallback: 'Show Gems',
+  },
+  // Notebooks intentionally omitted: the same top-right slot is now used by
+  // the folder-anchor swap button (mounted from the folder manager). Keeping
+  // both would crowd the corner and the swap action subsumes the value of
+  // hiding the whole Notebooks section. The StorageKeys.NOTEBOOKS_HIDDEN key
+  // is preserved so any pre-existing hidden state simply stops applying — the
+  // section will naturally render again.
+] as const;
 
 let initialized = false;
 let observer: MutationObserver | null = null;
+let observerDebounceTimer: number | null = null;
+const observerPendingNodes = new Set<HTMLElement>();
+let stopFollowingLanguage: (() => void) | null = null;
+// Bumped by every stop: storage continuations from an earlier run must not touch the page.
+let hiderRun = 0;
+let pendingInitTimer: number | null = null;
+let pendingDomReadyInit: (() => void) | null = null;
 
-/**
- * Inject CSS styles for the hide/show functionality
- */
-function injectStyles(): void {
-  if (document.getElementById(STYLE_ID)) return;
+/** What one section setup added to the host's DOM, so a stop reaches it even while detached. */
+interface MountedSection {
+  readonly sectionEl: HTMLElement;
+  readonly sectionId: SectionId;
+  readonly toggleBtn: HTMLElement;
+  readonly peekBar: HTMLDivElement;
+  readonly listeners: AbortController;
+}
+const mountedSections = new Set<MountedSection>();
+/** Nudge cards this hider mounted; the host may detach one along with the sidebar. */
+const mountedNudges = new Set<RemoveSidebarCollapseNudge>();
 
-  const style = document.createElement('style');
-  style.id = STYLE_ID;
-  style.textContent = `
-    /* Container for proper positioning */
-    ${GEMS_CONTAINER_SELECTOR} {
-      position: relative;
-      transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    /* Toggle button - inline next to arrow icon */
-    .${TOGGLE_BTN_CLASS} {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: transparent;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      opacity: 0;
-      transform: scale(0.8);
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      color: var(--gm3-sys-color-on-surface-variant, #5f6368);
-      vertical-align: middle;
-      margin-right: 4px;
-    }
-
-    .${TOGGLE_BTN_CLASS}:hover {
-      background: var(--gm3-sys-color-surface-container-highest, rgba(0, 0, 0, 0.12));
-      transform: scale(1.1);
-    }
-
-    .${TOGGLE_BTN_CLASS}:active {
-      transform: scale(0.95);
-    }
-
-    .${TOGGLE_BTN_CLASS} svg {
-      width: 16px;
-      height: 16px;
-      transition: transform 0.2s ease;
-    }
-
-    /* Show button when hovering near arrow area */
-    ${ARROW_ICON_SELECTOR}:hover .${TOGGLE_BTN_CLASS},
-    .${TOGGLE_BTN_CLASS}:hover {
-      opacity: 1;
-      transform: scale(1);
-    }
-
-    /* Hidden state - collapse with smooth animation */
-    .${HIDDEN_CLASS} {
-      max-height: 0 !important;
-      overflow: hidden !important;
-      opacity: 0 !important;
-      margin: 0 !important;
-      padding: 0 !important;
-      pointer-events: none !important;
-    }
-
-    /* Peek bar - minimal restore hint */
-    .${PEEK_BAR_CLASS} {
-      height: 6px;
-      margin: 8px 16px;
-      border-radius: 3px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        var(--gm3-sys-color-outline-variant, rgba(0, 0, 0, 0.08)) 20%,
-        var(--gm3-sys-color-outline-variant, rgba(0, 0, 0, 0.08)) 80%,
-        transparent 100%
-      );
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      display: none;
-    }
-
-    .${PEEK_BAR_CLASS}::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      width: 40px;
-      height: 4px;
-      border-radius: 2px;
-      background: var(--gm3-sys-color-primary, #1a73e8);
-      opacity: 0;
-      transition: all 0.2s ease;
-    }
-
-    .${PEEK_BAR_CLASS}:hover {
-      height: 12px;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        var(--gm3-sys-color-primary-container, rgba(26, 115, 232, 0.12)) 15%,
-        var(--gm3-sys-color-primary-container, rgba(26, 115, 232, 0.12)) 85%,
-        transparent 100%
-      );
-    }
-
-    .${PEEK_BAR_CLASS}:hover::after {
-      opacity: 1;
-      width: 60px;
-    }
-
-    /* Tooltip for peek bar */
-    .${PEEK_BAR_CLASS}[data-tooltip]::before {
-      content: attr(data-tooltip);
-      position: absolute;
-      bottom: 100%;
-      left: 50%;
-      transform: translateX(-50%) translateY(-4px);
-      padding: 6px 12px;
-      background: var(--gm3-sys-color-inverse-surface, #303030);
-      color: var(--gm3-sys-color-inverse-on-surface, #f5f5f5);
-      font-family: 'Google Sans', Roboto, sans-serif;
-      font-size: 12px;
-      font-weight: 500;
-      border-radius: 8px;
-      white-space: nowrap;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 1000;
-    }
-
-    .${PEEK_BAR_CLASS}:hover[data-tooltip]::before {
-      opacity: 1;
-      transform: translateX(-50%) translateY(-8px);
-    }
-
-    /* Show peek bar when gems is hidden */
-    .${PEEK_BAR_CLASS}.gv-visible {
-      display: block;
-    }
-
-    /* Dark mode adjustments */
-    @media (prefers-color-scheme: dark) {
-      .${TOGGLE_BTN_CLASS} {
-        background: rgba(255, 255, 255, 0.08);
-        color: #e8eaed;
-      }
-      .${TOGGLE_BTN_CLASS}:hover {
-        background: rgba(255, 255, 255, 0.14);
-      }
-      .${PEEK_BAR_CLASS} {
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(255, 255, 255, 0.06) 20%,
-          rgba(255, 255, 255, 0.06) 80%,
-          transparent 100%
-        );
-      }
-      .${PEEK_BAR_CLASS}:hover {
-        background: linear-gradient(
-          90deg,
-          transparent 0%,
-          rgba(138, 180, 248, 0.15) 15%,
-          rgba(138, 180, 248, 0.15) 85%,
-          transparent 100%
-        );
-      }
-      .${PEEK_BAR_CLASS}::after {
-        background: #8ab4f8;
-      }
-    }
-
-    /* Explicit dark theme support */
-    body[data-theme="dark"] .${TOGGLE_BTN_CLASS},
-    body.dark-theme .${TOGGLE_BTN_CLASS} {
-      background: rgba(255, 255, 255, 0.08);
-      color: #e8eaed;
-    }
-    body[data-theme="dark"] .${TOGGLE_BTN_CLASS}:hover,
-    body.dark-theme .${TOGGLE_BTN_CLASS}:hover {
-      background: rgba(255, 255, 255, 0.14);
-    }
-  `;
-  document.head.appendChild(style);
+function getSectionText(section: HidableSectionConfig, kind: 'hide' | 'show'): string {
+  const translationKey = kind === 'hide' ? section.hideTranslationKey : section.showTranslationKey;
+  const fallback = kind === 'hide' ? section.hideFallback : section.showFallback;
+  return getTranslationSync(translationKey) || fallback;
 }
 
 /**
- * Create the toggle button element
+ * Build the hide-toggle element.
+ *
+ * Inline mode returns a real `<button>`.
+ *
+ * Absolute mode returns a `<span role="button">` so the toggle can live inside
+ * an element that is itself a `<button>` (Gemini's `.expandable-section-header`)
+ * without producing invalid nested-button HTML. Keyboard support is added
+ * separately in `setupSectionHider`.
  */
-function createToggleButton(): HTMLButtonElement {
-  const btn = document.createElement('button');
+function createToggleButton(section: HidableSectionConfig): HTMLElement {
+  const placement = section.placement ?? 'inline';
+  const useSpan = placement === 'absolute';
+  const btn = document.createElement(useSpan ? 'span' : 'button');
   btn.className = TOGGLE_BTN_CLASS;
-  btn.setAttribute('aria-label', getTranslationSync('gemsHide') || 'Hide Gems');
-  btn.title = getTranslationSync('gemsHide') || 'Hide Gems';
+  if (useSpan) {
+    btn.classList.add(`${TOGGLE_BTN_CLASS}--absolute`);
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('tabindex', '0');
+  }
+  btn.setAttribute(SECTION_ID_ATTR, section.id);
 
-  // Eye-off icon (Material Symbols)
+  const label = getSectionText(section, 'hide');
+  btn.setAttribute('aria-label', label);
+  btn.title = label;
+
   btn.innerHTML = `
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
       <path d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"/>
@@ -236,208 +138,374 @@ function createToggleButton(): HTMLButtonElement {
   return btn;
 }
 
-/**
- * Create the peek bar element for restoring hidden section
- */
-function createPeekBar(): HTMLDivElement {
+function createPeekBar(section: HidableSectionConfig): HTMLDivElement {
   const bar = document.createElement('div');
   bar.className = PEEK_BAR_CLASS;
-  bar.setAttribute('data-tooltip', getTranslationSync('gemsShow') || 'Show Gems');
+  bar.setAttribute(SECTION_ID_ATTR, section.id);
+
+  const label = getSectionText(section, 'show');
+  bar.setAttribute('data-tooltip', label);
+  bar.title = label;
   bar.setAttribute('role', 'button');
   bar.setAttribute('tabindex', '0');
-  bar.setAttribute('aria-label', getTranslationSync('gemsShow') || 'Show Gems');
+  bar.setAttribute('aria-label', label);
 
   return bar;
 }
 
-/**
- * Get the current hidden state from storage
- */
-async function getHiddenState(): Promise<boolean> {
+function getSectionConfig(sectionId: string | null): HidableSectionConfig | undefined {
+  return SECTION_CONFIGS.find((section) => section.id === sectionId);
+}
+
+async function getHiddenState(section: HidableSectionConfig): Promise<boolean> {
   return new Promise((resolve) => {
     try {
-      chrome.storage?.local?.get({ [STORAGE_KEY]: false }, (result) => {
-        resolve(result?.[STORAGE_KEY] === true);
+      chrome.storage?.local?.get({ [section.storageKey]: false }, (result) => {
+        // Check for chrome.runtime.lastError to avoid silent failures
+        if (chrome.runtime?.lastError) {
+          console.warn(
+            `[Gemini Voyager] getHiddenState error for ${section.id}:`,
+            chrome.runtime.lastError.message,
+          );
+          resolve(localStorage.getItem(section.storageKey) === 'true');
+          return;
+        }
+        resolve(result?.[section.storageKey] === true);
       });
     } catch {
-      // Fallback to localStorage
-      resolve(localStorage.getItem(STORAGE_KEY) === 'true');
+      resolve(localStorage.getItem(section.storageKey) === 'true');
     }
   });
 }
 
-/**
- * Save the hidden state to storage
- */
-async function setHiddenState(hidden: boolean): Promise<void> {
+async function setHiddenState(section: HidableSectionConfig, hidden: boolean): Promise<void> {
   return new Promise((resolve) => {
     try {
-      chrome.storage?.local?.set({ [STORAGE_KEY]: hidden }, () => resolve());
+      chrome.storage?.local?.set({ [section.storageKey]: hidden }, () => {
+        if (chrome.runtime?.lastError) {
+          console.warn(
+            `[Gemini Voyager] setHiddenState error for ${section.id}:`,
+            chrome.runtime.lastError.message,
+          );
+          localStorage.setItem(section.storageKey, String(hidden));
+        }
+        resolve();
+      });
     } catch {
-      // Fallback to localStorage
-      localStorage.setItem(STORAGE_KEY, String(hidden));
+      localStorage.setItem(section.storageKey, String(hidden));
       resolve();
     }
   });
 }
 
-/**
- * Apply the hidden/visible state to the gems section
- */
-function applyState(gemsEl: HTMLElement, peekBar: HTMLDivElement, hidden: boolean): void {
+function applyState(sectionEl: HTMLElement, peekBar: HTMLDivElement, hidden: boolean): void {
+  // Guard: if either element was removed from the DOM (e.g. Gemini re-rendered
+  // the sidebar), skip applying state to avoid orphaned hidden elements.
+  if (!sectionEl.isConnected || !peekBar.isConnected) {
+    return;
+  }
+
   if (hidden) {
-    gemsEl.classList.add(HIDDEN_CLASS);
+    sectionEl.classList.add(HIDDEN_CLASS);
     peekBar.classList.add('gv-visible');
+    return;
+  }
+
+  sectionEl.classList.remove(HIDDEN_CLASS);
+  peekBar.classList.remove('gv-visible');
+}
+
+function isTargetSectionElement(element: HTMLElement, section: HidableSectionConfig): boolean {
+  if (!element.matches(section.containerSelector)) {
+    return false;
+  }
+
+  if (!section.requiredDescendantSelector) {
+    return true;
+  }
+
+  return element.querySelector(section.requiredDescendantSelector) !== null;
+}
+
+function setupSectionCandidates(root: ParentNode): void {
+  SECTION_CONFIGS.forEach((section) => {
+    if (root instanceof HTMLElement && isTargetSectionElement(root, section)) {
+      void setupSectionHider(root, section);
+    }
+
+    root.querySelectorAll<HTMLElement>(section.containerSelector).forEach((element) => {
+      if (isTargetSectionElement(element, section)) {
+        void setupSectionHider(element, section);
+      }
+    });
+  });
+}
+
+async function setupSectionHider(
+  sectionEl: HTMLElement,
+  section: HidableSectionConfig,
+): Promise<void> {
+  if (sectionEl.getAttribute(PROCESSED_ATTR) === section.id) {
+    return;
+  }
+  const run = hiderRun;
+  const isCurrentRun = () => run === hiderRun;
+
+  const placement = section.placement ?? 'inline';
+  const parent = sectionEl.parentElement;
+  if (!parent) {
+    return;
+  }
+
+  // Inline mode needs an explicit host element to nest the button into.
+  // Absolute mode mounts the button directly on the section, but we still
+  // verify the requiredDescendantSelector matched (handled in caller) before
+  // proceeding so we don't paint a toggle on the wrong element.
+  let inlineHost: Element | null = null;
+  if (placement === 'inline') {
+    inlineHost = sectionEl.querySelector(section.toggleHostSelector ?? ARROW_ICON_SELECTOR);
+    if (!inlineHost) return;
+  }
+
+  const toggleBtn = createToggleButton(section);
+  const peekBar = createPeekBar(section);
+  let hasUserInteraction = false;
+
+  sectionEl.classList.add(TARGET_CLASS);
+  sectionEl.setAttribute(PROCESSED_ATTR, section.id);
+  // The host may detach the sidebar before a stop, out of reach of a document sweep.
+  const listeners = new AbortController();
+  const { signal } = listeners;
+  mountedSections.add({ sectionEl, sectionId: section.id, toggleBtn, peekBar, listeners });
+
+  if (placement === 'absolute') {
+    // The button is `position: absolute` per CSS; mount it on the section
+    // (which has `position: relative` via TARGET_CLASS). Appending — instead
+    // of `insertBefore` on the header button — keeps it outside the native
+    // header `<button>`, avoiding nested-button HTML.
+    sectionEl.appendChild(toggleBtn);
   } else {
-    gemsEl.classList.remove(HIDDEN_CLASS);
-    peekBar.classList.remove('gv-visible');
+    inlineHost!.insertBefore(toggleBtn, inlineHost!.firstChild);
+  }
+  parent.insertBefore(peekBar, sectionEl.nextSibling);
+
+  const handleHideRequest = async () => {
+    hasUserInteraction = true;
+    // The click's hidden state is an accepted write; after a stop it only stops touching the page.
+    await setHiddenState(section, true);
+    if (!isCurrentRun()) return;
+    applyState(sectionEl, peekBar, true);
+    void showSidebarCollapseNudgeOnce(peekBar, isCurrentRun).then((removeNudge) => {
+      if (!removeNudge) return;
+      if (isCurrentRun()) mountedNudges.add(removeNudge);
+      else removeNudge();
+    });
+  };
+
+  toggleBtn.addEventListener(
+    'click',
+    async (event) => {
+      event.stopPropagation();
+      event.preventDefault();
+      await handleHideRequest();
+    },
+    { signal },
+  );
+
+  // Span-as-button (absolute mode) needs explicit keyboard handling — native
+  // <button> Enter/Space activation isn't synthesized for span[role=button].
+  // Also stop pointerdown/mousedown bubbling so the underlying section header
+  // (which is itself a <button>) doesn't toggle expand/collapse on a stray
+  // drag-click that lands on the toggle.
+  if (placement === 'absolute') {
+    toggleBtn.addEventListener(
+      'keydown',
+      async (event) => {
+        const ke = event as KeyboardEvent;
+        if (ke.key !== 'Enter' && ke.key !== ' ') return;
+        event.stopPropagation();
+        event.preventDefault();
+        await handleHideRequest();
+      },
+      { signal },
+    );
+    toggleBtn.addEventListener('pointerdown', (e) => e.stopPropagation(), { signal });
+    toggleBtn.addEventListener('mousedown', (e) => e.stopPropagation(), { signal });
+  }
+
+  const handleShowRequest = async () => {
+    hasUserInteraction = true;
+    hideTooltip();
+    removeSidebarCollapseNudge();
+    // Like a hide click: the write is accepted, but a stopped run leaves the page alone.
+    await setHiddenState(section, false);
+    if (!isCurrentRun()) return;
+    applyState(sectionEl, peekBar, false);
+  };
+
+  peekBar.addEventListener('click', () => void handleShowRequest(), { signal });
+
+  peekBar.addEventListener(
+    'keydown',
+    (event) => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        void handleShowRequest();
+      }
+    },
+    { signal },
+  );
+
+  peekBar.addEventListener('mouseenter', () => showTooltip(peekBar), { signal });
+  peekBar.addEventListener('mouseleave', () => hideTooltip(), { signal });
+  peekBar.addEventListener('focus', () => showTooltip(peekBar), { signal });
+  peekBar.addEventListener('blur', () => hideTooltip(), { signal });
+
+  const isHidden = await getHiddenState(section);
+  // A stop can miss a section the host had detached; the run check keeps it from re-hiding later.
+  if (isCurrentRun() && !hasUserInteraction) {
+    applyState(sectionEl, peekBar, isHidden);
   }
 }
 
-/**
- * Setup the hide/show functionality for a gems container element
- */
-async function setupGemsHider(containerEl: HTMLElement): Promise<void> {
-  // Check if already processed
-  if (document.querySelector(`.${TOGGLE_BTN_CLASS}`)) return;
-
-  // Find the arrow icon to insert button next to it
-  const arrowIcon = containerEl.querySelector(ARROW_ICON_SELECTOR);
-  if (!arrowIcon) return;
-
-  // Create UI elements
-  const toggleBtn = createToggleButton();
-  const peekBar = createPeekBar();
-
-  // Insert button before arrow icon (inside the same parent)
-  arrowIcon.insertBefore(toggleBtn, arrowIcon.firstChild);
-  containerEl.parentElement?.insertBefore(peekBar, containerEl.nextSibling);
-
-  // Get initial state and apply
-  const isHidden = await getHiddenState();
-  applyState(containerEl, peekBar, isHidden);
-
-  // Toggle button click handler
-  toggleBtn.addEventListener('click', async (e) => {
-    e.stopPropagation();
-    e.preventDefault();
-
-    await setHiddenState(true);
-    applyState(containerEl, peekBar, true);
-  });
-
-  // Peek bar click handler
-  peekBar.addEventListener('click', async () => {
-    await setHiddenState(false);
-    applyState(containerEl, peekBar, false);
-  });
-
-  // Keyboard support for peek bar
-  peekBar.addEventListener('keydown', async (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      await setHiddenState(false);
-      applyState(containerEl, peekBar, false);
-    }
-  });
-}
-
-/**
- * Update UI text when language changes
- */
 function updateLanguageText(): void {
-  // Update toggle buttons
   document.querySelectorAll<HTMLButtonElement>(`.${TOGGLE_BTN_CLASS}`).forEach((btn) => {
-    const text = getTranslationSync('gemsHide') || 'Hide Gems';
-    btn.setAttribute('aria-label', text);
-    btn.title = text;
+    const section = getSectionConfig(btn.getAttribute(SECTION_ID_ATTR));
+    if (!section) {
+      return;
+    }
+
+    const label = getSectionText(section, 'hide');
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
   });
 
-  // Update peek bars
   document.querySelectorAll<HTMLDivElement>(`.${PEEK_BAR_CLASS}`).forEach((bar) => {
-    const text = getTranslationSync('gemsShow') || 'Show Gems';
-    bar.setAttribute('data-tooltip', text);
-    bar.setAttribute('aria-label', text);
+    const section = getSectionConfig(bar.getAttribute(SECTION_ID_ATTR));
+    if (!section) {
+      return;
+    }
+
+    const label = getSectionText(section, 'show');
+    bar.setAttribute('data-tooltip', label);
+    bar.title = label;
+    bar.setAttribute('aria-label', label);
   });
 }
 
-/**
- * Initialize the gems hider
- */
 function initGemsHider(): void {
   if (initialized) return;
   initialized = true;
 
   injectStyles();
+  setupSectionCandidates(document);
 
-  // Setup existing gems container elements
-  const gemsEls = document.querySelectorAll<HTMLElement>(GEMS_CONTAINER_SELECTOR);
-  gemsEls.forEach((el) => setupGemsHider(el));
-
-  // Observe for dynamically added gems elements (SPA navigation)
   observer = new MutationObserver((mutations) => {
     for (const mutation of mutations) {
-      for (const node of Array.from(mutation.addedNodes)) {
+      for (const node of mutation.addedNodes) {
         if (node instanceof HTMLElement) {
-          if (node.matches(GEMS_CONTAINER_SELECTOR)) {
-            setupGemsHider(node);
-          }
-          // Also check children
-          const children = node.querySelectorAll<HTMLElement>(GEMS_CONTAINER_SELECTOR);
-          children.forEach((el) => setupGemsHider(el));
+          observerPendingNodes.add(node);
         }
       }
     }
+
+    if (observerDebounceTimer !== null) {
+      window.clearTimeout(observerDebounceTimer);
+    }
+    observerDebounceTimer = window.setTimeout(() => {
+      observerDebounceTimer = null;
+      const pendingNodes = Array.from(observerPendingNodes);
+      observerPendingNodes.clear();
+      pendingNodes.forEach((node) => setupSectionCandidates(node));
+    }, 100);
   });
 
   observer.observe(document.body, { childList: true, subtree: true });
 
-  // Listen for language changes and update UI text
-  browser.storage.onChanged.addListener((changes, areaName) => {
-    if ((areaName === 'sync' || areaName === 'local') && changes[StorageKeys.LANGUAGE]) {
-      updateLanguageText();
-    }
-  });
+  // Relabel once the new language has loaded, not when storage changes.
+  stopFollowingLanguage = onCachedLanguageChange(updateLanguageText);
 }
 
-/**
- * Cleanup function
- */
 function cleanup(): void {
+  if (observerDebounceTimer !== null) {
+    window.clearTimeout(observerDebounceTimer);
+    observerDebounceTimer = null;
+  }
+  observerPendingNodes.clear();
+
   if (observer) {
     observer.disconnect();
     observer = null;
   }
 
-  // Remove styles
-  document.getElementById(STYLE_ID)?.remove();
+  stopFollowingLanguage?.();
+  stopFollowingLanguage = null;
 
-  // Remove added elements
-  document.querySelectorAll(`.${TOGGLE_BTN_CLASS}`).forEach((el) => el.remove());
-  document.querySelectorAll(`.${PEEK_BAR_CLASS}`).forEach((el) => el.remove());
-  document.querySelectorAll(`.${HIDDEN_CLASS}`).forEach((el) => {
-    el.classList.remove(HIDDEN_CLASS);
+  for (const mounted of mountedSections) {
+    mounted.listeners.abort();
+    mounted.toggleBtn.remove();
+    mounted.peekBar.remove();
+    mounted.sectionEl.classList.remove(HIDDEN_CLASS, TARGET_CLASS);
+    if (mounted.sectionEl.getAttribute(PROCESSED_ATTR) === mounted.sectionId) {
+      mounted.sectionEl.removeAttribute(PROCESSED_ATTR);
+    }
+  }
+  mountedSections.clear();
+  for (const removeNudge of mountedNudges) removeNudge();
+  mountedNudges.clear();
+
+  document.getElementById(STYLE_ID)?.remove();
+  document.querySelectorAll(`.${TOGGLE_BTN_CLASS}`).forEach((element) => element.remove());
+  document.querySelectorAll(`.${PEEK_BAR_CLASS}`).forEach((element) => element.remove());
+  removeTooltip();
+  removeSidebarCollapseNudge();
+  document.querySelectorAll(`.${HIDDEN_CLASS}`).forEach((element) => {
+    element.classList.remove(HIDDEN_CLASS);
+  });
+  document.querySelectorAll<HTMLElement>(`[${PROCESSED_ATTR}]`).forEach((element) => {
+    element.classList.remove(TARGET_CLASS);
+    element.removeAttribute(PROCESSED_ATTR);
   });
 
   initialized = false;
+  hiderRun += 1;
 }
 
-/**
- * Start the gems hider feature
- */
+function cancelPendingInit(): void {
+  if (pendingInitTimer !== null) {
+    window.clearTimeout(pendingInitTimer);
+    pendingInitTimer = null;
+  }
+  if (pendingDomReadyInit) {
+    document.removeEventListener('DOMContentLoaded', pendingDomReadyInit);
+    pendingDomReadyInit = null;
+  }
+}
+
 export function startGemsHider(): () => void {
-  // Only run on gemini.google.com
   if (location.hostname !== 'gemini.google.com') {
     return () => {};
   }
 
-  // Wait for DOM to be ready
+  cancelPendingInit();
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initGemsHider);
+    pendingDomReadyInit = () => {
+      pendingDomReadyInit = null;
+      initGemsHider();
+    };
+    document.addEventListener('DOMContentLoaded', pendingDomReadyInit);
   } else {
-    // Small delay to ensure Gemini's UI is rendered
-    setTimeout(initGemsHider, 500);
+    pendingInitTimer = window.setTimeout(() => {
+      pendingInitTimer = null;
+      initGemsHider();
+    }, 500);
   }
 
-  return cleanup;
+  const run = hiderRun;
+  return () => {
+    // An earlier run's stop, called again, must not tear down a newer run.
+    if (run !== hiderRun) return;
+    cancelPendingInit();
+    cleanup();
+  };
 }

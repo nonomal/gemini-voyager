@@ -4,6 +4,7 @@ import {
   getConversationMenuContext,
   getResponseMenuContext,
   injectConversationMenuExportButton,
+  injectConversationMenuMoveToFolderButton,
   injectResponseMenuExportButton,
   isConversationMenuPanel,
   isResponseMenuPanel,
@@ -149,6 +150,22 @@ describe('conversationMenuInjection', () => {
     expect(isConversationMenuPanel(panel)).toBe(true);
   });
 
+  it('keeps current top conversation menus distinct when they also export to Docs', () => {
+    const panel = createConversationMenuPanel();
+    const content = panel.querySelector('.mat-mdc-menu-content') as HTMLElement;
+    const exportToDocs = document.createElement('export-to-docs-button');
+    exportToDocs.setAttribute('data-test-id', 'export-to-docs-button');
+    content.appendChild(exportToDocs);
+
+    const trigger = document.createElement('gem-icon-button');
+    trigger.setAttribute('aria-haspopup', 'true');
+    trigger.setAttribute('aria-expanded', 'true');
+    document.body.appendChild(trigger);
+
+    expect(isConversationMenuPanel(panel)).toBe(true);
+    expect(getConversationMenuContext(panel)?.menuType).toBe('top');
+  });
+
   it('does not treat model switch menu as conversation menu', () => {
     const panel = createConversationMenuPanel();
     panel.classList.add('gds-mode-switch-menu');
@@ -234,6 +251,78 @@ describe('conversationMenuInjection', () => {
     const pin = content.querySelector('[data-test-id="pin-button"]');
     expect(pin).toBeTruthy();
     expect(items[1]).toBe(first);
+  });
+
+  it('injects move-to-folder button with folder_open icon into conversation menu', () => {
+    const panel = createConversationMenuPanel();
+    const onClick = vi.fn();
+
+    const button = injectConversationMenuMoveToFolderButton(panel, {
+      label: 'Move to folder',
+      tooltip: 'Move to folder',
+      onClick,
+    });
+
+    expect(button).toBeTruthy();
+    expect(button?.classList.contains('gv-move-to-folder-btn')).toBe(true);
+    expect(button?.querySelector('mat-icon')?.getAttribute('fonticon')).toBe('folder_open');
+    expect(button?.querySelector('.mat-mdc-menu-item-text > span')?.textContent).toBe(
+      'Move to folder',
+    );
+
+    button?.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    expect(onClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('does not re-inject move-to-folder button on the same menu', () => {
+    const panel = createConversationMenuPanel();
+    const first = injectConversationMenuMoveToFolderButton(panel, {
+      label: 'Move to folder',
+      tooltip: 'Move to folder',
+      onClick: vi.fn(),
+    });
+    const second = injectConversationMenuMoveToFolderButton(panel, {
+      label: 'Move to folder',
+      tooltip: 'Move to folder',
+      onClick: vi.fn(),
+    });
+    expect(first).toBeTruthy();
+    expect(second).toBe(first);
+    expect(panel.querySelectorAll('.gv-move-to-folder-btn').length).toBe(1);
+  });
+
+  it('places move-to-folder after the export button when both are injected', () => {
+    const panel = createConversationMenuPanel();
+    const exportBtn = injectConversationMenuExportButton(panel, {
+      label: 'Export',
+      tooltip: 'Export',
+      onClick: vi.fn(),
+    });
+    const moveBtn = injectConversationMenuMoveToFolderButton(panel, {
+      label: 'Move to folder',
+      tooltip: 'Move to folder',
+      onClick: vi.fn(),
+    });
+
+    const content = panel.querySelector('.mat-mdc-menu-content') as HTMLElement;
+    const items = Array.from(content.children);
+    const pinIdx = items.findIndex(
+      (c) => (c as HTMLElement).getAttribute('data-test-id') === 'pin-button',
+    );
+    // Order near the top: pin → export → move-to-folder
+    expect(items[pinIdx + 1]).toBe(exportBtn);
+    expect(items[pinIdx + 2]).toBe(moveBtn);
+  });
+
+  it('does not inject move-to-folder into a response (message) menu', () => {
+    const panel = createResponseMenuPanel();
+    const result = injectConversationMenuMoveToFolderButton(panel, {
+      label: 'Move to folder',
+      tooltip: 'Move to folder',
+      onClick: vi.fn(),
+    });
+    expect(result).toBeNull();
+    panel.remove();
   });
 
   it('inherits native icon/text classes to keep alignment and weight consistent', () => {

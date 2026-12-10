@@ -29,11 +29,24 @@
   </a>
 </div>
 
+## 📱 其他社交平台
+
+在這些平台上也可以找到我：
+
+<div style="margin: 1rem 0; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="https://www.xiaohongshu.com/user/profile/5d366136000000001101950a" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/小紅書-@卡普迪姆-FF2442?style=for-the-badge" alt="小紅書">
+  </a>
+  <a href="https://space.bilibili.com/312249633" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Bilibili-@卡普迪姆-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili">
+  </a>
+</div>
+
 ## 🐙 GitHub Issues
 
-如果你發現了程式錯誤（Bug）或有明確的功能需求（Feature Request），建議在 GitHub 上提交 Issue：
+如果你發現了可重現的程式錯誤（Bug），請在 GitHub 上提交 Issue。功能需求、想法和提問請到 Discussions，不要開 Issue：
 
-- [提交 Bug 報告](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=bug_report.yml)
-- [提交功能建議](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=feature_request.yml)
+- [提交 Bug 報告](https://github.com/voyager-crew/voyager/issues/new?template=bug_report.yml)
+- [提出功能需求或想法（Discussions）](https://github.com/voyager-crew/voyager/discussions)
 
 感謝你對 Voyager 的支持！❤️

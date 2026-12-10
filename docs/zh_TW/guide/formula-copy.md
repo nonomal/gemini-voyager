@@ -1,6 +1,6 @@
 # 公式複製
 
-Voyager 讓數學公式和科學符號的複用變得異常簡單。支持一鍵複製 LaTeX 源碼以及兼容 Microsoft Word 的 MathML 格式。
+Voyager 讓數學公式和科學符號的複用變得異常簡單。點擊公式，即可複製為 LaTeX、兼容 Microsoft Word 的 MathML，或適合 Notion 的格式。
 
 ## 功能介紹
 
@@ -8,11 +8,13 @@ Voyager 讓數學公式和科學符號的複用變得異常簡單。支持一鍵
 
 Voyager 為此提供了無縫支持：
 
-1. **自動識別**：Voyager 會自動識別頁面中渲染出的 LaTeX 公式。
-2. **複製按鈕**：當你將滑鼠懸停在公式上時，公式右側會出現複製圖標。
-3. **格式選擇**：點擊複製圖標，你可以選擇：
-   - **Copy LaTeX**: 複製標準的 LaTeX 源碼，適用於 Overleaf、Markdown 編輯器等。
-   - **Copy MathML**: 複製 MathML 源碼，這是最適合直接粘貼到 **Microsoft Word** 中的格式。
+1. **自動識別**：Voyager 會自動識別頁面中渲染出的公式。滑鼠懸停在公式上時，就能看出它可以點擊。
+2. **點擊即複製**：點擊行內或區塊公式即可立即複製，並顯示簡短的確認提示。
+3. **格式選擇**：事先在彈窗的 **回答內容** → **公式複製** 中開啟該列，再在列下方選好複製格式：
+   - **LaTeX**：帶美元符號分隔符的標準 LaTeX 源碼，適用於 Overleaf、Markdown 編輯器等。
+   - **LaTeX (純文字，無 $ 符號)**：只有 LaTeX 源碼本身，適用於會自行加上分隔符的編輯器。
+   - **MathML (Word)**：最適合直接粘貼到 **Microsoft Word** 中的格式。
+   - **Notion (雙$格式)**：用 `$$` 包住每個公式，Notion 會將其轉為公式。
 
 ![公式複製](/assets/gemini-math-copy.png)
 
@@ -26,3 +28,7 @@ Voyager 為此提供了無縫支持：
 
 - **論文寫作**：在 Word 中編寫論文時，讓 Gemini 推導公式，然後使用 MathML 複製並粘貼，省去手動在 Word 公式編輯器中輸入的煩惱。
 - **代碼筆記**：在 Obsidian 或 Notion 中記筆記時，直接複製 LaTeX 源碼即可。
+
+## 適用範圍
+
+在 Gemini 與 AI Studio 上，請在彈窗的 **回答內容** → **公式複製** 中開啟；開啟後，在該列下方選擇複製格式。此開關與複製格式會同時套用於兩個網站。在 Claude、ChatGPT、DeepSeek 與 Grok 上，公式複製以外掛形式提供：在該網站開啟彈窗，於 **外掛** 卡片中開啟 **公式複製** 即可。各網站的外掛請見[外掛一覽](/zh_TW/guide/plugins)。

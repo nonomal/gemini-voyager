@@ -1,121 +1,72 @@
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
+import { readContentStyle } from '@/tests/contentStyle';
+
+/**
+ * Declarations of the top-level rule whose selector list is exactly `selector`.
+ * Anchored at a line start and closed by its own `}`, so neither a later rule
+ * nor an indented `@media` copy of the selector can satisfy an assertion.
+ */
+function ruleBody(css: string, selector: string): string {
+  const escaped = selector.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
+  return css.match(new RegExp(`(?:^|\\n)${escaped}\\s*{([^}]*)}`))?.[1] ?? '';
+}
+
 describe('selection mode interaction', () => {
-  it('uses checkbox-only selection without select-below behavior', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
+  it('pins the selection bar to the top', () => {
+    const css = readContentStyle();
 
-    expect(code).not.toContain('gv-export-select-below-pill');
-    expect(code).not.toContain('export_select_mode_select_below');
-    expect(code).not.toContain('selectBelowIds(');
-    expect(code).not.toContain('findSelectionStartIdAtLine(');
+    expect(ruleBody(css, '.gv-export-select-bar')).toMatch(/\btop:\s*12px;/);
   });
 
-  it('pins selection bar to top and uses top-center compact progress toast styles', () => {
-    const css = readFileSync(resolve(process.cwd(), 'public/contentStyle.css'), 'utf8');
-    const overlayBlock = css.match(/\.gv-export-progress-overlay\s*{([\s\S]*?)}/)?.[1] ?? '';
-    const cardBlock = css.match(/\.gv-export-progress-card\s*{([\s\S]*?)}/)?.[1] ?? '';
+  it('paints the export dialog and selection bar from the scheme-following ui tokens', () => {
+    const css = readContentStyle();
 
-    expect(css).toMatch(/\.gv-export-select-bar\s*{[\s\S]*top:\s*12px;/);
-    expect(css).not.toContain('.gv-export-select-below-pill');
-    expect(overlayBlock).toContain('position: fixed;');
-    expect(overlayBlock).toContain('left: 50%;');
-    expect(overlayBlock).toContain('transform: translateX(-50%);');
-    expect(overlayBlock).toContain('top: 12px;');
-    expect(overlayBlock).toContain('pointer-events: none;');
-    expect(cardBlock).toContain('border-radius: 999px;');
-    expect(cardBlock).toContain('backdrop-filter: blur(10px);');
+    for (const selector of ['.gv-export-dialog', '.gv-export-select-bar']) {
+      const block = ruleBody(css, selector);
+      expect(block).toMatch(/background:[^;]*var\(--gv-ui-surface\)/);
+      expect(block).toMatch(/color:[^;]*var\(--gv-ui-text\)/);
+      expect(block).toMatch(/font-family:\s*var\(--gv-ui-font\);/);
+    }
   });
 
-  it('supports dark-theme selectors for export dialog and progress toast', () => {
-    const css = readFileSync(resolve(process.cwd(), 'public/contentStyle.css'), 'utf8');
+  it('starts the Markdown prompt heading switch knob on the right in RTL layouts', () => {
+    const css = readContentStyle();
+    const knobBlock = ruleBody(
+      css,
+      'body.gv-rtl .gv-export-dialog .gv-export-prompt-heading-switch .gv-coach-knob',
+    );
 
-    expect(css).toContain('html.dark-theme .gv-export-dialog');
-    expect(css).toContain('body.dark-theme .gv-export-dialog');
-    expect(css).toContain('html.dark-theme .gv-export-progress-card');
-    expect(css).toContain("body[data-theme='dark'] .gv-export-progress-card");
+    expect(knobBlock).toMatch(/\bright:\s*2px;/);
+    expect(knobBlock).toContain('left: auto;');
   });
 
   it('keeps logo wrapper from blocking top-bar button clicks', () => {
-    const css = readFileSync(resolve(process.cwd(), 'public/contentStyle.css'), 'utf8');
-    const wrapperBlock = css.match(/\.gv-logo-dropdown-wrapper\s*{([\s\S]*?)}/)?.[1] ?? '';
-    const logoBlock =
-      css
-        .match(
-          /\.gv-logo-dropdown-wrapper \[data-test-id='logo'\],\s*\.gv-logo-dropdown-wrapper \.logo\s*{([\s\S]*?)}/,
-        )
-        ?.at(1) ?? '';
+    const css = readContentStyle();
+    const wrapperBlock = ruleBody(css, '.gv-logo-dropdown-wrapper');
+    const logoBlock = ruleBody(
+      css,
+      ".gv-logo-dropdown-wrapper [data-test-id='logo'], .gv-logo-dropdown-wrapper .logo",
+    );
 
     expect(wrapperBlock).toContain('pointer-events: none;');
     expect(wrapperBlock).toContain('width: fit-content;');
     expect(logoBlock).toContain('pointer-events: auto;');
   });
 
-  it('wires Safari PDF success path to runtime toast guidance', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
-
-    expect(code).toContain("format === 'pdf'");
-    expect(code).toContain('isSafari()');
-    expect(code).toContain('showExportToast(');
-    expect(code).toContain("t('export_toast_safari_pdf_ready')");
-  });
-
-  it('aligns selection bar and export progress toast with shared alignment hook', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
-
-    expect(code).toContain('function alignElementToConversationTitleCenter(');
-    expect(code).toContain('cleanupTasks.push(alignElementToConversationTitleCenter(bar));');
-    expect(code).toContain(
-      'const unbindAlignment = alignElementToConversationTitleCenter(overlay);',
-    );
-  });
-
-  it('falls back to direct download on Safari when clipboard copy fails', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
-
-    expect(code).toContain('let blobForFallback: Blob | null = null;');
-    expect(code).toContain('if (isSafari() && blobForFallback)');
-    expect(code).toContain('downloadImageBlob(blobForFallback, buildResponseImageFilename());');
-  });
-
-  it('uses conversation canvas based alignment and avoids sidebar title selectors', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
-
-    expect(code).toContain('function resolveConversationCanvasCenterX(');
-    expect(code).toContain('#chat-history');
-    expect(code).toContain('infinite-scroller.chat-history');
-    expect(code).toContain('function isLikelySidebarElement(');
-    expect(code).not.toContain('function resolveConversationTitleElement(');
-    expect(code).not.toContain('candidate.closest(\'[data-test-id="conversation"]\')');
-  });
-
-  it('renders role-based selection buttons with correct data actions and localization keys', () => {
-    const code = readFileSync(resolve(process.cwd(), 'src/pages/content/export/index.ts'), 'utf8');
-
-    // Confirm building of buttons
-    expect(code).toContain("dataset.gvExportAction = 'selectUser'");
-    expect(code).toContain("dataset.gvExportAction = 'selectAI'");
-    expect(code).toContain("className = 'gv-export-select-role-btn'");
-
-    // Confirm translation keys are used
-    expect(code).toContain("t('export_select_mode_only_user')");
-    expect(code).toContain("t('export_select_mode_only_ai')");
-  });
-
   it('applies horizontal scrolling to the export selection bar and prevents text wrapping', () => {
-    const css = readFileSync(resolve(process.cwd(), 'public/contentStyle.css'), 'utf8');
+    const css = readContentStyle();
 
     // Check for container scroll behaviors
-    const barBlock = css.match(/\.gv-export-select-bar\s*{([\s\S]*?)}/)?.[1] ?? '';
+    const barBlock = ruleBody(css, '.gv-export-select-bar');
     expect(barBlock).toContain('overflow-x: auto;');
     expect(barBlock).toContain('scrollbar-width: none;');
 
     // Check for nowrapping and no shrinking on buttons
-    const btnBlock =
-      css.match(
-        /\.gv-export-select-all-toggle,\s*\.gv-export-select-role-btn\s*{([\s\S]*?)}/,
-      )?.[1] ?? '';
+    const btnBlock = ruleBody(
+      css,
+      '.gv-export-select-all-toggle, .gv-export-select-role-btn, .gv-export-select-export-btn, .gv-export-select-cancel-btn',
+    );
     expect(btnBlock).toContain('white-space: nowrap;');
     expect(btnBlock).toContain('flex-shrink: 0;');
   });

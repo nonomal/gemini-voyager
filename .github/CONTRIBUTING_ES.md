@@ -3,7 +3,7 @@
 > [!CAUTION]
 > **Este proyecto actualmente NO acepta PRs para nuevas funcionalidades.** Si tienes una funcionalidad que realmente te gustaría desarrollar, sigue este proceso:
 >
-> 1. **Abre un Issue primero** para discutir tu idea y enfoque con el mantenedor
+> 1. **Abre primero una [Discusión](https://github.com/voyager-crew/voyager/discussions/new?category=ideas)** para hablar de tu idea y enfoque con el mantenedor
 > 2. **Espera la aprobación y un plan de implementación sólido** antes de escribir código o enviar un PR
 >
 > Los PRs de nuevas funcionalidades enviados sin discusión previa serán cerrados sin revisión. Gracias por tu comprensión.
@@ -11,9 +11,12 @@
 > [!IMPORTANT]
 > **Estado del proyecto: Mantenimiento bajo.** Espere retrasos en las respuestas. Se priorizan los PR con pruebas.
 
+> [!WARNING]
+> **Admisión automática de PR ([`pr-gate.yml`](workflows/pr-gate.yml)):** no tienen límites los mantenedores ([`MAINTAINERS`](MAINTAINERS)), quienes figuran en [`APPROVED_CONTRIBUTORS`](APPROVED_CONTRIBUTORS), los PR con la etiqueta `maintainer-approved` de un mantenedor y bots de CI como dependabot. El PR de cualquier otra persona debe tener un título `fix: ...` o `fix(scope): ...` y no cambiar más de 20 archivos ni más de 1000 líneas añadidas y eliminadas en total. Todo lo demás se cierra automáticamente con un comentario, **incluidos los PR de documentación, traducción, refactorización y nuevas funcionalidades (títulos `docs:`, `feat:`, etc.)**, así que acuerda primero con un mantenedor en Discussions. Si un PR se cerró por error, menciona a un mantenedor en él; solo un mantenedor verificado puede reabrirlo, y si lo reabre otra persona se vuelve a cerrar.
+
 ¡Gracias por considerar contribuir a Voyager! 🚀
 
-Este documento proporciona pautas e instrucciones para contribuir. Damos la bienvenida a correcciones de errores, mejoras en la documentación y traducciones. Para nuevas funcionalidades, por favor discútelo primero mediante un Issue.
+Este documento proporciona pautas e instrucciones para contribuir. Damos la bienvenida a correcciones de errores, mejoras en la documentación y traducciones (los PR sin título `fix:` quedan sujetos a la admisión automática descrita arriba). Para nuevas funcionalidades, por favor discútelo primero en Discussions.
 
 ## 🚫 Política de IA
 
@@ -24,6 +27,16 @@ Aunque las herramientas de IA son grandes asistentes, las contribuciones de "cop
 - **Los PR de IA de baja calidad** se cerrarán inmediatamente sin discusión.
 - **Los PR sin explicación** de la lógica o que carezcan de las pruebas necesarias serán rechazados.
 - Debes entender y asumir la responsabilidad de cada línea de código que envíes.
+
+## Flujo Obligatorio
+
+1. Para una nueva funcionalidad, propónla en Discussions y espera la aprobación explícita del enfoque; `/claim` o una asignación solo selecciona a la persona responsable.
+2. Envía cada cambio mediante una PR enfocada desde una rama temática; no envíes directamente a `main`.
+3. Ejecuta `bun run format`, `bun run lint` y `bun run verify:pr`, en ese orden, e indica cualquier omisión. Para cambios solo de documentación (docs/README), `bun run format:check` más `bun run docs:build` pueden sustituir al `verify:pr` completo.
+4. Añade pruebas de regresión para cambios de comportamiento o explica por qué la automatización no es útil.
+5. Carga el artefacto real en los navegadores afectados y prueba el flujo modificado; indica en la PR la cobertura pendiente y su responsable.
+
+> 💡 Si contribuyes con un agente de IA (Claude Code, Codex, …), pídele que use la skill `voyager-contribute` incluida en el repositorio (en `.claude/skills/` y `.agents/skills/`): codifica este flujo y las trampas específicas del repositorio que más rondas de revisión han costado. Los agentes fuera del checkout del repositorio (p. ej. Cursor) pueden instalarla con `npx skills add voyager-crew/voyager -s voyager-contribute`.
 
 ## Tabla de Contenidos
 
@@ -42,15 +55,16 @@ Aunque las herramientas de IA son grandes asistentes, las contribuciones de "cop
 
 ### Requisitos Previos
 
-- **Bun** 1.0+ (Requerido)
-- Un navegador basado en Chromium para pruebas (Chrome, Edge, Brave, etc.)
+- **Bun 1.3.12** (coincide con `packageManager` y CI)
+- **GitHub CLI (`gh`)** ([instalación](https://cli.github.com/)): instálalo y autentícate con `gh auth login`, luego ejecuta `gh auth status` para confirmar que la cuenta activa es la que quieres usar para contribuir; la skill `voyager-contribute` lo usa para consultar y publicar Issues/PRs. Sin `gh`, usa la interfaz web de GitHub e indícalo en la PR.
+- Los navegadores afectados para cargar la extensión y probar el flujo real
 
 ### Inicio Rápido
 
 ```bash
 # Clonar el repositorio
-git clone https://github.com/Nagi-ovo/gemini-voyager.git
-cd gemini-voyager
+git clone https://github.com/voyager-crew/voyager.git
+cd voyager
 
 # Instalar dependencias
 bun install
@@ -71,15 +85,27 @@ Antes de comenzar, verifica si el problema ya está asignado a alguien mirando l
 
 ### 2. Reclamar un Problema
 
-Comenta `/claim` en cualquier problema no asignado para asignártelo automáticamente. Un bot confirmará la asignación.
+En un problema no asignado **sin** la etiqueta `community-only` ni `enhancement`, comenta `/claim` para asignártelo automáticamente. Un bot confirmará la asignación. Un problema con cualquiera de esas etiquetas solo se asigna después de que un mantenedor responda `/approve @tu-usuario`.
 
-### 3. Liberar si es Necesario
+El `/approve @usuario` de un mantenedor hace dos cosas: asigna el problema y, mediante un commit en `main`, añade a ese usuario a [`APPROVED_CONTRIBUTORS`](APPROVED_CONTRIBUTORS). A partir de ese momento, la admisión de PR ya no limita sus PR, incluidas las de funcionalidades.
+
+### 3. Problemas exclusivos de la comunidad
+
+Los problemas con la etiqueta `community-only` están reservados para miembros verificados de la comunidad Voyager:
+
+1. El miembro de la comunidad comenta `/claim`.
+2. Un mantenedor verifica su membresía y comenta `/approve @usuario`.
+3. Empieza la implementación o abre un PR solo después de que el bot asigne el problema.
+
+La etiqueta elimina automáticamente `help wanted` y `good first issue`. Otros colaboradores pueden unirse al [Discord de Voyager](https://discord.gg/TEUFxdMbGb) o elegir un problema sin `community-only`.
+
+### 4. Liberar si es Necesario
 
 Si ya no puedes trabajar en un problema, comenta `/unclaim` para liberarlo para otros.
 
-### 4. Casilla de Verificación de Contribución
+### 5. Casilla de Verificación de Contribución
 
-Al crear problemas, puedes marcar la casilla "I am willing to contribute code" para indicar tu interés en implementar la funcionalidad o corrección.
+Los Issues son solo para reportar errores. Al reportar uno, puedes marcar la casilla "I am willing to contribute a fix for this bug" para indicar que quieres corregirlo tú mismo.
 
 ---
 
@@ -99,17 +125,19 @@ bun install
 | `bun run dev:firefox` | Iniciar modo desarrollo Firefox                       |
 | `bun run dev:safari`  | Iniciar modo desarrollo Safari (solo macOS)           |
 | `bun run build`       | Compilación de producción para Chrome                 |
-| `bun run build:all`   | Compilación de producción para todos los navegadores  |
-| `bun run lint`        | Ejecutar ESLint con corrección automática             |
+| `bun run build:edge`  | Compilación y paquete independientes para Edge        |
+| `bun run build:all`   | Compilación para Chrome + Firefox + Safari            |
+| `bun run lint`        | Ejecutar oxlint con corrección automática             |
 | `bun run typecheck`   | Ejecutar comprobación de tipos TypeScript             |
 | `bun run test`        | Ejecutar conjunto de pruebas                          |
+| `bun run verify:pr`   | Verificación automática local estándar de una PR      |
 
 ### Cargar la Extensión
 
 1. Ejecuta `bun run dev` para iniciar la compilación de desarrollo
 2. Abre Chrome y ve a `chrome://extensions/`
 3. Habilita el "Modo de desarrollador"
-4. Haz clic en "Cargar descomprimida" y selecciona la carpeta `dist_chrome`
+4. Haz clic en "Cargar descomprimida" y selecciona la carpeta `dist_chrome_dev`
 
 ---
 
@@ -125,7 +153,7 @@ bun install
    git checkout -b fix/tu-correccion-de-error
    ```
 
-2. **Vincular Issues** - Al implementar una nueva funcionalidad, **primero debes abrir un Issue de discusión**. Los PR de nuevas funcionalidades enviados sin discusión previa serán cerrados. Al enviar un PR, por favor enlaza ese Issue.
+2. **Vincular Discussions / Issues** - Al implementar una nueva funcionalidad, **primero debes abrir una Discusión**. Los PR de nuevas funcionalidades enviados sin discusión previa serán cerrados. Al enviar un PR, enlaza esa Discusión; para una corrección, enlaza el Issue.
 3. **Mantén los cambios enfocados** - una funcionalidad o corrección por PR
 
 ### Lista de Verificación Pre-Commit
@@ -133,11 +161,9 @@ bun install
 Antes de enviar, ejecuta siempre:
 
 ```bash
-bun run lint       # Corregir problemas de linting
 bun run format     # Formatear código
-bun run typecheck  # Comprobar tipos
-bun run build      # Verificar que la compilación tiene éxito
-bun run test       # Ejecutar pruebas
+bun run lint       # Corregir problemas de linting
+bun run verify:pr  # Ejecutar la verificación local estándar
 ```
 
 Asegúrate de que:
@@ -149,11 +175,7 @@ Asegúrate de que:
 
 ## Estrategia de Pruebas
 
-Seguimos una estrategia de pruebas basada en el ROI: **Prueba la lógica, no el DOM.**
-
-1. **Imprescindible (Lógica)**: Servicios principales (Almacenamiento, Copia de seguridad), analizadores de datos y utilidades. Aquí se requiere TDD.
-2. **Recomendable (Estado)**: Estado de UI complejo (ej: Reducer de carpetas).
-3. **Omitir (Frágil)**: Manipulación directa del DOM (Content Scripts) y componentes de UI puros. Usa programación defensiva en su lugar.
+Prueba la interfaz con mayor riesgo de regresión: automatiza la lógica y el estado complejo, añade una prueba DOM mínima cuando cambien selectores o navegación SPA, y verifica el flujo real cargando la extensión.
 
 ---
 
@@ -177,6 +199,14 @@ Sigue [Conventional Commits](https://www.conventionalcommits.org/):
 - `chore:` - Tareas de mantenimiento
 - `refactor:` - Refactorización de código
 - `test:` - Agregar o actualizar pruebas
+- `perf:` - Mejoras de rendimiento
+- `style:` - Solo formato
+- `build:` / `ci:` - Cambios en el sistema de compilación o en CI
+- `deps:` - Actualizaciones de dependencias
+- `revert:` - Revertir un commit
+- `ux:` - Ajustes de experiencia de usuario
+
+Los encabezados se mantienen en 100 caracteres como máximo, con un scope en minúsculas ([`commitlint.config.cjs`](../commitlint.config.cjs)).
 
 ---
 
@@ -254,7 +284,7 @@ Usa nombres de iconos válidos de [Google Material Symbols](https://fonts.google
 
 ## Alcance del Proyecto
 
-Voyager mejora la experiencia de chat de Gemini AI con:
+Voyager mejora el chat con IA en Gemini, AI Studio, ChatGPT, Claude, DeepSeek y Kimi con:
 
 - Navegación por línea de tiempo
 - Organización de carpetas
@@ -262,18 +292,23 @@ Voyager mejora la experiencia de chat de Gemini AI con:
 - Exportación de chat
 - Personalización de UI
 
+> [!NOTE]
+> **Consideramos que el conjunto de funcionalidades de Voyager ya es completo y suficiente.** Añadir demasiadas funciones especializadas o excesivamente personalizadas no mejora el software, solo aumenta la carga de mantenimiento. A menos que consideres que una función es verdaderamente esencial y beneficiaría a la mayoría de los usuarios, te pedimos que reconsideres enviar un Feature Request. Si realmente es esencial, plantéalo en [Discussions](https://github.com/voyager-crew/voyager/discussions), no como un Issue.
+
 **Fuera de alcance**: Scraping de sitios, intercepción de red, automatización de cuentas.
 
 ---
 
 ## Obtener Ayuda
 
-- 💬 [GitHub Discussions](https://github.com/Nagi-ovo/gemini-voyager/discussions) - Haz preguntas
-- 🐛 [Issues](https://github.com/Nagi-ovo/gemini-voyager/issues) - Reporta errores
-- 📖 [Documentación](https://gemini-voyager.vercel.app/) - Lee la documentación
+- 💬 [GitHub Discussions](https://github.com/voyager-crew/voyager/discussions) - Haz preguntas
+- 🐛 [Issues](https://github.com/voyager-crew/voyager/issues) - Reporta errores
+- 📖 [Documentación](https://voyager.nagi.fun/) - Lee la documentación
 
 ---
 
 ## Licencia
 
 Al contribuir, aceptas que tus contribuciones se licenciarán bajo la [Licencia GPLv3](../LICENSE).
+
+Los plugins son la excepción. Un plugin es JSON y CSS que lee el motor, no forma parte del núcleo GPL, así que cada carpeta de plugin se rige por el campo `license` de su `plugin.json`. Elige `MIT` o `GPL-3.0-or-later`. El código de `src/features/plugins/verbs/` y el resto de la extensión siguen bajo GPLv3.

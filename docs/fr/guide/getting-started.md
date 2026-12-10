@@ -8,6 +8,8 @@ Voyager n'est pas juste un utilitaire ; c'est un flux de travail. Voici comment 
 Si vous ne l'avez pas encore installé, rendez-vous sur le [Guide d'Installation](/fr/guide/installation).
 Une fois installé, rafraîchissez votre onglet Gemini. Vous verrez la différence immédiatement.
 
+Vous utilisez aussi Claude, ChatGPT, DeepSeek, Kimi ou Grok ? Ouvrez la popup de Voyager, allez dans **Extensions** et activez les extensions voulues pour ce site. Le navigateur demandera d'abord l'autorisation d'accéder au site ; rechargez l'onglet si rien n'apparaît. Parcourez l'ensemble dans le [catalogue d'extensions](/fr/guide/plugins).
+
 ## 2. La Chronologie
 
 Lancez une conversation. Une longue. Posez des questions sur l'histoire de la typographie ou la physique des trous noirs.
@@ -16,7 +18,7 @@ Regardez sur la droite.
 
 - **Survolez** pour jeter un coup d'œil à ce que vous avez dit.
 - **Cliquez** pour vous téléporter à cet endroit.
-- **Appui long** pour mettre une étoile sur un moment que vous voulez garder.
+- **Appui long** (~0.5s) pour **mettre une étoile** sur un moment que vous voulez garder — un marque-page pour votre cerveau.
 
 Fini le défilement sans fin. Vous naviguez désormais à la vitesse de la pensée.
 
@@ -30,7 +32,17 @@ Cela semble naturel, n'est-ce pas ? C'est parce que ça l'est. Vous pouvez les i
 
 ## 4. Le Coffre-fort
 
+Vous venez d'écrire le prompt parfait. Ne le laissez pas disparaître dans le néant.
+Cliquez sur le **bouton Voyager** flottant à côté de la zone de saisie (vous pouvez le déplacer où vous voulez) pour ouvrir le Gestionnaire de Prompts.
+Enregistrez-le. Ajoutez-lui des étiquettes.
+
+La prochaine fois ? Cliquez simplement sur le bouton pour le retrouver et l'insérer.
 Vous ne faites plus que discuter. Vous construisez un coffre-fort de votre propre génie.
+
+## 5. La Barre
+
+Survolez le bouton et cliquez sur **Panneau Voyager**, ou appuyez simplement sur ⌥V / Alt+V.
+Activez ou désactivez les fonctions de ce site, faites glisser des curseurs avec un aperçu en direct et synchronisez, sans quitter la conversation.
 
 ---
 
@@ -41,3 +53,4 @@ Explorez les guides spécifiques pour approfondir :
 - [Gestion des Dossiers](/fr/guide/folders)
 - [Ingénierie de Prompt](/fr/guide/prompts)
 - [Export de Données](/fr/guide/export)
+- [Panneau Voyager](/fr/guide/panel)

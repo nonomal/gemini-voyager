@@ -11,8 +11,8 @@ Le plus grand calvaire des développeurs : après avoir discuté longuement d'un
 ## Trois étapes simples pour synchroniser
 
 1. **Installer et activer CoBridge** :
-   Installez l'extension **CoBridge** dans VS Code. C'est le pont central qui relie l'interface web à votre IDE local.
-   - **[Installer via le VS Code Marketplace](https://open-vsx.org/extension/windfall/co-bridge)**
+   Installez l'extension **CoBridge** dans VS Code ou dans un éditeur compatible. C'est le pont central qui relie l'interface web à votre IDE local.
+   - **[Installer depuis Open VSX](https://open-vsx.org/extension/windfall/co-bridge)**
 
    ![Extension CoBridge](/assets/CoBridge-extension.png)
 
@@ -20,8 +20,8 @@ Le plus grand calvaire des développeurs : après avoir discuté longuement d'un
    ![Serveur CoBridge activé](/assets/CoBridge-on.png)
 
 2. **Connexion et poignée de main** :
-   - Activez la « Synchronisation du contexte » dans les paramètres de Voyager.
-   - Alignez les numéros de port. Lorsque vous voyez « IDE en ligne », ils sont connectés.
+   - Dans la popup de Voyager, activez **Conversations** → **Synchronisation du contexte**.
+   - Dans les options qui apparaissent sous la ligne une fois activée, alignez **Port du serveur** sur le port utilisé par CoBridge. Lorsque vous voyez « IDE en ligne », ils sont connectés.
 
    ![Console de synchronisation du contexte](/assets/context-sync-console.png)
 
@@ -51,7 +51,7 @@ your-project/
 
 - **Zéro pollution** : CoBridge gère automatiquement le fichier `.gitignore`, garantissant que vos conversations privées ne sont jamais poussées vers les dépôts Git.
 - **Adapté à l'IA** : Format Markdown complet, rendant la lecture par l'IA de votre IDE aussi fluide que celle d'un manuel d'instructions.
-- **Conseil** : Si la conversation date d'un certain temps, remontez d'abord avec la [Timeline] pour permettre au web de se « remémorer » le contexte afin d'obtenir de meilleurs résultats de synchronisation.
+- **Conseil** : Si la conversation date d'un certain temps, remontez d'abord avec la [Timeline](/fr/guide/timeline) pour permettre au web de se « remémorer » le contexte afin d'obtenir de meilleurs résultats de synchronisation.
 
 ---
 

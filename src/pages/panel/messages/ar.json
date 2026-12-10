@@ -1,0 +1,394 @@
+{
+  "panelTabFeatures": {
+    "message": "الميزات",
+    "description": "Panel tab that lists the features of the site being viewed"
+  },
+  "panelTabSites": {
+    "message": "المواقع",
+    "description": "Panel tab that lists the sites Voyager can reach"
+  },
+  "panelTabCreate": {
+    "message": "إنشاء",
+    "description": "Panel tab where the user asks the page's AI to write a plugin (Create mode)"
+  },
+  "panelCreateIntro": {
+    "message": "قل ما الذي يجب أن يتغير في هذا الموقع. يكتب الذكاء الاصطناعي هنا إضافة لذلك، ويعرض Voyager تثبيتها من الرد.",
+    "description": "Create tab: what Create mode does, above the request field"
+  },
+  "panelCreateUnsupported": {
+    "message": "وضع الإبداع لا يعمل على هذا الموقع بعد.",
+    "description": "Create tab on a website where Create mode does not run"
+  },
+  "panelCreateHint": {
+    "message": "يفتح «إنشاء في هذه الصفحة» محادثة جديدة هنا وطلبك في مربع الرسالة. اقرأه ثم أرسله بنفسك.",
+    "description": "Create tab: what the Create on this page button does; nothing is sent"
+  },
+  "panelCreateOnPage": {
+    "message": "إنشاء في هذه الصفحة",
+    "description": "Create tab button: open a new chat on this page with the creation message"
+  },
+  "panelCreateWeakModel": {
+    "message": "نموذج {model} في {site} لا يستطيع غالبًا كتابة إضافة.",
+    "description": "Create tab warning title: {site} is the chat site (Gemini), {model} the model it shows (Flash), which usually cannot write a plugin"
+  },
+  "panelCreateWeakModelThinking": {
+    "message": "نموذج {model} في {site} بمستوى التفكير {thinking} لا يستطيع غالبًا كتابة إضافة.",
+    "description": "Create tab warning title with the thinking level: {site} the chat site, {model} the model, {thinking} its thinking level as the site names it (Low)"
+  },
+  "panelCreateWeakModelAdvice": {
+    "message": "اختر {suggested} أو نموذجًا أقوى من قائمة النماذج في {site}، أو أعطِ طلبك لوكيل برمجة محلي. لا يزال بإمكانك الإنشاء في هذه الصفحة.",
+    "description": "Create tab warning: the two ways out; {suggested} is a stronger model on the site (Argon), {site} the chat site. Creating on the page stays possible"
+  },
+  "panelCreateCheckModel": {
+    "message": "تحقّق مرة أخرى",
+    "description": "Create tab warning button: read the model the page shows again, after the user changed it"
+  },
+  "panelCreateStructure": {
+    "message": "أضِف بنية هذه الصفحة، دون أي نص منها، حتى يكتب الذكاء الاصطناعي لما هو موجود فعلًا",
+    "description": "Create tab: label of the switch (on by default) that adds the structure of this page, without its text, to the request"
+  },
+  "panelCreateStructureShow": {
+    "message": "عرض ما يُضاف",
+    "description": "Create tab: fold that shows the exact page structure text added to the request"
+  },
+  "panelCreateStructureReading": {
+    "message": "جارٍ قراءة هذه الصفحة…",
+    "description": "Create tab: the page structure is being read from the page"
+  },
+  "panelCreateStructureUnavailable": {
+    "message": "لم تستجب هذه الصفحة. أعد تحميلها لترى ما يُضاف.",
+    "description": "Create tab: the page did not answer when asked for its structure"
+  },
+  "panelCreateUnavailable": {
+    "message": "لم تستجب هذه الصفحة. أعد تحميلها ثم حاول مرة أخرى.",
+    "description": "Create tab: the page's content script did not answer the request"
+  },
+  "panelCreateReviewTitle": {
+    "message": "إضافة من هذه المحادثة",
+    "description": "Create tab: heading of the review of a plugin picked under an AI reply"
+  },
+  "panelCreateChecking": {
+    "message": "جارٍ فحص الإضافة…",
+    "description": "Create tab: the picked reply is being checked"
+  },
+  "panelCreateInstalling": {
+    "message": "جارٍ التثبيت…",
+    "description": "Create tab: the reviewed plugin is being installed and turned on"
+  },
+  "panelCreateInstallNote": {
+    "message": "تعمل فورًا. يمكنك إيقافها في أي وقت من الميزات.",
+    "description": "Create tab: what the install button does"
+  },
+  "panelCreateInstall": {
+    "message": "تثبيت وتشغيل",
+    "description": "Create tab button: install the reviewed plugin and turn it on"
+  },
+  "panelCreateUpdate": {
+    "message": "تحديث وتشغيل",
+    "description": "Create tab button: replace the installed plugin with the reviewed version and turn it on"
+  },
+  "panelCreateRejectedHint": {
+    "message": "استخدم «أرسل المشكلات إلى الذكاء الاصطناعي» أسفل الرد، وسيعرض Voyager النسخة المصححة عند وصولها.",
+    "description": "Create tab: where to send the problems of a refused plugin"
+  },
+  "panelCreateInstalledOn": {
+    "message": "{name} مفعّلة.",
+    "description": "Create tab: the plugin is installed and on. Keep {name}"
+  },
+  "panelCreateInstalledOff": {
+    "message": "تم تثبيت {name} لكنها ما زالت متوقفة: لم يمنح المتصفح الوصول إلى الموقع الذي تحتاجه.",
+    "description": "Create tab: installed, but the browser did not grant the site access it needs. Keep {name}"
+  },
+  "panelCreateTurnOn": {
+    "message": "تشغيل",
+    "description": "Create tab button: try again to turn on the installed plugin"
+  },
+  "panelCreateReload": {
+    "message": "إذا كانت نسخة سابقة تعمل، فأعد تحميل الصفحة لاستخدام هذه.",
+    "description": "Create tab: an earlier version with a native op keeps running until reload"
+  },
+  "panelCreateChangeAgain": {
+    "message": "تريد تعديلًا؟ أخبر الذكاء الاصطناعي في هذه المحادثة، وسيعرض Voyager النسخة الجديدة أسفل رده.",
+    "description": "Create tab: how to change the installed plugin again"
+  },
+  "panelCreateFoundIn": {
+    "message": "تجده في {features}، ضمن {creations}.",
+    "description": "Create tab, after an install: where the creation is now; {features} is the Features tab name, {creations} the My creations group name"
+  },
+  "panelCreateFailed": {
+    "message": "تعذّر على Voyager تثبيتها. لم يتغير شيء.",
+    "description": "Create tab: the install failed; nothing was installed"
+  },
+  "panelTabsLabel": {
+    "message": "أقسام اللوحة",
+    "description": "Accessible name of the panel tab list"
+  },
+  "panelSearch": {
+    "message": "ابحث في الميزات",
+    "description": "Search field and button that filter the feature rows"
+  },
+  "panelFullSettings": {
+    "message": "كل الإعدادات",
+    "description": "Button that opens the full Voyager settings (toolbar popup)"
+  },
+  "panelEntryGroup": {
+    "message": "الوصول",
+    "description": "Group label above the floating button row: ways to open Voyager on the page"
+  },
+  "panelFloatingButton": {
+    "message": "الزر العائم",
+    "description": "Row for Prompt Manager's floating button on the page"
+  },
+  "panelShortcutHint": {
+    "message": "يفتح اللوحة عندما يكون الزر مخفيًا",
+    "description": "Tooltip on the shortcut key cap beside the floating button switch"
+  },
+  "panelThisPage": {
+    "message": "هذه الصفحة",
+    "description": "Mark beside the page's own site in the site menu"
+  },
+  "panelNotThisPage": {
+    "message": "{site} · ليست الصفحة المفتوحة، لذا لن تظهر التغييرات مباشرة",
+    "description": "Tooltip of the site switcher while another site is viewed; {site} is the site name"
+  },
+  "panelNoMatches": {
+    "message": "لا توجد ميزات مطابقة",
+    "description": "Shown when a feature search finds nothing"
+  },
+  "panelSupportedSites": {
+    "message": "المواقع المدعومة",
+    "description": "Group label above the supported sites card"
+  },
+  "panelOtherWebsitesGroup": {
+    "message": "{websites} · المطالبات فقط",
+    "description": "Label above added websites, where only Prompt Manager runs; {websites} is the popup's \"Other websites\" title"
+  },
+  "panelFeaturesOn_one": {
+    "message": "{count} ميزة مفعّلة",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_few": {
+    "message": "{count} ميزات مفعّلة",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_many": {
+    "message": "{count} ميزة مفعّلة",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelFeaturesOn_other": {
+    "message": "{count} ميزة مفعّلة",
+    "description": "Under a supported site: how many features are on there"
+  },
+  "panelNotEnabled": {
+    "message": "غير مفعّل",
+    "description": "Under a supported site Voyager cannot reach yet"
+  },
+  "panelWaitingForBrowser": {
+    "message": "بانتظار إذن المتصفح",
+    "description": "Under a supported site while the browser's permission prompt is open"
+  },
+  "panelAllowAccess": {
+    "message": "السماح بالوصول إلى {site}",
+    "description": "Accessible name of a site's access switch; {site} is the site name"
+  },
+  "panelRemoveWebsite": {
+    "message": "إزالة {site}",
+    "description": "Accessible name of the remove button of an added website; {site} is its host"
+  },
+  "panelCreationRemove": {
+    "message": "إزالة {name}",
+    "description": "Accessible name of the remove button on a creation in the Features tab; {name} is the creation"
+  },
+  "panelCreationNothingMatches": {
+    "message": "مفعّلة، لكن لا شيء في هذه الصفحة يطابقها",
+    "description": "My creations row: the creation is on, but none of its style rules or page changes match anything on the page being viewed"
+  },
+  "panelCreationAskFix": {
+    "message": "اطلب إصلاحها",
+    "description": "My creations row button: open a new chat on this page with a request to the AI to fix this creation (filled, not sent)"
+  },
+  "panelCreationRemoveAsk": {
+    "message": "هل تريد إزالة {name} من هذا المتصفح؟ لا يمكن التراجع عن ذلك.",
+    "description": "Features tab: asked under a creation before removing it; {name} is the creation"
+  },
+  "panelRemoveCreationFailed": {
+    "message": "تعذّر على Voyager إزالة {name}. حاول مرة أخرى.",
+    "description": "Toast: storage refused to remove a creation; {name} is the creation"
+  },
+  "panelSyncShared": {
+    "message": "مشترك",
+    "description": "Sync sheet row for data shared by every site"
+  },
+  "panelSyncSharedDetail": {
+    "message": "الموجّهات · الإعدادات · الإضافات",
+    "description": "Sub-line under the Shared row: what it contains"
+  },
+  "panelSyncStatusSynced": {
+    "message": "متزامن",
+    "description": "Sync row status: cloud and this device match"
+  },
+  "panelSyncStatusNewerHere": {
+    "message": "الأحدث هنا",
+    "description": "Sync row status: this device has changes the cloud lacks"
+  },
+  "panelSyncStatusNewerInCloud": {
+    "message": "الأحدث في السحابة",
+    "description": "Sync row status: the cloud has changes this device lacks"
+  },
+  "panelSyncStatusNotUploaded": {
+    "message": "لم يُرفع",
+    "description": "Sync row status: never uploaded"
+  },
+  "panelSyncStatusToMerge": {
+    "message": "بانتظار الدمج",
+    "description": "Sync row status after first connecting: cloud and local need a merge"
+  },
+  "panelSyncStatusSyncing": {
+    "message": "جارٍ المزامنة",
+    "description": "Sync row status and primary button while a sync runs"
+  },
+  "panelSyncStatusFailed": {
+    "message": "تعذّر التحقق",
+    "description": "Sync row status when its state could not be read"
+  },
+  "panelSyncInCloud": {
+    "message": "في السحابة",
+    "description": "Status of a site that is off here but has data in the cloud"
+  },
+  "panelSyncEnable": {
+    "message": "تفعيل",
+    "description": "Button beside such a site: opens the Sites tab to turn it on"
+  },
+  "panelSyncRun_one": {
+    "message": "مزامنة {count}",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_few": {
+    "message": "مزامنة {count}",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_many": {
+    "message": "مزامنة {count}",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncRun_other": {
+    "message": "مزامنة {count}",
+    "description": "Primary button: run every pending row"
+  },
+  "panelSyncMerge_one": {
+    "message": "دمج {count}",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_few": {
+    "message": "دمج {count}",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_many": {
+    "message": "دمج {count}",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncMerge_other": {
+    "message": "دمج {count}",
+    "description": "Primary button after first connecting: merge every pending row"
+  },
+  "panelSyncUpToDate": {
+    "message": "محدَّث",
+    "description": "Disabled primary button when nothing is pending"
+  },
+  "panelSyncMore": {
+    "message": "المزيد",
+    "description": "Accessible name of the sheet's more-actions button"
+  },
+  "panelSyncUploadAll": {
+    "message": "رفع الكل إلى السحابة",
+    "description": "Menu item: upload every row to the cloud"
+  },
+  "panelSyncMergeAll": {
+    "message": "دمج الكل من السحابة",
+    "description": "Menu item: merge every row from the cloud into this device"
+  },
+  "panelSyncRestorePrevious": {
+    "message": "استعادة الإصدار السابق",
+    "description": "Menu item and confirm button: put the cloud files back to their previous version"
+  },
+  "panelSyncRestoreAsk": {
+    "message": "إعادة الإصدار السابق في السحابة؟",
+    "description": "Inline question before restoring the previous cloud version"
+  },
+  "panelSyncDisconnect": {
+    "message": "قطع الاتصال بـ Google Drive",
+    "description": "Menu item: sign out of Google Drive"
+  },
+  "panelSyncDone_one": {
+    "message": "تمت مزامنة {count}",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_few": {
+    "message": "تمت مزامنة {count}",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_many": {
+    "message": "تمت مزامنة {count}",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncDone_other": {
+    "message": "تمت مزامنة {count}",
+    "description": "Toast after a sync: how many rows were synced"
+  },
+  "panelSyncRestored": {
+    "message": "تمت استعادة الإصدار السابق",
+    "description": "Toast after restoring the previous cloud version"
+  },
+  "panelSyncRestoredPartial": {
+    "message": "تمت استعادة جزء من الإصدار السابق",
+    "description": "Toast when only some files had a previous version"
+  },
+  "panelSyncRestoreNone": {
+    "message": "لا يوجد إصدار سابق في السحابة",
+    "description": "Toast when the cloud has no previous version to restore"
+  },
+  "panelSyncConnectLine": {
+    "message": "زامِن المجلدات والموجّهات والإعدادات بين أجهزتك",
+    "description": "Line in the sheet before Google Drive is connected"
+  },
+  "panelSyncConnecting": {
+    "message": "جارٍ الاتصال…",
+    "description": "Connect button while the sign-in is open"
+  },
+  "panelSyncFirstHint": {
+    "message": "يُدمج المحتوى السحابي والمحلي أولًا، ولا يُستبدل أي منهما",
+    "description": "Hint after first connecting, above the rows"
+  },
+  "panelSyncSiteAdded": {
+    "message": "أصبح {site} يتزامن",
+    "description": "Toast after turning a site on: {site} is the site name"
+  },
+  "panelSyncAgo": {
+    "message": "تمت المزامنة {time}",
+    "description": "Footer: when the last sync happened; {time} is a relative time such as \"12 min ago\""
+  },
+  "panelSyncJustNow": {
+    "message": "تمت المزامنة للتو",
+    "description": "Footer right after a sync"
+  },
+  "panelSyncNever": {
+    "message": "لم تتم المزامنة بعد",
+    "description": "Footer before anything was synced"
+  },
+  "panelSyncRowSwitch": {
+    "message": "مزامنة {site}",
+    "description": "Accessible name of a row's sync switch; {site} is the row name"
+  },
+  "panelSyncRestoreFailed": {
+    "message": "تعذّرت استعادة الإصدار السابق",
+    "description": "Toast: restoring the previous cloud version failed for every file"
+  },
+  "panelSyncUndone": {
+    "message": "تم التراجع عن المزامنة",
+    "description": "Toast after undoing a sync"
+  },
+  "panelSyncUndonePartial": {
+    "message": "تم التراجع، مع إبقاء ما تغيّر بعدها",
+    "description": "Toast after undo when items changed since the sync were kept"
+  }
+}

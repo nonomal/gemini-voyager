@@ -7,9 +7,25 @@
 import { isSafari } from '@/core/utils/browser';
 
 import { isEventLikeImageRenderError } from '../types/errors';
-import type { ChatTurn, ConversationMetadata } from '../types/export';
-import { DOMContentExtractor } from './DOMContentExtractor';
+import {
+  type ChatTurn,
+  type ConversationMetadata,
+  DEFAULT_EXPORT_SPEAKER_LABELS,
+  DEFAULT_IMAGE_EXPORT_WIDTH,
+  type ExportSpeakerLabels,
+} from '../types/export';
 import { renderElementToImageBlob } from './ImageRenderService';
+import {
+  EXPORT_IMAGE_FETCH_CONCURRENCY,
+  MAX_EXPORT_IMAGE_COUNT,
+  MAX_EXPORT_IMAGE_TOTAL_BYTES,
+  fetchBoundedExportImage,
+  mapWithConcurrency,
+} from './boundedImageFetch';
+import { buildKatexExportStyles } from './katexExportStyles';
+import { buildListExportStyles } from './listExportStyles';
+import { buildMermaidExportStyles } from './mermaidExportStyles';
+import { rasterizeMermaidSvgImages } from './mermaidSvgImage';
 
 export interface RenderableDocumentContent {
   title: string;
@@ -27,46 +43,77 @@ export class ImageExportService {
   static async export(
     turns: ChatTurn[],
     metadata: ConversationMetadata,
-    options: { filename: string; fontSize?: number },
+    options: {
+      filename: string;
+      fontSize?: number;
+      imageWidth?: number;
+      speakerLabels?: ExportSpeakerLabels;
+      signal?: AbortSignal;
+    },
   ): Promise<void> {
     const filename = options.filename.toLowerCase().endsWith('.png')
       ? options.filename
       : `${options.filename}.png`;
 
     const blob = await this.renderConversationBlob(turns, metadata, options);
+    this.assertNotAborted(options.signal);
     this.downloadBlob(blob, filename);
   }
 
   static async exportDocument(
     content: RenderableDocumentContent,
-    options: { filename: string },
+    options: { filename: string; fontSize?: number; imageWidth?: number; signal?: AbortSignal },
   ): Promise<void> {
     const filename = options.filename.toLowerCase().endsWith('.png')
       ? options.filename
       : `${options.filename}.png`;
 
-    const blob = await this.renderDocumentBlob(content);
+    const blob = await this.renderDocumentBlob(
+      content,
+      options.imageWidth,
+      options.fontSize,
+      options.signal,
+    );
+    this.assertNotAborted(options.signal);
     this.downloadBlob(blob, filename);
   }
 
   static async renderConversationBlob(
     turns: ChatTurn[],
     metadata: ConversationMetadata,
-    options: { fontSize?: number },
+    options: {
+      fontSize?: number;
+      imageWidth?: number;
+      speakerLabels?: ExportSpeakerLabels;
+      signal?: AbortSignal;
+    },
   ): Promise<Blob> {
-    const container = this.createRenderContainer(turns, metadata, options.fontSize);
-    return await this.renderContainerToBlob(container);
+    const container = this.createRenderContainer(
+      turns,
+      metadata,
+      options.fontSize,
+      options.imageWidth,
+      options.speakerLabels,
+    );
+    return await this.renderContainerToBlob(container, options.signal);
   }
 
-  static async renderDocumentBlob(content: RenderableDocumentContent): Promise<Blob> {
-    const container = this.createDocumentRenderContainer(content);
-    return await this.renderContainerToBlob(container);
+  static async renderDocumentBlob(
+    content: RenderableDocumentContent,
+    imageWidth?: number,
+    fontSize?: number,
+    signal?: AbortSignal,
+  ): Promise<Blob> {
+    const container = this.createDocumentRenderContainer(content, imageWidth, fontSize);
+    return await this.renderContainerToBlob(container, signal);
   }
 
   private static createRenderContainer(
     turns: ChatTurn[],
     metadata: ConversationMetadata,
     fontSize?: number,
+    imageWidth?: number,
+    speakerLabels: ExportSpeakerLabels = DEFAULT_EXPORT_SPEAKER_LABELS,
   ): HTMLElement {
     const outer = document.createElement('div');
     outer.className = 'gv-image-export-container';
@@ -74,7 +121,7 @@ export class ImageExportService {
       position: 'fixed',
       left: '-10000px',
       top: '0',
-      width: '620px',
+      width: `${imageWidth ?? DEFAULT_IMAGE_EXPORT_WIDTH}px`,
       background: '#ffffff',
       color: '#111827',
       zIndex: '-1',
@@ -98,31 +145,32 @@ export class ImageExportService {
       .map((turn, idx) => {
         const turnIndex = idx + 1;
         const starred = turn.starred ? ' ⭐' : '';
-        const userHtml = turn.userElement
-          ? DOMContentExtractor.extractUserContent(turn.userElement).html
-          : this.formatPlainTextAsHtml(turn.user);
-        const assistantHtml = turn.assistantElement
-          ? DOMContentExtractor.extractAssistantContent(turn.assistantElement).html
-          : this.formatPlainTextAsHtml(turn.assistant);
+        // A message read from the page that yielded no HTML renders as empty,
+        // not as its plain text; only turns without a page element use the text.
+        const userHtml =
+          turn.userContent?.html || (turn.userElement ? '' : this.formatPlainTextAsHtml(turn.user));
+        const assistantHtml =
+          turn.assistantContent?.html ||
+          (turn.assistantElement ? '' : this.formatPlainTextAsHtml(turn.assistant));
 
         if (!turn.omitEmptySections) {
           return `
           <article class="gv-image-export-turn">
             <div class="gv-image-export-turn-header">Turn ${turnIndex}${starred}</div>
             <section class="gv-image-export-block">
-              <div class="gv-image-export-label">User</div>
+              <div class="gv-image-export-label">${this.escapeHTML(speakerLabels.user)}</div>
               <div class="gv-image-export-content">${userHtml || '<em>No content</em>'}</div>
             </section>
             <section class="gv-image-export-block">
-              <div class="gv-image-export-label">Assistant</div>
+              <div class="gv-image-export-label">${this.escapeHTML(speakerLabels.assistant)}</div>
               <div class="gv-image-export-content">${assistantHtml || '<em>No content</em>'}</div>
             </section>
           </article>
         `;
         }
 
-        const hasUser = !!turn.userElement || !!turn.user.trim();
-        const hasAssistant = !!turn.assistantElement || !!turn.assistant.trim();
+        const hasUser = !!turn.userContent || !!turn.user.trim();
+        const hasAssistant = !!turn.assistantContent || !!turn.assistant.trim();
 
         return `
           <article class="gv-image-export-turn">
@@ -131,7 +179,7 @@ export class ImageExportService {
               hasUser
                 ? `
             <section class="gv-image-export-block">
-              <div class="gv-image-export-label">User</div>
+              <div class="gv-image-export-label">${this.escapeHTML(speakerLabels.user)}</div>
               <div class="gv-image-export-content">${userHtml || '<em>No content</em>'}</div>
             </section>
             `
@@ -141,7 +189,7 @@ export class ImageExportService {
               hasAssistant
                 ? `
             <section class="gv-image-export-block">
-              <div class="gv-image-export-label">Assistant</div>
+              <div class="gv-image-export-label">${this.escapeHTML(speakerLabels.assistant)}</div>
               <div class="gv-image-export-content">${assistantHtml || '<em>No content</em>'}</div>
             </section>
             `
@@ -197,6 +245,10 @@ export class ImageExportService {
         gap: 8px;
       }
 
+      .gv-image-export-doc a {
+        color: #2563eb !important;
+      }
+
       .gv-image-export-turn {
         margin: 24px 0;
         padding: 20px 0;
@@ -234,6 +286,44 @@ export class ImageExportService {
         margin: 12px 0;
       }
 
+      .gv-image-export-content figure.gv-export-figure {
+        margin: 12px 0;
+      }
+
+      .gv-image-export-content figure.gv-export-figure figcaption {
+        margin-top: 6px;
+        font-size: 0.85em;
+        color: #6b7280;
+      }
+
+      ${buildMermaidExportStyles('.gv-image-export-content', {
+        containerMargin: '20px auto',
+        diagramSelector: '> img',
+      })}
+
+      ${buildListExportStyles('.gv-image-export-content', true)}
+
+      .gv-image-export-content .gv-export-attachment {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: fit-content;
+        max-width: 100%;
+        margin: 12px 0;
+        padding: 10px 14px;
+        border: 1px solid rgba(0,0,0,0.14);
+        border-radius: 8px;
+        background: rgba(0,0,0,0.025);
+      }
+
+      .gv-image-export-content .gv-export-attachment-icon {
+        flex: none;
+      }
+
+      .gv-image-export-content .gv-export-attachment-name {
+        overflow-wrap: anywhere;
+      }
+
       .gv-image-export-content pre {
         background: rgba(0,0,0,0.05);
         padding: 14px 16px;
@@ -254,6 +344,8 @@ export class ImageExportService {
         display: grid;
         gap: 8px;
       }
+
+      ${buildKatexExportStyles('.gv-image-export-doc')}
     `;
 
     const doc = document.createElement('div');
@@ -265,18 +357,25 @@ export class ImageExportService {
     return outer;
   }
 
-  private static createDocumentRenderContainer(content: RenderableDocumentContent): HTMLElement {
+  private static createDocumentRenderContainer(
+    content: RenderableDocumentContent,
+    imageWidth?: number,
+    fontSize?: number,
+  ): HTMLElement {
     const outer = document.createElement('div');
+    const baseFontSize = fontSize ?? 20;
+
     outer.className = 'gv-image-export-container';
     Object.assign(outer.style, {
       position: 'fixed',
       left: '-10000px',
       top: '0',
-      width: '620px',
+      width: `${imageWidth ?? DEFAULT_IMAGE_EXPORT_WIDTH}px`,
       background: '#ffffff',
       color: '#111827',
       zIndex: '-1',
       pointerEvents: 'none',
+      fontSize: `${baseFontSize}px`,
     } as Partial<CSSStyleDeclaration>);
 
     const date = this.formatDate(content.exportedAt);
@@ -302,70 +401,93 @@ export class ImageExportService {
     style.textContent = `
       .gv-image-export-doc {
         font-family: Georgia, 'Times New Roman', serif;
-        font-size: 20px;
+        font-size: 1em;
         line-height: 1.9;
-        padding: 26px;
+        padding: 1.3em;
       }
 
       .gv-image-export-header {
-        margin-bottom: 18px;
-        padding-bottom: 14px;
+        margin-bottom: 0.9em;
+        padding-bottom: 0.7em;
         border-bottom: 1px solid rgba(0,0,0,0.12);
       }
 
       .gv-image-export-title {
         margin: 0;
-        font-size: 50px;
+        font-size: 2.5em;
         line-height: 1.2;
         color: #111827;
         word-break: break-word;
       }
 
       .gv-image-export-meta {
-        margin-top: 10px;
+        margin-top: 0.5em;
         color: #6b7280;
-        font-size: 18px;
+        font-size: 0.9em;
         display: grid;
-        gap: 8px;
+        gap: 0.4em;
+      }
+
+      .gv-image-export-doc a {
+        color: #2563eb !important;
       }
 
       .gv-image-export-report-content {
-        margin: 18px 0 24px;
+        margin: 0.9em 0 1.2em;
         color: #1a1a1a;
-        font-size: 20px;
+        font-size: 1em;
       }
 
       .gv-image-export-report-content p {
-        margin: 12px 0;
+        margin: 0.6em 0;
       }
 
       .gv-image-export-report-content img {
         max-width: 100%;
         height: auto;
         display: block;
-        margin: 12px 0;
+        margin: 0.6em 0;
       }
+
+      .gv-image-export-report-content figure.gv-export-figure {
+        margin: 0.6em 0;
+      }
+
+      .gv-image-export-report-content figure.gv-export-figure figcaption {
+        margin-top: 0.3em;
+        font-size: 0.85em;
+        color: #6b7280;
+      }
+
+      ${buildMermaidExportStyles('.gv-image-export-report-content', {
+        containerMargin: '1em auto',
+        diagramSelector: '> img',
+      })}
+
+      ${buildListExportStyles('.gv-image-export-report-content', true)}
 
       .gv-image-export-report-content pre {
         background: rgba(0,0,0,0.05);
-        padding: 14px 16px;
+        padding: 0.7em 0.8em;
         border-radius: 8px;
         overflow-x: auto;
         white-space: pre-wrap;
         word-break: break-word;
-        font-size: 18px;
+        font-size: 0.9em;
         line-height: 1.8;
       }
 
       .gv-image-export-footer {
-        margin-top: 24px;
-        padding-top: 14px;
+        margin-top: 1.2em;
+        padding-top: 0.7em;
         border-top: 1px solid rgba(0,0,0,0.12);
         color: #6b7280;
-        font-size: 16px;
+        font-size: 0.8em;
         display: grid;
-        gap: 8px;
+        gap: 0.4em;
       }
+
+      ${buildKatexExportStyles('.gv-image-export-doc')}
     `;
 
     const doc = document.createElement('div');
@@ -377,8 +499,13 @@ export class ImageExportService {
     return outer;
   }
 
-  private static async inlineImages(container: HTMLElement): Promise<void> {
-    const imgs = Array.from(container.querySelectorAll('img')) as HTMLImageElement[];
+  private static assertNotAborted(signal?: AbortSignal): void {
+    if (signal?.aborted) throw new DOMException('Export cancelled', 'AbortError');
+  }
+
+  private static async inlineImages(container: HTMLElement, signal?: AbortSignal): Promise<void> {
+    const allImages = Array.from(container.querySelectorAll('img')) as HTMLImageElement[];
+    const imgs = allImages.slice(0, MAX_EXPORT_IMAGE_COUNT);
     if (imgs.length === 0) return;
 
     const blobToDataUrl = async (blob: Blob): Promise<string | null> => {
@@ -395,66 +522,33 @@ export class ImageExportService {
     };
 
     const toDataUrl = async (url: string): Promise<string | null> => {
-      if (!/^https?:\/\//i.test(url)) return null;
-
-      // Try content-script fetch first
-      try {
-        const resp = await fetch(url, { credentials: 'include', mode: 'cors' as RequestMode });
-        if (resp.ok) {
-          const blob = await resp.blob();
-          const data = await blobToDataUrl(blob);
-          if (data) return data;
-        }
-      } catch {
-        /* ignore */
-      }
-
-      // Fallback to background fetch (bypasses page CORS)
-      try {
-        const data = await new Promise<string | null>((resolve) => {
-          try {
-            chrome.runtime?.sendMessage?.({ type: 'gv.fetchImage', url }, (resp) => {
-              if (resp && resp.ok && resp.base64) {
-                const contentType = String(resp.contentType || 'application/octet-stream');
-                resolve(`data:${contentType};base64,${resp.base64}`);
-              } else {
-                resolve(null);
-              }
-            });
-          } catch {
-            resolve(null);
-          }
-        });
-        if (data) return data;
-      } catch {
-        /* ignore */
-      }
-
-      return null;
+      const fetched = await fetchBoundedExportImage(url, budget, signal);
+      return fetched ? await blobToDataUrl(fetched.blob) : null;
     };
 
-    await Promise.all(
-      imgs.map(async (img) => {
-        let src = img.getAttribute('src') || '';
-        // For Google images, request original size (=s0) instead of thumbnail
-        if (
-          /^https?:\/\//i.test(src) &&
-          (src.includes('googleusercontent.com') || src.includes('ggpht.com'))
-        ) {
-          const sizePattern = /=[swh]\d+[^?#]*/;
-          src = sizePattern.test(src) ? src.replace(sizePattern, '=s0') : src + '=s0';
+    const budget = { remainingBytes: MAX_EXPORT_IMAGE_TOTAL_BYTES };
+    await mapWithConcurrency(imgs, EXPORT_IMAGE_FETCH_CONCURRENCY, async (img) => {
+      this.assertNotAborted(signal);
+      let src = img.getAttribute('src') || '';
+      // For Google images, request original size (=s0) instead of thumbnail
+      if (
+        /^https?:\/\//i.test(src) &&
+        (src.includes('googleusercontent.com') || src.includes('ggpht.com'))
+      ) {
+        const sizePattern = /=[swh]\d+[^?#]*/;
+        src = sizePattern.test(src) ? src.replace(sizePattern, '=s0') : src + '=s0';
+      }
+      const data = await toDataUrl(src);
+      if (data) {
+        try {
+          img.src = data;
+        } catch {
+          /* ignore */
         }
-        const data = await toDataUrl(src);
-        if (data) {
-          try {
-            img.src = data;
-          } catch {
-            /* ignore */
-          }
-        }
-      }),
-    );
+      }
+    });
 
+    this.assertNotAborted(signal);
     await Promise.all(
       imgs.map((img) =>
         (img as HTMLImageElement & { decode?: () => Promise<void> }).decode?.().catch(() => {
@@ -478,11 +572,17 @@ export class ImageExportService {
     });
   }
 
-  private static async renderContainerToBlob(container: HTMLElement): Promise<Blob> {
+  private static async renderContainerToBlob(
+    container: HTMLElement,
+    signal?: AbortSignal,
+  ): Promise<Blob> {
     document.body.appendChild(container);
 
     try {
-      await this.inlineImages(container);
+      await rasterizeMermaidSvgImages(container);
+      this.assertNotAborted(signal);
+      await this.inlineImages(container, signal);
+      this.assertNotAborted(signal);
       return await this.renderWithSafariFallback(container);
     } finally {
       try {

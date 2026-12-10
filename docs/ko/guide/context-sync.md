@@ -11,8 +11,8 @@
 ## 아주 간단한 3단계, 같은 호흡으로
 
 1. **CoBridge 설치 및 실행**:
-   **CoBridge** 플러그인을 설치하세요. 웹 인터페이스와 로컬 IDE를 연결하는 핵심 브리지 역할을 합니다.
-   - **[마켓플레이스에서 설치](https://open-vsx.org/extension/windfall/co-bridge)**
+   VS Code 또는 호환 편집기에 **CoBridge** 플러그인을 설치하세요. 웹 인터페이스와 로컬 IDE를 연결하는 핵심 브리지 역할을 합니다.
+   - **[Open VSX에서 설치](https://open-vsx.org/extension/windfall/co-bridge)**
 
    ![CoBridge 확장 프로그램](/assets/CoBridge-extension.png)
 
@@ -20,8 +20,8 @@
    ![CoBridge 서버 시작](/assets/CoBridge-on.png)
 
 2. **연결 확인 (Handshake)**:
-   - Voyager 설정에서 "컨텍스트 동기화"를 활성화합니다.
-   - 포트 번호를 맞춥니다. "IDE Online"이 표시되면 연결된 것입니다.
+   - Voyager 팝업에서 **대화 관리** → **컨텍스트 동기화**를 켭니다.
+   - 켜면 해당 행 아래에 표시되는 **서버 포트**를 CoBridge가 사용 중인 포트와 맞춥니다. "IDE Online"이 표시되면 연결된 것입니다.
 
    ![컨텍스트 동기화 패널](/assets/context-sync-console.png)
 
@@ -51,7 +51,7 @@ your-project/
 
 - **오염 제로**: CoBridge는 자동으로 `.gitignore`를 처리하여 개인적인 대화가 Git 저장소에 푸시되지 않도록 보장합니다.
 - **산업 표준 호환**: 전체 Markdown 형식을 사용하여 IDE의 AI가 마치 제품 설명서를 읽는 것처럼 부드럽게 내용을 파악할 수 있습니다.
-- **전문가 팁**: 대화가 오래전 내용이라면 [타임라인]을 사용하여 위로 스크롤해 웹이 컨텍스트를 "기억"하게 한 뒤 동기화하는 것이 더 효과적입니다.
+- **전문가 팁**: 대화가 오래전 내용이라면 [타임라인](/ko/guide/timeline)을 사용하여 위로 스크롤해 웹이 컨텍스트를 "기억"하게 한 뒤 동기화하는 것이 더 효과적입니다.
 
 ---
 

@@ -4,13 +4,73 @@
  * Extracted from prompt manager to follow DRY principle
  */
 import { AppError, ErrorCode } from '@/core/errors/AppError';
-import type { Result } from '@/core/types/common';
+import { type Result, StorageKeys } from '@/core/types/common';
 import { EXTENSION_VERSION } from '@/core/utils/version';
 
 import type { PromptExportPayload, PromptItem } from '../types/backup';
 
 const EXPORT_FORMAT = 'gemini-voyager.prompts.v1' as const;
-const STORAGE_KEY = 'gvPromptItems';
+
+function generatePromptId(): string {
+  return `prompt-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
+function normalizeTags(tags: unknown): string[] {
+  if (!Array.isArray(tags)) return [];
+  const seen = new Set<string>();
+  const result: string[] = [];
+
+  for (const tag of tags) {
+    const normalized = String(tag).trim().toLowerCase();
+    if (!normalized || seen.has(normalized)) continue;
+    seen.add(normalized);
+    result.push(normalized);
+  }
+
+  return result;
+}
+
+function normalizePromptItem(value: unknown): PromptItem | null {
+  if (!value || typeof value !== 'object') return null;
+
+  const item = value as Record<string, unknown>;
+  const text = typeof item.text === 'string' ? item.text.trim() : '';
+  if (!text) return null;
+
+  const prompt: PromptItem = {
+    id: typeof item.id === 'string' && item.id ? item.id : generatePromptId(),
+    text,
+    tags: normalizeTags(item.tags),
+    // An unknown creation time is 0, the oldest edit time a merge can see, so a
+    // timeless copy from an old file never beats a timestamped local edit. It is
+    // not left out: every prompt validator, old and new, requires a number.
+    createdAt:
+      typeof item.createdAt === 'number' && Number.isFinite(item.createdAt) ? item.createdAt : 0,
+  };
+
+  if (typeof item.updatedAt === 'number' && Number.isFinite(item.updatedAt)) {
+    prompt.updatedAt = item.updatedAt;
+  }
+
+  const name = typeof item.name === 'string' ? item.name.trim() : '';
+  if (name) prompt.name = name;
+
+  // `null` is an explicit unpin and must survive; an absent field stays absent.
+  if (
+    item.pinnedAt === null ||
+    (typeof item.pinnedAt === 'number' && Number.isFinite(item.pinnedAt))
+  ) {
+    prompt.pinnedAt = item.pinnedAt;
+  }
+
+  return prompt;
+}
+
+function hasChromePromptStorage(): boolean {
+  return (
+    typeof chrome !== 'undefined' && !!chrome.storage?.local?.get && !!chrome.storage.local.set
+  );
+}
 
 /**
  * Service for handling prompt import/export operations
@@ -33,8 +93,24 @@ export class PromptImportExportService {
    * Validate import payload format and structure
    */
   static validatePayload(payload: unknown): Result<PromptExportPayload> {
-    // Check if payload is an object
-    if (!payload || typeof payload !== 'object') {
+    let rawItems: unknown[] | null = null;
+
+    if (Array.isArray(payload)) {
+      rawItems = payload;
+    } else if (payload && typeof payload === 'object') {
+      const p = payload as Record<string, unknown>;
+      if (p.format !== EXPORT_FORMAT && !Array.isArray(p.items)) {
+        return {
+          success: false,
+          error: new AppError(
+            ErrorCode.VALIDATION_ERROR,
+            `Unsupported format: expected "${EXPORT_FORMAT}", got "${p.format}"`,
+            { format: p.format },
+          ),
+        };
+      }
+      rawItems = Array.isArray(p.items) ? p.items : [];
+    } else {
       return {
         success: false,
         error: new AppError(ErrorCode.VALIDATION_ERROR, 'Invalid payload: expected an object', {
@@ -43,68 +119,30 @@ export class PromptImportExportService {
       };
     }
 
-    const p = payload as Record<string, unknown>;
-
-    // Check format version
-    if (p.format !== EXPORT_FORMAT) {
+    if (rawItems.length === 0) {
       return {
         success: false,
         error: new AppError(
           ErrorCode.VALIDATION_ERROR,
-          `Unsupported format: expected "${EXPORT_FORMAT}", got "${p.format}"`,
-          { format: p.format },
+          'Invalid "items" field: expected a non-empty array',
+          { items: rawItems },
         ),
       };
     }
 
-    // Check items array
-    if (!Array.isArray(p.items)) {
+    const items = rawItems.map(normalizePromptItem).filter((item): item is PromptItem => !!item);
+    if (items.length === 0) {
       return {
         success: false,
-        error: new AppError(
-          ErrorCode.VALIDATION_ERROR,
-          'Invalid "items" field: expected an array',
-          { items: p.items },
-        ),
+        error: new AppError(ErrorCode.VALIDATION_ERROR, 'Import file contains no valid prompts', {
+          items: rawItems,
+        }),
       };
-    }
-
-    // Basic structure validation for items
-    for (const item of p.items) {
-      if (!item || typeof item !== 'object') {
-        return {
-          success: false,
-          error: new AppError(ErrorCode.VALIDATION_ERROR, 'Invalid prompt item object', { item }),
-        };
-      }
-
-      const i = item as Record<string, unknown>;
-      if (!i.text || typeof i.text !== 'string') {
-        return {
-          success: false,
-          error: new AppError(
-            ErrorCode.VALIDATION_ERROR,
-            'Prompt item missing valid "text" field',
-            { item },
-          ),
-        };
-      }
-
-      if (!Array.isArray(i.tags)) {
-        return {
-          success: false,
-          error: new AppError(
-            ErrorCode.VALIDATION_ERROR,
-            'Prompt item missing valid "tags" field',
-            { item },
-          ),
-        };
-      }
     }
 
     return {
       success: true,
-      data: payload as PromptExportPayload,
+      data: this.exportToPayload(items),
     };
   }
 
@@ -113,15 +151,33 @@ export class PromptImportExportService {
    */
   static async loadPrompts(): Promise<Result<PromptItem[]>> {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw === null) {
+      if (!hasChromePromptStorage()) {
+        const raw = localStorage.getItem(StorageKeys.PROMPT_ITEMS);
+        if (raw === null) {
+          return {
+            success: true,
+            data: [],
+          };
+        }
+
+        const localItems = JSON.parse(raw) as PromptItem[];
         return {
           success: true,
-          data: [],
+          data: Array.isArray(localItems) ? localItems : [],
         };
       }
 
-      const items = JSON.parse(raw) as PromptItem[];
+      const result = await new Promise<Record<string, unknown>>((resolve, reject) => {
+        chrome.storage.local.get([StorageKeys.PROMPT_ITEMS], (items) => {
+          if (chrome.runtime?.lastError) {
+            reject(new Error(chrome.runtime.lastError.message));
+            return;
+          }
+          resolve(items);
+        });
+      });
+
+      const items = result[StorageKeys.PROMPT_ITEMS];
       return {
         success: true,
         data: Array.isArray(items) ? items : [],
@@ -131,32 +187,8 @@ export class PromptImportExportService {
         success: false,
         error: new AppError(
           ErrorCode.STORAGE_READ_FAILED,
-          'Failed to load prompts from localStorage',
-          { key: STORAGE_KEY },
-          error instanceof Error ? error : undefined,
-        ),
-      };
-    }
-  }
-
-  /**
-   * Save prompts to localStorage
-   */
-  static async savePrompts(items: PromptItem[]): Promise<Result<void>> {
-    try {
-      const raw = JSON.stringify(items);
-      localStorage.setItem(STORAGE_KEY, raw);
-      return {
-        success: true,
-        data: undefined,
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: new AppError(
-          ErrorCode.STORAGE_WRITE_FAILED,
-          'Failed to save prompts to localStorage',
-          { key: STORAGE_KEY, itemCount: items.length },
+          'Failed to load prompts from extension storage',
+          { key: StorageKeys.PROMPT_ITEMS },
           error instanceof Error ? error : undefined,
         ),
       };
@@ -192,87 +224,6 @@ export class PromptImportExportService {
       success: true,
       data: JSON.stringify(payload, null, 2),
     };
-  }
-
-  /**
-   * Import prompts from payload
-   * Merges with existing prompts (deduplicates by text)
-   * @param payload - The import payload
-   * @returns Result with import statistics
-   */
-  static async importFromPayload(payload: PromptExportPayload): Promise<
-    Result<{
-      imported: number;
-      duplicates: number;
-      total: number;
-    }>
-  > {
-    try {
-      // Load existing prompts
-      const loadResult = await this.loadPrompts();
-      if (!loadResult.success) {
-        return loadResult;
-      }
-
-      const existingItems = loadResult.data;
-      const importItems = payload.items;
-
-      // Deduplicate and merge
-      const existingMap = new Map<string, PromptItem>();
-      for (const item of existingItems) {
-        existingMap.set(item.text.toLowerCase(), item);
-      }
-
-      let imported = 0;
-      let duplicates = 0;
-
-      for (const item of importItems) {
-        const key = item.text.toLowerCase();
-        if (existingMap.has(key)) {
-          // Merge tags if duplicate
-          const existing = existingMap.get(key)!;
-          const mergedTags = Array.from(new Set([...(existing.tags || []), ...(item.tags || [])]));
-          existing.tags = mergedTags;
-          existing.updatedAt = Date.now();
-          duplicates++;
-        } else {
-          existingMap.set(key, {
-            ...item,
-            createdAt: Date.now(),
-          });
-          imported++;
-        }
-      }
-
-      // Save merged results
-      const mergedItems = Array.from(existingMap.values()).sort(
-        (a, b) => (b.createdAt || 0) - (a.createdAt || 0),
-      );
-
-      const saveResult = await this.savePrompts(mergedItems);
-      if (!saveResult.success) {
-        return saveResult;
-      }
-
-      return {
-        success: true,
-        data: {
-          imported,
-          duplicates,
-          total: mergedItems.length,
-        },
-      };
-    } catch (error) {
-      return {
-        success: false,
-        error: new AppError(
-          ErrorCode.UNKNOWN_ERROR,
-          'Failed to import prompts',
-          { payload },
-          error instanceof Error ? error : undefined,
-        ),
-      };
-    }
   }
 
   /**

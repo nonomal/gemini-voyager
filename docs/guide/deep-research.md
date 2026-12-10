@@ -2,9 +2,12 @@
 
 导出 Deep Research 生成的最终报告，或将其完整的“思考”过程保存为 Markdown 文件。
 
+> [!NOTE]
+> 此功能随 Voyager 作为官方插件提供，默认开启。点击浏览器工具栏中的扩展图标，在弹窗的 **导出与图片** → **Deep Research 导出** 中可开关。关闭后，**分享和导出**菜单中的相关入口会立即消失。
+
 ## 1. 报告导出 (PDF / 图片)
 
-Deep Research 生成的报告支持导出为格式精美的 PDF 或方便分享的单张图片（同时也支持导出为 Markdown 和 JSON 格式）。
+Deep Research 生成的报告支持导出为格式精美的 PDF 或方便分享的单张图片（同时也支持导出为 Markdown 和 JSON 格式）。打开报告的**分享和导出**菜单，选择**保存报告**即可。
 
 ![报告导出](/assets/deep-research-report-export.png)
 
@@ -16,13 +19,13 @@ Deep Research 生成的报告支持导出为格式精美的 PDF 或方便分享�
 
 - **一键导出**: 点击分享和导出按钮即可下载
 - **结构化格式**: 按原始顺序保留思考阶段、思考条目和研究网站
-- **双语标题**: Markdown 文件包含英文和当前语言的双语章节标题
+- **双语标题**: 章节标题以英文为基础；Voyager 设为其他语言时，会同时显示当前语言和英文
 - **自动命名**: 文件使用时间戳命名,便于整理 (例如:`deep-research-thinking-20240128-153045.md`)
 
 ### 使用方法
 
 1. 在 Gemini™ 上打开一个 Deep Research 对话
-2. 点击对话的**分享和导出**按钮
+2. 点击报告的**分享和导出**按钮
 3. 选择 "下载 Thinking 内容" (Download thinking content)
 4. Markdown 文件将自动下载
 

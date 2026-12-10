@@ -1,6 +1,8 @@
 name: Release
 run-name: >
   ${{
+    (github.event_name == 'workflow_dispatch' && inputs.dry_run && format('Release dry run {0}', github.ref_name)) ||
+    (github.event_name == 'workflow_dispatch' && inputs.publish_firefox_only && inputs.version && format('Firefox hotfix {0}', inputs.version)) ||
     (github.event_name == 'workflow_dispatch' && inputs.version && format('chore(release): v{0}', inputs.version)) ||
     (github.event_name == 'workflow_dispatch' && !inputs.version && 'chore(release): auto-increment') ||
     (startsWith(github.ref, 'refs/tags/') && format('Release {0}', github.ref_name)) ||
@@ -11,12 +13,14 @@ run-name: >
 # -------------------------
 # This workflow supports two modes of operation:
 #
-# 1. Manual Release (Recommended for "One-Click" Releases)
+# 1. Manual Release (Only for an Already-Prepared Release)
 #    - How: Go to "Actions" -> "Release" -> "Run workflow".
 #    - Input: Optional "Version" (e.g., 1.2.0). If left empty, it auto-increments the patch version.
+#    - Requirement: The target version's 10-locale in-product changelog must already be committed.
+#      This workflow can bump and tag, but it does not author changelog content.
 #    - What it does:
 #      1. Calculates the next version.
-#      2. Bumps version in package.json & manifest.json.
+#      2. Bumps the web manifests and Xcode app/extension versions together.
 #      3. Commits "chore(release): vX.Y.Z".
 #      4. Creates git tag "vX.Y.Z".
 #      5. Pushes commit & tag to main.
@@ -29,6 +33,16 @@ run-name: >
 #      2. SKIPS version calculation and bumping (assumes you already did it).
 #      3. Builds artifacts from that tag.
 #      4. Creates a GitHub Release for that tag.
+#
+# 3. Dry run
+#    - How: "Run workflow" with "dry_run" ticked, from main or any branch.
+#    - What it does: builds, signs and notarizes every package from that commit
+#      under the current package.json version, then stops. No bump, no tag, no
+#      GitHub Release, no store submission.
+#
+# Each stage lives in its own reusable workflow: release-safari.yml,
+# release-publish.yml, release-firefox-hotfix.yml, release-chrome-retry.yml and
+# release-edge-retry.yml. Job names match the ones these files used to share.
 
 on:
   push:
@@ -44,36 +58,80 @@ on:
         description: 'Release notes (optional)'
         required: false
         type: string
+      publish_only:
+        description: 'Only re-publish an existing release to the Chrome Web Store (no bump/build). Requires version.'
+        required: false
+        type: boolean
+        default: false
+      publish_edge_only:
+        description: 'Only publish an existing release package to Microsoft Edge Add-ons (no bump/build). Requires version.'
+        required: false
+        type: boolean
+        default: false
+      dry_run:
+        description: 'Build, sign and notarize every package from this commit, then stop (no tag, release or store submission).'
+        required: false
+        type: boolean
+        default: false
+      publish_firefox_only:
+        description: 'Build and publish a Firefox-only four-part hotfix from main (for example 1.6.0.1). Requires version.'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  BUN_VERSION: '1.3.12'
 
 jobs:
-  # Job 1: Calculate & Bump Version (Only runs on manual trigger)
   bump-version:
-    if: github.event_name == 'workflow_dispatch'
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      !inputs.dry_run &&
+      !inputs.publish_only &&
+      !inputs.publish_edge_only &&
+      !inputs.publish_firefox_only
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       new_version: ${{ steps.next_version.outputs.version }}
       tag_name: ${{ steps.tag.outputs.name }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Setup Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '20'
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+        with:
+          bun-version: ${{ env.BUN_VERSION }}
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
       - name: Calculate next version
         id: next_version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
         run: |
-          if [ -n "${{ inputs.version }}" ]; then
-            echo "version=${{ inputs.version }}" >> $GITHUB_OUTPUT
-            echo "Using manual version: ${{ inputs.version }}"
+          if [ -n "$REQUESTED_VERSION" ]; then
+            NEXT="$REQUESTED_VERSION"
+            echo "Using manual version: $NEXT"
           else
             CURRENT=$(node -e "console.log(require('./package.json').version)")
             echo "Current version: ${CURRENT}"
@@ -92,13 +150,21 @@ jobs:
             fi
             
             NEXT="${MAJOR}.${MINOR}.${PATCH}"
-            echo "version=${NEXT}" >> $GITHUB_OUTPUT
             echo "Auto-calculated next version: ${NEXT}"
           fi
 
+          if [[ ! "$NEXT" =~ ^[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]]; then
+            echo "Invalid release version: $NEXT" >&2
+            exit 64
+          fi
+
+          printf 'version=%s\n' "$NEXT" >> "$GITHUB_OUTPUT"
+
       - name: Compute tag name
         id: tag
-        run: echo "name=v${{ steps.next_version.outputs.version }}" >> $GITHUB_OUTPUT
+        env:
+          VERSION: ${{ steps.next_version.outputs.version }}
+        run: printf 'name=v%s\n' "$VERSION" >> "$GITHUB_OUTPUT"
 
       - name: Update files, commit and push
         env:
@@ -107,156 +173,160 @@ jobs:
         run: |
           echo "Bumping to version ${VERSION}"
 
-          # Update package.json and manifest.json
-          node -e "const fs=require('fs');const v=process.env.VERSION;const p=JSON.parse(fs.readFileSync('package.json','utf8'));p.version=v;fs.writeFileSync('package.json',JSON.stringify(p,null,2)+'\n');const m=JSON.parse(fs.readFileSync('manifest.json','utf8'));m.version=v;fs.writeFileSync('manifest.json',JSON.stringify(m,null,2)+'\n');"
+          bun scripts/bump-version.js "${VERSION}" --no-format
+          bun run plugin:release:check
+
+          if [ ! -f "src/pages/content/changelog/notes/${VERSION}.md" ]; then
+            echo "Missing 10-locale changelog: src/pages/content/changelog/notes/${VERSION}.md" >&2
+            exit 1
+          fi
 
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add package.json manifest.json
-          git commit -m "chore(release): v${VERSION}" || echo "No changes to commit"
-          git tag v${VERSION} || echo "Tag exists"
+          git add package.json manifest.json manifest.dev.json \
+            packages/create-voyager-plugin/package.json \
+            "Voyager/Voyager.xcodeproj/project.pbxproj"
+          git diff --name-only -z -- src/features/plugins/constants.ts \
+            ':(glob)src/features/plugins/verbs/**/*.ts' \
+            ':(glob)src/features/plugins/verbs/*/paramsBaseline.json' \
+            ':(glob)src/features/plugins/catalog/**/plugin.json' | \
+            xargs -0 --no-run-if-empty git add --
+          if git diff --cached --quiet; then
+            echo "Version files already match v${VERSION}"
+          else
+            git commit -m "chore(release): v${VERSION}"
+          fi
+
+          TAG="v${VERSION}"
+          if git show-ref --verify --quiet "refs/tags/${TAG}"; then
+            if [ "$(git rev-parse "${TAG}^{commit}")" != "$(git rev-parse HEAD)" ]; then
+              echo "Existing ${TAG} does not point at HEAD" >&2
+              exit 1
+            fi
+          else
+            git tag "$TAG"
+          fi
 
           # Push commit and tag
-          git push origin HEAD:main --tags
+          git push origin HEAD:main
+          git push origin "$TAG"
 
-  # Job 2: Build & Release (Runs on both manual and tag push)
-  build-and-release:
+  # Job 2: Settle the tag and the commit every build job uses.
+  release-tag:
     needs: bump-version
-    if: always() && (needs.bump-version.result == 'success' || github.event_name == 'push')
+    if: >-
+      always() &&
+      (github.event_name == 'push' || needs.bump-version.result == 'success' || inputs.dry_run) &&
+      !(github.event_name == 'workflow_dispatch' && (inputs.publish_only || inputs.publish_edge_only || inputs.publish_firefox_only))
     runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.vars.outputs.tag }}
+      ref: ${{ steps.vars.outputs.ref }}
     steps:
-      - name: Set Release Tag Variable
-        id: vars
-        run: |
-          if [ "${{ github.event_name }}" == "workflow_dispatch" ]; then
-            echo "tag_name=${{ needs.bump-version.outputs.tag_name }}" >> $GITHUB_OUTPUT
-          else
-            echo "tag_name=${{ github.ref_name }}" >> $GITHUB_OUTPUT
-          fi
-
       - name: Checkout
-        uses: actions/checkout@v4
+        if: ${{ inputs.dry_run }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: ${{ steps.vars.outputs.tag_name }}
-          fetch-depth: 0
+          persist-credentials: false
 
-      - name: Setup Bun
-        uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: 'latest'
-
-      - name: Install deps
-        run: bun i
-
-      - name: Build All
-        run: bun run build:all
-
-      - name: Archive artifacts
-        run: |
-          TAG=${{ steps.vars.outputs.tag_name }}
-
-          cd dist_chrome && zip -r ../voyager-chrome-${TAG}.zip . && cd ..
-
-      - name: Build Edge artifact
-        run: bun run build:edge
-
-      - name: Publish to Microsoft Edge Add-ons
-        continue-on-error: true
-        uses: wdzeng/edge-addon@v2
-        with:
-          product-id: ${{ secrets.EDGE_PRODUCT_ID }}
-          zip-path: voyager-edge-${{ steps.vars.outputs.tag_name }}.zip
-          api-key: ${{ secrets.EDGE_API_KEY }}
-          client-id: ${{ secrets.EDGE_CLIENT_ID }}
-
-      - name: Sign Firefox Extension and Submit to AMO
-        run: |
-          TAG=${{ steps.vars.outputs.tag_name }}
-          npx web-ext sign \
-            --source-dir=dist_firefox \
-            --api-key=${{ secrets.AMO_JWT_ISSUER }} \
-            --api-secret=${{ secrets.AMO_JWT_SECRET }} \
-            --channel=listed
-          # Move signed XPI to root with proper naming
-          mv web-ext-artifacts/*.xpi voyager-firefox-${TAG}.xpi
-
-      - name: Prepare Release Notes
-        id: release_body
+      - name: Set release tag and ref
+        id: vars
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          MANUAL_TAG: ${{ needs.bump-version.outputs.tag_name }}
+          PUSH_TAG: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
         run: |
-          TAG=${{ steps.vars.outputs.tag_name }}
-          NOTES="${{ inputs.notes }}"
-
-          if [ -n "$NOTES" ]; then
-            echo "body<<EOF" >> $GITHUB_OUTPUT
-            echo "$NOTES" >> $GITHUB_OUTPUT
-            echo "EOF" >> $GITHUB_OUTPUT
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$DRY_RUN" = "true" ]; then
+            TAG="v$(node -p "require('./package.json').version")"
+            REF="$SHA"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            TAG="$MANUAL_TAG"
+            REF="$TAG"
           else
-            # Get the previous tag for auto-generated notes
-            PREV_TAG=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || echo "")
-
-            # Generate release notes via GitHub API
-            AUTO_NOTES=""
-            if [ -n "$PREV_TAG" ]; then
-              AUTO_NOTES=$(gh api repos/${{ github.repository }}/releases/generate-notes \
-                -f tag_name="${TAG}" \
-                -f target_commitish="main" \
-                -f previous_tag_name="${PREV_TAG}" \
-                --jq '.body' 2>/dev/null || echo "")
-            fi
-
-            cat > release_body.md << 'INSTALL_EOF'
-          ## 📥 Installation
-
-          <div align="center">
-            <a href="https://chromewebstore.google.com/detail/kjdpnimcnfinmilocccippmododhceol?utm_source=github&utm_medium=readme&utm_campaign=organic_growth&utm_content=en" target="_blank">
-              <img src="https://img.shields.io/badge/Chrome%20Web%20Store-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome Web Store" height="36">
-            </a>
-            &nbsp;&nbsp;
-            <a href="https://microsoftedge.microsoft.com/addons/detail/gemini-voyager/gibmkggjijalcjinbdhcpklodjkhhlne" target="_blank">
-              <img src="https://img.shields.io/badge/Microsoft%20Edge-0078D7?style=for-the-badge&logo=microsoftedge&logoColor=white" alt="Microsoft Edge Add-ons" height="36">
-            </a>
-            &nbsp;&nbsp;
-            <a href="https://addons.mozilla.org/firefox/addon/gemini-voyager/" target="_blank">
-              <img src="https://img.shields.io/badge/Firefox%20Add--ons-FF7139?style=for-the-badge&logo=firefox&logoColor=white" alt="Firefox Add-ons" height="36">
-            </a>
-          </div>
-          INSTALL_EOF
-
-            # Append version-specific file names
-            cat >> release_body.md << EOF
-
-          - **Chrome**: \`voyager-chrome-${TAG}.zip\`
-          - **Firefox**: \`voyager-firefox-${TAG}.xpi\`
-          - **Safari**: \`voyager-${TAG}.dmg\`
-
-          ### 🍎 Safari 安装与限制 (Safari Installation & Limitations)
-
-          - **安装 (Installation)**: 下载并打开 \`voyager-${TAG}.dmg\`，按提示安装应用。
-            Download and open \`voyager-${TAG}.dmg\`, then follow the prompts to install the app.
-          - **限制 (Limitations)**: 受限于 Safari 特性，以下功能暂不支持：(a) Nano Banana 水印去除 (b) 图片导出 (建议使用 PDF 导出) (c) Google Drive 云同步。
-            Due to Safari's nature, the following features are not supported: (a) Watermark removal (b) Image export (PDF recommended) (c) Cloud sync with Google Drive.
-          EOF
-
-            # Combine: auto-generated notes first, then installation
-            echo "body<<BODY_EOF" >> $GITHUB_OUTPUT
-            if [ -n "$AUTO_NOTES" ]; then
-              echo "$AUTO_NOTES" >> $GITHUB_OUTPUT
-              echo "" >> $GITHUB_OUTPUT
-            fi
-            cat release_body.md >> $GITHUB_OUTPUT
-            echo "BODY_EOF" >> $GITHUB_OUTPUT
+            TAG="$PUSH_TAG"
+            REF="$TAG"
           fi
 
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          name: Voyager ${{ steps.vars.outputs.tag_name }}
-          tag_name: ${{ steps.vars.outputs.tag_name }}
-          files: |
-            voyager-chrome-*.zip
-            voyager-firefox-*.xpi
-            voyager-*.dmg
-          body: ${{ steps.release_body.outputs.body }}
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([-.][0-9A-Za-z.]+)?$ ]]; then
+            echo "Invalid release tag: $TAG" >&2
+            exit 64
+          fi
+
+          printf 'tag=%s\nref=%s\n' "$TAG" "$REF" >> "$GITHUB_OUTPUT"
+
+  # Job 3: Build, sign and notarize the Safari direct-distribution app.
+  build-safari-release:
+    needs: release-tag
+    if: ${{ always() && needs.release-tag.result == 'success' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/release-safari.yml
+    with:
+      tag: ${{ needs.release-tag.outputs.tag }}
+      ref: ${{ needs.release-tag.outputs.ref }}
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    secrets: inherit
+
+  # Job 4: Build & Release (Runs on both manual and tag push)
+  build-and-release:
+    needs: [release-tag, build-safari-release]
+    if: ${{ always() && needs.build-safari-release.result == 'success' }}
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-publish.yml
+    with:
+      tag: ${{ needs.release-tag.outputs.tag }}
+      ref: ${{ needs.release-tag.outputs.ref }}
+      notes: ${{ inputs.notes }}
+      dry_run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+    secrets: inherit
+
+  # Job 5: Build and publish a Firefox-only four-part hotfix from main.
+  publish-firefox-hotfix:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      github.ref == 'refs/heads/main' &&
+      inputs.publish_firefox_only &&
+      !inputs.publish_only &&
+      !inputs.dry_run &&
+      !inputs.publish_edge_only &&
+      inputs.version != ''
+    permissions:
+      contents: write
+    uses: ./.github/workflows/release-firefox-hotfix.yml
+    with:
+      version: ${{ inputs.version }}
+    secrets: inherit
+
+  # Job 6: Re-publish Chrome only — recover a failed Chrome Web Store upload.
+  republish-chrome:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.publish_only &&
+      !inputs.publish_firefox_only &&
+      !inputs.dry_run &&
+      inputs.version != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/release-chrome-retry.yml
+    with:
+      version: ${{ inputs.version }}
+    secrets: inherit
+
+  # Job 7: Publish Edge only — recover or retry a Microsoft Edge Add-ons submission.
+  republish-edge:
+    if: >-
+      github.event_name == 'workflow_dispatch' &&
+      inputs.publish_edge_only &&
+      !inputs.publish_firefox_only &&
+      !inputs.dry_run &&
+      inputs.version != ''
+    permissions:
+      contents: read
+    uses: ./.github/workflows/release-edge-retry.yml
+    with:
+      version: ${{ inputs.version }}
+    secrets: inherit

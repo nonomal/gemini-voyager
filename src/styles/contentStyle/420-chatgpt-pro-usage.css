@@ -1,0 +1,70 @@
+/* ChatGPT · Pro usage this week: an 18px ring just before the model picker, and its hover card.
+   The ring keeps ChatGPT's own black / white ink; the card is the shared ui surface. */
+.gv-chatgpt-pro-usage {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-inline-end: 3px;
+  border-radius: 999px;
+  cursor: default;
+  --gv-pro-ring-track: #e8e8e8;
+  --gv-pro-ring-arc: #0d0d0d;
+}
+
+.gv-chatgpt-pro-usage svg {
+  display: block;
+}
+
+.gv-chatgpt-pro-usage-track {
+  stroke: var(--gv-pro-ring-track);
+}
+
+.gv-chatgpt-pro-usage-arc {
+  stroke: var(--gv-pro-ring-arc);
+}
+
+.gv-chatgpt-pro-usage:focus-visible {
+  outline: 2px solid var(--gv-pro-ring-arc);
+  outline-offset: 2px;
+}
+
+html[data-gv-scheme='dark'] .gv-chatgpt-pro-usage {
+  --gv-pro-ring-track: #4a4a4a;
+  --gv-pro-ring-arc: #ececec;
+}
+
+.gv-chatgpt-pro-usage-card {
+  position: fixed;
+  z-index: 2147483000;
+  box-sizing: border-box;
+  max-width: min(320px, calc(100vw - 16px));
+  padding: 8px 12px;
+  border: 1px solid var(--gv-theme-border, var(--gv-ui-border));
+  border-radius: 10px;
+  background: var(--gv-theme-surface, var(--gv-ui-surface));
+  color: var(--gv-theme-text, var(--gv-ui-text));
+  box-shadow: var(--gv-ui-shadow);
+  font-family: var(--gv-ui-font);
+  pointer-events: none;
+}
+
+.gv-chatgpt-pro-usage-card-title {
+  color: var(--gv-theme-text, var(--gv-ui-text));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 18px;
+  white-space: nowrap;
+}
+
+.gv-chatgpt-pro-usage-card-detail {
+  margin-top: 2px;
+  color: var(--gv-theme-text-muted, var(--gv-ui-text-muted));
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}

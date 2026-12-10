@@ -1,0 +1,15 @@
+{
+  "vim.configuredComposer": [
+    "input-area-v2, rich-textarea, .text-input-field, [data-test-id=\"prompt-input\"][data-lexical-editor=\"true\"]"
+  ],
+  "vim.candidates": [
+    "[data-testid=\"chat-input\"][contenteditable=\"true\"]",
+    "#prompt-textarea[contenteditable=\"true\"]",
+    "[data-composer-markdown][contenteditable=\"true\"]",
+    "rich-textarea [contenteditable=\"true\"]",
+    "div[contenteditable=\"true\"][role=\"textbox\"]",
+    ".input-area textarea",
+    "textarea[placeholder*=\"Ask\"]",
+    "textarea"
+  ]
+}

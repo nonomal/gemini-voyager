@@ -1,12 +1,6 @@
-import { JSDOM } from 'jsdom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ExportDialog } from '../ExportDialog';
-
-const dom = new JSDOM('<!DOCTYPE html><html><head></head><body></body></html>');
-globalThis.document = dom.window.document;
-globalThis.window = dom.window as unknown as Window & typeof globalThis;
-globalThis.navigator = dom.window.navigator;
 
 function setUserAgentVendor(userAgent: string, vendor: string): void {
   Object.defineProperty(globalThis.navigator, 'userAgent', {
@@ -33,6 +27,13 @@ describe('ExportDialog (Safari hint)', () => {
       export: 'Export',
       fontSizeLabel: 'Font Size',
       fontSizePreview: 'The quick brown fox jumps over the lazy dog.',
+      imageWidthLabel: 'Image Width',
+      imageWidthNarrow: 'Narrow',
+      imageWidthMedium: 'Medium',
+      imageWidthWide: 'Wide',
+      promptHeadingLabel: 'Use prompts as turn headings',
+      promptHeadingHint: 'Put each prompt in its turn heading.',
+      formatRecommended: 'Recommended',
       formatDescriptions: {
         json: 'JSON desc',
         markdown: 'MD desc',

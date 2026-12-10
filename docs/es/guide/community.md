@@ -10,7 +10,7 @@ Sigue nuestra cuenta de X (Twitter) para obtener los últimos avances en desarro
 - **Próximas funciones**: Entérate de antemano sobre las funciones que vendrán.
 
 <div style="margin: 2rem 0;">
-  <a href="https://x.com/Nag1ovo/status/2012609459663634589" target="_blank" style="text-decoration: none;">
+  <a href="https://x.com/Nag1ovo/status/2012610584722731188" target="_blank" style="text-decoration: none;">
     <img src="https://img.shields.io/badge/Seguir-𝕏-000000?style=for-the-badge&logo=x&logoColor=white" alt="Seguir en X">
   </a>
 </div>
@@ -29,11 +29,24 @@ Sigue nuestra cuenta de X (Twitter) para obtener los últimos avances en desarro
   </a>
 </div>
 
+## 📱 Otras Plataformas Sociales
+
+También puedes encontrarme en estas plataformas:
+
+<div style="margin: 1rem 0; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="https://www.xiaohongshu.com/user/profile/5d366136000000001101950a" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Xiaohongshu-@卡普迪姆-FF2442?style=for-the-badge" alt="Xiaohongshu">
+  </a>
+  <a href="https://space.bilibili.com/312249633" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Bilibili-@卡普迪姆-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili">
+  </a>
+</div>
+
 ## 🐙 GitHub Issues
 
-Si encuentras un error (Bug) o tienes una solicitud de función clara (Feature Request), te recomendamos enviar un Issue en GitHub:
+Si encuentras un error (Bug) reproducible, envía un Issue en GitHub. Las solicitudes de funciones, ideas y preguntas van en Discussions, no en Issues:
 
-- [Reportar un Bug](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=bug_report.yml)
-- [Solicitar una función](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=feature_request.yml)
+- [Reportar un Bug](https://github.com/voyager-crew/voyager/issues/new?template=bug_report.yml)
+- [Proponer una función o idea (Discussions)](https://github.com/voyager-crew/voyager/discussions)
 
 ¡Gracias por tu apoyo a Voyager! ❤️

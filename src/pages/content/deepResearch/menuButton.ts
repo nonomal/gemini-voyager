@@ -1,9 +1,19 @@
 /**
  * Menu button injection module for Deep Research export
  */
-import { StorageKeys } from '@/core/types/common';
-import { isSafari } from '@/core/utils/browser';
+
+import { isDeepResearchReportMenuPanel } from '@/core/gemini/deepResearch/reportSurface';
+import { logger } from '@/core/services/LoggerService';
+import { hasValidExtensionContext } from '@/core/utils/extensionContext';
 import { ConversationExportService } from '@/features/export/services/ConversationExportService';
+import {
+  createContentExtractor,
+  extractTurnContent,
+} from '@/features/export/services/DOMContentExtractor';
+import {
+  getSavedImageExportWidth,
+  saveImageExportWidth,
+} from '@/features/export/services/ImageExportPreferenceService';
 import type {
   ConversationMetadata,
   ChatTurn as ExportChatTurn,
@@ -11,165 +21,73 @@ import type {
 } from '@/features/export/types/export';
 import { ExportDialog } from '@/features/export/ui/ExportDialog';
 import { resolveExportErrorMessage } from '@/features/export/ui/ExportErrorMessage';
-import { showExportToast } from '@/features/export/ui/ExportToast';
-import { type AppLanguage, normalizeLanguage } from '@/utils/language';
-import { extractMessageDictionary } from '@/utils/localeMessages';
-import type { TranslationKey } from '@/utils/translations';
+import {
+  exportingProgressText,
+  reportFinishedExport,
+  showExportAlert,
+  showExportProgress,
+} from '@/features/export/ui/exportToasts';
+import { createMarkdownSwitchSection } from '@/features/export/ui/markdownSwitchSection';
+import packaged from '@/features/plugins/catalog/sites/gemini/selector-data/deep-research-packaged.json';
+import type { Dispose, PluginScope } from '@/features/plugins/runtime/pluginScope';
+import { getTranslationSync } from '@/utils/i18n';
+import {
+  type Translation,
+  type TranslationKey,
+  getLoadedTranslations,
+  loadTranslations,
+} from '@/utils/translations';
 
+import { resolveExportAdapter } from '../export/adapter/platformAdapters';
+import { readExportLanguage } from '../export/exportLocale';
 import {
   createMenuItemFromNativeTemplate,
   updateMenuItemTemplateLabel,
 } from '../shared/nativeMenuItemTemplate';
 import { downloadMarkdown } from './download';
 import { extractThinkingPanels } from './extractor';
+import { hasSandboxedFigures, prepareFigureFrames, readSandboxedFigures } from './figureFrames';
 import { formatToMarkdown } from './formatter';
 import { extractDeepResearchReportTitle, findDeepResearchReportRoot } from './reportExtractor';
+import { buildReportFigures, findReportFigures, withReportFigures } from './reportFigures';
 
-type Dictionaries = Record<AppLanguage, Record<string, string>>;
 const DOWNLOAD_BUTTON_CLASS = 'gv-deep-research-download';
 const SAVE_REPORT_BUTTON_CLASS = 'gv-deep-research-save-report';
 const INJECTED_BUTTON_CLASSES = [DOWNLOAD_BUTTON_CLASS, SAVE_REPORT_BUTTON_CLASS];
-const TEMPLATE_EXCLUDED_CLASS_NAMES = [...INJECTED_BUTTON_CLASSES, 'share-button'];
+/** Conversation export's item in the same menu (`export/conversationMenuInjection.ts`). */
+const CONVERSATION_EXPORT_ITEM_CLASS = 'gv-export-report-menu-btn';
+// Gemini wraps its own items, so an injected direct child would otherwise be cloned first.
+const TEMPLATE_EXCLUDED_CLASS_NAMES = [
+  ...INJECTED_BUTTON_CLASSES,
+  CONVERSATION_EXPORT_ITEM_CLASS,
+  'share-button',
+];
 
-/**
- * Wait for an element to appear in the DOM
- */
-function waitForElement(selector: string, timeout: number = 5000): Promise<Element | null> {
-  return new Promise((resolve) => {
-    const element = document.querySelector(selector);
-    if (element) {
-      return resolve(element);
-    }
-
-    const observer = new MutationObserver(() => {
-      const found = document.querySelector(selector);
-      if (found) {
-        observer.disconnect();
-        resolve(found);
-      }
-    });
-
-    observer.observe(document.body, {
-      childList: true,
-      subtree: true,
-    });
-
-    setTimeout(() => {
-      observer.disconnect();
-      resolve(null);
-    }, timeout);
-  });
+export interface DeepResearchMenuEntry {
+  button: HTMLElement;
+  release: Dispose;
 }
 
-/**
- * Load i18n dictionaries
- */
-async function loadDictionaries(): Promise<Dictionaries> {
-  try {
-    const [enRaw, zhRaw, zhTWRaw, jaRaw, frRaw, esRaw, ptRaw, arRaw, ruRaw, koRaw] =
-      await Promise.all([
-        import(/* @vite-ignore */ '../../../locales/en/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/zh/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/zh_TW/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/ja/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/fr/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/es/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/pt/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/ar/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/ru/messages.json'),
-        import(/* @vite-ignore */ '../../../locales/ko/messages.json'),
-      ]);
+export function updateDeepResearchMenuLabel(button: HTMLElement): void {
+  const download = button.classList.contains(DOWNLOAD_BUTTON_CLASS);
+  updateMenuItemTemplateLabel(
+    button,
+    getTranslationSync(download ? 'deepResearchDownload' : 'deepResearchSaveReport'),
+    getTranslationSync(download ? 'deepResearchDownloadTooltip' : 'deepResearchSaveReportTooltip'),
+  );
+}
 
-    return {
-      en: extractMessageDictionary(enRaw),
-      zh: extractMessageDictionary(zhRaw),
-      zh_TW: extractMessageDictionary(zhTWRaw),
-      ja: extractMessageDictionary(jaRaw),
-      fr: extractMessageDictionary(frRaw),
-      es: extractMessageDictionary(esRaw),
-      pt: extractMessageDictionary(ptRaw),
-      ar: extractMessageDictionary(arRaw),
-      ru: extractMessageDictionary(ruRaw),
-      ko: extractMessageDictionary(koRaw),
-    };
+async function loadExportTranslations(): Promise<Translation> {
+  const language = await readExportLanguage();
+  try {
+    return await loadTranslations(language);
   } catch (error) {
-    console.error('[Gemini Voyager] Error loading dictionaries:', error);
-    return {
-      en: {},
-      zh: {},
-      zh_TW: {},
-      ja: {},
-      fr: {},
-      es: {},
-      pt: {},
-      ar: {},
-      ru: {},
-      ko: {},
-    };
-  }
-}
-
-export function applyDeepResearchDownloadButtonI18n(
-  button: HTMLButtonElement,
-  dict: Dictionaries,
-  lang: AppLanguage,
-): void {
-  const t = (key: TranslationKey) => dict[lang]?.[key] ?? dict.en?.[key] ?? key;
-  const text = t('deepResearchDownload');
-  const tooltip = t('deepResearchDownloadTooltip');
-
-  updateMenuItemTemplateLabel(button, text, tooltip);
-}
-
-export function applyDeepResearchSaveReportButtonI18n(
-  button: HTMLButtonElement,
-  dict: Dictionaries,
-  lang: AppLanguage,
-): void {
-  const t = (key: TranslationKey) => dict[lang]?.[key] ?? dict.en?.[key] ?? key;
-  const text = t('deepResearchSaveReport');
-  const tooltip = t('deepResearchSaveReportTooltip');
-
-  updateMenuItemTemplateLabel(button, text, tooltip);
-}
-
-/**
- * Get user language preference
- */
-async function getLanguage(): Promise<AppLanguage> {
-  try {
-    const stored = await new Promise<unknown>((resolve) => {
-      try {
-        const w = window as Window & {
-          chrome?: typeof chrome;
-          browser?: { storage?: { sync?: { get: (key: string) => Promise<unknown> } } };
-        };
-        // Chrome uses callback-based API
-        if (w.chrome?.storage?.sync?.get) {
-          w.chrome.storage.sync.get(StorageKeys.LANGUAGE, resolve);
-        }
-        // Firefox uses Promise-based API
-        else if (w.browser?.storage?.sync?.get) {
-          w.browser.storage.sync
-            .get(StorageKeys.LANGUAGE)
-            .then(resolve)
-            .catch(() => resolve({}));
-        } else {
-          resolve({});
-        }
-      } catch {
-        resolve({});
-      }
+    // A failed optional locale must not discard an accepted export action.
+    logger.warn('Could not load Deep Research export language', {
+      language,
+      error: String(error),
     });
-
-    const rec = stored && typeof stored === 'object' ? (stored as Record<string, unknown>) : {};
-    const lang =
-      typeof rec[StorageKeys.LANGUAGE] === 'string'
-        ? (rec[StorageKeys.LANGUAGE] as string)
-        : undefined;
-    return normalizeLanguage(lang || navigator.language || 'en');
-  } catch {
-    return 'en';
+    return getLoadedTranslations('en');
   }
 }
 
@@ -178,11 +96,15 @@ async function getLanguage(): Promise<AppLanguage> {
  */
 async function handleDownload(): Promise<void> {
   try {
-    console.log('[Gemini Voyager] Extracting Deep Research thinking content...');
+    logger.debug('Extracting Deep Research thinking content');
 
     const content = extractThinkingPanels();
     if (!content) {
       console.warn('[Gemini Voyager] No thinking content found');
+      // An empty download still needs a visible outcome, in the language selected at click time.
+      const messages = await loadExportTranslations();
+      const t = (key: TranslationKey): string => messages[key] ?? key;
+      showExportAlert(t('deepResearchNoThinkingContent'), t, 'warning');
       return;
     }
 
@@ -201,13 +123,11 @@ function createMenuButtonFallback({
   tooltip,
   className,
   iconName,
-  onClick,
 }: {
   text: string;
   tooltip: string;
   className: string;
   iconName: string;
-  onClick: () => void;
 }): HTMLButtonElement {
   const button = document.createElement('button');
   button.className = `mat-mdc-menu-item mat-focus-indicator menu-item-button ${className}`;
@@ -241,31 +161,21 @@ function createMenuButtonFallback({
   button.appendChild(span);
   button.appendChild(ripple);
 
-  // Add click handler
-  button.addEventListener('click', (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    onClick();
-  });
-
   return button;
 }
 
-function createMenuButton({
-  text,
-  tooltip,
-  className,
-  iconName,
-  onClick,
-  menuContent,
-}: {
-  text: string;
-  tooltip: string;
-  className: string;
-  iconName: string;
-  onClick: () => void;
-  menuContent: HTMLElement;
-}): HTMLButtonElement {
+function createMenuButton(
+  scope: PluginScope,
+  menuContent: HTMLElement,
+  className: string,
+  iconName: string,
+  onClick: () => Promise<void>,
+): DeepResearchMenuEntry {
+  const download = className === DOWNLOAD_BUTTON_CLASS;
+  const text = getTranslationSync(download ? 'deepResearchDownload' : 'deepResearchSaveReport');
+  const tooltip = getTranslationSync(
+    download ? 'deepResearchDownloadTooltip' : 'deepResearchSaveReportTooltip',
+  );
   const button =
     createMenuItemFromNativeTemplate({
       menuContent,
@@ -274,37 +184,19 @@ function createMenuButton({
       label: text,
       tooltip,
       excludedClassNames: TEMPLATE_EXCLUDED_CLASS_NAMES,
-    }) ??
-    createMenuButtonFallback({
-      text,
-      tooltip,
-      className,
-      iconName,
-      onClick: () => {},
-    });
+    }) ?? createMenuButtonFallback({ text, tooltip, className, iconName });
 
-  button.addEventListener('click', (event) => {
+  const release = scope.on(button, 'click', (event) => {
+    if (scope.isDisposed || !button.isConnected) return;
     event.preventDefault();
     event.stopPropagation();
-    onClick();
+    // Only admission belongs to this scope: an accepted native export must finish after disable.
+    void onClick().catch((error: unknown) => {
+      console.error('[Gemini Voyager] Failed to start Deep Research export:', error);
+    });
   });
-
-  return button;
-}
-
-function createDownloadButton(
-  text: string,
-  tooltip: string,
-  menuContent: HTMLElement,
-): HTMLButtonElement {
-  return createMenuButton({
-    text,
-    tooltip,
-    className: DOWNLOAD_BUTTON_CLASS,
-    iconName: 'download',
-    onClick: () => void handleDownload(),
-    menuContent,
-  });
+  menuContent.appendChild(button);
+  return { button, release };
 }
 
 function sanitizeFilenamePart(value: string): string {
@@ -325,273 +217,184 @@ function buildReportFilename(format: ExportFormat, title: string): string {
   return `${base}.png`;
 }
 
-export function showDeepResearchExportProgressOverlay(
-  t: (key: TranslationKey) => string,
-): () => void {
-  const overlay = document.createElement('div');
-  overlay.className = 'gv-export-progress-overlay';
+function handleSaveReport(messages: Translation): void {
+  void (async () => {
+    // A tab still running a copy from before Voyager reloaded reaches neither the
+    // background nor the figure sandbox: ask for a refresh instead of a report with holes.
+    if (!hasValidExtensionContext()) {
+      const t = (key: TranslationKey): string => messages[key] ?? key;
+      showExportAlert(`${t('update_refresh_title')}: ${t('update_refresh_body')}`, t, 'warning');
+      return;
+    }
+    const reportRoot = findDeepResearchReportRoot();
+    if (!reportRoot) {
+      console.warn('[Gemini Voyager] Report content root not found');
+      return;
+    }
 
-  const card = document.createElement('div');
-  card.className = 'gv-export-progress-card';
+    const reportTitle = extractDeepResearchReportTitle(reportRoot);
+    const metadata: ConversationMetadata = {
+      url: location.href,
+      exportedAt: new Date().toISOString(),
+      count: 1,
+      title: reportTitle,
+    };
 
-  const spinner = document.createElement('div');
-  spinner.className = 'gv-export-progress-spinner';
-
-  const title = document.createElement('div');
-  title.className = 'gv-export-progress-title';
-  title.textContent = `${t('pm_export')}...`;
-
-  const desc = document.createElement('div');
-  desc.className = 'gv-export-progress-desc';
-  desc.textContent = t('loading');
-
-  card.appendChild(spinner);
-  card.appendChild(title);
-  card.appendChild(desc);
-  overlay.appendChild(card);
-  document.body.appendChild(overlay);
-
-  return () => {
-    try {
-      overlay.remove();
-    } catch {}
-  };
-}
-
-function handleSaveReport(dict: Dictionaries, lang: AppLanguage): void {
-  const reportRoot = findDeepResearchReportRoot();
-  if (!reportRoot) {
-    console.warn('[Gemini Voyager] Report content root not found');
-    return;
-  }
-
-  const reportTitle = extractDeepResearchReportTitle(reportRoot);
-  const metadata: ConversationMetadata = {
-    url: location.href,
-    exportedAt: new Date().toISOString(),
-    count: 1,
-    title: reportTitle,
-  };
-
-  const turns: ExportChatTurn[] = [
-    {
+    const reportTurn: ExportChatTurn = {
       user: '',
       assistant: '',
       starred: false,
       omitEmptySections: true,
       assistantElement: reportRoot,
-    },
-  ];
+    };
 
-  const t = (key: TranslationKey) => dict[lang]?.[key] ?? dict.en?.[key] ?? key;
-  const dialog = new ExportDialog();
-  dialog.show({
-    onExport: async (format) => {
-      const hideProgress = showDeepResearchExportProgressOverlay(t);
-      try {
-        const filename = buildReportFilename(format, reportTitle);
-        const resultPromise = ConversationExportService.export(turns, metadata, {
-          format,
-          filename,
-          layout: 'document',
-        });
-        const minVisiblePromise = new Promise((resolve) => setTimeout(resolve, 420));
-        const [result] = await Promise.all([resultPromise, minVisiblePromise]);
-        if (!result.success) {
-          alert(resolveExportErrorMessage(result.error, t));
-        } else if (format === 'pdf' && isSafari()) {
-          showExportToast(t('export_toast_safari_pdf_ready'), { autoDismissMs: 5000 });
-        }
-      } catch (error) {
-        console.error('[Gemini Voyager] Report export error:', error);
-        alert('Export error occurred.');
-      } finally {
-        hideProgress();
-      }
-    },
-    onCancel: () => {},
-    translations: {
-      title: t('deepResearchSaveReport'),
-      selectFormat: t('export_dialog_select'),
-      warning: '',
-      safariCmdpHint: t('export_dialog_safari_cmdp_hint'),
-      safariMarkdownHint: t('export_dialog_safari_markdown_hint'),
-      cancel: t('pm_cancel'),
-      export: t('pm_export'),
-      fontSizeLabel: t('export_fontsize_label'),
-      fontSizePreview: t('export_fontsize_preview'),
-      formatDescriptions: {
-        json: t('export_format_json_description'),
-        markdown: t('export_format_markdown_description'),
-        pdf: t('export_format_pdf_description'),
-        image: t('export_format_image_description'),
-      },
-    },
-  });
-}
-
-function createSaveReportButton(
-  text: string,
-  tooltip: string,
-  dict: Dictionaries,
-  menuContent: HTMLElement,
-): HTMLButtonElement {
-  return createMenuButton({
-    text,
-    tooltip,
-    className: SAVE_REPORT_BUTTON_CLASS,
-    iconName: 'description',
-    onClick: () => {
-      void getLanguage().then((currentLanguage) => {
-        handleSaveReport(dict, currentLanguage);
-      });
-    },
-    menuContent,
-  });
-}
-
-type StorageChange = { newValue?: unknown };
-type StorageChanges = Record<string, StorageChange>;
-
-type StorageOnChanged = {
-  addListener: (fn: (changes: StorageChanges, area: string) => void) => void;
-  removeListener: (fn: (changes: StorageChanges, area: string) => void) => void;
-};
-
-type ExtensionStorage = {
-  onChanged?: StorageOnChanged;
-};
-
-function getExtensionStorage(): ExtensionStorage | null {
-  const w = window as unknown as {
-    chrome?: { storage?: ExtensionStorage };
-    browser?: { storage?: ExtensionStorage };
-  };
-  return w.chrome?.storage ?? w.browser?.storage ?? null;
-}
-
-export function isDeepResearchReportMenuPanel(menuPanel: HTMLElement): boolean {
-  if (!menuPanel.matches('.mat-mdc-menu-panel[role="menu"]')) return false;
-  const menuContent = menuPanel.querySelector('.mat-mdc-menu-content');
-  if (!(menuContent instanceof HTMLElement)) return false;
-
-  const hasShareContainer = Boolean(
-    menuContent.querySelector('[data-test-id="share-button-tooltip-container"]'),
-  );
-  const hasReportExportActions = Boolean(
-    menuContent.querySelector('[data-test-id="export-to-docs-button"]') ||
-      menuContent.querySelector('[data-test-id="copy-button"]'),
-  );
-
-  return hasShareContainer && hasReportExportActions;
-}
-
-/**
- * Inject download button into menu
- */
-export async function injectDownloadButton(targetMenuPanel?: HTMLElement): Promise<void> {
-  try {
-    // Load i18n
-    const dict = await loadDictionaries();
-    const lang = await getLanguage();
-    const t = (key: TranslationKey) => dict[lang]?.[key] ?? dict.en?.[key] ?? key;
-
-    const menuPanel = targetMenuPanel ?? (await waitForElement('.mat-mdc-menu-panel[role="menu"]'));
-    if (!menuPanel) {
-      console.log('[Gemini Voyager] Menu panel not found');
-      return;
-    }
-    if (!(menuPanel instanceof HTMLElement)) return;
-    if (!menuPanel.isConnected) return;
-    if (!isDeepResearchReportMenuPanel(menuPanel)) return;
-
-    // Find the menu content container
-    const menuContent = menuPanel.querySelector('.mat-mdc-menu-content');
-    if (!menuContent) {
-      console.log('[Gemini Voyager] Menu content not found');
-      return;
-    }
-
-    let downloadButton = menuPanel.querySelector(
-      `.${DOWNLOAD_BUTTON_CLASS}`,
-    ) as HTMLButtonElement | null;
-    if (!downloadButton) {
-      downloadButton = createDownloadButton(
-        t('deepResearchDownload'),
-        t('deepResearchDownloadTooltip'),
-        menuContent as HTMLElement,
-      );
-      menuContent.appendChild(downloadButton);
-    }
-
-    let saveReportButton = menuPanel.querySelector(
-      `.${SAVE_REPORT_BUTTON_CLASS}`,
-    ) as HTMLButtonElement | null;
-    if (!saveReportButton) {
-      saveReportButton = createSaveReportButton(
-        t('deepResearchSaveReport'),
-        t('deepResearchSaveReportTooltip'),
-        dict,
-        menuContent as HTMLElement,
-      );
-      menuContent.appendChild(saveReportButton);
-    }
-
-    applyDeepResearchDownloadButtonI18n(downloadButton, dict, lang);
-    applyDeepResearchSaveReportButtonI18n(saveReportButton, dict, lang);
-
-    // Keep button text/tooltip in sync with runtime language changes
-    const storage = getExtensionStorage();
-    const onChanged = storage?.onChanged;
-    if (onChanged?.addListener && onChanged?.removeListener) {
-      let currentLang: AppLanguage = lang;
-      const handler = (changes: StorageChanges, area: string) => {
-        if (area !== 'sync') return;
-        const nextRaw = changes?.[StorageKeys.LANGUAGE]?.newValue;
-        if (typeof nextRaw !== 'string') return;
-        currentLang = normalizeLanguage(nextRaw);
-        applyDeepResearchDownloadButtonI18n(downloadButton, dict, currentLang);
-        applyDeepResearchSaveReportButtonI18n(saveReportButton, dict, currentLang);
-      };
-
-      onChanged.addListener(handler);
-
-      const cleanup = () => {
+    const initialImageWidth = await getSavedImageExportWidth();
+    const t = (key: TranslationKey): string => messages[key] ?? key;
+    const figureText = (key: TranslationKey) => (number: number) =>
+      t(key).replace('{number}', String(number));
+    const figureElements = findReportFigures(reportRoot);
+    let embedFigures = false;
+    const figureSections = figureElements.length
+      ? [
+          createMarkdownSwitchSection(
+            'gv-export-figures-section',
+            true,
+            t('deepResearch_embedFigures'),
+            t('deepResearch_embedFiguresHint'),
+            (checked) => {
+              embedFigures = checked;
+            },
+          ),
+        ]
+      : [];
+    const dialog = new ExportDialog();
+    dialog.show({
+      onExport: async (
+        format,
+        fontSize,
+        imageWidth,
+        _promptHeading,
+        _labels,
+        _overrides,
+        textOnly,
+      ) => {
+        // Text-only files mode leaves figures out; otherwise Markdown keeps them.
+        const keepsFigures = format === 'markdown' && (embedFigures || textOnly !== true);
+        // Started at once: the responders' rerun overlaps the start of the export.
+        const sandboxReady =
+          keepsFigures && hasSandboxedFigures(figureElements) ? prepareFigureFrames() : null;
+        const progress = showExportProgress(exportingProgressText(t));
         try {
-          onChanged.removeListener(handler);
-        } catch {}
-      };
-
-      const observer = new MutationObserver(() => {
-        if (typeof document === 'undefined') {
-          cleanup();
-          observer.disconnect();
-          return;
+          if (format === 'image') {
+            await saveImageExportWidth(imageWidth);
+          }
+          // What the sandbox delivered is kept either way; its frames are asked only within reach.
+          const frameHtml = sandboxReady
+            ? await readSandboxedFigures(figureElements, await sandboxReady)
+            : undefined;
+          const filename = buildReportFilename(format, reportTitle);
+          // Deep Research is a Gemini-only surface; the Gemini dialect renders its $$ formulas.
+          const adapter = resolveExportAdapter();
+          // Only Markdown carries the figures; the other formats read the report as before.
+          const figures =
+            format === 'markdown'
+              ? buildReportFigures(figureElements, {
+                  mode: embedFigures ? 'inline' : 'files',
+                  textOnly: textOnly === true,
+                  text: {
+                    link: figureText('deepResearch_figureLink'),
+                    notIncluded: figureText('deepResearch_figureNotIncluded'),
+                  },
+                  frameHtml,
+                })
+              : null;
+          const extractor = createContentExtractor(
+            figures ? withReportFigures(adapter, figures) : adapter,
+          );
+          const turns = [extractTurnContent(reportTurn, extractor)];
+          const resultPromise = ConversationExportService.export(turns, metadata, {
+            format,
+            filename,
+            layout: 'document',
+            fontSize,
+            imageWidth,
+            markdownTextOnly: textOnly,
+            markdownFiles: figures?.files,
+          });
+          const minVisiblePromise = new Promise((resolve) => setTimeout(resolve, 420));
+          const [result] = await Promise.all([resultPromise, minVisiblePromise]);
+          if (!result.success) {
+            showExportAlert(resolveExportErrorMessage(result.error, t), t);
+          } else {
+            reportFinishedExport(result, format, t);
+          }
+        } catch (error) {
+          console.error('[Gemini Voyager] Report export error:', error);
+          showExportAlert(resolveExportErrorMessage(error, t), t);
+        } finally {
+          progress.hide();
         }
-        const downloadDetached = !document.contains(downloadButton);
-        const saveReportDetached = !document.contains(saveReportButton);
-        if (downloadDetached && saveReportDetached) {
-          cleanup();
-          observer.disconnect();
-        }
-      });
-
-      observer.observe(document.body, { childList: true, subtree: true });
-
-      window.addEventListener(
-        'beforeunload',
-        () => {
-          cleanup();
-          try {
-            observer.disconnect();
-          } catch {}
+      },
+      onCancel: () => {},
+      initialImageWidth,
+      speakerLabelsEnabled: false,
+      showTextOnlyOption: true,
+      markdownSections: figureSections,
+      translations: {
+        title: t('deepResearchSaveReport'),
+        selectFormat: t('export_dialog_select'),
+        warning: '',
+        safariCmdpHint: t('export_dialog_safari_cmdp_hint'),
+        safariMarkdownHint: t('export_dialog_safari_markdown_hint'),
+        cancel: t('pm_cancel'),
+        export: t('pm_export'),
+        fontSizeLabel: t('export_fontsize_label'),
+        fontSizePreview: t('export_fontsize_preview'),
+        imageWidthLabel: t('export_image_width_label'),
+        imageWidthNarrow: t('export_image_width_narrow'),
+        imageWidthMedium: t('export_image_width_medium'),
+        imageWidthWide: t('export_image_width_wide'),
+        promptHeadingLabel: t('export_markdown_prompt_heading'),
+        promptHeadingHint: t('export_markdown_prompt_heading_hint'),
+        textOnlyLabel: t('export_markdown_text_only'),
+        textOnlyHint: t('export_markdown_text_only_hint'),
+        formatRecommended: t('export_format_recommended'),
+        formatDescriptions: {
+          json: t('export_format_json_description'),
+          markdown: t('export_format_markdown_description'),
+          pdf: t('export_format_pdf_description'),
+          image: t('export_format_image_description'),
         },
-        { once: true },
-      );
-    }
+      },
+    });
+  })().catch((error: unknown) => {
+    console.error('[Gemini Voyager] Failed to open report export dialog:', error);
+  });
+}
 
-    console.log('[Gemini Voyager] Deep Research menu buttons injected successfully');
-  } catch (error) {
-    console.error('[Gemini Voyager] Error injecting Deep Research menu buttons:', error);
+/** Synchronous labels and DOM; native export work begins only after a live click. */
+export function injectDownloadButton(
+  scope: PluginScope,
+  menuPanel: HTMLElement,
+): DeepResearchMenuEntry[] {
+  if (scope.isDisposed || !menuPanel.isConnected || !isDeepResearchReportMenuPanel(menuPanel)) {
+    return [];
   }
+  const menuContent = menuPanel.querySelector<HTMLElement>(packaged['deepResearch.menuContent'])!;
+  const entries: DeepResearchMenuEntry[] = [];
+  if (!menuPanel.querySelector(`.${DOWNLOAD_BUTTON_CLASS}`)) {
+    entries.push(
+      createMenuButton(scope, menuContent, DOWNLOAD_BUTTON_CLASS, 'download', async () => {
+        await handleDownload();
+      }),
+    );
+  }
+  if (!menuPanel.querySelector(`.${SAVE_REPORT_BUTTON_CLASS}`)) {
+    entries.push(
+      createMenuButton(scope, menuContent, SAVE_REPORT_BUTTON_CLASS, 'description', async () => {
+        handleSaveReport(await loadExportTranslations());
+      }),
+    );
+  }
+  return entries;
 }

@@ -13,14 +13,63 @@ globalThis.chrome = {
       remove: vi.fn(),
       clear: vi.fn(),
     },
+    local: {
+      get: vi.fn((_keys: unknown, callback?: (items: Record<string, unknown>) => void) => {
+        callback?.({});
+        return Promise.resolve({});
+      }),
+      set: vi.fn(),
+      remove: vi.fn(),
+      clear: vi.fn(),
+    },
     onChanged: {
       addListener: vi.fn(),
       removeListener: vi.fn(),
     },
   },
+  alarms: {
+    create: vi.fn(),
+    get: vi.fn(),
+    clear: vi.fn(),
+    onAlarm: {
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    },
+  },
+  notifications: {
+    create: vi.fn(),
+    clear: vi.fn(),
+    onClicked: {
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    },
+  },
+  tabs: {
+    create: vi.fn(),
+    query: vi.fn(),
+    sendMessage: vi.fn(),
+  },
   runtime: {
     lastError: null,
     id: 'test-extension-id',
+    getURL: vi.fn((path: string) => `chrome-extension://test-extension-id/${path}`),
+    onInstalled: {
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    },
+    onStartup: {
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    },
+    onMessage: {
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+    },
+    sendMessage: vi.fn(),
+  },
+  i18n: {
+    getMessage: vi.fn((key: string) => key),
+    getUILanguage: vi.fn(() => 'en'),
   },
 } as unknown as typeof chrome;
 
@@ -45,7 +94,8 @@ const localStorageMock = (() => {
   };
 })();
 
-Object.defineProperty(window, 'localStorage', {
+// `globalThis` is jsdom's window, and still exists in a `@vitest-environment node` file.
+Object.defineProperty(globalThis, 'localStorage', {
   value: localStorageMock,
   writable: true,
 });
@@ -53,12 +103,35 @@ Object.defineProperty(window, 'localStorage', {
 // Also expose localStorage globally (not just on window)
 globalThis.localStorage = localStorageMock as unknown as Storage;
 
-// Expose document globally
-globalThis.document = window.document;
+// jsdom does not implement the browser's ResizeObserver API.
+if (typeof globalThis.ResizeObserver === 'undefined') {
+  globalThis.ResizeObserver = class {
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+  };
+}
 
-// Mock DOM API
-Object.defineProperty(window, 'matchMedia', {
+// jsdom does not implement viewport intersection observation.
+if (typeof globalThis.IntersectionObserver === 'undefined') {
+  globalThis.IntersectionObserver = class {
+    readonly root = null;
+    readonly rootMargin = '';
+    readonly thresholds = [];
+    observe(): void {}
+    unobserve(): void {}
+    disconnect(): void {}
+    takeRecords(): IntersectionObserverEntry[] {
+      return [];
+    }
+  };
+}
+
+// Mock DOM API. Configurable so `vi.stubGlobal('matchMedia', …)` works in the VM
+// pools too: there this adds a new property to jsdom's window, fixed by default.
+Object.defineProperty(globalThis, 'matchMedia', {
   writable: true,
+  configurable: true,
   value: vi.fn().mockImplementation((query) => ({
     matches: false,
     media: query,

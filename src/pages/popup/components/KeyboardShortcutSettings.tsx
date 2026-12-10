@@ -5,22 +5,75 @@ import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { keyboardShortcutService } from '@/core/services/KeyboardShortcutService';
-import type {
-  KeyboardShortcutConfig,
-  ModifierKey,
-  ShortcutKey,
+import {
+  DEFAULT_KEYBOARD_SHORTCUTS,
+  type KeyboardShortcut,
+  type ModifierKey,
+  type ResolvedKeyboardShortcutConfig,
+  type ShortcutKey,
+  keyboardShortcutBindingsEqual,
+  keyboardShortcutFromEvent,
 } from '@/core/types/keyboardShortcut';
+import type { TranslationKey } from '@/utils/translations';
+
+type ShortcutSlot = keyof ResolvedKeyboardShortcutConfig;
 
 interface RecordingState {
-  action: 'previous' | 'next' | null;
+  action: ShortcutSlot | null;
   modifiers: ModifierKey[];
   key: ShortcutKey | null;
 }
 
+/** The optional `vv` alternative to the panel's ⌥V / Alt+V, outside text fields only. */
+const PANEL_VV: KeyboardShortcut = {
+  action: 'panel:toggle',
+  modifiers: [],
+  key: 'v',
+  sequenceLength: 2,
+};
+
+/** `slot` takes `nextShortcut`; a slot that already had it takes `slot`'s old binding. */
+function buildUpdatedConfig(
+  currentConfig: ResolvedKeyboardShortcutConfig,
+  slot: ShortcutSlot,
+  nextShortcut: KeyboardShortcut,
+): ResolvedKeyboardShortcutConfig {
+  const nextConfig: ResolvedKeyboardShortcutConfig = {
+    ...currentConfig,
+    [slot]: nextShortcut,
+  };
+  const currentShortcut = currentConfig[slot];
+
+  (Object.keys(currentConfig) as ShortcutSlot[]).forEach((candidateAction) => {
+    if (candidateAction === slot) return;
+    if (!keyboardShortcutBindingsEqual(currentConfig[candidateAction], nextShortcut)) return;
+
+    // Each slot keeps its own action: the binding moves, the action does not.
+    nextConfig[candidateAction] = {
+      ...currentShortcut,
+      action: currentConfig[candidateAction].action,
+    };
+  });
+
+  return nextConfig;
+}
+
+const TIMELINE_SLOTS = [
+  { slot: 'previous', label: 'previousNode' },
+  { slot: 'next', label: 'nextNode' },
+  { slot: 'first', label: 'firstNode' },
+  { slot: 'last', label: 'lastNode' },
+] as const satisfies ReadonlyArray<{ slot: ShortcutSlot; label: TranslationKey }>;
+
+const RECORDER_CLASS =
+  'focus-visible:ring-ring/60 flex h-9 w-full items-center justify-center rounded-lg border px-3 font-mono text-[13px] font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none';
+
 export function KeyboardShortcutSettings() {
   const { t } = useLanguage();
   const [enabled, setEnabled] = useState<boolean>(true);
-  const [config, setConfig] = useState<KeyboardShortcutConfig | null>(null);
+  const [config, setConfig] = useState<ResolvedKeyboardShortcutConfig | null>(null);
+  /** The last save was refused (the key is taken); recording stays open for another key. */
+  const [refused, setRefused] = useState<boolean>(false);
   const [recording, setRecording] = useState<RecordingState>({
     action: null,
     modifiers: [],
@@ -29,7 +82,7 @@ export function KeyboardShortcutSettings() {
   const [loading, setLoading] = useState<boolean>(true);
 
   // Use refs to avoid stale closures in event handlers
-  const configRef = useRef<KeyboardShortcutConfig | null>(null);
+  const configRef = useRef<ResolvedKeyboardShortcutConfig | null>(null);
   const enabledRef = useRef<boolean>(true);
   const recordingRef = useRef<RecordingState>({ action: null, modifiers: [], key: null });
 
@@ -79,80 +132,89 @@ export function KeyboardShortcutSettings() {
   }, []);
 
   // Start recording shortcut
-  const startRecording = useCallback((action: 'previous' | 'next') => {
+  const startRecording = useCallback((action: ShortcutSlot) => {
+    setRefused(false);
     setRecording({ action, modifiers: [], key: null });
   }, []);
 
+  /** Saves `slot` = `nextShortcut`; a refusal keeps the editor where it was and says so. */
+  const saveSlot = useCallback(
+    async (slot: ShortcutSlot, nextShortcut: KeyboardShortcut): Promise<boolean> => {
+      const currentConfig = configRef.current;
+      if (!currentConfig) return false;
+      const updatedConfig = buildUpdatedConfig(currentConfig, slot, nextShortcut);
+      try {
+        await keyboardShortcutService.saveConfig(updatedConfig, enabledRef.current);
+        setConfig(updatedConfig);
+        setRefused(false);
+        return true;
+      } catch (error) {
+        console.error('[KeyboardShortcut] Failed to save shortcut:', error);
+        setRefused(true);
+        return false;
+      }
+    },
+    [],
+  );
+
   // Handle key press during recording
-  const handleKeyDown = useCallback(async (e: KeyboardEvent) => {
-    const currentRecording = recordingRef.current;
-    const currentConfig = configRef.current;
-    const currentEnabled = enabledRef.current;
+  const handleKeyDown = useCallback(
+    async (e: KeyboardEvent) => {
+      const currentRecording = recordingRef.current;
+      const currentConfig = configRef.current;
 
-    if (!currentRecording.action) return;
+      if (!currentRecording.action) return;
 
-    e.preventDefault();
-    e.stopPropagation();
+      e.preventDefault();
+      e.stopPropagation();
 
-    // Escape cancels recording
-    if (e.key === 'Escape') {
-      setRecording({ action: null, modifiers: [], key: null });
-      return;
-    }
+      // Escape cancels recording
+      if (e.key === 'Escape') {
+        setRefused(false);
+        setRecording({ action: null, modifiers: [], key: null });
+        return;
+      }
 
-    // Ignore modifier keys alone (they can't be shortcuts by themselves)
-    if (['Alt', 'Control', 'Shift', 'Meta', 'AltGraph'].includes(e.key)) {
-      return;
-    }
+      // Ignore modifier keys alone (they can't be shortcuts by themselves)
+      if (['Alt', 'Control', 'Shift', 'Meta', 'AltGraph'].includes(e.key)) {
+        return;
+      }
 
-    // Accept any key! Normalize arrow keys for consistency
-    let key: ShortcutKey;
-    if (e.key === 'Up') {
-      key = 'ArrowUp';
-    } else if (e.key === 'Down') {
-      key = 'ArrowDown';
-    } else if (e.key === 'Left') {
-      key = 'ArrowLeft';
-    } else if (e.key === 'Right') {
-      key = 'ArrowRight';
-    } else {
-      key = e.key;
-    }
+      // Accept any key; the slot keeps its action and its sequence length (gg / GG).
+      if (!currentConfig) return;
+      const slot = currentRecording.action;
+      const nextShortcut = keyboardShortcutFromEvent({
+        event: e,
+        action: currentConfig[slot].action,
+        sequenceLength: slot === 'first' || slot === 'last' ? 2 : 1,
+      });
 
-    // Extract modifiers
-    const modifiers: ModifierKey[] = [];
-    if (e.altKey) modifiers.push('Alt');
-    if (e.ctrlKey) modifiers.push('Ctrl');
-    if (e.shiftKey) modifiers.push('Shift');
-    if (e.metaKey) modifiers.push('Meta');
+      if (await saveSlot(slot, nextShortcut)) {
+        setRecording({ action: null, modifiers: [], key: null });
+      }
+    },
+    [saveSlot],
+  );
 
-    // Update config
-    if (!currentConfig) return;
+  const handlePanelVv = useCallback(
+    async (checked: boolean) => {
+      await saveSlot('panelToggle', checked ? PANEL_VV : DEFAULT_KEYBOARD_SHORTCUTS.panelToggle);
+    },
+    [saveSlot],
+  );
 
-    const updatedConfig: KeyboardShortcutConfig = {
-      ...currentConfig,
-      [currentRecording.action]: {
-        action: `timeline:${currentRecording.action}` as const,
-        modifiers,
-        key,
-      },
-    };
-
-    try {
-      await keyboardShortcutService.saveConfig(updatedConfig, currentEnabled);
-      setConfig(updatedConfig);
-      setRecording({ action: null, modifiers: [], key: null });
-    } catch (error) {
-      console.error('[KeyboardShortcut] Failed to save shortcut:', error);
-    }
-  }, []);
-
-  // Attach/detach keydown listener
+  // Attach/detach keydown and blur listeners while recording
   useEffect(() => {
     if (recording.action) {
+      const cancelRecording = () => {
+        setRefused(false);
+        setRecording({ action: null, modifiers: [], key: null });
+      };
       window.addEventListener('keydown', handleKeyDown, { capture: true });
+      window.addEventListener('blur', cancelRecording);
       return () => {
         window.removeEventListener('keydown', handleKeyDown, { capture: true });
+        window.removeEventListener('blur', cancelRecording);
       };
     }
   }, [recording.action, handleKeyDown]);
@@ -168,6 +230,25 @@ export function KeyboardShortcutSettings() {
     }
   }, []);
 
+  const recorder = (slot: ShortcutSlot) => (
+    <button
+      type="button"
+      aria-labelledby={`shortcut-label-${slot}`}
+      onClick={() => startRecording(slot)}
+      className={`${RECORDER_CLASS} ${
+        recording.action === slot
+          ? 'border-primary text-primary bg-card'
+          : 'border-border bg-secondary/40 text-foreground hover:bg-secondary'
+      } `}
+    >
+      {recording.action === slot
+        ? t('shortcutPressKey')
+        : config
+          ? keyboardShortcutService.formatShortcut(config[slot])
+          : ''}
+    </button>
+  );
+
   if (loading || !config) {
     return (
       <Card className="p-4">
@@ -180,11 +261,11 @@ export function KeyboardShortcutSettings() {
   }
 
   return (
-    <Card className="p-4 transition-all hover:shadow-md">
+    <Card className="p-4">
       <CardTitle className="mb-4">{t('keyboardShortcuts')}</CardTitle>
-      <CardContent className="space-y-6 p-0">
+      <CardContent className="space-y-4 p-0">
         {/* Enable/Disable Toggle */}
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <Label htmlFor="shortcuts-enabled" className="cursor-pointer text-sm font-medium">
             {t('enableShortcuts')}
           </Label>
@@ -195,67 +276,73 @@ export function KeyboardShortcutSettings() {
           />
         </div>
 
-        {/* Shortcut Configuration */}
+        {/* Timeline shortcuts */}
         {enabled && (
-          <>
-            <div className="grid grid-cols-2 gap-4 pt-2">
-              {/* Previous Node */}
-              <div className="space-y-2">
-                <Label className="text-muted-foreground text-xs font-medium">
-                  {t('previousNode')}
+          <div className="grid grid-cols-2 gap-3">
+            {TIMELINE_SLOTS.map(({ slot, label }) => (
+              <div key={slot} className="space-y-2">
+                <Label
+                  id={`shortcut-label-${slot}`}
+                  className="text-muted-foreground text-xs font-medium"
+                >
+                  {t(label)}
                 </Label>
-                <button
-                  type="button"
-                  onClick={() => startRecording('previous')}
-                  className={`flex w-full items-center justify-center rounded-lg border-2 px-4 py-3 font-mono text-sm font-semibold transition-all ${
-                    recording.action === 'previous'
-                      ? 'border-primary bg-primary/5 text-primary animate-pulse'
-                      : 'border-border hover:border-primary/50 hover:bg-accent'
-                  } `}
-                >
-                  {recording.action === 'previous'
-                    ? 'Press key...'
-                    : keyboardShortcutService.formatShortcut(config.previous)}
-                </button>
+                {recorder(slot)}
               </div>
+            ))}
+          </div>
+        )}
 
-              {/* Next Node */}
-              <div className="space-y-2">
-                <Label className="text-muted-foreground text-xs font-medium">{t('nextNode')}</Label>
-                <button
-                  type="button"
-                  onClick={() => startRecording('next')}
-                  className={`flex w-full items-center justify-center rounded-lg border-2 px-4 py-3 font-mono text-sm font-semibold transition-all ${
-                    recording.action === 'next'
-                      ? 'border-primary bg-primary/5 text-primary animate-pulse'
-                      : 'border-border hover:border-primary/50 hover:bg-accent'
-                  } `}
-                >
-                  {recording.action === 'next'
-                    ? 'Press key...'
-                    : keyboardShortcutService.formatShortcut(config.next)}
-                </button>
-              </div>
+        {/* The panel shortcut works whether or not the timeline shortcuts are on. */}
+        <div className="grid grid-cols-2 gap-3">
+          <div className="space-y-2">
+            <Label
+              id="shortcut-label-panelToggle"
+              className="text-muted-foreground text-xs font-medium"
+            >
+              {t('shortcutPanelToggle')}
+            </Label>
+            {recorder('panelToggle')}
+          </div>
+          <div className="space-y-2">
+            <Label
+              htmlFor="shortcuts-panel-vv"
+              className="text-muted-foreground cursor-pointer text-xs font-medium"
+            >
+              {t('shortcutPanelVv')}
+            </Label>
+            <div className="flex h-9 items-center">
+              <Switch
+                id="shortcuts-panel-vv"
+                checked={keyboardShortcutBindingsEqual(config.panelToggle, PANEL_VV)}
+                onChange={(e) => handlePanelVv(e.target.checked)}
+              />
             </div>
+          </div>
+        </div>
 
-            {/* Hint text */}
-            {recording.action && (
-              <p className="text-muted-foreground animate-in fade-in text-center text-xs">
-                Press Esc to cancel
-              </p>
-            )}
+        {refused && (
+          <p role="alert" className="text-destructive text-center text-xs">
+            {t('shortcutInUse')}
+          </p>
+        )}
 
-            {/* Reset button */}
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={handleReset}
-                className="text-muted-foreground hover:text-foreground text-xs underline-offset-4 transition-colors hover:underline"
-              >
-                {t('resetShortcuts')}
-              </button>
-            </div>
-          </>
+        {/* Hint text */}
+        {recording.action && (
+          <p className="text-muted-foreground text-center text-xs">{t('shortcutEscToCancel')}</p>
+        )}
+
+        {/* Reset button */}
+        {enabled && (
+          <div className="flex justify-center pt-2">
+            <button
+              type="button"
+              onClick={handleReset}
+              className="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm px-1 text-xs underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:outline-none"
+            >
+              {t('resetShortcuts')}
+            </button>
+          </div>
         )}
       </CardContent>
     </Card>

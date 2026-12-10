@@ -1,6 +1,16 @@
 import { isSafari } from '@/core/utils/browser';
 
-import type { PrintableDocumentContent } from './PDFPrintService';
+import { buildKatexExportStyles } from './katexExportStyles';
+import { buildMermaidExportStyles } from './mermaidExportStyles';
+import { isolateMermaidSvgImages } from './mermaidSvgImage';
+
+export interface PrintableDocumentContent {
+  title: string;
+  url: string;
+  exportedAt: string;
+  markdown: string;
+  html: string;
+}
 
 /**
  * Dedicated PDF print path for Deep Research reports.
@@ -17,12 +27,15 @@ export class DeepResearchPDFPrintService {
   private static cleanupFallbackTimer: ReturnType<typeof setTimeout> | null = null;
   private static originalDocumentTitle: string | null = null;
 
-  static async export(content: PrintableDocumentContent): Promise<void> {
+  static async export(
+    content: PrintableDocumentContent,
+    options?: { fontSize?: number },
+  ): Promise<void> {
     this.cleanup();
 
     const container = this.createPrintContainer(content);
     document.body.appendChild(container);
-    this.injectPrintStyles();
+    this.injectPrintStyles(options?.fontSize);
     document.body.classList.add(this.PRINT_BODY_CLASS);
 
     this.originalDocumentTitle = document.title;
@@ -171,7 +184,7 @@ export class DeepResearchPDFPrintService {
           <div class="gv-dr-print-report">${bodyHtml}</div>
         </div>
         <div class="gv-dr-print-footer">
-          <p>Exported from <a href="https://github.com/Nagi-ovo/gemini-voyager">Voyager</a></p>
+          <p>Exported from <a href="https://github.com/voyager-crew/voyager">Voyager</a></p>
           <p>Generated on ${this.escapeHTML(date)}</p>
         </div>
       </div>
@@ -186,6 +199,7 @@ export class DeepResearchPDFPrintService {
 
     const container = document.createElement('div');
     container.innerHTML = trimmed;
+    isolateMermaidSvgImages(container);
     container.querySelectorAll('script, style, template').forEach((element) => element.remove());
 
     const elements = Array.from(container.querySelectorAll<HTMLElement>('*'));
@@ -251,8 +265,14 @@ export class DeepResearchPDFPrintService {
     }
   }
 
-  private static injectPrintStyles(): void {
+  private static injectPrintStyles(fontSize?: number): void {
     if (document.getElementById(this.PRINT_STYLES_ID)) return;
+
+    const basePt = fontSize ?? 11;
+    const coverTitlePt = Math.round(basePt * (36 / 11));
+    const metaPt = Math.max(basePt + 1, 10);
+    const codePt = Math.max(basePt - 2, 8);
+    const footerPt = Math.max(basePt - 2, 8);
 
     const style = document.createElement('style');
     style.id = this.PRINT_STYLES_ID;
@@ -289,6 +309,8 @@ export class DeepResearchPDFPrintService {
         body.${this.PRINT_BODY_CLASS} #${this.PRINT_CONTAINER_ID} * {
           display: revert !important;
         }
+
+        ${buildKatexExportStyles(`body.${this.PRINT_BODY_CLASS} #${this.PRINT_CONTAINER_ID}`, true)}
 
         /* Preserve KaTeX layout primitives after the global display override above.
            Without these, sub/sup scripts (e.g. x_1) may become misaligned in PDF print. */
@@ -386,7 +408,7 @@ export class DeepResearchPDFPrintService {
         }
 
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-cover-title {
-          font-size: 36pt;
+          font-size: ${coverTitlePt}pt;
           font-weight: 800;
           letter-spacing: -0.02em;
           margin: 0 0 1.5em 0;
@@ -396,7 +418,7 @@ export class DeepResearchPDFPrintService {
         }
 
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-meta {
-          font-size: 12pt;
+          font-size: ${metaPt}pt;
           color: #666;
           line-height: 2;
         }
@@ -417,7 +439,7 @@ export class DeepResearchPDFPrintService {
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-content {
           margin: 2em 0;
           line-height: 1.65;
-          font-size: 11pt;
+          font-size: ${basePt}pt;
         }
 
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-report p {
@@ -432,10 +454,20 @@ export class DeepResearchPDFPrintService {
           page-break-inside: avoid;
         }
 
+        ${buildMermaidExportStyles(`body.${this.PRINT_BODY_CLASS} .gv-dr-print-report`, {
+          containerMaxWidth: true,
+          avoidContainerBreak: true,
+          diagramSelector: '> img',
+          diagramMargin: '0.75em auto',
+          avoidDiagramBreak: true,
+          preservePrintBackground: true,
+          diagramMaxHeight: '160mm',
+        })}
+
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-report pre,
         body.${this.PRINT_BODY_CLASS} .gv-dr-print-report code {
           font-family: 'Courier New', monospace;
-          font-size: 9pt;
+          font-size: ${codePt}pt;
           background: #f5f5f5;
           border-radius: 3px;
         }
@@ -458,7 +490,7 @@ export class DeepResearchPDFPrintService {
           margin-top: 2em;
           padding-top: 1em;
           border-top: 1px solid #ccc;
-          font-size: 9pt;
+          font-size: ${footerPt}pt;
           color: #666;
           text-align: center;
         }

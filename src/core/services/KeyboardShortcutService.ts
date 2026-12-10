@@ -1,49 +1,58 @@
-/**
- * KeyboardShortcutService - Manages keyboard shortcuts for timeline navigation
- *
- * Design Patterns:
- * - Singleton: Ensures single instance across application
- * - Strategy: Configurable shortcut matching strategies
- * - Observer: Event-based callback system
- *
- * Features:
- * - Configurable shortcuts with modifier keys
- * - Chrome storage integration for persistence
- * - Type-safe action handling
- * - Collision detection with browser shortcuts
- */
 import { StorageKeys } from '@/core/types/common';
-import type {
-  KeyboardShortcut,
-  KeyboardShortcutConfig,
-  KeyboardShortcutStorage,
-  ModifierKey,
-  ShortcutAction,
-  ShortcutMatch,
+import {
+  DEFAULT_KEYBOARD_SHORTCUTS,
+  type KeyboardShortcut,
+  type KeyboardShortcutConfigInput,
+  type KeyboardShortcutStorage,
+  type ResolvedKeyboardShortcutConfig,
+  type ShortcutAction,
+  type ShortcutMatch,
+  TIMELINE_SHORTCUT_ACTIONS,
+  findKeyboardShortcutConflict,
+  isRestorableKeyboardShortcutStorage,
+  normalizeKeyboardShortcutConfig,
 } from '@/core/types/keyboardShortcut';
 import { isMac } from '@/core/utils/browser';
+import { composedEventTarget, deepActiveElement } from '@/core/utils/composedTarget';
 
 /**
- * Default keyboard shortcuts configuration
- * Using vim-style j/k (convenient, no modifiers needed)
+ * Timeout for key sequence detection (e.g., gg, GG)
  */
-const DEFAULT_SHORTCUTS: KeyboardShortcutConfig = {
-  previous: {
-    action: 'timeline:previous',
-    modifiers: [],
-    key: 'k',
-  },
-  next: {
-    action: 'timeline:next',
-    modifiers: [],
-    key: 'j',
-  },
-};
+const SEQUENCE_TIMEOUT_MS = 500;
+
+/** Only these actions opt into editable targets, and only with a modifier and no sequence. */
+const EDITABLE_MODIFIER_ACTIONS: ReadonlySet<ShortcutAction> = new Set(['panel:toggle']);
+
+/**
+ * For a modifier binding whose character is no ASCII letter or digit (a macOS
+ * Option composition such as "∫" or "√"), the letter or digit its code names
+ * ("B", "V"); null for any other binding, so other layouts keep their key's label.
+ */
+export function printedShortcutKey(
+  shortcut: Pick<KeyboardShortcut, 'key' | 'code' | 'modifiers'>,
+): string | null {
+  if (shortcut.modifiers.length === 0 || /^[A-Za-z0-9]$/.test(shortcut.key)) return null;
+  const printed = /^(?:Key([A-Z])|Digit([0-9]))$/.exec(shortcut.code ?? '');
+  return printed ? (printed[1] ?? printed[2]) : null;
+}
 
 /**
  * Callback type for shortcut actions
  */
 export type ShortcutCallback = (action: ShortcutAction, event: KeyboardEvent) => void;
+
+/** One holder's claim on the page's shortcut session; see `KeyboardShortcutService.acquire`. */
+export interface ShortcutLease {
+  /** Settles once this session's saved config is applied, or when the read is discarded. */
+  readonly ready: Promise<void>;
+  /** Idempotent; only the last outstanding lease ends the session. */
+  release(): void;
+}
+
+interface LoadedShortcutConfig {
+  config: ResolvedKeyboardShortcutConfig;
+  enabled: boolean;
+}
 
 /**
  * KeyboardShortcutService class
@@ -52,16 +61,29 @@ export type ShortcutCallback = (action: ShortcutAction, event: KeyboardEvent) =>
 export class KeyboardShortcutService {
   private static instance: KeyboardShortcutService | null = null;
 
-  private config: KeyboardShortcutConfig;
+  private config: ResolvedKeyboardShortcutConfig;
   private enabled: boolean = true;
-  private listeners: Set<ShortcutCallback> = new Set();
+  private listeners = new Map<ShortcutCallback, readonly ShortcutAction[]>();
   private keydownHandler: ((e: KeyboardEvent) => void) | null = null;
   private storageChangeHandler:
     | ((changes: Record<string, chrome.storage.StorageChange>, areaName: string) => void)
     | null = null;
 
+  /** A new session starts when the first lease is taken and ends with the last release. */
+  private sessionEpoch = 0;
+  /** Bumped by every live config change, so an initial read that began earlier cannot win. */
+  private liveRevision = 0;
+  private readonly leases = new Set<symbol>();
+  private sessionReady: Promise<void> = Promise.resolve();
+  /** The lease `init()` holds for callers that predate leases (the popup); destroy() ends it. */
+  private initLease: ShortcutLease | null = null;
+
+  // Key sequence tracking (for gg → first, GG → last)
+  private lastSequenceSignature: string | null = null;
+  private lastSequenceTime: number = 0;
+
   private constructor() {
-    this.config = DEFAULT_SHORTCUTS;
+    this.config = normalizeKeyboardShortcutConfig(undefined);
   }
 
   /**
@@ -75,62 +97,107 @@ export class KeyboardShortcutService {
   }
 
   /**
-   * Initialize service: load config and attach listeners
+   * Initialize service: load config and attach listeners until destroy(). Content pages take a
+   * lease with `acquire()` instead, so the last one to leave hands the keys back to the page.
    */
   async init(): Promise<void> {
-    await this.loadConfig();
-    this.attachKeyboardListener();
-    this.attachStorageListener();
+    if (!this.initLease) this.initLease = this.acquire();
+    await this.initLease.ready;
   }
 
   /**
-   * Load configuration from chrome storage
+   * Hold the shortcut session open. The first lease opens a session and reads the saved config;
+   * the last release closes it. Keys are only claimed while a listener is registered (`on`).
    */
-  private async loadConfig(): Promise<void> {
-    try {
-      if (typeof chrome !== 'undefined' && chrome.storage?.sync) {
-        const result = await chrome.storage.sync.get(StorageKeys.TIMELINE_SHORTCUTS);
-        const stored = result[StorageKeys.TIMELINE_SHORTCUTS] as
-          | KeyboardShortcutStorage
-          | undefined;
+  acquire(): ShortcutLease {
+    const token = Symbol('shortcut-lease');
+    this.leases.add(token);
+    if (this.leases.size === 1) this.openSession();
+    return { ready: this.sessionReady, release: () => this.release(token) };
+  }
 
-        if (stored?.shortcuts) {
-          this.config = this.validateConfig(stored.shortcuts)
-            ? stored.shortcuts
-            : DEFAULT_SHORTCUTS;
-          this.enabled = stored.enabled ?? true;
-        }
+  private release(token: symbol): void {
+    if (!this.leases.delete(token) || this.leases.size > 0) return;
+    this.closeSession();
+  }
+
+  private openSession(): void {
+    const epoch = ++this.sessionEpoch;
+    const revision = this.liveRevision;
+    // Listen before reading: a change that lands during the read must be seen to outrank it.
+    this.attachStorageListener();
+    this.sessionReady = this.loadConfig().then((loaded) => {
+      // A read from a closed session must not overwrite the config of the session after it.
+      if (epoch !== this.sessionEpoch) return;
+      if (loaded && revision === this.liveRevision) this.applyConfig(loaded);
+      this.attachKeyboardListener();
+    });
+  }
+
+  private closeSession(): void {
+    this.sessionEpoch += 1;
+    this.detachListeners();
+    this.resetSequence();
+  }
+
+  private applyConfig({ config, enabled }: LoadedShortcutConfig): void {
+    this.config = config;
+    this.enabled = enabled;
+  }
+
+  /**
+   * Read the saved configuration; the caller decides whether it may still be applied.
+   * Resolves null when nothing is saved.
+   */
+  private async loadConfig(): Promise<LoadedShortcutConfig | null> {
+    try {
+      let stored: unknown;
+      if (typeof chrome !== 'undefined' && chrome.storage?.sync) {
+        const result: Record<string, unknown> =
+          (await chrome.storage.sync.get(StorageKeys.TIMELINE_SHORTCUTS)) ?? {};
+        stored = result[StorageKeys.TIMELINE_SHORTCUTS];
       } else {
         // Fallback to localStorage
-        const stored = localStorage.getItem(StorageKeys.TIMELINE_SHORTCUTS);
-        if (stored) {
-          const parsed = JSON.parse(stored) as KeyboardShortcutStorage;
-          this.config = this.validateConfig(parsed.shortcuts)
-            ? parsed.shortcuts
-            : DEFAULT_SHORTCUTS;
-          this.enabled = parsed.enabled ?? true;
-        }
+        const raw = localStorage.getItem(StorageKeys.TIMELINE_SHORTCUTS);
+        if (!raw) return null;
+        stored = JSON.parse(raw) as unknown;
       }
+      return this.readStoredConfig(stored);
     } catch (error) {
       console.warn('[KeyboardShortcut] Failed to load config, using defaults:', error);
-      this.config = DEFAULT_SHORTCUTS;
-      this.enabled = true;
+      return { config: normalizeKeyboardShortcutConfig(undefined), enabled: true };
     }
+  }
+
+  private readStoredConfig(stored: unknown): LoadedShortcutConfig | null {
+    if (typeof stored !== 'object' || stored === null || !('shortcuts' in stored)) return null;
+    return {
+      config: normalizeKeyboardShortcutConfig(stored.shortcuts),
+      enabled:
+        !('enabled' in stored) || typeof stored.enabled !== 'boolean' ? true : stored.enabled,
+    };
   }
 
   /**
    * Save configuration to chrome storage
    */
-  async saveConfig(config: KeyboardShortcutConfig, enabled: boolean = this.enabled): Promise<void> {
-    if (!this.validateConfig(config)) {
+  async saveConfig(
+    config: KeyboardShortcutConfigInput,
+    enabled: boolean = this.enabled,
+  ): Promise<void> {
+    if (!isRestorableKeyboardShortcutStorage({ shortcuts: config, enabled })) {
       throw new Error('Invalid shortcut configuration');
     }
+    const normalized = normalizeKeyboardShortcutConfig(config, this.config.panelToggle);
+    const conflict = findKeyboardShortcutConflict(normalized);
+    // An ambiguous save must leave both the live bindings and the stored choice intact.
+    if (conflict) throw new Error(`Conflicting shortcut bindings: ${conflict.join(', ')}`);
 
-    this.config = config;
-    this.enabled = enabled;
+    this.liveRevision += 1;
+    this.applyConfig({ config: normalized, enabled });
 
     const storage: KeyboardShortcutStorage = {
-      shortcuts: config,
+      shortcuts: normalized,
       enabled,
     };
 
@@ -147,52 +214,55 @@ export class KeyboardShortcutService {
   }
 
   /**
-   * Validate shortcut configuration
-   */
-  private validateConfig(config: KeyboardShortcutConfig): boolean {
-    try {
-      return !!(
-        config.previous &&
-        config.next &&
-        this.isValidShortcut(config.previous) &&
-        this.isValidShortcut(config.next)
-      );
-    } catch {
-      return false;
-    }
-  }
-
-  /**
-   * Validate individual shortcut
-   */
-  private isValidShortcut(shortcut: KeyboardShortcut): boolean {
-    const validModifiers: ModifierKey[] = ['Alt', 'Ctrl', 'Shift', 'Meta'];
-
-    return (
-      Array.isArray(shortcut.modifiers) &&
-      shortcut.modifiers.every((m) => validModifiers.includes(m)) &&
-      typeof shortcut.key === 'string' &&
-      shortcut.key.length > 0
-    );
-  }
-
-  /**
    * Attach keyboard event listener
    */
   private attachKeyboardListener(): void {
     if (this.keydownHandler) return;
 
     this.keydownHandler = (event: KeyboardEvent) => {
-      if (!this.enabled) return;
+      // Nobody would act on a match, so the key belongs to the page.
+      if (this.listeners.size === 0) return;
 
-      // Ignore shortcuts when user is typing in input fields
-      if (this.isTypingInInputField(event)) return;
+      if (this.isImeComposing(event)) {
+        this.resetSequence();
+        return;
+      }
 
-      const match = this.matchShortcut(event);
+      const editing = this.isTypingInInputField(event);
+      if (editing) this.resetSequence();
+      const available = Object.values(this.config).filter(
+        (shortcut) =>
+          (this.enabled || shortcut.action === 'panel:toggle') &&
+          this.hasListener(shortcut.action) &&
+          (!editing ||
+            (EDITABLE_MODIFIER_ACTIONS.has(shortcut.action) &&
+              shortcut.modifiers.length > 0 &&
+              (shortcut.sequenceLength ?? 1) === 1)),
+      );
+      // Old backups may already contain conflicts. Keep the core panel reachable without
+      // rewriting those choices; without a panel subscriber, timeline matching stays unchanged.
+      const panel = available.find(
+        (shortcut) => shortcut.action === 'panel:toggle' && this.isShortcutPressed(event, shortcut),
+      );
+      const shortcuts = panel ? [panel] : available;
+
+      // Check for key sequences first (gg → first, GG → last)
+      const sequenceMatch = editing ? null : this.matchSequence(event, shortcuts);
+      if (sequenceMatch) {
+        event.preventDefault();
+        event.stopPropagation();
+        this.notifyListeners(sequenceMatch.action, event);
+        return;
+      }
+
+      const match = this.matchShortcut(event, shortcuts);
       if (match) {
         event.preventDefault();
         event.stopPropagation();
-        this.notifyListeners(match.action, event);
+        this.resetSequence();
+        // Holding Option+V must neither toggle repeatedly nor start typing its layout character.
+        if (match.action !== 'panel:toggle' || !event.repeat)
+          this.notifyListeners(match.action, event);
       }
     };
 
@@ -204,34 +274,44 @@ export class KeyboardShortcutService {
    * Prevents shortcuts from interfering with text input
    */
   private isTypingInInputField(event: KeyboardEvent): boolean {
-    const target = event.target as HTMLElement;
-    if (!target) return false;
+    return (
+      this.isEditableElement(composedEventTarget(event)) ||
+      this.isEditableElement(deepActiveElement())
+    );
+  }
+
+  private isEditableElement(target: EventTarget | Element | null): boolean {
+    if (!(target instanceof Element)) return false;
 
     const tagName = target.tagName.toLowerCase();
-    const isEditable = target.isContentEditable;
     const isInput = tagName === 'input' || tagName === 'textarea' || tagName === 'select';
+    if (isInput) return true;
 
-    return isEditable || isInput;
+    return (
+      (target instanceof HTMLElement && target.isContentEditable) ||
+      Boolean(target.closest('[contenteditable="true"], [role="textbox"]'))
+    );
+  }
+
+  private isImeComposing(event: KeyboardEvent): boolean {
+    return event.isComposing || event.key === 'Process' || event.keyCode === 229;
   }
 
   /**
    * Attach storage change listener for cross-tab sync
    */
   private attachStorageListener(): void {
+    // Timeline remounts reuse this singleton; keep the one handler closeSession() can remove.
+    if (this.storageChangeHandler) return;
+
     if (typeof chrome !== 'undefined' && chrome.storage?.onChanged) {
       this.storageChangeHandler = (changes, areaName) => {
         if (areaName !== 'sync') return;
-        if (changes[StorageKeys.TIMELINE_SHORTCUTS]) {
-          const newValue = changes[StorageKeys.TIMELINE_SHORTCUTS].newValue as
-            | KeyboardShortcutStorage
-            | undefined;
-          if (newValue?.shortcuts) {
-            this.config = this.validateConfig(newValue.shortcuts)
-              ? newValue.shortcuts
-              : DEFAULT_SHORTCUTS;
-            this.enabled = newValue.enabled ?? true;
-          }
-        }
+        const change = changes[StorageKeys.TIMELINE_SHORTCUTS];
+        if (!change) return;
+        this.liveRevision += 1;
+        const loaded = this.readStoredConfig(change.newValue);
+        if (loaded) this.applyConfig(loaded);
       };
 
       chrome.storage.onChanged.addListener(this.storageChangeHandler);
@@ -241,16 +321,13 @@ export class KeyboardShortcutService {
   /**
    * Match keyboard event to shortcut (Strategy Pattern)
    */
-  private matchShortcut(event: KeyboardEvent): ShortcutMatch | null {
-    const shortcuts = [
-      { action: 'timeline:previous' as const, config: this.config.previous },
-      { action: 'timeline:next' as const, config: this.config.next },
-    ];
-
-    // Check if any shortcut matches
-    for (const { action, config } of shortcuts) {
-      if (this.isShortcutPressed(event, config)) {
-        return { action, event };
+  private matchShortcut(
+    event: KeyboardEvent,
+    shortcuts: readonly KeyboardShortcut[],
+  ): ShortcutMatch | null {
+    for (const shortcut of shortcuts) {
+      if ((shortcut.sequenceLength ?? 1) === 1 && this.isShortcutPressed(event, shortcut)) {
+        return { action: shortcut.action, event };
       }
     }
 
@@ -262,7 +339,7 @@ export class KeyboardShortcutService {
    */
   private isShortcutPressed(event: KeyboardEvent, shortcut: KeyboardShortcut): boolean {
     // Check key match
-    if (event.key !== shortcut.key) return false;
+    if (shortcut.code ? event.code !== shortcut.code : event.key !== shortcut.key) return false;
 
     // Check modifier matches
     const hasAlt = shortcut.modifiers.includes('Alt');
@@ -279,10 +356,57 @@ export class KeyboardShortcutService {
   }
 
   /**
+   * Match key sequence (gg → timeline:first, GG → timeline:last)
+   */
+  private matchSequence(
+    event: KeyboardEvent,
+    shortcuts: readonly KeyboardShortcut[],
+  ): ShortcutMatch | null {
+    // Don't process sequences on key repeat (held down)
+    if (event.repeat) return null;
+
+    const now = Date.now();
+
+    for (const config of shortcuts) {
+      if ((config.sequenceLength ?? 1) <= 1 || !this.isShortcutPressed(event, config)) {
+        continue;
+      }
+
+      const signature = this.getShortcutSignature(config);
+      if (
+        this.lastSequenceSignature === signature &&
+        now - this.lastSequenceTime < SEQUENCE_TIMEOUT_MS
+      ) {
+        this.resetSequence();
+        return { action: config.action, event };
+      }
+
+      this.lastSequenceSignature = signature;
+      this.lastSequenceTime = now;
+      return null;
+    }
+
+    // Any other key resets the sequence
+    this.resetSequence();
+    return null;
+  }
+
+  private resetSequence(): void {
+    this.lastSequenceSignature = null;
+    this.lastSequenceTime = 0;
+  }
+
+  private getShortcutSignature(shortcut: KeyboardShortcut): string {
+    const modifiers = [...shortcut.modifiers].sort().join('+');
+    return `${shortcut.action}|${modifiers}|${shortcut.code ?? shortcut.key}|${shortcut.sequenceLength ?? 1}`;
+  }
+
+  /**
    * Notify all registered listeners (Observer Pattern)
    */
   private notifyListeners(action: ShortcutAction, event: KeyboardEvent): void {
-    this.listeners.forEach((callback) => {
+    this.listeners.forEach((actions, callback) => {
+      if (!actions.includes(action)) return;
       try {
         callback(action, event);
       } catch (error) {
@@ -291,11 +415,12 @@ export class KeyboardShortcutService {
     });
   }
 
-  /**
-   * Register a shortcut callback
-   */
-  on(callback: ShortcutCallback): () => void {
-    this.listeners.add(callback);
+  /** Existing callers receive timeline actions; the shell opts in with ['panel:toggle']. */
+  on(
+    callback: ShortcutCallback,
+    actions: readonly ShortcutAction[] = TIMELINE_SHORTCUT_ACTIONS,
+  ): () => void {
+    this.listeners.set(callback, actions);
     // Return unsubscribe function
     return () => this.off(callback);
   }
@@ -307,12 +432,16 @@ export class KeyboardShortcutService {
     this.listeners.delete(callback);
   }
 
+  private hasListener(action: ShortcutAction): boolean {
+    return [...this.listeners.values()].some((actions) => actions.includes(action));
+  }
+
   /**
    * Get current configuration
    */
-  getConfig(): { config: KeyboardShortcutConfig; enabled: boolean } {
+  getConfig(): { config: ResolvedKeyboardShortcutConfig; enabled: boolean } {
     return {
-      config: { ...this.config },
+      config: structuredClone(this.config),
       enabled: this.enabled,
     };
   }
@@ -321,14 +450,13 @@ export class KeyboardShortcutService {
    * Reset to default shortcuts
    */
   async resetToDefaults(): Promise<void> {
-    await this.saveConfig(DEFAULT_SHORTCUTS, true);
+    await this.saveConfig(DEFAULT_KEYBOARD_SHORTCUTS, true);
   }
 
   /**
    * Enable/disable shortcuts
    */
   async setEnabled(enabled: boolean): Promise<void> {
-    this.enabled = enabled;
     await this.saveConfig(this.config, enabled);
   }
 
@@ -350,27 +478,50 @@ export class KeyboardShortcutService {
       Escape: 'Esc',
     };
 
-    const key = keySymbols[shortcut.key] || shortcut.key;
+    const formatSingleShortcut = (singleShortcut: KeyboardShortcut): string => {
+      const key = keySymbols[singleShortcut.key] || singleShortcut.key;
 
-    if (shortcut.modifiers.length === 0) {
-      return key;
+      if (singleShortcut.modifiers.length === 0) {
+        return key;
+      }
+
+      const mac = isMac();
+      const modifierSymbols: Record<string, string> = mac
+        ? { Meta: '⌘', Alt: '⌥', Ctrl: '⌃', Shift: '⇧' }
+        : { Meta: 'Win', Alt: 'Alt', Ctrl: 'Ctrl', Shift: 'Shift' };
+
+      const modifiers = singleShortcut.modifiers.map((m) => modifierSymbols[m] || m);
+      const parts = [...modifiers, printedShortcutKey(singleShortcut) ?? key];
+      return parts.join(mac ? '' : ' + ');
+    };
+
+    const sequenceLength = shortcut.sequenceLength ?? 1;
+    if (sequenceLength <= 1) {
+      return formatSingleShortcut(shortcut);
     }
 
-    // Map modifier keys based on platform
-    const mac = isMac();
-    const modifierSymbols: Record<string, string> = mac
-      ? { Meta: '⌘', Alt: '⌥', Ctrl: '⌃', Shift: '⇧' }
-      : { Meta: 'Win', Alt: 'Alt', Ctrl: 'Ctrl', Shift: 'Shift' };
+    if (
+      shortcut.key.length === 1 &&
+      (shortcut.modifiers.length === 0 ||
+        (shortcut.modifiers.length === 1 && shortcut.modifiers[0] === 'Shift'))
+    ) {
+      return shortcut.key.repeat(sequenceLength);
+    }
 
-    const modifiers = shortcut.modifiers.map((m) => modifierSymbols[m] || m);
-    const parts = [...modifiers, key];
-    return parts.join(mac ? '' : ' + ');
+    return Array.from({ length: sequenceLength }, () => formatSingleShortcut(shortcut)).join(' ');
   }
 
   /**
-   * Cleanup service
+   * Page fallback: end the session whoever still holds a lease, and drop every listener.
    */
   destroy(): void {
+    this.leases.clear();
+    this.initLease = null;
+    this.closeSession();
+    this.listeners.clear();
+  }
+
+  private detachListeners(): void {
     if (this.keydownHandler) {
       window.removeEventListener('keydown', this.keydownHandler, { capture: true });
       this.keydownHandler = null;
@@ -380,8 +531,6 @@ export class KeyboardShortcutService {
       chrome.storage.onChanged.removeListener(this.storageChangeHandler);
       this.storageChangeHandler = null;
     }
-
-    this.listeners.clear();
   }
 }
 

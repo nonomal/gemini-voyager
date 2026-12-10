@@ -4,8 +4,28 @@
     "description": "Extension name"
   },
   "extDescription": {
-    "message": "Supercharge your Gemini™ experience: timeline, folders, prompt vault, and chat export.",
+    "message": "A better workspace for Gemini™, Claude™, ChatGPT™, and DeepSeek™ — prompts, reading tools, organization, export, and more.",
     "description": "Extension description"
+  },
+  "timelineStyle": {
+    "message": "Timeline style",
+    "description": "Timeline visual style label"
+  },
+  "timelineStyleDots": {
+    "message": "Nodes",
+    "description": "Classic timeline node style"
+  },
+  "timelineStyleCompact": {
+    "message": "Compact",
+    "description": "Compact timeline index style"
+  },
+  "timelineStyleRuler": {
+    "message": "Ruler",
+    "description": "Timeline ruler tick style"
+  },
+  "timelineCompactOpenPreview": {
+    "message": "Open timeline preview",
+    "description": "Accessible label for the compact timeline rail"
   },
   "scrollMode": {
     "message": "Scroll mode",
@@ -23,9 +43,21 @@
     "message": "Hide outer container",
     "description": "Hide outer container label"
   },
+  "hideOuterContainerDotsOnly": {
+    "message": "Only applies to the Nodes style",
+    "description": "Why the hide outer container toggle is disabled: the ruler and compact timeline styles draw no container"
+  },
   "draggableTimeline": {
     "message": "Draggable Timeline",
     "description": "Draggable Timeline label"
+  },
+  "pinTimelinePreview": {
+    "message": "Pin preview panel",
+    "description": "Pin timeline preview panel toggle label"
+  },
+  "pinTimelinePreviewHint": {
+    "message": "Keep the preview panel open beside the timeline.",
+    "description": "Pin timeline preview panel feature hint"
   },
   "enableMarkerLevel": {
     "message": "Enable Node Levels",
@@ -39,10 +71,6 @@
     "message": "Experimental",
     "description": "Experimental feature label"
   },
-  "resetPosition": {
-    "message": "Reset Position",
-    "description": "Reset Position button"
-  },
   "resetTimelinePosition": {
     "message": "Reset Timeline Position",
     "description": "Reset timeline position button in timeline options"
@@ -51,9 +79,9 @@
     "message": "Language",
     "description": "Language label"
   },
-  "pm_title": {
-    "message": "Voyager",
-    "description": "Prompt Manager title"
+  "languageSwitchTo": {
+    "message": "Switch to {language}",
+    "description": "Tooltip on the popup's language button; {language} is the target language's native name (e.g. English, 中文)"
   },
   "pm_add": {
     "message": "Add",
@@ -63,6 +91,22 @@
     "message": "Search prompts or tags",
     "description": "Search placeholder"
   },
+  "popupSettingsSearchPlaceholder": {
+    "message": "Search settings",
+    "description": "Popup settings search input placeholder"
+  },
+  "popupSettingsSearchExamples": {
+    "message": "Search, e.g. “width”, “timeline”",
+    "description": "Placeholder of the popup settings search, with two example searches"
+  },
+  "popupSettingsSearchClear": {
+    "message": "Clear search",
+    "description": "Popup settings search clear button label"
+  },
+  "popupSettingsSearchNoResults": {
+    "message": "No settings match your search",
+    "description": "Popup settings search empty state"
+  },
   "pm_import": {
     "message": "Import",
     "description": "Import button"
@@ -70,6 +114,10 @@
   "pm_export": {
     "message": "Export",
     "description": "Export button"
+  },
+  "pm_export_format": {
+    "message": "Export format",
+    "description": "Button that opens the Saved Library export format menu"
   },
   "pm_prompt_placeholder": {
     "message": "Prompt text",
@@ -103,6 +151,33 @@
     "message": "Copied",
     "description": "Copied notice"
   },
+  "pm_inserted": {
+    "message": "Inserted",
+    "description": "Prompt inserted into the chat input"
+  },
+  "pm_fill_title": {
+    "message": "Fill in the variables",
+    "description": "Accessible name of the template variable fill surface"
+  },
+  "pm_fill_insert": {
+    "message": "Insert",
+    "description": "Insert the prompt with the entered variable values"
+  },
+  "pm_fill_copy": {
+    "message": "Copy",
+    "description": "Copy the prompt with the entered variable values"
+  },
+  "pm_fill_keep_raw": {
+    "message": "Keep as is",
+    "description": "Insert the prompt body with its placeholders untouched"
+  },
+  "pm_sent_chip_hint": {
+    "message": "Click to show what was sent"
+  },
+  "pm_convert_braces": {
+    "message": "Turn {name} into {{name}}",
+    "description": "Action that rewrites single-brace placeholders as template variables"
+  },
   "pm_delete": {
     "message": "Delete",
     "description": "Delete prompt"
@@ -123,9 +198,17 @@
     "message": "Invalid file format",
     "description": "Import invalid"
   },
+  "pm_import_empty": {
+    "message": "Import file contains no prompts",
+    "description": "Import file is valid but empty"
+  },
   "pm_import_success": {
     "message": "Imported {count} prompts",
     "description": "Import success"
+  },
+  "promptNameConflictsDetected": {
+    "message": "Kept all prompts. {count} have duplicate names and cannot use / until renamed",
+    "description": "Non-blocking notice when import or cloud merge preserves duplicate prompt names"
   },
   "pm_duplicate": {
     "message": "Duplicate prompt",
@@ -134,6 +217,22 @@
   "pm_deleted": {
     "message": "Deleted",
     "description": "Deleted notice"
+  },
+  "pm_save_failed": {
+    "message": "Couldn't save your change. It was undone.",
+    "description": "Prompt Manager notice: a change could not be saved and was rolled back"
+  },
+  "pm_edit_target_deleted": {
+    "message": "This prompt was deleted elsewhere. Save again to keep it as a new prompt.",
+    "description": "Prompt Manager hint: the prompt being edited was deleted in another tab; saving again adds the draft as a new prompt"
+  },
+  "pm_library_unavailable": {
+    "message": "Prompts are not responding. Your last change is still being saved; try again shortly.",
+    "description": "Prompt Manager notice: an earlier change is still waiting for a reply, so new edits are refused until it arrives"
+  },
+  "pm_library_load_failed": {
+    "message": "Couldn't load your prompts. Trying again; retry in a moment.",
+    "description": "Prompt Manager notice: the prompt library could not be read yet, so an edit was refused and a new read started"
   },
   "pm_edit": {
     "message": "Edit",
@@ -146,6 +245,18 @@
   "pm_collapse": {
     "message": "Collapse",
     "description": "Collapse prompt text"
+  },
+  "pm_reorder": {
+    "message": "Drag to reorder (↑/↓ keys)",
+    "description": "Prompt list reorder handle"
+  },
+  "pm_pin": {
+    "message": "Pin to top",
+    "description": "Pin a prompt above the rest"
+  },
+  "pm_unpin": {
+    "message": "Unpin",
+    "description": "Remove a prompt from the pinned group"
   },
   "pm_saved": {
     "message": "Saved",
@@ -163,45 +274,57 @@
     "message": "Please click the extension icon in the browser toolbar to open settings",
     "description": "Settings open failed message"
   },
-  "pm_backup": {
-    "message": "Local Backup",
-    "description": "Local backup button"
-  },
-  "pm_backup_tooltip": {
-    "message": "Backup prompts and folders to a timestamped folder",
-    "description": "Backup button tooltip"
-  },
-  "pm_backup_cancelled": {
-    "message": "Backup cancelled",
-    "description": "Backup cancelled hint"
-  },
-  "pm_backup_error": {
-    "message": "✗ Backup failed",
-    "description": "Backup failed hint"
-  },
-  "pm_backup_hint_options": {
-    "message": "The feature is integrated into the Prompt Manager on the Gemini page.",
-    "description": "Backup hint in options page"
-  },
-  "pm_backup_step1": {
-    "message": "Open the Gemini page (gemini.google.com)",
-    "description": "Backup step 1"
-  },
-  "pm_backup_step2": {
-    "message": "Click the extension icon in the bottom-right to open Prompt Manager",
-    "description": "Backup step 2"
-  },
-  "pm_backup_step3": {
-    "message": "Click the \"💾 Local Backup\" button and select a backup folder",
-    "description": "Backup step 3"
-  },
-  "pm_backup_note": {
-    "message": "Backups include all prompts and folders, saved in a timestamped folder (format: backup-YYYYMMDD-HHMMSS)",
-    "description": "Backup feature note"
-  },
   "pm_theme_light": {
     "message": "Switch to light mode",
     "description": "Theme toggle tooltip - switch to light"
+  },
+  "pm_view_compact": {
+    "message": "Switch to compact list",
+    "description": "View-mode toggle tooltip - switch from comfortable cards to compact single-line rows"
+  },
+  "pm_view_comfortable": {
+    "message": "Switch to comfortable view",
+    "description": "View-mode toggle tooltip - switch from compact rows to comfortable cards with markdown preview"
+  },
+  "pm_name_placeholder": {
+    "message": "Name",
+    "description": "Placeholder for the required prompt name input"
+  },
+  "pm_name_required": {
+    "message": "Prompt name is required",
+    "description": "Validation shown when saving a prompt without a name"
+  },
+  "pm_name_duplicate": {
+    "message": "Prompt name already exists",
+    "description": "Validation shown when saving a prompt with an existing name"
+  },
+  "pm_name_conflict_badge": {
+    "message": "Duplicate name. Rename to use /",
+    "description": "Badge shown on prompts excluded from slash completion by a duplicate name"
+  },
+  "pm_open_prompt_manager": {
+    "message": "Open Prompt Manager",
+    "description": "Saved Library footer button for returning to Prompt Manager"
+  },
+  "pm_starred_library": {
+    "message": "Saved Library",
+    "description": "Prompt Manager saved stars and highlights library title and entry button"
+  },
+  "pm_starred_no_results": {
+    "message": "No starred messages match your search",
+    "description": "Empty state when starred search has no matches"
+  },
+  "pm_starred_untitled": {
+    "message": "Untitled conversation",
+    "description": "Fallback title for starred messages without a conversation title"
+  },
+  "pm_starred_open": {
+    "message": "Open starred message",
+    "description": "Tooltip for opening a starred message from Prompt Manager"
+  },
+  "pm_starred_load_error": {
+    "message": "Failed to load starred messages",
+    "description": "Error shown when starred messages cannot be loaded"
   },
   "pm_theme_dark": {
     "message": "Switch to dark mode",
@@ -231,9 +354,17 @@
     "message": "Update source not synced yet, please try again in a few hours",
     "description": "Shown on Safari when the DMG file is not yet available on GitHub releases"
   },
+  "fableVerifiedBadgeAlt": {
+    "message": "Fable 5 Verified",
+    "description": "Alt text for the Fable 5 Verified badge in the popup footer"
+  },
   "starProject": {
-    "message": "Support me ⭐",
+    "message": "Star on GitHub",
     "description": "Github callout"
+  },
+  "sponsorMe": {
+    "message": "Sponsor the developer",
+    "description": "Sponsor callout"
   },
   "officialDocs": {
     "message": "Official Docs",
@@ -247,33 +378,65 @@
     "message": "Folders",
     "description": "Folder section title"
   },
+  "folder_account_unknown": {
+    "message": "Can't confirm which account this page is signed in to, so folders are hidden. They're still saved.",
+    "description": "Shown in the folder panel when account isolation cannot read which account the page is signed in to"
+  },
+  "folder_activity_turn_on": {
+    "message": "Turn on Activity view",
+    "description": "Enable the attention-first Activity view"
+  },
+  "folder_activity_turn_off": {
+    "message": "Turn off Activity view",
+    "description": "Disable the attention-first Activity view"
+  },
+  "folder_activity_priority": {
+    "message": "Priority",
+    "description": "Conversations active in the last three hours"
+  },
+  "folder_activity_today": {
+    "message": "Today",
+    "description": "Conversations active today"
+  },
+  "folder_activity_yesterday": {
+    "message": "Yesterday",
+    "description": "Conversations active yesterday"
+  },
+  "folder_activity_empty": {
+    "message": "No conversations in folders yet",
+    "description": "Activity view empty state"
+  },
+  "folder_activity_top_level": {
+    "message": "Top level",
+    "description": "Conversation outside a named folder"
+  },
   "folder_create": {
     "message": "Create folder",
     "description": "Create folder button tooltip"
+  },
+  "folder_search_placeholder": {
+    "message": "Search folders and chats",
+    "description": "Folder sidebar search input placeholder"
+  },
+  "folder_search_mode_folder": {
+    "message": "Folder only",
+    "description": "Badge shown while folder-only search mode is active"
+  },
+  "folder_search_empty": {
+    "message": "No matching folders or chats",
+    "description": "Folder sidebar empty state when search has no matches"
   },
   "folder_name_prompt": {
     "message": "Enter folder name:",
     "description": "Create folder name prompt"
   },
-  "folder_rename_prompt": {
-    "message": "Enter new name:",
-    "description": "Rename folder prompt"
-  },
   "folder_delete_confirm": {
     "message": "Delete this folder and all its contents?",
     "description": "Delete folder confirmation"
   },
-  "folder_create_subfolder": {
-    "message": "Create subfolder",
-    "description": "Create subfolder menu item"
-  },
   "folder_rename": {
     "message": "Rename",
     "description": "Rename folder menu item"
-  },
-  "folder_change_color": {
-    "message": "Change Color",
-    "description": "Change folder color menu item"
   },
   "folder_delete": {
     "message": "Delete",
@@ -307,10 +470,6 @@
     "message": "Purple",
     "description": "Purple folder color name"
   },
-  "folder_color_pink": {
-    "message": "Pink",
-    "description": "Pink folder color name"
-  },
   "folder_color_custom": {
     "message": "Custom",
     "description": "Custom folder color name"
@@ -319,25 +478,13 @@
     "message": "No folders yet",
     "description": "Empty state placeholder when no folders exist"
   },
-  "folder_pin": {
-    "message": "Pin folder",
-    "description": "Pin folder menu item"
-  },
-  "folder_unpin": {
-    "message": "Unpin folder",
-    "description": "Unpin folder menu item"
-  },
-  "folder_remove_conversation": {
-    "message": "Remove from folder",
-    "description": "Remove conversation button tooltip"
+  "folder_remove_conversation_action": {
+    "message": "Remove",
+    "description": "Short confirmation button label for removing a conversation from a folder"
   },
   "folder_remove_conversation_confirm": {
     "message": "Remove \"{title}\" from this folder?",
     "description": "Remove conversation confirmation"
-  },
-  "conversation_more": {
-    "message": "More options",
-    "description": "Conversation more options button tooltip"
   },
   "conversation_move_to_folder": {
     "message": "Move to folder",
@@ -359,6 +506,34 @@
     "message": "Wide",
     "description": "Wide chat width label"
   },
+  "chatFontSize": {
+    "message": "Chat font size",
+    "description": "Chat message font size adjustment label"
+  },
+  "chatFontSizeSmall": {
+    "message": "Small",
+    "description": "Small font size label"
+  },
+  "chatFontSizeLarge": {
+    "message": "Large",
+    "description": "Large font size label"
+  },
+  "chatLineHeight": {
+    "message": "Chat spacing",
+    "description": "Chat message spacing adjustment label"
+  },
+  "chatLineHeightTight": {
+    "message": "Tight",
+    "description": "Tight chat line spacing label"
+  },
+  "chatLineHeightLoose": {
+    "message": "Loose",
+    "description": "Loose chat line spacing label"
+  },
+  "chatParagraphSpacing": {
+    "message": "Chat paragraph spacing",
+    "description": "Chat message paragraph spacing adjustment label"
+  },
   "sidebarWidth": {
     "message": "Sidebar width",
     "description": "Sidebar width adjustment label"
@@ -372,12 +547,20 @@
     "description": "Wide sidebar width label"
   },
   "formula_copied": {
-    "message": "✓ Formula copied",
+    "message": "Formula copied",
     "description": "Formula copied success message"
   },
   "formula_copy_failed": {
-    "message": "✗ Failed to copy",
+    "message": "Failed to copy",
     "description": "Formula copy failed message"
+  },
+  "enableFormulaCopy": {
+    "message": "Enable formula copying",
+    "description": "Formula copy enable toggle"
+  },
+  "enableFormulaCopyHint": {
+    "message": "Copy a formula in the selected format when you click it.",
+    "description": "Formula copy enable toggle hint"
   },
   "formulaCopyFormat": {
     "message": "Formula copy format",
@@ -395,6 +578,18 @@
     "message": "Choose the format when copying formulas by clicking",
     "description": "Formula copy format hint"
   },
+  "formulaCopyScopeNote": {
+    "message": "This switch and the copy format apply to both Gemini and AI Studio.",
+    "description": "Formula copy card: says the switch and the format are shared by Gemini and AI Studio"
+  },
+  "formulaCopySelectionLatex": {
+    "message": "Convert formulas when copying a selection",
+    "description": "Selection copy toggle beside the formula format"
+  },
+  "formulaCopySelectionLatexHint": {
+    "message": "Selecting part of a reply and pressing Ctrl/Cmd+C copies its formulas as LaTeX.",
+    "description": "Selection copy toggle hint"
+  },
   "formulaCopyFormatNoDollar": {
     "message": "LaTeX (No Dollar Sign)",
     "description": "LaTeX format option without dollar signs"
@@ -404,7 +599,7 @@
     "description": "Notion-compatible format with $$ delimiters"
   },
   "folder_filter_current_user": {
-    "message": "Account Isolation",
+    "message": "Show current account only",
     "description": "Show only conversations from the current Google account"
   },
   "folder_export": {
@@ -422,6 +617,90 @@
   "folder_cloud_sync": {
     "message": "Sync from Cloud",
     "description": "Cloud sync button tooltip"
+  },
+  "folder_cloud": {
+    "message": "Cloud sync",
+    "description": "Tooltip for the merged cloud button that opens an upload/sync popover"
+  },
+  "folder_reload_required": {
+    "message": "Voyager was updated. Reload this tab to keep editing folders.",
+    "description": "Shown when a newer Voyager build owns folder writes and this tab must be reloaded"
+  },
+  "folder_cloud_merge_interrupted": {
+    "message": "Google Drive merge was interrupted. Run it again.",
+    "description": "Shown when a Google Drive merge of folders was interrupted before it was applied"
+  },
+  "folder_settings": {
+    "message": "Folder settings",
+    "description": "Tooltip for the gear icon that opens folder-scoped settings"
+  },
+  "folder_sort": {
+    "message": "Sort conversations",
+    "description": "Folder header action for choosing conversation order"
+  },
+  "folder_sort_manual": {
+    "message": "Manual order",
+    "description": "Conversation order option that follows drag-and-drop positions"
+  },
+  "folder_sort_recent": {
+    "message": "Recently opened",
+    "description": "Conversation order option that shows recently opened chats first"
+  },
+  "folder_sort_recent_drag_hint": {
+    "message": "Switch to Manual order to rearrange conversations in this folder.",
+    "description": "Notice shown when attempting an in-folder reorder in recently-opened mode"
+  },
+  "folder_subfolder_placement": {
+    "message": "Subfolders",
+    "description": "Folder settings row: where an open folder lists its subfolders"
+  },
+  "folder_subfolder_placement_first": {
+    "message": "On top",
+    "description": "Subfolder placement option: subfolders above the folder's conversations"
+  },
+  "folder_subfolder_placement_last": {
+    "message": "At bottom",
+    "description": "Subfolder placement option: subfolders below the folder's conversations"
+  },
+  "folder_anchor_move_above_notebooks": {
+    "message": "Move folders above Notebooks",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Recents — clicking moves them above Notebooks instead."
+  },
+  "folder_anchor_move_above_recents": {
+    "message": "Move folders above Recents",
+    "description": "Tooltip on the folder header swap button shown when folders are currently above Notebooks — clicking moves them above Recents instead."
+  },
+  "folder_item_font_size": {
+    "message": "Text size",
+    "description": "Label for the folder/conversation text size stepper inside folder settings"
+  },
+  "folder_item_font_size_decrease": {
+    "message": "Smaller",
+    "description": "Tooltip for the minus button on the folder text size stepper"
+  },
+  "folder_item_font_size_increase": {
+    "message": "Larger",
+    "description": "Tooltip for the plus button on the folder text size stepper"
+  },
+  "folder_manage_in_library": {
+    "message": "Manage in Library",
+    "description": "Shortcut button shown in AI Studio sidebar to jump to /library for drag-and-drop conversation management"
+  },
+  "aistudio_hide_archived_nudge_title": {
+    "message": "Tidy up your AI Studio Library",
+    "description": "Onboarding nudge title inviting the user to hide archived conversations from the AI Studio library table"
+  },
+  "aistudio_hide_archived_nudge_body": {
+    "message": "Voyager can hide conversations already filed into folders from the Library table, leaving only uncategorized chats behind.",
+    "description": "Onboarding nudge body explaining the hide-archived feature in AI Studio"
+  },
+  "aistudio_hide_archived_nudge_enable": {
+    "message": "Enable",
+    "description": "Primary button on the AI Studio hide-archived nudge"
+  },
+  "aistudio_hide_archived_nudge_dismiss": {
+    "message": "Not now",
+    "description": "Dismiss button on the AI Studio hide-archived nudge"
   },
   "folder_import": {
     "message": "Import folders",
@@ -448,19 +727,43 @@
     "description": "Import file selection prompt"
   },
   "folder_import_success": {
-    "message": "✓ Imported {folders} folders, {conversations} conversations",
+    "message": "Imported {folders} folders, {conversations} conversations",
     "description": "Import success message"
   },
   "folder_import_success_skipped": {
-    "message": "✓ Imported {folders} folders, {conversations} conversations ({skipped} duplicates skipped)",
+    "message": "Imported {folders} folders, {conversations} conversations ({skipped} duplicates skipped)",
     "description": "Import success with skipped message"
   },
   "folder_import_error": {
-    "message": "✗ Import failed: {error}",
+    "message": "Import failed: {error}",
     "description": "Import error message"
   },
+  "conversation_added_to_folder": {
+    "message": "Added to \"{folder}\"",
+    "description": "Notification after a prompt is dropped into a folder"
+  },
+  "conversation_saved_to_root": {
+    "message": "Saved to Uncategorized",
+    "description": "Notification after a prompt is dropped on Uncategorized"
+  },
+  "folder_default_name": {
+    "message": "My Folder",
+    "description": "Name of the folder created when a prompt is dropped and no folder exists"
+  },
+  "folder_import_in_progress": {
+    "message": "An import is already in progress",
+    "description": "Notice when a folder import is started while another is running"
+  },
+  "folder_export_in_progress": {
+    "message": "An export is already in progress",
+    "description": "Notice when a folder export is started while another is running"
+  },
+  "folder_save_error": {
+    "message": "Could not save folder changes. Please try again.",
+    "description": "Shown when folder changes could not be saved"
+  },
   "folder_export_success": {
-    "message": "✓ Folders exported successfully",
+    "message": "Folders exported successfully",
     "description": "Export success message"
   },
   "folder_import_invalid_format": {
@@ -483,13 +786,37 @@
     "message": "Export Conversation",
     "description": "Export dialog title"
   },
+  "export_speaker_names": {
+    "message": "Speaker names",
+    "description": "Heading for speaker label fields in the export dialog"
+  },
+  "export_speaker_user_label": {
+    "message": "User label",
+    "description": "Label for the human speaker name field"
+  },
+  "export_speaker_ai_label": {
+    "message": "AI label",
+    "description": "Label for the AI speaker name field"
+  },
+  "export_speaker_user_default": {
+    "message": "User",
+    "description": "Default human speaker label in conversation exports"
+  },
+  "export_speaker_assistant_default": {
+    "message": "Assistant",
+    "description": "Default AI speaker label in conversation exports"
+  },
   "export_dialog_select": {
     "message": "Choose export format:",
     "description": "Export format selection label"
   },
   "export_dialog_warning": {
-    "message": "⚠️ After clicking export, the system will auto-jump to the beginning to load all content. Please do not operate; export will continue automatically after the jump.",
+    "message": "After clicking export, the system will auto-jump to the beginning to load all content. Please do not operate; export will continue automatically after the jump.",
     "description": "Warning about auto-jump and loading completeness"
+  },
+  "export_format_recommended": {
+    "message": "Recommended",
+    "description": "Tag next to the recommended export format"
   },
   "export_dialog_safari_cmdp_hint": {
     "message": "Safari tip: Click 'Export' below, wait a moment, then press ⌘P and choose 'Save to PDF'.",
@@ -498,6 +825,10 @@
   "export_toast_safari_pdf_ready": {
     "message": "You can now press Command + P to export PDF.",
     "description": "Safari-specific toast shown after PDF export is prepared"
+  },
+  "export_toast_images_omitted": {
+    "message": "{count} images stayed as links because they could not be saved into the archive.",
+    "description": "Toast when markdown export leaves some images as remote links"
   },
   "export_dialog_safari_markdown_hint": {
     "message": "Note: Due to Safari limitations, images in chat history cannot be extracted. For complete export, use PDF export.",
@@ -527,6 +858,14 @@
     "message": "Wide",
     "description": "Wide edit input width label"
   },
+  "timelineEnable": {
+    "message": "Show Timeline",
+    "description": "Show the Gemini timeline"
+  },
+  "timelineEnableHint": {
+    "message": "Turning this off keeps saved items. Message timestamps follow their own setting.",
+    "description": "Turning off the timeline keeps message timestamps independent and preserves saved items"
+  },
   "timelineOptions": {
     "message": "Timeline Options",
     "description": "Timeline options section label"
@@ -539,9 +878,69 @@
     "message": "Enable folder feature",
     "description": "Enable or disable the folder feature"
   },
+  "enableFolderFloatingMode": {
+    "message": "Use floating folder panel",
+    "description": "Popup toggle that renders the folder feature as a floating window instead of injecting into Gemini's sidebar"
+  },
+  "enableFolderFloatingModeHint": {
+    "message": "Show folders in a draggable floating window instead of the sidebar.",
+    "description": "Helper text under the floating folder mode toggle"
+  },
+  "openFloatingFolderOnStartup": {
+    "message": "Open floating panel on startup",
+    "description": "Popup toggle that controls whether floating folder mode opens the panel immediately when Gemini loads"
+  },
+  "openFloatingFolderOnStartupHint": {
+    "message": "When off, Voyager starts with only the floating button; click it to open folders.",
+    "description": "Helper text under the floating folder startup toggle"
+  },
   "hideArchivedConversations": {
     "message": "Hide archived conversations",
     "description": "Hide conversations that are in folders from the main list"
+  },
+  "showFolderSearch": {
+    "message": "Show folder search",
+    "description": "Popup toggle that shows or hides the folder sidebar search box"
+  },
+  "hideArchivedNudgeTitle": {
+    "message": "Tidy up your sidebar",
+    "description": "Title of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeBody": {
+    "message": "Voyager can hide conversations that are filed into folders from the main list, so you see only active chats. Nothing is deleted — filed conversations stay accessible inside their folders.",
+    "description": "Body text of the first-archive onboarding nudge"
+  },
+  "hideArchivedNudgeEnable": {
+    "message": "Enable",
+    "description": "Primary button that turns on hide-archived"
+  },
+  "hideArchivedNudgeDismiss": {
+    "message": "Not now",
+    "description": "Secondary button that dismisses the nudge"
+  },
+  "floatingPanelTitle": {
+    "message": "Folders",
+    "description": "Title shown in the floating folder panel header"
+  },
+  "floatingPanelClose": {
+    "message": "Close",
+    "description": "Aria label for the floating panel close button"
+  },
+  "commonClose": {
+    "message": "Close",
+    "description": "Generic accessible name and tooltip for a close (X) button"
+  },
+  "floatingPanelEmpty": {
+    "message": "No folders yet.",
+    "description": "Empty state shown when the user has no folders"
+  },
+  "floatingPanelUntitled": {
+    "message": "Untitled",
+    "description": "Fallback label for conversations with no title"
+  },
+  "floatingFabLabel": {
+    "message": "Open floating folders",
+    "description": "Aria label and tooltip for the persistent floating-mode FAB"
   },
   "conversation_star": {
     "message": "Star conversation",
@@ -555,117 +954,21 @@
     "message": "Untitled",
     "description": "Fallback title for conversations without a name"
   },
-  "geminiOnlyNotice": {
-    "message": "Runs on Gemini (including Enterprise) & AI Studio by default. Add other sites below to enable the Prompt Manager there.",
-    "description": "Notice that defaults are limited to Gemini/AI Studio"
-  },
   "folderManager_dataLossWarning": {
-    "message": "⚠️ Warning: Failed to load folder data. Your folders may have been corrupted. Please check the browser console for details and try restoring from backup if available.",
+    "message": "Warning: Failed to load folder data. Your folders may have been corrupted. Please check the browser console for details and try restoring from backup if available.",
     "description": "Warning shown when folder data fails to load"
   },
-  "backupOptions": {
-    "message": "Auto Backup",
-    "description": "Backup options section label"
+  "folderManager_dataRecovered": {
+    "message": "Folder data recovered from backup.",
+    "description": "Notice when folder data was recovered from backup"
   },
-  "backupEnabled": {
-    "message": "Enable auto backup",
-    "description": "Enable auto backup toggle"
+  "folderManager_dataKept": {
+    "message": "Could not load folder data. Your current folders have been kept.",
+    "description": "Notice when current folder data is kept after a failed load"
   },
-  "backupNow": {
-    "message": "Backup Now",
-    "description": "Backup now button"
-  },
-  "backupSelectFolder": {
-    "message": "Select Backup Folder",
-    "description": "Select backup folder button"
-  },
-  "backupFolderSelected": {
-    "message": "Backup folder: {folder}",
-    "description": "Shows selected backup folder"
-  },
-  "backupIncludePrompts": {
-    "message": "Include prompts",
-    "description": "Include prompts in backup toggle"
-  },
-  "backupIncludeFolders": {
-    "message": "Include folders",
-    "description": "Include folders in backup toggle"
-  },
-  "backupIntervalLabel": {
-    "message": "Backup interval",
-    "description": "Backup interval label"
-  },
-  "backupIntervalManual": {
-    "message": "Manual only",
-    "description": "Manual backup mode"
-  },
-  "backupIntervalDaily": {
-    "message": "Daily",
-    "description": "Daily backup interval"
-  },
-  "backupIntervalWeekly": {
-    "message": "Weekly (7 days)",
-    "description": "Weekly backup interval"
-  },
-  "backupLastBackup": {
-    "message": "Last backup: {time}",
-    "description": "Last backup timestamp"
-  },
-  "backupNever": {
-    "message": "Never",
-    "description": "Never backed up"
-  },
-  "backupSuccess": {
-    "message": "✓ Backup created: {prompts} prompts, {folders} folders, {conversations} conversations",
-    "description": "Backup success message"
-  },
-  "backupError": {
-    "message": "✗ Backup failed: {error}",
-    "description": "Backup error message"
-  },
-  "backupNotSupported": {
-    "message": "⚠️ Auto backup requires a modern browser with File System Access API support",
-    "description": "Browser not supported message"
-  },
-  "backupSelectFolderFirst": {
-    "message": "Please select a backup folder first",
-    "description": "No folder selected warning"
-  },
-  "backupUserCancelled": {
-    "message": "Backup cancelled",
-    "description": "User cancelled folder selection"
-  },
-  "backupConfigSaved": {
-    "message": "✓ Backup settings saved",
-    "description": "Config saved message"
-  },
-  "backupPermissionDenied": {
-    "message": "⚠️ Cannot access this directory. Please choose a different location (e.g., Documents, Downloads, or a folder in Desktop)",
-    "description": "Permission denied for restricted directory"
-  },
-  "backupConfigureInOptions": {
-    "message": "Backup configuration requires the Options page. Click the button below to open it (click the three dots next to the extension icon → Options).",
-    "description": "Backup configure in options page explanation"
-  },
-  "openOptionsPage": {
-    "message": "Open Options Page",
-    "description": "Open options page button"
-  },
-  "optionsPageSubtitle": {
-    "message": "Extension Options",
-    "description": "Options page subtitle"
-  },
-  "optionsComingSoon": {
-    "message": "More options coming soon...",
-    "description": "Options page placeholder text"
-  },
-  "backupDataAccessNotice": {
-    "message": "Data Access Limitation",
-    "description": "Backup data access limitation title"
-  },
-  "backupDataAccessHint": {
-    "message": "Due to browser security restrictions, this Options page cannot directly access prompts and folder data from Gemini pages. Please use the Prompt Manager and Folder Export features on the Gemini page for manual backups.",
-    "description": "Backup data access limitation explanation"
+  "folderManager_readFailure": {
+    "message": "Could not load folder data. Folders are read-only for now.",
+    "description": "Notice when folder storage is unreadable and editing is disabled"
   },
   "promptManagerOptions": {
     "message": "Prompt Manager",
@@ -679,17 +982,57 @@
     "message": "Hide the Prompt Manager floating ball on the page",
     "description": "Hint for hiding prompt manager feature"
   },
+  "promptTriggerMascotLogo": {
+    "message": "Use mascot logo",
+    "description": "Show the Voyager mascot on the Prompt Manager floating ball"
+  },
+  "promptTriggerMascotLogoHint": {
+    "message": "Show the Voyager mascot on the floating ball. Clear areas pick up each site's theme color.",
+    "description": "Hint for the mascot floating-ball logo"
+  },
+  "slashPromptEnabled": {
+    "message": "Enable slash prompt quick insertion",
+    "description": "Enable slash prompt quick insertion toggle"
+  },
+  "slashPromptEnabledHint": {
+    "message": "Type / in the Gemini composer to quickly insert a saved Prompt.",
+    "description": "Hint for slash prompt quick insertion"
+  },
+  "promptInsertOnClick": {
+    "message": "Insert prompt on click",
+    "description": "Enable direct prompt insertion instead of copying"
+  },
+  "promptInsertOnClickHint": {
+    "message": "When enabled, clicking a prompt inserts it into Gemini's input. Off keeps the default copy behavior.",
+    "description": "Hint for prompt click insertion behavior"
+  },
+  "promptDataMigration": {
+    "message": "Prompt data",
+    "description": "Prompt Manager prompt import/export setting label"
+  },
+  "promptDataMigrationHint": {
+    "message": "Export or import saved prompts as a local JSON file.",
+    "description": "Prompt Manager prompt import/export setting hint"
+  },
+  "promptExportSuccess": {
+    "message": "Exported {count} prompts",
+    "description": "Prompt export success message"
+  },
+  "promptExportError": {
+    "message": "Export failed",
+    "description": "Prompt export error message"
+  },
+  "promptImportError": {
+    "message": "Import failed",
+    "description": "Prompt import error message"
+  },
   "customWebsites": {
     "message": "Custom websites",
     "description": "Custom websites for prompt manager"
   },
   "customWebsitesPlaceholder": {
-    "message": "Enter website URL (e.g., chatgpt.com)",
+    "message": "Website, e.g. example.com",
     "description": "Custom websites input placeholder"
-  },
-  "customWebsitesHint": {
-    "message": "Add websites where you want to use the Prompt Manager. Only the Prompt Manager will be activated on these sites.",
-    "description": "Custom websites hint"
   },
   "addWebsite": {
     "message": "Add website",
@@ -703,14 +1046,6 @@
     "message": "Invalid URL format",
     "description": "Invalid URL error message"
   },
-  "websiteAdded": {
-    "message": "Website added",
-    "description": "Website added success message"
-  },
-  "websiteRemoved": {
-    "message": "Website removed",
-    "description": "Website removed success message"
-  },
   "permissionDenied": {
     "message": "Permission denied. Please allow access to this website.",
     "description": "Permission denied error message"
@@ -720,16 +1055,84 @@
     "description": "Permission request failure message"
   },
   "customWebsitesNote": {
-    "message": "Tip: You'll be asked to allow access when adding a site. After granting permission, reload that site so the Prompt Manager can start.",
-    "description": "Custom websites reload/permission note"
+    "message": "Adding a site asks your browser for access to that site only.",
+    "description": "Note under the add-website field: only that site is asked for"
+  },
+  "siteAccessTitle": {
+    "message": "Site access",
+    "description": "Site access card title"
+  },
+  "siteAccessDescription": {
+    "message": "Voyager runs only on the sites listed here. Turning on a site's first feature asks your browser for access once; later features share it.",
+    "description": "Site access card description: where Voyager runs and how access is asked once per site"
+  },
+  "siteAccessBuiltIn": {
+    "message": "Built in",
+    "description": "Badge on Gemini and AI Studio, where Voyager runs without asking for access"
+  },
+  "siteAccessAllFeatures": {
+    "message": "All features",
+    "description": "Detail under a built-in site: every Voyager feature runs there"
+  },
+  "siteAccessAllowed": {
+    "message": "Allowed",
+    "description": "Badge: the browser has granted Voyager access to this site"
+  },
+  "siteAccessNotAllowed": {
+    "message": "Not allowed",
+    "description": "Badge: Voyager has no access to this site yet"
+  },
+  "siteAccessOpenToStart": {
+    "message": "Open {site} and turn on a feature there",
+    "description": "Detail under a supported site without access. {site} is the site name"
+  },
+  "siteAccessPanelGrant": {
+    "message": "{name} on {site} needs site access, which this browser asks for only here",
+    "description": "Site access card, when the in-page Voyager panel handed over a feature it could not get site access for: {name} is the feature, {site} the site"
+  },
+  "siteAccessNothingOn": {
+    "message": "No features on",
+    "description": "Detail under a site Voyager can access while none of its features is on"
+  },
+  "siteAccessRemove": {
+    "message": "Remove access",
+    "description": "Button that removes Voyager's access to a site"
+  },
+  "siteAccessRemoved": {
+    "message": "Access to {site} removed",
+    "description": "Undo toast after access to a site was removed. {site} is the site name or address"
+  },
+  "siteAccessKept": {
+    "message": "{site} is still allowed: its access also covers other websites",
+    "description": "Toast after removing access when the site stays allowed, because the permission left also covers other websites (or every site). {site} is the site name or address"
+  },
+  "siteAccessRemoveFailed": {
+    "message": "Couldn't remove access to {site}. Try again.",
+    "description": "Error toast when the browser refused or failed to remove a site's access; nothing changed. {site} is the site name or address"
+  },
+  "siteAccessRestoreFailed": {
+    "message": "Couldn't restore access to {site}",
+    "description": "Error toast when undoing a removal failed: the browser refused or failed the access request, so the site stays without access. {site} is the site name or address"
+  },
+  "siteAccessOtherWebsites": {
+    "message": "Other websites",
+    "description": "Heading for the websites outside the supported list"
+  },
+  "siteAccessOtherWebsitesHint": {
+    "message": "On other websites, Voyager offers only Prompt Manager.",
+    "description": "Hint under Other websites"
+  },
+  "promptManagerSitesNote": {
+    "message": "Choose where it runs in Site access.",
+    "description": "Note in the Prompt Manager card pointing to the Site access card"
   },
   "starredHistory": {
-    "message": "Starred History",
-    "description": "Starred history title"
+    "message": "Saved Library",
+    "description": "Saved stars and highlights library title"
   },
   "viewStarredHistory": {
-    "message": "View Starred History",
-    "description": "View starred history button"
+    "message": "View Saved Library",
+    "description": "View saved stars and highlights button"
   },
   "noStarredMessages": {
     "message": "No starred messages yet",
@@ -738,6 +1141,10 @@
   "removeFromStarred": {
     "message": "Remove from starred",
     "description": "Remove from starred tooltip"
+  },
+  "starredDeleteFailed": {
+    "message": "Could not remove star",
+    "description": "Error shown when a star cannot be removed"
   },
   "justNow": {
     "message": "Just now",
@@ -751,13 +1158,25 @@
     "message": "Yesterday",
     "description": "Yesterday date label"
   },
-  "daysAgo": {
-    "message": "days ago",
-    "description": "Days ago label"
-  },
   "loading": {
     "message": "Loading...",
     "description": "Loading message"
+  },
+  "export_collecting_title": {
+    "message": "Collecting conversation",
+    "description": "Banner shown while the page is scrolled to collect ChatGPT conversation DOM"
+  },
+  "export_collecting_desc": {
+    "message": "Please wait…",
+    "description": "Banner description shown during ChatGPT conversation DOM collection"
+  },
+  "export_reading_conversation_title": {
+    "message": "Reading conversation…",
+    "description": "Progress title while ChatGPT export reads the whole conversation by scrolling it"
+  },
+  "export_reading_conversation_turns": {
+    "message": "Turns read: {count}",
+    "description": "Progress detail while ChatGPT export reads the conversation; {count} is the number of turns read so far"
   },
   "keyboardShortcuts": {
     "message": "Keyboard Shortcuts",
@@ -775,60 +1194,84 @@
     "message": "Next node",
     "description": "Next timeline node shortcut label"
   },
-  "shortcutKey": {
-    "message": "Key",
-    "description": "Shortcut key label"
+  "firstNode": {
+    "message": "First turn",
+    "description": "First timeline node shortcut label"
   },
-  "shortcutModifiers": {
-    "message": "Modifiers",
-    "description": "Shortcut modifiers label"
+  "lastNode": {
+    "message": "Last turn",
+    "description": "Last timeline node shortcut label"
+  },
+  "shortcutPressKey": {
+    "message": "Press a key…",
+    "description": "Shown on a keyboard-shortcut button while it is recording the next key press"
+  },
+  "shortcutEscToCancel": {
+    "message": "Press Esc to cancel",
+    "description": "Shown under the keyboard-shortcut buttons while one is recording a key press"
+  },
+  "shortcutPanelToggle": {
+    "message": "Voyager panel",
+    "description": "Keyboard-shortcut label for opening and closing the Voyager panel on the page"
+  },
+  "shortcutPanelVv": {
+    "message": "Use vv instead (outside text fields)",
+    "description": "Switch under the Voyager panel shortcut: two v presses replace Alt+V, outside text fields only"
+  },
+  "shortcutInUse": {
+    "message": "That key is already in use. Try another.",
+    "description": "Shown under the keyboard-shortcut buttons when the pressed key is taken by another shortcut"
   },
   "resetShortcuts": {
     "message": "Reset to defaults",
     "description": "Reset shortcuts button"
   },
-  "shortcutsResetSuccess": {
-    "message": "Shortcuts reset to defaults",
-    "description": "Shortcuts reset success message"
-  },
-  "shortcutsDescription": {
-    "message": "Navigate timeline nodes using keyboard shortcuts",
-    "description": "Shortcuts description"
-  },
-  "modifierNone": {
-    "message": "None",
-    "description": "No modifier key"
-  },
-  "modifierAlt": {
-    "message": "Alt",
-    "description": "Alt modifier key"
-  },
-  "modifierCtrl": {
-    "message": "Ctrl",
-    "description": "Ctrl modifier key"
-  },
-  "modifierShift": {
-    "message": "Shift",
-    "description": "Shift modifier key"
-  },
-  "modifierMeta": {
-    "message": "Cmd/Win",
-    "description": "Meta/Command/Windows modifier key"
-  },
   "cloudSync": {
     "message": "Cloud Sync",
     "description": "Cloud sync section title"
   },
+  "cloudSyncFoldersDescription": {
+    "message": "Sync folders to Google Drive",
+    "description": "ChatGPT folders-only Google Drive sync description"
+  },
+  "cloudSyncFoldersDescriptionICloud": {
+    "message": "Sync folders using your private iCloud storage",
+    "description": "ChatGPT folders-only iCloud sync description"
+  },
   "cloudSyncDescription": {
     "message": "Sync folders and prompts to Google Drive",
     "description": "Cloud sync description"
+  },
+  "cloudSyncDescriptionICloud": {
+    "message": "Sync Voyager data using your private iCloud storage",
+    "description": "iCloud sync description"
+  },
+  "syncProvider": {
+    "message": "Storage service"
+  },
+  "syncProviderGoogleDrive": {
+    "message": "Google Drive"
+  },
+  "syncGoogleDriveUnavailableAndroid": {
+    "message": "Google Drive sync isn't available on Android yet: Firefox for Android can't open the Google sign-in window.",
+    "description": "Shown in Cloud Sync on Android, where Firefox cannot run the Google Drive sign-in (no identity.launchWebAuthFlow)"
+  },
+  "syncProviderICloud": {
+    "message": "iCloud"
+  },
+  "syncConnectGoogleDrive": {
+    "message": "Connect Google Drive"
+  },
+  "syncChangeGoogleDriveAccount": {
+    "message": "Change account",
+    "description": "Safari: replaces \"Connect Google Drive\" once Drive is connected; opens the Voyager app to sign in with another Google account"
   },
   "preventAutoScroll": {
     "message": "Prevent auto-scroll to bottom",
     "description": "Feature to prevent auto scrolling to bottom when generating answers"
   },
   "preventAutoScrollHint": {
-    "message": "Prevents Gemini from jumping to the bottom when you hit enter while reading previous responses.",
+    "message": "Keeps your place while reading earlier turns. Gemini can still jump to the latest message right after you open or switch chats.",
     "description": "Hint for prevent auto scroll feature"
   },
   "syncModeDisabled": {
@@ -842,10 +1285,6 @@
   "syncServerPort": {
     "message": "Server Port",
     "description": "Port number for the sync server"
-  },
-  "syncNow": {
-    "message": "Sync Now",
-    "description": "Sync now button"
   },
   "lastSynced": {
     "message": "Last synced: {time}",
@@ -864,23 +1303,167 @@
     "description": "Never uploaded message"
   },
   "syncSuccess": {
-    "message": "✓ Synced successfully",
+    "message": "Synced successfully",
     "description": "Sync success message"
   },
+  "syncSuccessHighlightsSkipped": {
+    "message": "Synced; highlights skipped. Open Gemini and try again",
+    "description": "Sync success message when account-scoped highlights were skipped"
+  },
+  "syncSuccessFoldersMissing": {
+    "message": "Other data synced; no folder backup was found",
+    "description": "Partial sync message when the cloud has no folders payload"
+  },
   "syncError": {
-    "message": "✗ Sync failed: {error}",
+    "message": "Sync failed: {error}",
     "description": "Sync error message"
   },
-  "syncInProgress": {
-    "message": "Syncing...",
-    "description": "Sync in progress message"
+  "syncRestorePartial": {
+    "message": "Restore incomplete. Restored: {restored}. Not restored: {failed}",
+    "description": "Drive restore stopped partway: which parts were restored and which were not"
+  },
+  "syncGuardMessage": {
+    "message": "Uploading replaces the cloud copy with this device's data.",
+    "description": "Upload confirmation: an upload would shrink a cloud file or replace one Voyager cannot read"
+  },
+  "syncGuardCount": {
+    "message": "{kind}: cloud {cloud} → {local}",
+    "description": "Upload confirmation line: a kind whose cloud count would drop; {cloud} is the cloud count, {local} this device's count"
+  },
+  "syncGuardUnrecognized": {
+    "message": "{kind}: cloud copy not recognized",
+    "description": "Upload confirmation line: a kind whose cloud file this version cannot read"
+  },
+  "syncGuardSiteKind": {
+    "message": "{kind} ({site})",
+    "description": "A per-site kind inside an upload confirmation line, such as Folders (ChatGPT)"
+  },
+  "syncGuardMerge": {
+    "message": "Merge from cloud instead",
+    "description": "Upload confirmation choice: run a merge download instead of uploading"
+  },
+  "syncGuardForce": {
+    "message": "Upload anyway",
+    "description": "Upload confirmation choice: upload and replace the cloud copy (destructive)"
+  },
+  "syncKindTimelineLevels": {
+    "message": "Timeline levels",
+    "description": "Kind label: the timeline hierarchy (levels) of conversations"
+  },
+  "syncSkippedMissing": {
+    "message": "Not in the cloud, kept on this device: {kinds}",
+    "description": "Sync result line: kinds the cloud has no copy of, left unchanged on this device"
+  },
+  "syncSkippedUnrecognized": {
+    "message": "Cloud copy not recognized, kept on this device: {kinds}",
+    "description": "Sync result line: kinds whose cloud copy Voyager cannot read, left unchanged on this device"
+  },
+  "syncSkippedEmptyPlugins": {
+    "message": "The cloud plugin list is empty, so this device's plugins were kept",
+    "description": "Sync result line: an empty cloud plugin list never clears local plugins"
+  },
+  "syncReasonAccountUnconfirmed": {
+    "message": "Can't confirm this account",
+    "description": "Sync failure reason: the page has not shown which account is signed in"
+  },
+  "syncReasonAccountChanged": {
+    "message": "The page or account changed during sync",
+    "description": "Sync failure reason: the tab, page or account changed while the sync ran"
+  },
+  "syncReasonLocalRead": {
+    "message": "Couldn't read this device's data",
+    "description": "Sync failure reason: local data could not be read"
+  },
+  "syncReasonCloudRead": {
+    "message": "Couldn't read the cloud copy",
+    "description": "Sync failure reason: the cloud file could not be read"
+  },
+  "syncReasonSnapshot": {
+    "message": "Couldn't save an undo copy",
+    "description": "Sync failure reason: the copy that Undo restores could not be saved"
+  },
+  "syncReasonSuperseded": {
+    "message": "Another sync started on this device",
+    "description": "Sync failure reason: a newer sync took over this one"
+  },
+  "syncReasonSiteExcluded": {
+    "message": "{site} isn't included in sync",
+    "description": "Sync failure reason: the site is turned off in what syncs"
+  },
+  "syncReasonSharedExcluded": {
+    "message": "Prompts, settings and plugins aren't included in sync",
+    "description": "Sync failure reason: shared data is turned off in what syncs"
+  },
+  "syncReasonSignIn": {
+    "message": "Sign in to Google Drive, then try again",
+    "description": "Sync failure reason: Google Drive is not signed in"
+  },
+  "syncReasonHighlightsUpload": {
+    "message": "Highlights weren't uploaded",
+    "description": "Sync result line: the highlights file failed after the other files uploaded"
+  },
+  "syncReasonStatusRecord": {
+    "message": "Sync status couldn't be recorded",
+    "description": "Sync result line: the data synced, but its status could not be recorded"
+  },
+  "syncUploadIncomplete": {
+    "message": "Upload incomplete",
+    "description": "Upload result headline: some files uploaded, others did not"
+  },
+  "syncLastFailed": {
+    "message": "The last sync didn't finish. Try again.",
+    "description": "Popup line for a previous sync that failed for an unknown reason"
+  },
+  "syncUndo": {
+    "message": "Undo",
+    "description": "Button: undo the download that just ran"
+  },
+  "syncUndoing": {
+    "message": "Undoing…",
+    "description": "Undo button while the undo runs"
+  },
+  "syncUndoDone": {
+    "message": "Undone: data is back to before the download",
+    "description": "Undo result: the download was undone"
+  },
+  "syncUndoKept": {
+    "message": "Changed since the download, kept: {kinds}",
+    "description": "Undo result line: kinds changed after the download, which Undo left as they are"
+  },
+  "syncUndoNothing": {
+    "message": "Nothing to undo",
+    "description": "Undo result: nothing was left to undo"
+  },
+  "syncUndoReplaced": {
+    "message": "Can't undo: a later download replaced this one",
+    "description": "Undo result: a later download replaced the one this Undo was for"
+  },
+  "syncUndoFailed": {
+    "message": "Couldn't undo. Try again.",
+    "description": "Undo result: the undo failed; Undo stays offered"
+  },
+  "syncUndoAccountChanged": {
+    "message": "Couldn't undo. Drive is now signed in to a different Google account.",
+    "description": "Undo result: the run wrote to a Google account other than the one Drive is signed in to now (Safari); Undo stays offered"
+  },
+  "syncRestoreForks": {
+    "message": "Conversation forks",
+    "description": "Drive restore part: conversation fork links"
+  },
+  "syncRestoreCatalogTimeline": {
+    "message": "Timeline stars and levels on other sites",
+    "description": "Drive restore part: timeline stars and node levels saved on catalog sites such as ChatGPT and Claude"
+  },
+  "syncRestoreListSeparator": {
+    "message": ", ",
+    "description": "Separator between restored or failed part names in the partial-restore message"
   },
   "uploadInProgress": {
     "message": "Uploading...",
     "description": "Upload in progress message"
   },
   "uploadSuccess": {
-    "message": "✓ Uploaded successfully",
+    "message": "Uploaded successfully",
     "description": "Upload success message"
   },
   "downloadInProgress": {
@@ -888,7 +1471,7 @@
     "description": "Download in progress message"
   },
   "downloadMergeSuccess": {
-    "message": "✓ Downloaded and merged",
+    "message": "Downloaded and merged",
     "description": "Download and merge success message"
   },
   "syncUpload": {
@@ -898,6 +1481,29 @@
   "syncMerge": {
     "message": "Download & Merge",
     "description": "Merge button label"
+  },
+  "syncOverwrite": {
+    "message": "Overwrite",
+    "description": "Overwrite download button label"
+  },
+  "syncOverwriteConfirm": {
+    "message": "Replace this device's data with the cloud copy? Only data the cloud has and Voyager can read is replaced. You can undo right after.",
+    "description": "Confirm before an overwrite download: only data the cloud has and Voyager can read is replaced, with Undo after"
+  },
+  "syncDeleteICloudBackup": {
+    "message": "Delete iCloud backup"
+  },
+  "syncDeleteICloudConfirm": {
+    "message": "Delete every Voyager backup from iCloud? Local data will stay on this Mac. This cannot be undone."
+  },
+  "syncDeletingICloudBackup": {
+    "message": "Deleting iCloud backup…"
+  },
+  "syncDeleteICloudSuccess": {
+    "message": "Deleted {count} iCloud backup files; local data is unchanged"
+  },
+  "syncDeleteICloudFailed": {
+    "message": "Could not delete iCloud backup: {error}"
   },
   "syncMode": {
     "message": "Sync Mode",
@@ -919,10 +1525,6 @@
     "message": "Download failed",
     "description": "Error message when download fails"
   },
-  "syncAuthFailed": {
-    "message": "Authentication failed",
-    "description": "Error message when authentication fails"
-  },
   "signOut": {
     "message": "Sign out",
     "description": "Sign out button"
@@ -932,19 +1534,35 @@
     "description": "Sign in with Google button"
   },
   "nanobananaOptions": {
-    "message": "NanoBanana Options",
-    "description": "NanoBanana options section label"
+    "message": "Image Refinement Options",
+    "description": "Image Refinement options section label"
   },
-  "enableNanobananaWatermarkRemover": {
-    "message": "Remove NanoBanana watermark",
-    "description": "Enable automatic watermark removal for NanoBanana images"
+  "nanobananaDownloadLabel": {
+    "message": "Remove watermark on download",
+    "description": "Toggle: strip the Gemini watermark from images saved via the download button (lightweight, recommended)"
   },
-  "nanobananaWatermarkRemoverHint": {
-    "message": "Automatically removes visible Gemini watermarks from generated images",
-    "description": "Watermark remover feature hint"
+  "nanobananaDownloadHint": {
+    "message": "When you click the download button, the saved file has the watermark removed.",
+    "description": "Hint for the download-time watermark removal toggle"
+  },
+  "nanobananaPreviewLabel": {
+    "message": "Remove watermark in preview",
+    "description": "Toggle: also strip the watermark from images shown in the chat (heavier, may flash while processing)"
+  },
+  "nanobananaPreviewHint": {
+    "message": "Also process images shown on screen. Slower; the image may briefly flash while processing.",
+    "description": "Hint for the preview-time watermark removal toggle"
+  },
+  "nanobananaBadgeRecommended": {
+    "message": "Recommended",
+    "description": "Inline badge highlighting the recommended (download-time) watermark removal option"
+  },
+  "nanobananaBadgeUnstable": {
+    "message": "Unstable",
+    "description": "Inline badge warning that the preview-time watermark removal option is unstable"
   },
   "nanobananaDownloadTooltip": {
-    "message": "Download unwatermarked image (NanoBanana)",
+    "message": "Download unwatermarked image",
     "description": "Download button tooltip"
   },
   "deepResearchDownload": {
@@ -954,6 +1572,10 @@
   "deepResearchDownloadTooltip": {
     "message": "Download thinking content as Markdown",
     "description": "Deep Research download button tooltip"
+  },
+  "deepResearchNoThinkingContent": {
+    "message": "No thinking content found to download.",
+    "description": "Warning when Deep Research has no thinking content to download"
   },
   "folder_uncategorized": {
     "message": "Uncategorized",
@@ -1027,6 +1649,14 @@
     "message": "Collapse input area even when it contains text or attachments",
     "description": "Hint text explaining the collapse when not empty feature"
   },
+  "inputVimMode": {
+    "message": "Input Vim mode",
+    "description": "Toggle label for focusing and leaving the question input with Vim-style keys"
+  },
+  "inputVimModeHint": {
+    "message": "Use i/Escape for Insert/Normal mode, v for selection, and Vim motions inside the question input",
+    "description": "Hint for input Vim mode shortcuts"
+  },
   "ctrlEnterSend": {
     "message": "{modifier}+Enter to send",
     "description": "Modifier+Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
@@ -1035,16 +1665,52 @@
     "message": "Press {modifier}+Enter to send messages, Enter to add a new line",
     "description": "Modifier+Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
   },
+  "aistudioEnterSend": {
+    "message": "Enter to send on AI Studio",
+    "description": "AI Studio Enter to send toggle label. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "aistudioEnterSendHint": {
+    "message": "Press Enter to send messages, {modifier}+Enter to add a new line",
+    "description": "AI Studio Enter to send feature hint. {modifier} is replaced with ⌘ on macOS and Ctrl on other platforms"
+  },
+  "safariEnterFix": {
+    "message": "Fix Enter key on Safari",
+    "description": "Toggle label for Safari Enter key fix feature"
+  },
+  "safariEnterFixHint": {
+    "message": "Send messages with a single Enter press (fixes Safari's double-Enter issue)",
+    "description": "Hint text for Safari Enter key fix feature"
+  },
+  "draftAutoSave": {
+    "message": "Draft auto-save",
+    "description": "Toggle label for input draft auto-save feature"
+  },
+  "draftAutoSaveHint": {
+    "message": "Automatically save and restore unsent input when you refresh or reopen a conversation",
+    "description": "Hint for draft auto-save feature"
+  },
   "batch_delete_confirm": {
     "message": "Are you sure you want to delete {count} conversation(s)? This action cannot be undone.",
     "description": "Batch delete confirmation message"
+  },
+  "folder_batch_remove_confirm": {
+    "message": "Remove the selected conversations ({count}) from this folder?",
+    "description": "Confirmation before removing the selected conversations from a folder"
+  },
+  "folder_multi_select_count": {
+    "message": "{count} selected",
+    "description": "Number of conversations currently selected in multi-select mode"
+  },
+  "folder_multi_select_exit": {
+    "message": "Exit multi-select mode",
+    "description": "Tooltip for the button that leaves multi-select mode"
   },
   "batch_delete_in_progress": {
     "message": "Deleting... ({current}/{total})",
     "description": "Batch delete progress message"
   },
   "batch_delete_success": {
-    "message": "✓ Deleted {count} conversation(s)",
+    "message": "Deleted {count} conversation(s)",
     "description": "Batch delete success message"
   },
   "batch_delete_partial": {
@@ -1072,8 +1738,16 @@
     "description": "Enable tab title sync toggle label"
   },
   "enableTabTitleUpdateHint": {
-    "message": "Automatically update the browser tab title to match the current conversation title",
-    "description": "Tab title sync feature hint"
+    "message": "Gemini officially added this in June 2026, so Voyager now keeps this option disabled.",
+    "description": "Retired tab title sync feature note"
+  },
+  "persistentExportToolbar": {
+    "message": "Show floating export button",
+    "description": "Toggle label for the fallback top-right export toolbar"
+  },
+  "persistentExportToolbarHint": {
+    "message": "Adds a top-right export button when Gemini's header no longer hosts one. Turn off to hide it.",
+    "description": "Hint for the persistent export toolbar toggle"
   },
   "enableMermaidRendering": {
     "message": "Enable Mermaid diagram rendering",
@@ -1083,6 +1757,14 @@
     "message": "Automatically render Mermaid diagrams in code blocks",
     "description": "Mermaid rendering feature hint"
   },
+  "mermaidSyntaxError": {
+    "message": "Mermaid syntax error",
+    "description": "Title of the card shown in place of a Mermaid diagram whose source fails to parse"
+  },
+  "mermaidErrorHint": {
+    "message": "Click \"Code\" to view the source",
+    "description": "Hint under the Mermaid syntax error title; the quoted label matches diagramCodeButton"
+  },
   "enableQuoteReply": {
     "message": "Enable quote reply",
     "description": "Enable quote reply toggle label"
@@ -1091,9 +1773,109 @@
     "message": "Show a floating button to quote selected text when text is selected in conversations",
     "description": "Quote reply feature hint"
   },
+  "enableWaveDromRendering": {
+    "message": "Enable WaveDrom timing diagram rendering",
+    "description": "WaveDrom rendering toggle label"
+  },
+  "enableWaveDromRenderingHint": {
+    "message": "Automatically render WaveJSON code blocks as interactive timing diagrams",
+    "description": "WaveDrom rendering feature hint"
+  },
+  "wavedromZoomIn": {
+    "message": "Zoom In",
+    "description": "Fullscreen toolbar: zoom in button title"
+  },
+  "wavedromZoomOut": {
+    "message": "Zoom Out",
+    "description": "Fullscreen toolbar: zoom out button title"
+  },
+  "wavedromResetView": {
+    "message": "Reset",
+    "description": "Fullscreen toolbar: reset view button title"
+  },
+  "wavedromCloseFullscreen": {
+    "message": "Close (ESC)",
+    "description": "Fullscreen toolbar: close button title"
+  },
+  "wavedromFullscreenHint": {
+    "message": "Scroll to zoom • Drag to pan • ESC to close",
+    "description": "Fullscreen overlay usage hint"
+  },
+  "enableEchartsRendering": {
+    "message": "Enable ECharts rendering",
+    "description": "ECharts rendering toggle label"
+  },
+  "enableEchartsRenderingHint": {
+    "message": "Automatically render ECharts option code blocks as interactive charts",
+    "description": "ECharts rendering feature hint"
+  },
+  "enableCodeBlockCollapse": {
+    "message": "Collapse long code blocks",
+    "description": "Code block collapse toggle label"
+  },
+  "enableCodeBlockCollapseHint": {
+    "message": "Add a collapse button next to the copy button on long code blocks; they stay expanded until you fold them",
+    "description": "Code block collapse feature hint"
+  },
+  "enableUserLatexRendering": {
+    "message": "Render LaTeX in my messages",
+    "description": "User message LaTeX rendering toggle label"
+  },
+  "enableUserLatexRenderingHint": {
+    "message": "Show the LaTeX formulas you type as math; export and copy keep the original text",
+    "description": "User message LaTeX rendering feature hint"
+  },
+  "diagramButton": {
+    "message": "Diagram",
+    "description": "Diagram toolbar button that shows the rendered diagram (Mermaid, ECharts or WaveDrom)"
+  },
+  "diagramCodeButton": {
+    "message": "Code",
+    "description": "Diagram toolbar button that shows the diagram source code"
+  },
+  "echartsFullscreenButton": {
+    "message": "Fullscreen",
+    "description": "Button title to open an ECharts diagram in fullscreen"
+  },
+  "echartsCloseFullscreen": {
+    "message": "Close (ESC)",
+    "description": "Fullscreen toolbar: close button title"
+  },
+  "echartsFullscreenHint": {
+    "message": "Press ESC to close",
+    "description": "Fullscreen overlay usage hint"
+  },
+  "enableHighlights": {
+    "message": "Enable highlights",
+    "description": "Highlight feature toggle label"
+  },
+  "enableHighlightsHint": {
+    "message": "Highlight selected response text, choose a color, and remember the last color you used.",
+    "description": "Highlight feature hint"
+  },
+  "showHighlightTimelineMarkers": {
+    "message": "Show highlights on timeline",
+    "description": "Highlight timeline markers toggle label"
+  },
+  "showHighlightTimelineMarkersHint": {
+    "message": "Show a colored position marker for each saved highlight. Turning this off keeps the highlights themselves.",
+    "description": "Highlight timeline markers toggle hint"
+  },
+  "hideInputHalo": {
+    "message": "Hide input box halo",
+    "description": "Input halo hider toggle label"
+  },
+  "hideInputHaloHint": {
+    "message": "Hide the blue radial-gradient halo behind Gemini's chat input area",
+    "description": "Input halo hider feature hint"
+  },
   "contextSync": {
     "message": "Context Sync",
     "description": "Context Sync title"
+  },
+  "contextSyncDisabled": {
+    "message": "Context Sync is disabled.",
+    "description": "Error shown when Context Sync is disabled"
   },
   "contextSyncDescription": {
     "message": "Sync chat context to your local IDE",
@@ -1110,14 +1892,6 @@
   "ideOffline": {
     "message": "IDE Offline",
     "description": "IDE Offline status"
-  },
-  "syncing": {
-    "message": "Syncing...",
-    "description": "Syncing status"
-  },
-  "checkServer": {
-    "message": "Please start AI Sync server in VS Code",
-    "description": "Check server hint"
   },
   "capturing": {
     "message": "Capturing dialogue...",
@@ -1151,13 +1925,9 @@
     "message": "Failed",
     "description": "Status prefix when download fails"
   },
-  "recentsHide": {
-    "message": "Hide recent items",
-    "description": "Tooltip for hiding recents preview section"
-  },
-  "recentsShow": {
-    "message": "Show recent items",
-    "description": "Tooltip for showing recents preview section"
+  "googleImageCorrupted": {
+    "message": "Google returned a corrupted original image (not caused by Voyager); the download may be blurred or incomplete.",
+    "description": "Warning shown when Google's downloaded image does not match its preview"
   },
   "gemsHide": {
     "message": "Hide Gems",
@@ -1166,6 +1936,34 @@
   "gemsShow": {
     "message": "Show Gems",
     "description": "Tooltip for showing Gems list section"
+  },
+  "gemsPinToSidebar": {
+    "message": "Pin to sidebar",
+    "description": "Tooltip on the Gems manager pin button of an unpinned gem: pins it to the sidebar list"
+  },
+  "gemsUnpinFromSidebar": {
+    "message": "Unpin from sidebar",
+    "description": "Tooltip on the Gems manager pin button of a pinned gem: removes it from the sidebar list"
+  },
+  "gemsPin": {
+    "message": "Pin gem",
+    "description": "Accessible name of the pin button for an unpinned gem"
+  },
+  "gemsUnpin": {
+    "message": "Unpin gem",
+    "description": "Accessible name of the pin button for a pinned gem"
+  },
+  "sidebarCollapseNudgeTitle": {
+    "message": "Collapsed sections are still here",
+    "description": "Title of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeBody": {
+    "message": "A slim bar stays in the sidebar. Click it anytime to expand this section again.",
+    "description": "Body text of the one-time nudge shown after collapsing a sidebar section"
+  },
+  "sidebarCollapseNudgeDismiss": {
+    "message": "Got it",
+    "description": "Dismiss button for the one-time sidebar collapse nudge"
   },
   "setAsDefaultModel": {
     "message": "Set as default model",
@@ -1183,6 +1981,42 @@
     "message": "Default model cleared",
     "description": "Toast message when default model is cleared"
   },
+  "enableDefaultModelAutoApply": {
+    "message": "Auto-apply default model on new chats",
+    "description": "Toggle label for the default-model auto-apply kill switch in the popup"
+  },
+  "enableDefaultModelAutoApplyHint": {
+    "message": "Automatically switch to your starred default model and thinking level when you start a new conversation. Turn off if a Gemini redesign causes the auto-selection to misfire.",
+    "description": "Hint text under the default-model auto-apply toggle"
+  },
+  "defaultModelAutoApplyFailed": {
+    "message": "Default model couldn't auto-apply after 3 tries. Gemini may have changed its menu. You can turn this feature off for now.",
+    "description": "Toast body when the model locker hits its consecutive-failure threshold"
+  },
+  "defaultModelAutoApplyFailedAction": {
+    "message": "Turn off in settings",
+    "description": "Action button label on the auto-apply failure toast"
+  },
+  "defaultModelAutoApplyFailedFallback": {
+    "message": "Click the Voyager icon in your toolbar to open the popup, then turn off “Default Model” in “Conversations”.",
+    "description": "Fallback message shown when programmatic popup open fails (e.g. Firefox)"
+  },
+  "setAsDefaultThinkingLevel": {
+    "message": "Set as default thinking level",
+    "description": "Tooltip for setting default thinking level"
+  },
+  "cancelDefaultThinkingLevel": {
+    "message": "Cancel default thinking level",
+    "description": "Tooltip for cancelling default thinking level"
+  },
+  "defaultThinkingLevelSet": {
+    "message": "Default thinking level set: $1",
+    "description": "Toast message when default thinking level is set"
+  },
+  "defaultThinkingLevelCleared": {
+    "message": "Default thinking level cleared",
+    "description": "Toast message when default thinking level is cleared"
+  },
   "sidebarAutoHide": {
     "message": "Auto-hide sidebar",
     "description": "Auto-hide sidebar toggle label"
@@ -1196,7 +2030,7 @@
     "description": "Fully hide sidebar toggle label"
   },
   "sidebarFullHideHint": {
-    "message": "Completely hide the collapsed sidebar, hover left edge to reveal",
+    "message": "Completely hide the collapsed sidebar",
     "description": "Fully hide sidebar feature hint"
   },
   "folderSpacing": {
@@ -1223,6 +2057,82 @@
     "message": "Wide",
     "description": "Wide subfolder indentation label"
   },
+  "gemsSidebarSectionTitle": {
+    "message": "Gems",
+    "description": "Header of the Recent Gems section Voyager adds below the Gemini sidebar's top nav, now that Gemini keeps Gems in its More menu. Use the name Gemini shows for Gems in this language."
+  },
+  "gemsSidebarCount": {
+    "message": "Recent Gems in sidebar",
+    "description": "Popup slider label — how many recent gems to show in the sidebar above Notebooks. 0 hides the section entirely."
+  },
+  "gemsSidebarCountHidden": {
+    "message": "Hidden",
+    "description": "The 0 end of the popup's recent Gems count slider: the list is hidden, the feature stays on"
+  },
+  "gemsSidebarCountMany": {
+    "message": "Many",
+    "description": "Wide-end label on the gems count slider (count up to 10)."
+  },
+  "usageStatusTitle": {
+    "message": "Gemini usage limits",
+    "description": "Accessible label / tooltip for the usage status pill near the composer."
+  },
+  "usageStatusDaily": {
+    "message": "5h",
+    "description": "Label for the rolling 5-hour usage window bar in the usage status pill."
+  },
+  "usageStatusWeekly": {
+    "message": "Weekly",
+    "description": "Label for the weekly usage limit bar in the usage status pill."
+  },
+  "usageStatusResets": {
+    "message": "Resets",
+    "description": "Tooltip prefix shown before the reset time on a usage bar."
+  },
+  "usageStatusRemaining": {
+    "message": "{n}% left",
+    "description": "Accessible label and tooltip of a usage bar's percent in remaining view (the bar itself shows only the number); {n} is the percent left. Keep the {n} placeholder literal."
+  },
+  "usageStatusUsed": {
+    "message": "{n}% used",
+    "description": "Accessible label and tooltip of a usage bar's percent in used view; {n} is the percent used. Keep the {n} placeholder literal."
+  },
+  "usageStatusRefresh": {
+    "message": "Refresh",
+    "description": "Tooltip/aria-label for the refresh button on the usage status pill."
+  },
+  "usageStatusOpenHint": {
+    "message": "Open usage limits",
+    "description": "Tooltip on the usage status pill; clicking opens the Gemini usage page."
+  },
+  "usageStatusEmptyHint": {
+    "message": "Click to load usage",
+    "description": "Placeholder shown before the usage pill has loaded its first snapshot."
+  },
+  "usageStatusJustUpdated": {
+    "message": "Just updated",
+    "description": "Freshness stamp on the usage status pill when data is under a minute old."
+  },
+  "usageStatusMinutesAgo": {
+    "message": "Updated {n}m ago",
+    "description": "Freshness stamp; {n} is a number of minutes. Keep the {n} placeholder literal."
+  },
+  "usageStatusHoursAgo": {
+    "message": "Updated {n}h ago",
+    "description": "Freshness stamp; {n} is a number of hours. Keep the {n} placeholder literal."
+  },
+  "usageStatusDaysAgo": {
+    "message": "Updated {n}d ago",
+    "description": "Freshness stamp; {n} is a number of days. Keep the {n} placeholder literal."
+  },
+  "usageStatusToggle": {
+    "message": "Usage status bar",
+    "description": "Popup toggle label to enable the usage status pill."
+  },
+  "usageStatusToggleHint": {
+    "message": "Show 5h and weekly usage limits near the chat box",
+    "description": "Popup helper text under the usage status bar toggle."
+  },
   "export_select_mode_select_all": {
     "message": "Select all",
     "description": "Selection mode select all toggle"
@@ -1235,10 +2145,6 @@
     "message": "Select message",
     "description": "Selection mode per-message toggle tooltip"
   },
-  "export_select_mode_select_below": {
-    "message": "Select messages below",
-    "description": "Selection mode top-left button to select messages below current line"
-  },
   "export_select_mode_empty": {
     "message": "Please select at least one message to export.",
     "description": "Selection mode validation when nothing is selected"
@@ -1246,10 +2152,6 @@
   "export_format_image_description": {
     "message": "Single PNG image, great for mobile sharing.",
     "description": "Description for Image export format"
-  },
-  "export_image_progress": {
-    "message": "Generating image...",
-    "description": "Progress message while generating image export"
   },
   "deepResearchSaveReport": {
     "message": "Save Report",
@@ -1267,6 +2169,38 @@
     "message": "The quick brown fox jumps over the lazy dog.",
     "description": "Preview text for font size slider in export dialog"
   },
+  "export_markdown_prompt_heading": {
+    "message": "Use prompts as turn headings",
+    "description": "Toggle label for putting user prompts in Markdown turn headings"
+  },
+  "export_markdown_prompt_heading_hint": {
+    "message": "Adds each user prompt to its turn heading and omits the duplicate User section.",
+    "description": "Hint for the Markdown prompt heading toggle"
+  },
+  "export_markdown_text_only": {
+    "message": "Text only",
+    "description": "Label for the Markdown export switch that leaves out images"
+  },
+  "export_markdown_text_only_hint": {
+    "message": "Leave out images, so the export is a single .md file.",
+    "description": "Hint for the Markdown text-only switch: images are left out, so the export is one .md file instead of a zip"
+  },
+  "export_image_width_label": {
+    "message": "Image Width",
+    "description": "Label for image width selection in export dialog"
+  },
+  "export_image_width_narrow": {
+    "message": "Narrow",
+    "description": "Narrow width option (e.g. mobile)"
+  },
+  "export_image_width_medium": {
+    "message": "Medium",
+    "description": "Medium width option (e.g. tablet)"
+  },
+  "export_image_width_wide": {
+    "message": "Wide",
+    "description": "Wide width option (e.g. desktop)"
+  },
   "export_error_generic": {
     "message": "Export failed: {error}",
     "description": "Generic export failure with detailed reason"
@@ -1278,6 +2212,26 @@
   "export_md_include_source_confirm": {
     "message": "The exported content contains web search images. Include image source links in the Markdown?",
     "description": "Confirm dialog when exporting markdown with web search images"
+  },
+  "export_md_include_source_include": {
+    "message": "Include links",
+    "description": "Confirm choice that keeps the source links of web search images in the Markdown export"
+  },
+  "export_md_include_source_exclude": {
+    "message": "Leave out",
+    "description": "Confirm choice that leaves the source links of web search images out of the Markdown export"
+  },
+  "export_history_partial": {
+    "message": "This conversation is very long, so only its most recent part was loaded for export.",
+    "description": "Export warning toast when a very long conversation hit the history loading limit and only its most recent part is offered for export"
+  },
+  "export_error_conversation_not_found": {
+    "message": "Couldn't find the selected conversation. Open it first, then export.",
+    "description": "Export error toast when the sidebar menu's conversation cannot be located"
+  },
+  "export_error_conversation_open_failed": {
+    "message": "Couldn't open the selected conversation for export. Please try again.",
+    "description": "Export error toast when the sidebar menu's conversation fails to open"
   },
   "deepResearch_exportedAt": {
     "message": "Exported At",
@@ -1295,6 +2249,22 @@
     "message": "Researched Websites",
     "description": "Deep Research researched websites section header"
   },
+  "deepResearch_embedFigures": {
+    "message": "Embed interactive figures",
+    "description": "Label for the Deep Research Markdown export switch that writes each interactive figure's HTML into the note"
+  },
+  "deepResearch_embedFiguresHint": {
+    "message": "Write each figure's HTML into the .md instead of saving it as a separate .html file.",
+    "description": "Hint for the Deep Research embed figures switch: off saves every figure as its own .html file in the zip"
+  },
+  "deepResearch_figureLink": {
+    "message": "Interactive figure {number}",
+    "description": "Link text in an exported Deep Research note pointing to a figure saved as its own .html file; {number} is the figure's place in the report"
+  },
+  "deepResearch_figureNotIncluded": {
+    "message": "Interactive figure {number} is not included: Voyager could not read it from Gemini's sandbox.",
+    "description": "Written into an exported Deep Research note where a figure Voyager cannot read stood; {number} is the figure's place in the report"
+  },
   "visualEffect": {
     "message": "Visual effects",
     "description": "Visual effect selector label"
@@ -1302,10 +2272,6 @@
   "visualEffectHint": {
     "message": "Add seasonal atmosphere to the page",
     "description": "Visual effect feature hint"
-  },
-  "visualEffectOff": {
-    "message": "Off",
-    "description": "Visual effect off option"
   },
   "visualEffectSnow": {
     "message": "Snow",
@@ -1319,8 +2285,48 @@
     "message": "Rain",
     "description": "Visual effect rain option"
   },
+  "watermarkNotice_title": {
+    "message": "Gemini can now hide visible watermarks",
+    "description": "Title of the notice about Gemini's native media watermark switch"
+  },
+  "watermarkNotice_body": {
+    "message": "Gemini now has an official visible-watermark setting. If your account has Media watermark, set it to Off, use Gemini's built-in option, and turn off Voyager watermark removal. Gemini's option is more reliable, and every other Voyager feature stays on.",
+    "description": "Body text explaining Gemini's native watermark switch"
+  },
+  "watermarkNotice_detected": {
+    "message": "Your recent images have no visible watermark",
+    "description": "Shown when Voyager has observed several watermark-free images in a row"
+  },
+  "watermarkNotice_path": {
+    "message": "Settings → Media watermark → Off",
+    "description": "Breadcrumb of where Gemini's media-watermark switch lives"
+  },
+  "watermarkNotice_caveat": {
+    "message": "Can't find Media watermark? It is still rolling out, so you can keep using Voyager watermark removal. SynthID and C2PA metadata remain either way.",
+    "description": "Caveats about SynthID, gradual rollout and account restrictions"
+  },
+  "watermarkNotice_disableCta": {
+    "message": "It's Off, turn off Voyager removal",
+    "description": "Primary button: disable Voyager's watermark removal"
+  },
+  "watermarkNotice_keepCta": {
+    "message": "No setting yet, keep using Voyager",
+    "description": "Secondary button: keep Voyager's watermark removal on"
+  },
+  "watermarkNotice_done": {
+    "message": "Voyager watermark removal is off. Every other feature stays on.",
+    "description": "Confirmation shown after Voyager's watermark removal is disabled"
+  },
+  "watermarkNotice_error": {
+    "message": "Couldn't update the setting. Try again.",
+    "description": "Error shown when Voyager cannot disable watermark removal"
+  },
+  "watermarkNotice_imageAlt": {
+    "message": "Gemini settings with Media watermark set to Off",
+    "description": "Alt text for the annotated Gemini settings screenshot"
+  },
   "changelog_title": {
-    "message": "What's New",
+    "message": "Voyager · What's New",
     "description": "Changelog modal title"
   },
   "changelog_close": {
@@ -1331,33 +2337,61 @@
     "message": "Docs",
     "description": "Changelog modal documentation link text"
   },
-  "changelog_recommendation": {
-    "message": "If Voyager has been helpful, share it with friends or on social media — feel free to tag the author!",
-    "description": "Changelog modal recommendation message"
-  },
-  "changelog_social_xiaohongshu": {
-    "message": "Xiaohongshu",
-    "description": "Xiaohongshu platform name for social links"
-  },
-  "changelog_social_zhihu": {
-    "message": "Zhihu",
-    "description": "Zhihu platform name for social links"
+  "changelog_follow_cta": {
+    "message": "New features and fixes are announced here first.",
+    "description": "Changelog modal follow-me CTA headline"
   },
   "changelog_docs_hint": {
     "message": "Details in docs",
     "description": "Changelog annotation pointing to docs icon"
   },
+  "changelog_switch_hint": {
+    "message": "Changes this setting in Voyager right away",
+    "description": "Tooltip and screen-reader description of a setting switch embedded in the changelog modal"
+  },
+  "changelog_choice_off_hint": {
+    "message": "Turn on {name} first",
+    "description": "Shown beside a plugin setting embedded in the changelog modal while that plugin is off; {name} is the plugin's name"
+  },
   "changelog_rate_chrome": {
-    "message": "Love Voyager? A quick rating on the Chrome Web Store makes a huge difference!",
+    "message": "If Voyager helps you, a rating on the Chrome Web Store helps others find it.",
     "description": "Chrome Web Store rating prompt in changelog modal"
   },
   "changelog_rate_chrome_cta": {
-    "message": "Rate Now",
+    "message": "Rate",
     "description": "Chrome Web Store rating CTA button text"
   },
-  "changelog_badge_mode": {
-    "message": "Notify via badge on the floating button instead of this popup",
-    "description": "Changelog notification mode toggle label"
+  "changelog_rate_edge": {
+    "message": "If Voyager helps you, a rating on the Edge Add-ons store helps others find it.",
+    "description": "Edge Add-ons store rating prompt in changelog modal"
+  },
+  "changelog_rate_edge_cta": {
+    "message": "Rate",
+    "description": "Edge Add-ons store rating CTA button text"
+  },
+  "changelog_notify_mode": {
+    "message": "Update reminders",
+    "description": "Popup General Options: label of the choice of how a new release is announced"
+  },
+  "changelog_notify_mode_hint": {
+    "message": "How a new version lets you know. Clicking the version number in the Prompt Manager always opens the changelog.",
+    "description": "Popup General Options: hint under the update-announcement choice"
+  },
+  "changelog_notify_mode_popup": {
+    "message": "Pop up",
+    "description": "Update-announcement choice: open the changelog automatically (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_badge": {
+    "message": "NEW mark",
+    "description": "Update-announcement choice: show a NEW mark on the floating ball (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_off": {
+    "message": "Don't remind",
+    "description": "Update-announcement choice: no reminder at all (keep very short, segmented button)"
+  },
+  "changelog_notify_mode_footer_hint": {
+    "message": "Rather not have this pop up? In Voyager settings → General Options, switch to a NEW mark or no reminder.",
+    "description": "Muted one-line footnote in an auto-opened changelog, naming the popup section where the announcement mode is changed"
   },
   "forkConversation": {
     "message": "Fork",
@@ -1371,29 +2405,25 @@
     "message": "Fork",
     "description": "Fork confirmation button"
   },
-  "forkCancel": {
-    "message": "Cancel",
-    "description": "Fork cancel button"
+  "forkMarkdownBtn": {
+    "message": "Download MD",
+    "description": "Fork confirmation button for downloading a Markdown file"
   },
   "forkBranch": {
     "message": "Branch",
     "description": "Fork branch label"
   },
-  "forkOriginal": {
-    "message": "Original",
-    "description": "Original fork branch tag"
-  },
   "forkCurrent": {
     "message": "Current",
     "description": "Current fork branch tag"
   },
-  "forkPreparing": {
-    "message": "Preparing fork...",
-    "description": "Fork preparation status"
+  "forkManualUploadHint": {
+    "message": "Drag {filename} into Gemini and send within 2 minutes to create the fork.",
+    "description": "Fork manual Markdown upload hint text"
   },
-  "forkPasteHint": {
-    "message": "Press Enter to send and create the fork",
-    "description": "Fork paste hint text"
+  "forkManualUploadPrompt": {
+    "message": "I uploaded {filename}; it is context from the previous conversation. Please use the attachment as background and answer my new request below.\n\nNew request:\n",
+    "description": "Prefilled prompt for manual Markdown upload forks"
   },
   "forkDeleteData": {
     "message": "Delete this branch",
@@ -1456,32 +2486,16 @@
     "description": "Confirmation after copying AI organization prompt"
   },
   "aiOrgError": {
-    "message": "Failed — open Gemini first",
+    "message": "Failed. Open Gemini first",
     "description": "Error when copying AI organization prompt fails"
+  },
+  "aiOrgNoConversations": {
+    "message": "No chats found. Open and scroll your chat list, then retry",
+    "description": "Button text shown when no conversations could be read for AI organization"
   },
   "aiOrgCopyHint": {
     "message": "Copies all conversations & folder structure as a prompt. Paste into Gemini to get an importable folder plan.",
     "description": "Hint text below the AI organization copy button"
-  },
-  "aiOrgCurrentFolders": {
-    "message": "Current Folder Structure",
-    "description": "Heading in the AI organization prompt"
-  },
-  "aiOrgUnfiledConversations": {
-    "message": "Unfiled Conversations",
-    "description": "Heading for conversations not in any folder"
-  },
-  "aiOrgEmpty": {
-    "message": "empty",
-    "description": "Label for empty folders in the AI organization prompt"
-  },
-  "aiOrgInstructions": {
-    "message": "Instructions",
-    "description": "Heading for AI instructions section"
-  },
-  "aiOrgInstructionsBody": {
-    "message": "Based on the conversations and folder structure above, please reorganize them into a logical folder hierarchy. Output a JSON file using the exact format below that can be directly imported into the Gemini Voyager extension (use the \"Merge\" import strategy). Keep existing well-organized folders, create new ones as needed, and move unfiled conversations into appropriate folders. Each folder needs a unique ID (use a short random string), and each conversation must keep its original conversationId and url.",
-    "description": "Instructions body for AI to generate importable folder structure"
   },
   "showMessageTimestamps": {
     "message": "Show Message Timestamps",
@@ -1498,5 +2512,2130 @@
   "moveSectionDown": {
     "message": "Move down",
     "description": "Tooltip for moving a settings section down in popup"
+  },
+  "folderAsProject_enable": {
+    "message": "Enable Folder as Project",
+    "description": "Toggle label for the Folder-as-Project feature"
+  },
+  "folderAsProject_description": {
+    "message": "Show a folder picker on new chats and auto-assign the conversation to the selected folder on first send",
+    "description": "Hint for the Folder-as-Project feature toggle"
+  },
+  "folderAsProject_selectFolder": {
+    "message": "Select folder…",
+    "description": "Placeholder text for the folder picker chip when no folder is selected"
+  },
+  "folderAsProject_noFolder": {
+    "message": "No folder",
+    "description": "Option in the folder picker dropdown to clear the selection"
+  },
+  "folderAsProject_setInstructions": {
+    "message": "Set Instructions",
+    "description": "Folder context menu item to open the instructions editor"
+  },
+  "folderAsProject_editInstructions": {
+    "message": "Edit Instructions",
+    "description": "Folder context menu item to edit existing instructions"
+  },
+  "folderAsProject_expand": {
+    "message": "Expand",
+    "description": "Aria-label for the expand button (screen readers)"
+  },
+  "folderAsProject_collapse": {
+    "message": "Collapse",
+    "description": "Aria-label for the collapse button (screen readers)"
+  },
+  "folder_new_chat_in_folder": {
+    "message": "New conversation",
+    "description": "Folder context menu item to create a new chat and auto-assign it to this folder"
+  },
+  "folder_new_chat_unavailable": {
+    "message": "Couldn't find this site's New chat button. Open a new chat, then try again.",
+    "description": "Toast when \"New chat in this folder\" cannot find the site's own new-chat control"
+  },
+  "canvasExportCopyMarkdown": {
+    "message": "Copy as Markdown",
+    "description": "Canvas share menu item: copy canvas content as Markdown to clipboard"
+  },
+  "canvasExportCopyMarkdownTooltip": {
+    "message": "Copy Canvas content as Markdown",
+    "description": "Tooltip for the Canvas copy-as-markdown menu item"
+  },
+  "canvasExportCopied": {
+    "message": "Canvas copied as Markdown",
+    "description": "Toast shown after copying canvas content as Markdown"
+  },
+  "canvasExportEmpty": {
+    "message": "Canvas content is empty",
+    "description": "Toast shown when canvas has no content to copy"
+  },
+  "canvasExportFailed": {
+    "message": "Failed to copy Canvas content",
+    "description": "Toast shown when clipboard copy of canvas markdown fails"
+  },
+  "floatingPanelCreateFolder": {
+    "message": "Create folder",
+    "description": "Floating folder panel create folder action"
+  },
+  "floatingPanelCreateSubfolder": {
+    "message": "Create subfolder",
+    "description": "Floating folder panel create subfolder action"
+  },
+  "floatingPanelFolderNamePlaceholder": {
+    "message": "Folder name",
+    "description": "Floating folder panel folder name input placeholder"
+  },
+  "floatingPanelRenameFolder": {
+    "message": "Rename",
+    "description": "Floating folder panel rename folder action"
+  },
+  "floatingPanelDeleteFolder": {
+    "message": "Delete",
+    "description": "Floating folder panel delete folder action"
+  },
+  "floatingPanelCancel": {
+    "message": "Cancel",
+    "description": "Floating folder panel cancel action"
+  },
+  "floatingPanelSave": {
+    "message": "Save",
+    "description": "Floating folder panel save action"
+  },
+  "floatingPanelPinFolder": {
+    "message": "Pin",
+    "description": "Floating folder panel pin folder action"
+  },
+  "floatingPanelUnpinFolder": {
+    "message": "Unpin",
+    "description": "Floating folder panel unpin folder action"
+  },
+  "floatingPanelRemoveConversation": {
+    "message": "Remove from folder",
+    "description": "Floating folder panel remove conversation action"
+  },
+  "floatingPanelStarConversation": {
+    "message": "Star",
+    "description": "Floating folder panel star conversation action"
+  },
+  "floatingPanelUnstarConversation": {
+    "message": "Unstar",
+    "description": "Floating folder panel unstar conversation action"
+  },
+  "floatingPanelColor": {
+    "message": "Color",
+    "description": "Floating folder panel color section label"
+  },
+  "floatingPanelExpandFolder": {
+    "message": "Expand",
+    "description": "Floating folder panel expand folder aria label"
+  },
+  "floatingPanelCollapseFolder": {
+    "message": "Collapse",
+    "description": "Floating folder panel collapse folder aria label"
+  },
+  "floatingPanelCloudUpload": {
+    "message": "Upload to cloud",
+    "description": "Floating folder panel cloud upload button tooltip"
+  },
+  "floatingPanelCloudSync": {
+    "message": "Sync from cloud",
+    "description": "Floating folder panel cloud sync button tooltip"
+  },
+  "floatingPanelMoveHint": {
+    "message": "To add a conversation: open its ⋮ menu → \"Move to folder\".",
+    "description": "Floating folder panel hint explaining how to add conversations through the native conversation menu"
+  },
+  "floatingPanelGestureHint": {
+    "message": "Double-click to rename • Right-click for pin, color, delete.",
+    "description": "Floating folder panel hint explaining folder gestures and context menu actions"
+  },
+  "floatingPanelAddCurrentHere": {
+    "message": "Add current conversation",
+    "description": "Folder menu item that files the open conversation into this folder"
+  },
+  "floatingPanelAlreadyInFolder": {
+    "message": "Already in this folder",
+    "description": "Disabled folder menu item, shown in place of the add-current item when the open conversation is already in this folder"
+  },
+  "chatgptFoldersHint": {
+    "message": "To file a conversation: open it, then click the bookmark button or right-click a folder.",
+    "description": "ChatGPT folder panel hint explaining how to file a conversation"
+  },
+  "chatgptFoldersNoConversation": {
+    "message": "Open a saved conversation first. Temporary chats can't be filed.",
+    "description": "ChatGPT folder panel status when no saved conversation is open to add"
+  },
+  "chatgptFoldersAdded": {
+    "message": "Added to folder.",
+    "description": "ChatGPT folder panel status after filing the open conversation"
+  },
+  "chatgptFoldersAlreadyFiled": {
+    "message": "Already in this folder.",
+    "description": "ChatGPT folder panel status when the open conversation is already in that folder"
+  },
+  "chatgptFoldersCoachmarkTitle": {
+    "message": "Your folders are in the sidebar",
+    "description": "Title of the one-time guide pointing at the folder section in the ChatGPT sidebar"
+  },
+  "chatgptFoldersCoachmarkBody": {
+    "message": "Folders now sit right here in ChatGPT’s sidebar. Use + to create one, or choose “Move to folder” in a chat’s menu to file it.",
+    "description": "Body of the one-time guide pointing at the folder section in the ChatGPT sidebar; quotes the Move to folder menu label"
+  },
+  "folder_import_wrong_site": {
+    "message": "This file holds folders from another site, so nothing was imported.",
+    "description": "ChatGPT folder import error when the file holds conversations from another site"
+  },
+  "chatgptFoldersUntitled": {
+    "message": "Untitled conversation",
+    "description": "Title used for a filed ChatGPT conversation whose title could not be read"
+  },
+  "siteFoldersNoConversation": {
+    "message": "Open a saved conversation first.",
+    "description": "Folder panel status on Claude or DeepSeek when no saved conversation is open to add"
+  },
+  "claudeFoldersCoachmarkBody": {
+    "message": "Folders now sit right here in Claude’s sidebar. Use + to create one, or choose “Move to folder” in a chat’s menu to file it.",
+    "description": "Body of the one-time guide pointing at the folder section in the Claude sidebar; quotes the Move to folder menu label"
+  },
+  "deepseekFoldersCoachmarkBody": {
+    "message": "Folders now sit right here in DeepSeek’s sidebar. Use + to create one, then drag a chat from the list onto a folder to file it.",
+    "description": "Body of the one-time guide pointing at the folder section in the DeepSeek sidebar"
+  },
+  "responseCompleteNotification": {
+    "message": "Response completion notifications",
+    "description": "Toggle label for response completion system notifications"
+  },
+  "responseCompleteNotificationHint": {
+    "message": "Send a system notification when Gemini finishes a response.",
+    "description": "Hint for response completion system notifications"
+  },
+  "responseCompleteNotificationHintSafari": {
+    "message": "On Safari, the Voyager macOS app sends this system notification.",
+    "description": "Safari-specific hint for response completion notifications"
+  },
+  "responseCompleteNotificationMessage": {
+    "message": "{site} response complete",
+    "description": "System notification body when a site finishes a response; {site} is the site name (Gemini, ChatGPT)"
+  },
+  "responseCompleteForegroundToast": {
+    "message": "New response completed",
+    "description": "Foreground toast text when a Gemini response completes offscreen"
+  },
+  "remoteAnnouncementNotification": {
+    "message": "Remote announcements",
+    "description": "Toggle label for maintainer remote announcement notifications"
+  },
+  "remoteAnnouncementNotificationHint": {
+    "message": "Voyager locally checks a public GitHub JSON file and only shows text/link notices. It cannot inject or run remote code, or control your computer.",
+    "description": "Hint explaining remote announcement notifications and their safety boundary"
+  },
+  "remoteAnnouncementSystemPermissionCta": {
+    "message": "Enable system alerts",
+    "description": "Button text for granting optional system notification permission for remote announcements"
+  },
+  "remoteAnnouncementDefaultTitle": {
+    "message": "Voyager announcement",
+    "description": "Fallback title for remote announcement in-page notifications"
+  },
+  "remoteAnnouncementOpen": {
+    "message": "Open",
+    "description": "Remote announcement link button"
+  },
+  "remoteAnnouncementDismiss": {
+    "message": "Dismiss",
+    "description": "Remote announcement dismiss button"
+  },
+  "pluginsTitle": {
+    "message": "Plugins",
+    "description": "Popup section title for the plugin list"
+  },
+  "pluginsDescription": {
+    "message": "Enable plugins that enhance other AI sites. Turning one on asks for permission to access that site. Enabled plugins check voyager.nagi.fun for updates.",
+    "description": "Popup subtitle explaining the plugin list"
+  },
+  "pluginsNativeDescription": {
+    "message": "Turn Voyager features on or off. A feature's options appear once it is on.",
+    "description": "Popup subtitle of the official plugin list on Gemini and AI Studio"
+  },
+  "pluginRowOptions": {
+    "message": "Options",
+    "description": "Button under the timeline plugin's row in the popup on sites other than Gemini and AI Studio (such as ChatGPT or Claude); shows or hides the timeline options"
+  },
+  "pluginRowOptionsFor": {
+    "message": "{name} options",
+    "description": "Accessible name of a plugin's options: the timeline row's Options button and panel on sites other than Gemini and AI Studio, and the group of options shown under an official plugin row while it is on. {name} is the plugin name"
+  },
+  "pluginRowNeedsSetting": {
+    "message": "Turn on {card} → {setting} first.",
+    "description": "Under an official plugin row in one of the popup's topic cards, when its feature needs another setting that is off; the row's switch stays disabled until then. {setting} is that setting's label; {card} is the settings card that holds it."
+  },
+  "pluginTopicLayout": {
+    "message": "Page layout",
+    "description": "Title of the popup card for page layout features (widths, font size, spacing, effects)"
+  },
+  "pluginTopicLayoutShort": {
+    "message": "Layout",
+    "description": "Table-of-contents link to the page layout card"
+  },
+  "pluginTopicSidebar": {
+    "message": "Sidebar",
+    "description": "Title of the popup card for sidebar features"
+  },
+  "pluginTopicSidebarShort": {
+    "message": "Sidebar",
+    "description": "Table-of-contents link to the sidebar card"
+  },
+  "pluginTopicTimeline": {
+    "message": "Timeline",
+    "description": "Title of the popup card for timeline features"
+  },
+  "pluginTopicTimelineShort": {
+    "message": "Timeline",
+    "description": "Table-of-contents link to the timeline card"
+  },
+  "pluginTopicContent": {
+    "message": "Answer content",
+    "description": "Title of the popup card for features that change how answers display"
+  },
+  "pluginTopicContentShort": {
+    "message": "Content",
+    "description": "Table-of-contents link to the answer content card"
+  },
+  "pluginTopicCharts": {
+    "message": "Charts",
+    "description": "Title of the popup card for chart and diagram rendering"
+  },
+  "pluginTopicChartsShort": {
+    "message": "Charts",
+    "description": "Table-of-contents link to the charts card"
+  },
+  "pluginTopicExport": {
+    "message": "Export & images",
+    "description": "Title of the popup card for export, copy and image features"
+  },
+  "pluginTopicExportShort": {
+    "message": "Export",
+    "description": "Table-of-contents link to the export and images card"
+  },
+  "pluginTopicInput": {
+    "message": "Input",
+    "description": "Title of the popup card for input box features"
+  },
+  "pluginTopicInputShort": {
+    "message": "Input",
+    "description": "Table-of-contents link to the input card"
+  },
+  "pluginTopicConversations": {
+    "message": "Conversations",
+    "description": "Title of the popup card for conversation management features"
+  },
+  "pluginTopicConversationsShort": {
+    "message": "Chats",
+    "description": "Table-of-contents link to the conversations card"
+  },
+  "popupTocLabel": {
+    "message": "Jump to",
+    "description": "Accessible name of the popup row of links that jump to each settings card"
+  },
+  "popupTocShortcuts": {
+    "message": "Shortcuts",
+    "description": "Table-of-contents link to the keyboard shortcuts card"
+  },
+  "popupTocPrompts": {
+    "message": "Prompts",
+    "description": "Table-of-contents link to the Prompt Manager card"
+  },
+  "popupTocGeneral": {
+    "message": "General",
+    "description": "Table-of-contents link to the General Options card"
+  },
+  "pluginToggleToastOn": {
+    "message": "Turned on “{name}”",
+    "description": "Toast after the user turns a feature on in the popup; {name} is the feature name"
+  },
+  "pluginToggleToastOff": {
+    "message": "Turned off “{name}”",
+    "description": "Toast after the user turns a feature off in the popup; {name} is the feature name"
+  },
+  "pluginToggleUndo": {
+    "message": "Undo",
+    "description": "Button in the toast that puts the switch back"
+  },
+  "pluginViewSource": {
+    "message": "Source",
+    "description": "Link label to a plugin source/repo"
+  },
+  "pluginPermissionDenied": {
+    "message": "Site permission denied. The plugin can't run without it.",
+    "description": "Shown when the user denies the site permission for a plugin"
+  },
+  "pluginGrantRequiredAccess": {
+    "message": "Grant required site access",
+    "description": "Button that repairs missing optional site access for an enabled plugin"
+  },
+  "pluginUnsupportedPlatform": {
+    "message": "Unsupported on this browser. It can't grant the site access this plugin needs.",
+    "description": "Shown when a plugin can't be enabled because the browser can't grant the site access it needs (e.g. Safari)"
+  },
+  "chatgptExportCardTitle": {
+    "message": "Export this chat",
+    "description": "Title of the popup card that exports the current ChatGPT conversation"
+  },
+  "chatgptExportCardOffHint": {
+    "message": "Turn on Conversation Export to save ChatGPT chats as Markdown, JSON, PDF, or an image. An Export button then appears at the top of each conversation.",
+    "description": "Popup hint shown while ChatGPT conversation export is turned off"
+  },
+  "chatgptExportTurnOn": {
+    "message": "Turn on",
+    "description": "Popup button that turns on ChatGPT conversation export"
+  },
+  "chatgptExportCardOnHint": {
+    "message": "Save as Markdown, JSON, PDF, or an image. The same Export button sits at the top of each conversation.",
+    "description": "Popup hint shown while ChatGPT conversation export is on"
+  },
+  "chatgptExportNoConversation": {
+    "message": "Open a conversation first. There's nothing to export on this page.",
+    "description": "Shown when the ChatGPT tab has no conversation to export"
+  },
+  "chatgptExportReloadTab": {
+    "message": "Reload this ChatGPT tab, then try again.",
+    "description": "Shown when the ChatGPT tab has not loaded Voyager yet"
+  },
+  "pluginsLoading": {
+    "message": "Loading plugins…",
+    "description": "Shown while the plugin catalog is loading"
+  },
+  "pluginsEmpty": {
+    "message": "No plugins available yet.",
+    "description": "Shown when no plugins are available"
+  },
+  "pluginsRefresh": {
+    "message": "Check for updates now",
+    "description": "Label and tooltip for the manual catalog update check button"
+  },
+  "pluginSourceBuiltin": {
+    "message": "Built in",
+    "description": "Source label for a plugin built into Voyager itself"
+  },
+  "pluginSourceBundled": {
+    "message": "Bundled",
+    "description": "Source label for a plugin from the catalog snapshot shipped with this build"
+  },
+  "pluginSourceOnline": {
+    "message": "Online catalog",
+    "description": "Source label for a plugin fetched from the online catalog for this site"
+  },
+  "pluginSourceLocal": {
+    "message": "Local",
+    "description": "Source label for a plugin the user imported locally"
+  },
+  "localPluginsTitle": {
+    "message": "My creations",
+    "description": "Popup: title of the My creations card, the user's own plugins and Create mode"
+  },
+  "localPluginsDescription": {
+    "message": "Create mode: say what should change, and an AI writes it as a plugin. Voyager checks it and imports it turned off.",
+    "description": "Popup My creations card: what Create mode does, in one or two short sentences"
+  },
+  "localPluginsImportFiles": {
+    "message": "Import files",
+    "description": "Popup plugin page: button that opens the file picker for a local plugin"
+  },
+  "localPluginsPasteJson": {
+    "message": "Paste JSON",
+    "description": "Popup plugin page: button that opens a text box to paste a plugin manifest"
+  },
+  "localPluginsPasteLabel": {
+    "message": "Plugin manifest JSON",
+    "description": "Popup plugin page: accessible label of the paste text box"
+  },
+  "localPluginsCheckAndImport": {
+    "message": "Check and import",
+    "description": "Popup plugin page: validate the pasted manifest and import it"
+  },
+  "localPluginsCancel": {
+    "message": "Cancel",
+    "description": "Popup plugin page: close the paste text box"
+  },
+  "localPluginsEmpty": {
+    "message": "Nothing created yet.",
+    "description": "Popup My creations card: shown when the user has no creations yet"
+  },
+  "localPluginsImported": {
+    "message": "Imported {name} {version}. It is off: check what it does below, then turn it on in the plugin list.",
+    "description": "Popup plugin page: import succeeded; {name} and {version} are placeholders"
+  },
+  "localPluginsRejected": {
+    "message": "Not imported. Fix these problems and try again:",
+    "description": "Popup plugin page: import failed validation; the issues follow"
+  },
+  "localPluginsPreviousKept": {
+    "message": "The installed version {version} is unchanged.",
+    "description": "Popup plugin page: a failed re-import kept the installed version; {version} is a placeholder"
+  },
+  "localPluginsInspect": {
+    "message": "Inspect",
+    "description": "Popup plugin page: show what a local plugin does"
+  },
+  "localPluginsHideDetails": {
+    "message": "Hide",
+    "description": "Popup plugin page: hide the details of a local plugin"
+  },
+  "localPluginsRemove": {
+    "message": "Remove",
+    "description": "Popup plugin page: delete a local plugin"
+  },
+  "localPluginsConfirmRemove": {
+    "message": "Confirm removal",
+    "description": "Popup plugin page: second click that confirms removing a local plugin"
+  },
+  "localPluginsStoredInvalid": {
+    "message": "This version of Voyager no longer accepts this plugin, so it will not run:",
+    "description": "Popup plugin page: a stored local plugin fails this build's checks; issues follow"
+  },
+  "localPluginChangedBeforeEnable": {
+    "message": "This plugin was re-imported while you were turning it on, so it stays off. Check the new version, then turn it on again.",
+    "description": "A local plugin was re-imported while the user was enabling it, so it was not enabled"
+  },
+  "localPluginDescribeRequestLabel": {
+    "message": "What should change?",
+    "description": "Label of the one-sentence request field"
+  },
+  "localPluginDescribeRequestPlaceholder": {
+    "message": "e.g. Make my messages narrower and hide the sidebar",
+    "description": "Example request in the one-sentence field"
+  },
+  "localPluginDescribeSiteLabel": {
+    "message": "Site",
+    "description": "Label of the target-site picker"
+  },
+  "localPluginDescribeCopied": {
+    "message": "Copied",
+    "description": "Shown after the prompt was copied"
+  },
+  "localPluginDescribeCopyFailed": {
+    "message": "Couldn’t copy. Select the text below and copy it yourself.",
+    "description": "Shown when the clipboard refused a Create mode copy; the text is shown below to select"
+  },
+  "createModeCopyForChat": {
+    "message": "Copy for this chat",
+    "description": "Create mode button: copies the message for the AI chat on the current site"
+  },
+  "createModeCopyForAgent": {
+    "message": "Copy for a local agent",
+    "description": "Create mode button: copies the instructions for a coding agent on the user's computer"
+  },
+  "createModeChatHint": {
+    "message": "Paste it into this site’s AI chat. It reads Voyager’s page and replies with the plugin.",
+    "description": "Create mode hint under the copy buttons: what to do with the chat message"
+  },
+  "createModeAgentHint": {
+    "message": "Give it to your coding agent, then add the files it returns with {importFiles} under {more}.",
+    "description": "Create mode hint after copying for an agent. Keep {more} (the More ways to add label) and {importFiles} (the Import files label)"
+  },
+  "createModeMoreWays": {
+    "message": "More ways to add",
+    "description": "Disclosure in the My creations card that reveals Import files and Paste JSON"
+  },
+  "createModeCtaLead": {
+    "message": "Can’t find what you want?",
+    "description": "Line at the end of the plugin list, before the Create your own link"
+  },
+  "createModeCtaAction": {
+    "message": "Create your own",
+    "description": "Link at the end of the plugin list: scrolls to the Create mode field"
+  },
+  "createModeChatMessage": {
+    "message": "Read {pageUrl} first, then write a Voyager plugin for {site} that does what I ask below. My Voyager version is {engine}, so use nothing newer. Reply with a single json code block that holds the complete plugin. Write its name and description in English.\n\nMy request:\n{request}",
+    "description": "Create mode: the message Voyager puts in the chat composer. Keep {pageUrl}, {site}, {engine} and {request} unchanged, and write no triple backtick: ChatGPT's composer turns one into a code box that swallows the rest"
+  },
+  "createModeChatMessageInline": {
+    "message": "Write a Voyager plugin for {site} that does what I ask at the end of this message. Your instructions are the page {pageUrl}, copied in full between the ===== lines below, so you do not need to open it. My Voyager version is {engine}, so use nothing newer. Reply with a single json code block that holds the complete plugin. Write its name and description in English.\n\n===== Instructions =====\n\n{page}\n\n===== End of instructions =====\n\nMy request:\n{request}",
+    "description": "Create mode on a site whose chat AI cannot open links (Gemini): the message Voyager puts in the chat composer, carrying the instructions page itself. Keep {pageUrl}, {site}, {engine}, {page}, {request} and ===== unchanged, and write no triple backtick"
+  },
+  "createModeAgentHandoff": {
+    "message": "Write a Voyager plugin for {site} that does what I ask below, following the skill at {skillUrl}. My Voyager version is {engine}, so use nothing newer. Before you hand it back, run `{checkCommand}` until it passes. Then give me plugin.json and style.css so I can add them with \"{importFiles}\" in the Voyager popup.\n\nMy request:\n{request}",
+    "description": "Create mode: the text the user copies to a local coding agent. Keep {site}, {skillUrl}, {engine}, {checkCommand}, {importFiles} and {request} unchanged"
+  },
+  "createModeFilled": {
+    "message": "Your request is in the message box. Read it, then send it yourself.",
+    "description": "Create mode toast on the page: the creation message is in the composer, unsent"
+  },
+  "createModeComposerBusy": {
+    "message": "The message box already has text. Send or clear it, then try again.",
+    "description": "Create mode: refused because the composer already has text; nothing was changed"
+  },
+  "createModeNoNewChat": {
+    "message": "Voyager couldn’t open a new chat here. Open one yourself, then try again.",
+    "description": "Create mode: Voyager could not open a new chat on this site; nothing was added"
+  },
+  "createModeNoComposer": {
+    "message": "Voyager couldn’t find the message box. Nothing was added.",
+    "description": "Create mode: the composer was not found in time; nothing was added"
+  },
+  "createModePreviewInstall": {
+    "message": "Preview and install",
+    "description": "Create mode control under a plugin code block in an AI reply: open the review in the Voyager panel"
+  },
+  "createModePreviewUpdate": {
+    "message": "Preview update",
+    "description": "Create mode control under a code block that changes a plugin already installed"
+  },
+  "createModeInstalledChip": {
+    "message": "Installed",
+    "description": "Create mode label under a code block whose plugin is installed exactly as written"
+  },
+  "createModeEarlierVersion": {
+    "message": "Earlier version",
+    "description": "Create mode label under a code block that a later block in the chat replaces"
+  },
+  "createModeRejectedNote": {
+    "message": "Can’t install this yet. {reason}",
+    "description": "Create mode note under a plugin code block that the import gate refuses"
+  },
+  "createModeReasonNotPlugin": {
+    "message": "It isn’t written in Voyager’s plugin format.",
+    "description": "Create mode: why a reply's JSON cannot be installed; it is in a format of the AI's own, not a Voyager plugin"
+  },
+  "createModeReasonNoSite": {
+    "message": "It doesn’t say which site it applies to.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no matches (the sites it runs on)"
+  },
+  "createModeReasonBadSite": {
+    "message": "It targets a site Voyager doesn’t support.",
+    "description": "Create mode: why a reply's plugin cannot be installed; its matches name a site Voyager does not support"
+  },
+  "createModeReasonNoChange": {
+    "message": "It doesn’t say what to change on the page.",
+    "description": "Create mode: why a reply's plugin cannot be installed; it has no contributes (what it changes)"
+  },
+  "createModeReasonBadChange": {
+    "message": "One of its changes isn’t allowed.",
+    "description": "Create mode: why a reply's plugin cannot be installed; something under contributes breaks a rule"
+  },
+  "createModeReasonOther": {
+    "message": "Some of its details are missing or wrong.",
+    "description": "Create mode: why a reply's plugin cannot be installed, when no more specific reason applies"
+  },
+  "createModeSendProblems": {
+    "message": "Ask it to fix",
+    "description": "Create mode button: put the gate's problems in the composer for the AI; nothing is sent"
+  },
+  "createModeProblemsFilled": {
+    "message": "The fix request is in the message box. Send it when you’re ready.",
+    "description": "Create mode toast: the problems are in the composer, unsent"
+  },
+  "createModeFixIntro": {
+    "message": "Voyager couldn’t install that plugin. Fix these problems, then reply with the whole plugin again in a single json code block:",
+    "description": "Create mode: first line of the message to the AI listing the gate's problems. Write no triple backtick: it goes into the chat composer"
+  },
+  "createModePageOutlineIntro": {
+    "message": "This is how the page I started from is built, as Voyager read it (structure only, none of its text). Write the plugin for this structure rather than guessing, and make it change nothing on a page where these elements are missing.",
+    "description": "Create mode: the lines before the page structure Voyager puts at the top of the creation message (tags and attributes only, no text from the page). Write no triple backtick: it goes into the chat composer"
+  },
+  "createModeFixInstalledIntro": {
+    "message": "Read {pageUrl} first. This Voyager plugin is installed but doesn’t work on the page I’m on. Below are what Voyager saw on this page and the plugin as it is installed. Fix it, then reply with the whole plugin again in a single json code block.",
+    "description": "Create mode: first lines of the message My creations' Ask it to fix puts in a new chat. What Voyager saw on the page and the plugin's JSON follow it. Keep {pageUrl} unchanged and write no triple backtick: it goes into the chat composer"
+  },
+  "localPluginDescribeReplyLabel": {
+    "message": "Paste the AI’s reply",
+    "description": "Label of the field where the user pastes the AI reply"
+  },
+  "localPluginDescribeReplyPlaceholder": {
+    "message": "Paste the whole reply, or only its JSON",
+    "description": "Placeholder of the AI reply field"
+  },
+  "localPluginDescribeCheck": {
+    "message": "Check reply",
+    "description": "Button that checks the pasted reply"
+  },
+  "localPluginDescribeImport": {
+    "message": "Import",
+    "description": "Button that imports the previewed plugin"
+  },
+  "localPluginReplyEmpty": {
+    "message": "Paste the AI’s reply first.",
+    "description": "The reply field is empty"
+  },
+  "localPluginReplyTooLong": {
+    "message": "This reply is too long to be a plugin.",
+    "description": "The pasted reply is too large"
+  },
+  "localPluginReplyNoJson": {
+    "message": "No JSON found. Ask the AI to answer with one ```json block.",
+    "description": "No JSON manifest found in the reply"
+  },
+  "localPluginReplyMultipleJson": {
+    "message": "The reply has more than one JSON block. Keep only the plugin and paste again.",
+    "description": "The reply holds more than one JSON block"
+  },
+  "localPluginPreviewTitle": {
+    "message": "Before you import",
+    "description": "Heading of the preview shown before import"
+  },
+  "localPluginPreviewChanges": {
+    "message": "What it changes",
+    "description": "Heading of the list of changes in the preview"
+  },
+  "localPluginPreviewWarnings": {
+    "message": "Check first",
+    "description": "Heading of the warnings in the preview"
+  },
+  "localPluginPreviewLandsOff": {
+    "message": "It is imported turned off. Turn it on from the plugin list when you are ready.",
+    "description": "Explains that the import lands turned off"
+  },
+  "localPluginChangeCss": {
+    "message": "Adds its own styles ({chars} characters of CSS)",
+    "description": "Preview line: the plugin adds CSS; {chars} is a character count"
+  },
+  "localPluginChangeAddClass": {
+    "message": "Marks {target} so its styles apply ({className})",
+    "description": "Preview line: the plugin tags elements so its CSS applies"
+  },
+  "localPluginChangeHide": {
+    "message": "Hides {target}",
+    "description": "Preview line: the plugin hides elements"
+  },
+  "localPluginChangeSetStyle": {
+    "message": "Restyles {target}: {styles}",
+    "description": "Preview line: the plugin sets inline styles"
+  },
+  "localPluginChangeSetAttribute": {
+    "message": "Sets {name}=\"{value}\" on {target}",
+    "description": "Preview line: the plugin sets an attribute"
+  },
+  "localPluginChangeNative": {
+    "message": "Runs Voyager’s built-in {handler}",
+    "description": "Preview line: the plugin runs a Voyager built-in feature"
+  },
+  "localPluginChangeSetting": {
+    "message": "Adds a setting: {label}",
+    "description": "Preview line: the plugin adds a setting"
+  },
+  "localPluginChangeTheme": {
+    "message": "Changes Voyager’s accent color to {color}",
+    "description": "Preview line: the plugin changes the accent color"
+  },
+  "localPluginTargetSelector": {
+    "message": "elements matching {selector}",
+    "description": "Preview target described by a raw CSS selector"
+  },
+  "localPluginTargetUserTurn": {
+    "message": "your messages",
+    "description": "Preview target: the user's messages"
+  },
+  "localPluginTargetAssistantTurn": {
+    "message": "the AI’s replies",
+    "description": "Preview target: the AI's replies"
+  },
+  "localPluginTargetThinkingBlock": {
+    "message": "the reasoning sections",
+    "description": "Preview target: reasoning sections"
+  },
+  "localPluginTargetCodeBlock": {
+    "message": "code blocks",
+    "description": "Preview target: code blocks"
+  },
+  "localPluginTargetComposer": {
+    "message": "the message box",
+    "description": "Preview target: the message input box"
+  },
+  "localPluginTargetSidebar": {
+    "message": "the sidebar",
+    "description": "Preview target: the sidebar"
+  },
+  "localPluginTargetSidePanel": {
+    "message": "the side panel",
+    "description": "Preview target: the secondary side panel"
+  },
+  "localPluginTargetHeaderActions": {
+    "message": "the top-right buttons",
+    "description": "Preview target: top-right action buttons"
+  },
+  "localPluginTargetScrollContainer": {
+    "message": "the conversation area",
+    "description": "Preview target: the scrolling conversation area"
+  },
+  "localPluginTargetComposerRoot": {
+    "message": "the message box and its buttons",
+    "description": "Preview target: the message box together with its action buttons"
+  },
+  "localPluginTargetSendButton": {
+    "message": "the send button",
+    "description": "Preview target: the button that sends the message"
+  },
+  "localPluginChangedSinceReview": {
+    "message": "This plugin changed in Voyager while you were reviewing it, so nothing was overwritten. Check the updated preview, then import again.",
+    "description": "Shown when the previewed plugin id was installed, changed or removed before Import; nothing was written"
+  },
+  "localPluginWarnCss": {
+    "message": "Its CSS can change anything on the page, hiding included. Voyager doesn’t summarize CSS: read it below.",
+    "description": "Warning: the plugin has CSS, which the preview shows but does not summarize"
+  },
+  "localPluginWarnSelector": {
+    "message": "Targets elements by CSS selector, which can stop matching when the site updates.",
+    "description": "Warning: the plugin targets raw CSS selectors"
+  },
+  "localPluginWarnHides": {
+    "message": "May hide part of the page. Turn the plugin off to bring it back.",
+    "description": "Warning: the plugin may hide part of the page (also shown when a hiding style cannot be read with confidence)"
+  },
+  "localPluginWarnNotOnSite": {
+    "message": "It does not run on {site}, the site you picked.",
+    "description": "Warning: the plugin does not run on the site the user picked"
+  },
+  "localPluginWarnTheme": {
+    "message": "Changes Voyager’s accent color, which Voyager asked the AI not to do.",
+    "description": "Warning: the plugin changes the accent color although the prompt asked not to"
+  },
+  "localPluginWarnReplaces": {
+    "message": "Replaces version {version} you already have and turns it off until you turn it on again.",
+    "description": "Warning: importing replaces an installed version and turns it off"
+  },
+  "localPluginInspectSites": {
+    "message": "Sites",
+    "description": "Inspect view: sites the plugin runs on"
+  },
+  "localPluginInspectCss": {
+    "message": "CSS",
+    "description": "Inspect view: injected stylesheet size label"
+  },
+  "localPluginInspectCssChars": {
+    "message": "{chars} characters",
+    "description": "Inspect view: injected CSS size; {chars} is a number"
+  },
+  "localPluginInspectDomOps": {
+    "message": "Page changes",
+    "description": "Inspect view: reversible DOM operations the plugin applies"
+  },
+  "localPluginInspectPrimitives": {
+    "message": "Voyager built-ins it calls",
+    "description": "Inspect view: first-party Voyager primitives the plugin invokes"
+  },
+  "localPluginInspectSettings": {
+    "message": "Settings",
+    "description": "Inspect view: settings the plugin declares"
+  },
+  "localPluginInspectNone": {
+    "message": "None",
+    "description": "Inspect view: the plugin has nothing in this category"
+  },
+  "localPluginInspectNoCode": {
+    "message": "No plugin code runs: only CSS, reversible page changes and Voyager's own built-ins.",
+    "description": "Inspect view: reassurance that a declarative plugin cannot run its own code"
+  },
+  "pluginUpdateNeedsNewerVoyager": {
+    "message": "Update {version} needs a newer Voyager.",
+    "description": "Note shown when a plugin update is held back because it needs a newer Voyager; {version} is the held-back version"
+  },
+  "pluginsOnlineUpdates": {
+    "message": "Online updates",
+    "description": "Label for the shared online catalog updates switch"
+  },
+  "pluginsOnlineUpdatesHint": {
+    "message": "Checks voyager.nagi.fun for plugin updates and page detection fixes for supported sites. Sends the site name, no cookies or page content. Off stops automatic checks. You can still check manually.",
+    "description": "Explains shared catalog updates, supported-site page detection fixes, request contents and the off setting"
+  },
+  "pluginsCheckInterval": {
+    "message": "Check every",
+    "description": "Label for the automatic plugin update check frequency selector"
+  },
+  "pluginsIntervalHourly": {
+    "message": "1 hour",
+    "description": "Check for plugin updates once an hour"
+  },
+  "pluginsIntervalSixHours": {
+    "message": "6 hours",
+    "description": "Check for plugin updates every six hours"
+  },
+  "pluginsIntervalDaily": {
+    "message": "24 hours",
+    "description": "Check for plugin updates once a day"
+  },
+  "pluginsIntervalManual": {
+    "message": "Manual only",
+    "description": "Never check automatically; only the manual button checks"
+  },
+  "pluginsLastChecked": {
+    "message": "Last checked: {time}",
+    "description": "Time of the last plugin update check; {time} is a localized date and time"
+  },
+  "pluginsNeverChecked": {
+    "message": "Not checked yet",
+    "description": "Shown when no plugin update check has run yet"
+  },
+  "pluginsNoOnlineCatalog": {
+    "message": "No online catalog for this site yet.",
+    "description": "Shown when the online catalog has no entry for the current site"
+  },
+  "pluginNeedsNewerVoyager": {
+    "message": "Needs Voyager {engine}",
+    "description": "Note on a plugin this build cannot run because it needs a newer Voyager; {engine} is the required Voyager version range"
+  },
+  "pluginNeedsVoyagerUpdate": {
+    "message": "Needs a newer Voyager to run",
+    "description": "Note on a plugin that uses a capability this build of Voyager does not ship"
+  },
+  "pluginUnavailableOnMobile": {
+    "message": "Not available on phones yet",
+    "description": "Note on a plugin that does not run on phones (Firefox for Android); the user's on/off choice is kept for their other devices"
+  },
+  "folderUnavailableOnMobile": {
+    "message": "Folders aren't available on phones yet. These settings keep their values and still apply on your computer.",
+    "description": "Shown in the Folders settings card on phones (Firefox for Android), where the folder plugins do not run; the card's switches are disabled but keep their values for the user's computer"
+  },
+  "pluginNeedsSiteAdapterUpdate": {
+    "message": "Needs an updated {site} adapter",
+    "description": "Note on a plugin whose site adapter lacks something it relies on; {site} is the current site name"
+  },
+  "pluginNoEffectOnPage": {
+    "message": "Found nothing to act on in this page",
+    "description": "Note on an enabled plugin that found no matching elements on this page"
+  },
+  "pluginOpsFoundOnPage": {
+    "message": "Found on this page: {ops}",
+    "description": "Per-change match counts in a plugin's expanded details; {ops} lists each change's target with the number of elements it found now, e.g. 'sidebar · 0, body · 1'"
+  },
+  "pluginOpsPartlyFound": {
+    "message": "Found nothing on this page for {count} of {total} changes: {targets}",
+    "description": "Warning on a running plugin when some of its changes found nothing on this page; {count} is how many, {total} all its changes, {targets} names their targets (e.g. 'sidebar')"
+  },
+  "pluginUpdateAfterReload": {
+    "message": "Update {version} applies after you reload the page",
+    "description": "Note that a newer plugin version takes effect on the next page load; {version} is the pending version"
+  },
+  "pluginBlockedByPlugin": {
+    "message": "Paused here: “{name}” already does this. Turn off the one you don’t need.",
+    "description": "Note on a plugin that is on but paused because another plugin already runs the same feature on this page; {name} is that plugin's name"
+  },
+  "pluginBlockedReleasing": {
+    "message": "Waiting for the previous run to stop…",
+    "description": "Note on a plugin that is about to start once the previous run of the same feature has shut down"
+  },
+  "pluginBlockedUnavailableHere": {
+    "message": "This version of Voyager doesn’t run it on this site. Your setting is kept.",
+    "description": "Note on a plugin this version of Voyager does not run on the current site; the user's on/off choice is kept"
+  },
+  "pluginBlockedDuplicateClaim": {
+    "message": "It starts the same feature twice, so it can’t run. Remove the duplicate to use it.",
+    "description": "Note on a plugin that cannot run because it starts the same page-wide feature more than once"
+  },
+  "officialFeaturePausedByLocal": {
+    "message": "Paused on this page: your creation “{name}” already does this. Turn off the one you don’t need.",
+    "description": "Note under a Gemini / AI Studio setting (formula copy, Vim mode) that is on but paused because a local plugin already runs the same feature; {name} is that plugin's name"
+  },
+  "pluginBlockedByOfficialSetting": {
+    "message": "Paused here: Voyager’s own “{setting}” switch (in “{card}”) already does this. Turn it off there to use this plugin.",
+    "description": "Note on a plugin paused because a Voyager setting (formula copy, Vim mode) on this page already runs the same feature; {setting} is that switch's label and {card} the settings card holding it"
+  },
+  "pluginBlockedPending": {
+    "message": "Checking whether “{name}” is on for this page… This updates by itself.",
+    "description": "Note on a plugin that waits while Voyager reads whether its own matching setting is on for this page; it updates by itself. {name} is that setting's label"
+  },
+  "pluginChangelogLabel": {
+    "message": "What's new:",
+    "description": "Prefix for the plugin's one-line changelog in the popup"
+  },
+  "pluginUpdatedBadge": {
+    "message": "Updated",
+    "description": "Chip next to a plugin whose version changed since it was last shown"
+  },
+  "usageCoachmarkTitle": {
+    "message": "New: usage limits",
+    "description": "Coachmark title introducing the usage pill"
+  },
+  "usageCoachmarkBody": {
+    "message": "Keep your remaining Gemini 5-hour and weekly limits in view, right by the chat box.",
+    "description": "Coachmark body text introducing the usage pill"
+  },
+  "usageCoachmarkToggle": {
+    "message": "Show the usage pill",
+    "description": "Inline toggle label in the usage-pill coachmark"
+  },
+  "folderSearchCoachmarkTitle": {
+    "message": "New: folder search",
+    "description": "Coachmark title introducing folder search"
+  },
+  "folderSearchCoachmarkBody": {
+    "message": "Search folder and chat titles right from the Folders section.",
+    "description": "Coachmark body text introducing folder search"
+  },
+  "folderSearchCoachmarkToggle": {
+    "message": "Show folder search",
+    "description": "Inline toggle label in the folder-search coachmark"
+  },
+  "conversationSortCoachmarkTitle": {
+    "message": "New: conversation sorting",
+    "description": "Coachmark title introducing conversation sorting"
+  },
+  "conversationSortCoachmarkBody": {
+    "message": "Manual order keeps your drag-and-drop arrangement. Recently opened brings chats you visit back to the top. Switch anytime in Folder settings.",
+    "description": "Coachmark body explaining manual and recently opened conversation sorting"
+  },
+  "timelineRulerCoachmarkTitle": {
+    "message": "New: ruler timeline",
+    "description": "Coachmark title introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkBody": {
+    "message": "A compact signal follows your reading position. Hover any tick to instantly preview the question and response.",
+    "description": "Coachmark body text introducing the ruler timeline style"
+  },
+  "timelineRulerCoachmarkToggle": {
+    "message": "Use ruler timeline",
+    "description": "Inline toggle label in the ruler-timeline coachmark"
+  },
+  "folderActivityCoachmarkTitle": {
+    "message": "New: Activity view",
+    "description": "Coachmark title introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkBody": {
+    "message": "Focus on conversations in motion: Priority, today, and recent days, without moving anything out of its folders.",
+    "description": "Coachmark body text introducing the folder Activity view"
+  },
+  "folderActivityCoachmarkToggle": {
+    "message": "Use Activity view",
+    "description": "Inline toggle label in the folder-Activity coachmark"
+  },
+  "timelineCoachmarkTitle": {
+    "message": "New: compact timeline",
+    "description": "Coachmark title introducing the compact timeline style"
+  },
+  "timelineCoachmarkBody": {
+    "message": "Keep the right edge quiet. Hover the compact index to open every message in one panel.",
+    "description": "Coachmark body text introducing the compact timeline style"
+  },
+  "timelineCoachmarkToggle": {
+    "message": "Use compact timeline",
+    "description": "Inline toggle label in the compact-timeline coachmark"
+  },
+  "slashPromptCoachmarkTitle": {
+    "message": "New: slash prompt insertion",
+    "description": "Coachmark title introducing slash prompt insertion"
+  },
+  "promptReorderCoachmarkTitle": {
+    "message": "New: put your prompts in order",
+    "description": "Reorder onboarding title"
+  },
+  "promptReorderCoachmarkBody": {
+    "message": "Drag a row by its handle to reorder the list, or use the star to pin a prompt above the rest.",
+    "description": "Reorder onboarding body"
+  },
+  "slashPromptCoachmarkBody": {
+    "message": "Type / in the Gemini composer to quickly insert a saved Prompt.",
+    "description": "Coachmark body text introducing slash prompt insertion"
+  },
+  "slashPromptCoachmarkToggle": {
+    "message": "Enable slash prompt insertion",
+    "description": "Inline toggle label in the slash-prompt coachmark"
+  },
+  "coachmarkDismiss": {
+    "message": "Done",
+    "description": "Generic confirmation label for feature coachmarks"
+  },
+  "coachmarkNext": {
+    "message": "Next",
+    "description": "Button label for advancing to the next feature coachmark"
+  },
+  "coachmarkClose": {
+    "message": "Close",
+    "description": "Accessible label for the feature coachmark close button"
+  },
+  "themeColor": {
+    "message": "Accent color",
+    "description": "Accent/theme colour picker title"
+  },
+  "themeColorDesc": {
+    "message": "Customize Voyager's accent color for this site.",
+    "description": "Accent colour picker description"
+  },
+  "themeColorReset": {
+    "message": "Reset to default",
+    "description": "Reset accent colour to default"
+  },
+  "pmPanelTheme": {
+    "message": "Prompt Manager theme",
+    "description": "Theme popover: Prompt Manager panel theme heading"
+  },
+  "pmPanelThemeAuto": {
+    "message": "Match page",
+    "description": "Theme popover: panel theme follows the page"
+  },
+  "pmPanelThemeLight": {
+    "message": "Light",
+    "description": "Theme popover: fixed light panel theme"
+  },
+  "pmPanelThemeDark": {
+    "message": "Dark",
+    "description": "Theme popover: fixed dark panel theme"
+  },
+  "promptCloudPull": {
+    "message": "Pull (merge)",
+    "description": "Button: pull (merge) prompts from Google Drive into local"
+  },
+  "promptCloudPush": {
+    "message": "Push (merge)",
+    "description": "Button: push (merge) local prompts up to Google Drive"
+  },
+  "promptCloudPullSuccess": {
+    "message": "Merged {count} prompt(s) from the cloud",
+    "description": "Toast: prompts merged from cloud (with {count})"
+  },
+  "promptCloudPushSuccess": {
+    "message": "Uploaded {count} merged prompt(s) to the cloud",
+    "description": "Toast: merged prompts uploaded to cloud (with {count})"
+  },
+  "promptCloudPullEmpty": {
+    "message": "No prompts in the cloud yet",
+    "description": "Toast: no prompts in the cloud yet"
+  },
+  "promptCloudError": {
+    "message": "Cloud sync failed. Make sure you're signed in to Google Drive.",
+    "description": "Toast: cloud prompt sync failed / not signed in"
+  },
+  "promptCloudFailed": {
+    "message": "Cloud sync failed.",
+    "description": "Prompt Manager card: cloud pull or push failed; the reason is shown on the line below"
+  },
+  "storageQuotaTitle": {
+    "message": "Storage"
+  },
+  "storageQuotaManage": {
+    "message": "Manage storage"
+  },
+  "storageQuotaLocal": {
+    "message": "Extension local"
+  },
+  "storageQuotaSync": {
+    "message": "Synced settings"
+  },
+  "storageQuotaHealthy": {
+    "message": "Healthy"
+  },
+  "storageQuotaAttention": {
+    "message": "Near limit"
+  },
+  "storageQuotaCritical": {
+    "message": "Almost full"
+  },
+  "storageQuotaWarningToast": {
+    "message": "Voyager storage is {percent}% full. Open the extension popup to review or clean up stored data."
+  },
+  "storageQuotaUnknown": {
+    "message": "Usage unavailable"
+  },
+  "storageQuotaBreakdown": {
+    "message": "Storage breakdown"
+  },
+  "storageQuotaSoftLimit": {
+    "message": "Voyager soft limit"
+  },
+  "storageQuotaEffectiveLimit": {
+    "message": "Current effective limit: {size}. Voyager uses the lower of this and your selected soft limit."
+  },
+  "storageQuotaCache": {
+    "message": "Rebuildable cache"
+  },
+  "storageQuotaHighlights": {
+    "message": "Highlights"
+  },
+  "storageQuotaOther": {
+    "message": "Other"
+  },
+  "storageQuotaUnlock": {
+    "message": "Expand local storage"
+  },
+  "storageQuotaSafariLimit": {
+    "message": "Safari 15 can only raise local storage from about 5 MB to about 10 MB. It can still fill up."
+  },
+  "storageQuotaUnknownLimit": {
+    "message": "Your Safari version could not be identified. Storage expansion may remain limited on older versions."
+  },
+  "storageQuotaClearConfirm": {
+    "message": "Clear {category}? Only data in this category will be removed."
+  },
+  "storageQuotaHighlightClearConfirm": {
+    "message": "Delete all saved highlights and annotations? This cannot be undone."
+  },
+  "storageQuotaDraftClearConfirm": {
+    "message": "Delete all unsent drafts? This cannot be undone."
+  },
+  "highlightAction": {
+    "message": "Highlight"
+  },
+  "highlightSaved": {
+    "message": "Highlight saved"
+  },
+  "highlightConfirmationPending": {
+    "message": "Still waiting for confirmation. You can close this editor; your draft will be kept."
+  },
+  "highlightSaveFailed": {
+    "message": "Could not save highlight"
+  },
+  "highlightDeleteFailed": {
+    "message": "Could not delete highlight"
+  },
+  "highlightNotePlaceholder": {
+    "message": "Add a note (optional)"
+  },
+  "highlightDeleteConfirm": {
+    "message": "The note will be deleted too",
+    "description": "Highlight editor, after Delete on a highlight with a note: says the note goes too, beside Keep and Delete"
+  },
+  "highlightDeleteKeep": {
+    "message": "Keep",
+    "description": "Highlight editor button that cancels deleting a highlight with a note"
+  },
+  "highlightColor": {
+    "message": "Highlight color"
+  },
+  "highlightCustomColor": {
+    "message": "Choose a custom highlight color"
+  },
+  "highlightTooLong": {
+    "message": "This selection is too long. Select a smaller passage."
+  },
+  "highlightAriaLabel": {
+    "message": "Saved highlight. Open annotation."
+  },
+  "highlightTimelineAriaLabel": {
+    "message": "Open saved highlight"
+  },
+  "savedLibraryAll": {
+    "message": "All"
+  },
+  "savedLibraryStars": {
+    "message": "Stars"
+  },
+  "savedLibraryHighlights": {
+    "message": "Highlights"
+  },
+  "savedLibraryEmpty": {
+    "message": "No saved items yet"
+  },
+  "savedLibraryNoHighlights": {
+    "message": "No highlights yet"
+  },
+  "savedLibrarySearchPlaceholder": {
+    "message": "Search stars and highlights"
+  },
+  "highlightImportSuccess": {
+    "message": "Imported {count} highlight(s)"
+  },
+  "highlightCloudSync": {
+    "message": "Sync highlights"
+  },
+  "highlightCloudSyncHint": {
+    "message": "Keep highlights in a separate account-scoped Drive file. Highlights are included by default when Drive sync is enabled and always merge safely."
+  },
+  "diagnosticsTitle": {
+    "message": "Issue diagnostics"
+  },
+  "diagnosticsHint": {
+    "message": "Preview sanitized environment and plugin settings for issue reports."
+  },
+  "diagnosticsPreview": {
+    "message": "Preview"
+  },
+  "diagnosticsPreviewTitle": {
+    "message": "Diagnostics preview"
+  },
+  "diagnosticsPrivacyNote": {
+    "message": "Review before sharing. Prompts, conversations, accounts, credentials, and private URLs are excluded."
+  },
+  "diagnosticsClose": {
+    "message": "Close"
+  },
+  "diagnosticsCopyMarkdown": {
+    "message": "Copy Markdown"
+  },
+  "diagnosticsCopying": {
+    "message": "Copying…"
+  },
+  "diagnosticsCopied": {
+    "message": "Copied"
+  },
+  "diagnosticsCopyFailed": {
+    "message": "Clipboard unavailable. Select the preview manually or download JSON."
+  },
+  "diagnosticsDownloadJson": {
+    "message": "Download JSON"
+  },
+  "promptHistoryTitle": {
+    "message": "Prompt History",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEnabledHint": {
+    "message": "Save sent and updated prompts on this device, separately for each Gemini account.",
+    "description": "Prompt History setting hint (#923)"
+  },
+  "promptHistoryEmpty": {
+    "message": "No prompt history yet",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistorySent": {
+    "message": "Sent",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryEdited": {
+    "message": "Edited",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopy": {
+    "message": "Copy",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsert": {
+    "message": "Insert",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryDelete": {
+    "message": "Delete",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClear": {
+    "message": "Clear",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopied": {
+    "message": "Copied",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInserted": {
+    "message": "Inserted",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryInsertFailed": {
+    "message": "Insert failed",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryCopyFailed": {
+    "message": "Copy failed",
+    "description": "Prompt History panel text (#923)"
+  },
+  "promptHistoryClearConfirm": {
+    "message": "Clear prompt history for this Gemini account?",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryCancel": {
+    "message": "Cancel",
+    "description": "Prompt History clear confirmation (#923)"
+  },
+  "promptHistoryStorageFailed": {
+    "message": "Prompt history could not be saved. Check extension storage.",
+    "description": "Prompt History storage error (#923)"
+  },
+  "welcomeTitle": {
+    "message": "Welcome to Voyager",
+    "description": "Welcome page heading"
+  },
+  "welcomeSubtitle": {
+    "message": "Two quick steps and you're set.",
+    "description": "Welcome page subheading"
+  },
+  "welcomeStepPinTitle": {
+    "message": "Pin Voyager to your toolbar",
+    "description": "Welcome page: title of the pin-to-toolbar step"
+  },
+  "welcomeStepPinBody": {
+    "message": "Voyager's settings live behind its toolbar icon. Pinning it saves a click every time.",
+    "description": "Welcome page: why pinning helps"
+  },
+  "welcomePinStepsChrome": {
+    "message": "Click the puzzle icon at the top right, then the pin next to Voyager.",
+    "description": "Welcome page: how to pin on Chrome-like browsers"
+  },
+  "welcomePinStepsEdge": {
+    "message": "Click the Extensions button at the top right, then the eye icon next to Voyager.",
+    "description": "Welcome page: how to pin on Microsoft Edge"
+  },
+  "welcomePinStepsFirefox": {
+    "message": "Click the Extensions button at the top right, open the gear menu next to Voyager and choose “Pin to Toolbar”.",
+    "description": "Welcome page: how to pin on Firefox"
+  },
+  "welcomePinWaiting": {
+    "message": "Waiting for the pin…",
+    "description": "Welcome page: live status while the icon is not pinned yet"
+  },
+  "welcomePinDone": {
+    "message": "Pinned. Voyager is on your toolbar.",
+    "description": "Welcome page: live status once the icon is pinned"
+  },
+  "welcomeArrowLabel": {
+    "message": "Up here",
+    "description": "Welcome page: label beside the arrow pointing at the browser toolbar"
+  },
+  "welcomeStepOpenTitle": {
+    "message": "Open Gemini",
+    "description": "Welcome page: title of the open-Gemini step"
+  },
+  "welcomeStepOpenBody": {
+    "message": "Voyager lives inside the chat page. Open Gemini and a short tour will show you around.",
+    "description": "Welcome page: why to open Gemini"
+  },
+  "welcomeOpenGemini": {
+    "message": "Open Gemini",
+    "description": "Welcome page: primary button"
+  },
+  "welcomeOtherSites": {
+    "message": "Claude, ChatGPT and DeepSeek are turned on from the Voyager popup.",
+    "description": "Welcome page: note under the supported-sites list"
+  },
+  "welcomeStepDone": {
+    "message": "Done",
+    "description": "Welcome page: badge on a completed step"
+  },
+  "popupPinHint": {
+    "message": "Pin Voyager to the toolbar to skip a click next time.",
+    "description": "Popup: reminder to pin the extension icon"
+  },
+  "popupPinHintDismiss": {
+    "message": "Dismiss",
+    "description": "Popup: dismiss the pin reminder"
+  },
+  "nativeHealthTimeline": {
+    "message": "Timeline can't find the conversation turns on this page.",
+    "description": "Popup: Gemini health notice when the timeline finds no conversation turns"
+  },
+  "nativeHealthChatWidth": {
+    "message": "Chat width can't find the conversation turns on this page.",
+    "description": "Popup: Gemini health notice when chat width finds no conversation turns"
+  },
+  "nativeHealthFolders": {
+    "message": "Folders couldn't attach to Gemini's sidebar and opened as a floating panel.",
+    "description": "Popup: Gemini health notice when folders fell back to the floating panel"
+  },
+  "nativeHealthExport": {
+    "message": "Export couldn't find any messages on this page.",
+    "description": "Popup: Gemini health notice when export finds no messages"
+  },
+  "nativeHealthComposer": {
+    "message": "Voyager can't find Gemini's message box to insert prompts.",
+    "description": "Popup: Gemini health notice when Gemini's message box is missing"
+  },
+  "nativeHealthCause": {
+    "message": "Gemini may have changed its page.",
+    "description": "Popup: likely cause shown under a Gemini health notice"
+  },
+  "nativeHealthReport": {
+    "message": "Report it",
+    "description": "Popup: link that opens a prefilled GitHub bug report"
+  },
+  "nativeHealthDismiss": {
+    "message": "Dismiss",
+    "description": "Popup: dismiss the Gemini health notice"
+  },
+  "researchPackEnable": {
+    "message": "Research Pack",
+    "description": "Popup: research pack toggle label"
+  },
+  "researchPackEnableHint": {
+    "message": "Adds a pack button to Gemini answers. Collect answers and their sources into one Markdown pack, then copy, download or insert it into another chat.",
+    "description": "Popup: research pack toggle hint"
+  },
+  "researchPackAdd": {
+    "message": "Add to research pack (or select part of the answer first)",
+    "description": "Research pack: per-answer add button tooltip"
+  },
+  "researchPackAdded": {
+    "message": "Added to pack",
+    "description": "Research pack: item added"
+  },
+  "researchPackDuplicate": {
+    "message": "Already in the pack",
+    "description": "Research pack: item already present"
+  },
+  "researchPackFull": {
+    "message": "The pack is full. Remove an item first.",
+    "description": "Research pack: item limit reached"
+  },
+  "researchPackCaptureFailed": {
+    "message": "Couldn’t read this answer",
+    "description": "Research pack: answer could not be read"
+  },
+  "researchPackSaveFailed": {
+    "message": "Couldn’t save the pack",
+    "description": "Research pack: storage write failed"
+  },
+  "researchPackTitle": {
+    "message": "Research pack",
+    "description": "Research pack: panel title"
+  },
+  "researchPackShortTitle": {
+    "message": "Pack",
+    "description": "Research pack: short launcher label"
+  },
+  "researchPackOpen": {
+    "message": "Open research pack",
+    "description": "Research pack: launcher tooltip"
+  },
+  "researchPackClose": {
+    "message": "Close",
+    "description": "Research pack: close panel"
+  },
+  "researchPackEmpty": {
+    "message": "The pack is empty. Use the pack button under an answer, or select part of an answer first.",
+    "description": "Research pack: empty state"
+  },
+  "researchPackItemCount": {
+    "message": "{count} items",
+    "description": "Research pack: item count, {count} is a number"
+  },
+  "researchPackSourceCount": {
+    "message": "{count} sources",
+    "description": "Research pack: cited link count, {count} is a number"
+  },
+  "researchPackUntitledSource": {
+    "message": "Untitled conversation",
+    "description": "Research pack: fallback conversation title"
+  },
+  "researchPackExcerptBadge": {
+    "message": "Excerpt",
+    "description": "Research pack: badge for a selected part of an answer"
+  },
+  "researchPackMoveUp": {
+    "message": "Move up",
+    "description": "Research pack: move item up"
+  },
+  "researchPackMoveDown": {
+    "message": "Move down",
+    "description": "Research pack: move item down"
+  },
+  "researchPackRemove": {
+    "message": "Remove from pack",
+    "description": "Research pack: remove item"
+  },
+  "researchPackInstructionLabel": {
+    "message": "Instruction for the next model",
+    "description": "Research pack: instruction field label"
+  },
+  "researchPackInstructionPlaceholder": {
+    "message": "e.g. Compare these answers, point out disagreements, and check each claim against the sources.",
+    "description": "Research pack: instruction placeholder"
+  },
+  "researchPackPreview": {
+    "message": "Markdown preview",
+    "description": "Research pack: markdown preview toggle"
+  },
+  "researchPackInsert": {
+    "message": "Insert into chat",
+    "description": "Research pack: insert into composer button"
+  },
+  "researchPackInsertHint": {
+    "message": "Puts the pack in the message box. Nothing is sent until you send it.",
+    "description": "Research pack: insert button tooltip"
+  },
+  "researchPackCopy": {
+    "message": "Copy Markdown",
+    "description": "Research pack: copy markdown button"
+  },
+  "researchPackDownload": {
+    "message": "Download .md",
+    "description": "Research pack: download button"
+  },
+  "researchPackClear": {
+    "message": "Clear",
+    "description": "Research pack: clear all items"
+  },
+  "researchPackClearConfirm": {
+    "message": "Remove every item from the pack? The instruction stays.",
+    "description": "Research pack: clear confirmation"
+  },
+  "researchPackCopied": {
+    "message": "Markdown copied",
+    "description": "Research pack: copy succeeded"
+  },
+  "researchPackCopyFailed": {
+    "message": "Couldn’t copy. Use Download instead.",
+    "description": "Research pack: copy failed"
+  },
+  "researchPackInserted": {
+    "message": "Pack inserted. Review it, then send it yourself.",
+    "description": "Research pack: inserted into composer"
+  },
+  "researchPackNoComposer": {
+    "message": "No message box found on this page",
+    "description": "Research pack: no composer found"
+  },
+  "researchPackLoadFailed": {
+    "message": "Couldn’t load the pack",
+    "description": "Research pack: the stored pack could not be read; shown with a retry button"
+  },
+  "researchPackRetry": {
+    "message": "Try again",
+    "description": "Research pack: button that reads the pack again after a failure"
+  },
+  "researchPackContinueIn": {
+    "message": "Continue in {target}",
+    "description": "Research pack: button that opens a new chat on another model ({target} is ChatGPT or Claude)"
+  },
+  "researchPackContinueHint": {
+    "message": "Open a new {target} chat with this pack in the message box. Nothing is sent.",
+    "description": "Research pack: tooltip of the continue-in button"
+  },
+  "researchPackContinueOpening": {
+    "message": "Opening {target}. The pack will be in the message box, unsent.",
+    "description": "Research pack: the new chat is opening and the pack will be filled in"
+  },
+  "researchPackContinueCopied": {
+    "message": "Pack copied. Paste it into the new {target} chat.",
+    "description": "Research pack: Voyager cannot run on the target, so the pack was copied for pasting"
+  },
+  "researchPackContinueRetry": {
+    "message": "Voyager can't fill in {target} right now. Click again to copy the pack and open {target}.",
+    "description": "Research pack: the target stopped being available since the panel opened"
+  },
+  "researchPackContinueFailed": {
+    "message": "Couldn't open {target}. Use Copy Markdown instead.",
+    "description": "Research pack: the new chat could not be opened"
+  },
+  "researchPackHandoffReady": {
+    "message": "Research pack added from Gemini. Review it, then send it yourself.",
+    "description": "Research pack: toast on ChatGPT/Claude after the pack was put in the message box"
+  },
+  "researchPackHandoffFailed": {
+    "message": "Couldn't add the research pack here. Go back to Gemini and copy it.",
+    "description": "Research pack: toast on ChatGPT/Claude when the pack could not be put in the message box"
+  },
+  "chatgptHandoffPoweredBy": {
+    "message": "Powered by {name}",
+    "description": "Footer credit in the ChatGPT temporary-chat handoff dialog; {name} is replaced in code with the service's name"
+  },
+  "researchPackTemplates": {
+    "message": "Templates",
+    "description": "Research pack: templates section toggle"
+  },
+  "researchPackTemplatesHint": {
+    "message": "A template is a reusable instruction, kept in Prompt Manager with the research-pack tag. Exporting one shares only its name and instruction, never your pack.",
+    "description": "Research pack: what a template is and what exporting shares"
+  },
+  "researchPackTemplatePick": {
+    "message": "Choose a template",
+    "description": "Research pack: template picker placeholder and label"
+  },
+  "researchPackTemplateNone": {
+    "message": "No templates yet",
+    "description": "Research pack: template picker when no template is saved"
+  },
+  "researchPackTemplateUse": {
+    "message": "Use",
+    "description": "Research pack: put the chosen template into the instruction"
+  },
+  "researchPackTemplateUseConfirm": {
+    "message": "Replace the current instruction with this template?",
+    "description": "Research pack: confirm replacing a typed instruction with a template"
+  },
+  "researchPackTemplateReplace": {
+    "message": "Replace",
+    "description": "Research pack: confirm button that replaces the instruction"
+  },
+  "researchPackTemplateExport": {
+    "message": "Export",
+    "description": "Research pack: download the chosen template as a file"
+  },
+  "researchPackTemplateName": {
+    "message": "Template name",
+    "description": "Research pack: name field for a new template"
+  },
+  "researchPackTemplateSave": {
+    "message": "Save instruction as template",
+    "description": "Research pack: save the typed instruction as a template"
+  },
+  "researchPackTemplateSaved": {
+    "message": "Template saved to Prompt Manager",
+    "description": "Research pack: a template was saved"
+  },
+  "researchPackTemplateNeedName": {
+    "message": "Name the template first",
+    "description": "Research pack: saving a template without a name"
+  },
+  "researchPackTemplateNeedInstruction": {
+    "message": "Write an instruction to save",
+    "description": "Research pack: saving a template with an empty instruction"
+  },
+  "researchPackTemplateInvalid": {
+    "message": "Use a one-line name of up to 100 characters and an instruction of up to 4,000.",
+    "description": "Research pack: template name or instruction breaks a limit"
+  },
+  "researchPackTemplateDuplicate": {
+    "message": "Prompt Manager already has this instruction",
+    "description": "Research pack: the library already has this instruction text"
+  },
+  "researchPackTemplateNameTaken": {
+    "message": "Prompt Manager already has a prompt with this name",
+    "description": "Research pack: the library already has a prompt with this name"
+  },
+  "researchPackTemplateImport": {
+    "message": "Import file…",
+    "description": "Research pack: choose a template file to import"
+  },
+  "researchPackTemplateImportInvalid": {
+    "message": "This file isn’t a valid research pack template file.",
+    "description": "Research pack: the chosen file is not a valid template file"
+  },
+  "researchPackTemplatePreviewTitle": {
+    "message": "Templates in this file. Check them before saving.",
+    "description": "Research pack: heading of the import preview"
+  },
+  "researchPackTemplateStatusNew": {
+    "message": "New",
+    "description": "Research pack: import preview badge for a template that will be saved"
+  },
+  "researchPackTemplateStatusDuplicate": {
+    "message": "Already saved",
+    "description": "Research pack: import preview badge for an instruction that is already saved"
+  },
+  "researchPackTemplateStatusNameTaken": {
+    "message": "Name in use, skipped",
+    "description": "Research pack: import preview badge for a template skipped because its name is in use"
+  },
+  "researchPackTemplateImportSave": {
+    "message": "Save new templates",
+    "description": "Research pack: save the new templates from the import preview"
+  },
+  "researchPackTemplateImported": {
+    "message": "Templates saved to Prompt Manager: {count}",
+    "description": "Research pack: templates were imported; {count} is how many"
+  },
+  "researchPackTemplateImportNothing": {
+    "message": "Nothing new to save",
+    "description": "Research pack: an import had nothing new to save"
+  },
+  "researchPackTemplateFailed": {
+    "message": "Couldn’t update templates. Try again.",
+    "description": "Research pack: reading or writing templates failed"
+  },
+  "savedLibraryOpenFull": {
+    "message": "Open full library"
+  },
+  "savedLibrarySite": {
+    "message": "Site"
+  },
+  "savedLibraryAllSites": {
+    "message": "All sites"
+  },
+  "savedLibraryUnknownSite": {
+    "message": "Unknown site"
+  },
+  "savedLibraryAccount": {
+    "message": "Account"
+  },
+  "savedLibraryAllAccounts": {
+    "message": "All accounts"
+  },
+  "savedLibraryAccountNumber": {
+    "message": "Account {number}"
+  },
+  "savedLibraryUnassigned": {
+    "message": "Unassigned"
+  },
+  "savedLibraryRemoveStarConfirm": {
+    "message": "Remove this star?"
+  },
+  "savedLibraryDeleteHighlightConfirm": {
+    "message": "Delete this highlight and its note?"
+  },
+  "savedLibraryOpenFailed": {
+    "message": "Couldn’t open the library"
+  },
+  "savedLibraryExpandText": {
+    "message": "Show full text"
+  },
+  "savedLibraryCollapseText": {
+    "message": "Collapse text"
+  },
+  "savedLibraryConversationOpenFailed": {
+    "message": "Couldn’t open this conversation"
+  },
+  "savedLibraryChatGptSwitchAccount": {
+    "message": "This star was saved in {account}. Switch to that account in ChatGPT, then open again."
+  },
+  "savedLibraryChatGptSwitchHint": {
+    "message": "Can’t open this conversation? Switch to the account you used in ChatGPT, then open again."
+  },
+  "savedLibraryOpenAnyway": {
+    "message": "Open anyway"
+  },
+  "savedLibraryFilters": {
+    "message": "Library filters"
+  },
+  "savedLibraryTypeFilter": {
+    "message": "Saved item type"
+  },
+  "savedLibraryRefresh": {
+    "message": "Refresh"
+  },
+  "bridgeCardTitle": {
+    "message": "Local bridge",
+    "description": "Title of the popup card that pairs ChatGPT with the local voyager CLI"
+  },
+  "bridgeCardHint": {
+    "message": "Let tools on this computer use ChatGPT in this browser. Run voyager pair in a terminal, then enter the code it shows.",
+    "description": "Bridge card hint shown before pairing"
+  },
+  "bridgeCodeLabel": {
+    "message": "Pairing code",
+    "description": "Label of the pairing code field"
+  },
+  "bridgePortLabel": {
+    "message": "Port",
+    "description": "Label of the local server port field"
+  },
+  "bridgeAdvanced": {
+    "message": "Advanced",
+    "description": "Toggle that shows the bridge's advanced options"
+  },
+  "bridgePair": {
+    "message": "Pair",
+    "description": "Button that pairs the browser with the local server"
+  },
+  "bridgePairing": {
+    "message": "Pairing…",
+    "description": "Pair button label while pairing is in progress"
+  },
+  "bridgeUnpair": {
+    "message": "Unpair",
+    "description": "Button that removes the pairing"
+  },
+  "bridgeUnpairConfirm": {
+    "message": "Unpair this browser? Tools on this computer can’t use ChatGPT here until you pair again.",
+    "description": "Confirmation before removing the pairing"
+  },
+  "bridgeStatusChecking": {
+    "message": "Checking the bridge…",
+    "description": "Shown while the popup waits for the bridge status"
+  },
+  "bridgeStatusConnected": {
+    "message": "Connected to server {server}",
+    "description": "Bridge status when the local server answers; {server} is the start of its id"
+  },
+  "bridgeStatusWaiting": {
+    "message": "Paired with server {server}. Waiting for voyager serve…",
+    "description": "Bridge status when paired but the first contact has not happened yet; {server} is the start of its id"
+  },
+  "bridgeStatusOffline": {
+    "message": "Can’t reach voyager serve. Start it in a terminal.",
+    "description": "Bridge status when the paired local server stopped answering"
+  },
+  "bridgeLastContact": {
+    "message": "Last contact {time}",
+    "description": "When the local server last answered; {time} is a local time"
+  },
+  "bridgeNeedsAccess": {
+    "message": "Voyager no longer has access to 127.0.0.1, so it can’t reach voyager serve.",
+    "description": "Shown when the paired bridge lost its 127.0.0.1 permission"
+  },
+  "bridgeAllowAccess": {
+    "message": "Allow access",
+    "description": "Button that asks again for 127.0.0.1 access"
+  },
+  "bridgeAllowMediaDownloads": {
+    "message": "Allow video and audio downloads",
+    "description": "Button on the Local Bridge card that asks for the optional hosts Google AI sites serve generated video and audio from"
+  },
+  "bridgeMediaAccessHint": {
+    "message": "Videos and audio that Google AI sites make can be downloaded through the bridge once you allow it.",
+    "description": "Line above the button that allows the Local Bridge to download generated video and audio"
+  },
+  "bridgePolicyDenied": {
+    "message": "Voyager has turned the bridge off for now. Check again after the next update.",
+    "description": "Shown when Voyager's remote rules switched the bridge off"
+  },
+  "bridgePolicyStale": {
+    "message": "Bridge rules are out of date. Voyager will refresh them shortly.",
+    "description": "Shown when the bridge rules are outdated and a refresh is pending"
+  },
+  "bridgePolicyNeedsUpdates": {
+    "message": "Bridge rules are out of date and online updates are off. Turn them on, or check for updates once, to keep using the bridge.",
+    "description": "Shown when the bridge rules are outdated and online updates are off"
+  },
+  "bridgeTurnOnUpdates": {
+    "message": "Turn on online updates",
+    "description": "Button that turns online updates on so the bridge rules can refresh"
+  },
+  "bridgePolicyChecking": {
+    "message": "Checking bridge rules…",
+    "description": "Shown while the bridge rules have not been checked yet"
+  },
+  "bridgeActiveTask": {
+    "message": "Running {op} for job {job}",
+    "description": "The step the bridge is running now; {op} is a step name, {job} a job id"
+  },
+  "bridgeParallelLabel": {
+    "message": "Run jobs in parallel",
+    "description": "Switch in the ChatGPT bridge card that lets jobs run side by side"
+  },
+  "bridgeParallelHint": {
+    "message": "Each job runs in its own ChatGPT tab; typing and clicking still take turns. Needs a voyager CLI newer than 0.4.0; with an older one, jobs still run one at a time.",
+    "description": "Explains the parallel jobs switch in the ChatGPT bridge card"
+  },
+  "bridgeParallelJobsLabel": {
+    "message": "Jobs at once",
+    "description": "Number field under the parallel jobs switch in the ChatGPT bridge card: how many jobs may run at once (2 to 10)"
+  },
+  "bridgeUnsupportedSafari": {
+    "message": "The local bridge isn’t available in Safari yet.",
+    "description": "Shown in Safari, which the local bridge does not support yet"
+  },
+  "bridgeUnsupportedFirefox": {
+    "message": "The local bridge needs Firefox 128 or later.",
+    "description": "Shown in Firefox older than 128, which cannot grant 127.0.0.1 access"
+  },
+  "bridgeErrorCode": {
+    "message": "Enter the 8-digit code from voyager pair.",
+    "description": "Pairing error: the code is not eight digits"
+  },
+  "bridgeErrorPort": {
+    "message": "Enter a port from 1024 to 65535.",
+    "description": "Pairing error: the port is not a valid number"
+  },
+  "bridgeErrorPermission": {
+    "message": "Pairing needs access to 127.0.0.1. Try again and allow it.",
+    "description": "Pairing error: the 127.0.0.1 permission was refused"
+  },
+  "bridgeErrorUnreachable": {
+    "message": "Can’t reach voyager serve on this port. Check that it’s running, then try again.",
+    "description": "Pairing error: nothing answered on the given port"
+  },
+  "bridgeErrorRejected": {
+    "message": "That code didn’t work. Run voyager pair for a new one.",
+    "description": "Pairing error: the server refused the code"
+  },
+  "bridgeErrorUpgradeExtension": {
+    "message": "This voyager CLI needs a newer Voyager. Update the extension, then pair again.",
+    "description": "Pairing error: the CLI needs a newer extension"
+  },
+  "bridgeErrorUpgradeCli": {
+    "message": "This Voyager needs a newer voyager CLI. Update the CLI, then pair again.",
+    "description": "Pairing error: the extension needs a newer CLI"
+  },
+  "bridgeErrorNoResponse": {
+    "message": "Voyager didn’t answer. Reopen this popup to see whether pairing finished.",
+    "description": "Pairing error: the background did not answer"
+  },
+  "bridgeErrorGeneric": {
+    "message": "That didn’t work. Run voyager pair for a new code and try again.",
+    "description": "Bridge error with no more specific message"
+  },
+  "bridgeErrorAction": {
+    "message": "That didn’t work. Try again.",
+    "description": "Error after unpairing or turning on updates failed"
+  },
+  "chatgptProUsageResets": {
+    "message": "resets {time}",
+    "description": "Appended to the Pro usage card's second line. {time} is a short local date and time."
+  },
+  "chatgptProUsageNoneLeft": {
+    "message": "Pro is used up",
+    "description": "First line of the Pro usage card while ChatGPT says Pro is used up."
+  },
+  "chatgptProUsageUsed": {
+    "message": "{used} / {limit} Pro messages used this week",
+    "description": "First line of the card over the ChatGPT Pro usage ring. {used} and {limit} are numbers."
+  },
+  "chatgptProUsageScope": {
+    "message": "Counted in this browser only",
+    "description": "Second line of the Pro usage card: the count only covers this browser."
+  },
+  "chatgptProUsageWeeklyLimit": {
+    "message": "Weekly Pro allowance",
+    "description": "Label of the ChatGPT Pro usage plugin setting: Pro messages per week."
+  },
+  "chatgptProUsageWeeklyLimitHint": {
+    "message": "Leave at 0 to set it automatically: the limit ChatGPT reports when it reports one, otherwise your plan's usual allowance (Pro Lite 50; Pro 200, 100 from 30 October 2026). Pro Max has no default. Any other number is used instead, until ChatGPT reports its own limit.",
+    "description": "Hint under the weekly Pro allowance setting."
+  },
+  "chatgptProUsageUsedCount": {
+    "message": "Pro messages used this week: {used}",
+    "description": "First line of the Pro usage card when no weekly allowance is known. {used} is a number."
+  },
+  "export_read_incomplete": {
+    "message": "This export may be incomplete. The beginning, end, or message order could not be confirmed."
+  },
+  "export_read_interrupted": {
+    "message": "Export stopped because the conversation changed or a response started. Wait for the response to finish, then try again."
+  },
+  "export_read_history_unavailable": {
+    "message": "Couldn't read the full conversation history. Scroll up to load earlier messages, then try again."
+  },
+  "update_refresh_title": {
+    "message": "Voyager updated",
+    "description": "Title of the card shown in an open tab after Voyager updates, while the tab still runs the previous version"
+  },
+  "update_refresh_body": {
+    "message": "Refresh this page to use the new version here. Until then, some Voyager features in this tab may not work.",
+    "description": "Body of the post-update refresh card: the tab must reload for the new version to work"
+  },
+  "update_refresh_reload": {
+    "message": "Refresh",
+    "description": "Button on the post-update refresh card that reloads the page"
+  },
+  "update_refresh_later": {
+    "message": "Later",
+    "description": "Button on the post-update refresh card that closes it without reloading"
+  },
+  "scriptedBadge": {
+    "message": "Runs code",
+    "description": "Badge on a creation that runs JavaScript, in its review and its row"
+  },
+  "scriptedWarning": {
+    "message": "This creation runs code on {sites}. It can read everything on those pages, your chats included, and Voyager can’t stop it from sending what it reads elsewhere. Turn it on only if you trust it.",
+    "description": "The one warning shown above the full source of a creation that runs code; {sites} is a list of site names"
+  },
+  "scriptedSourceLabel": {
+    "message": "Its full code",
+    "description": "Label above the full source code of a creation that runs code"
+  },
+  "scriptedInstallNote": {
+    "message": "It turns on right away, on this device only. You can stop every creation that runs code at any time from My creations.",
+    "description": "Under the review of a creation that runs code, before Install and turn on"
+  },
+  "scriptedInstallAndTurnOn": {
+    "message": "Install and turn on",
+    "description": "Button under the review of a pasted reply that runs code"
+  },
+  "scriptedReviewAndTurnOn": {
+    "message": "Review and turn on",
+    "description": "Button on an off creation that runs code: opens its full code before it can be turned on"
+  },
+  "scriptedTurnOn": {
+    "message": "Turn on",
+    "description": "Button that turns on a creation that runs code after its review"
+  },
+  "scriptedTurnOff": {
+    "message": "Turn off",
+    "description": "Button on a creation that runs code and is on"
+  },
+  "scriptedTurnedOn": {
+    "message": "It’s on, on this device only.",
+    "description": "After installing a creation that runs code from a pasted reply"
+  },
+  "scriptedTurnOnDenied": {
+    "message": "It needs access to this site to run, and the browser didn’t grant it. It stays off.",
+    "description": "The browser did not grant site access, so a creation that runs code stays off"
+  },
+  "scriptedTurnOnFailed": {
+    "message": "Voyager couldn’t turn it on. Try again.",
+    "description": "Voyager could not save the on state of a creation that runs code"
+  },
+  "scriptedChangedSinceReview": {
+    "message": "It changed while you were reviewing it, so nothing was turned on. Review the code shown now before you try again.",
+    "description": "A creation that runs code changed after its review opened, so nothing was turned on"
+  },
+  "scriptedStateOn": {
+    "message": "On, this device only",
+    "description": "Row state of a creation that runs code and is running"
+  },
+  "scriptedStateOff": {
+    "message": "Off",
+    "description": "Row state of a creation that runs code and is off"
+  },
+  "scriptedStatePaused": {
+    "message": "Paused",
+    "description": "Row state of a creation that runs code and cannot run now; a reason follows after a colon"
+  },
+  "scriptedPausedUserScriptsOff": {
+    "message": "“Allow User Scripts” is off for Voyager",
+    "description": "Pause reason: the browser toggle that lets extensions run code is off"
+  },
+  "scriptedPausedUnsupported": {
+    "message": "this browser can’t run code from creations",
+    "description": "Pause reason: this browser cannot run creations that use code"
+  },
+  "scriptedPausedStopped": {
+    "message": "all creations that run code are stopped",
+    "description": "Pause reason: the user stopped every creation that runs code"
+  },
+  "scriptedPausedCrash": {
+    "message": "Voyager turned it off because a page stopped responding while it ran",
+    "description": "Pause reason: Voyager turned it off because a page stopped responding while it ran"
+  },
+  "scriptedPausedReview": {
+    "message": "it changed since you turned it on; review it again",
+    "description": "Pause reason: its code or sites changed since the user turned it on"
+  },
+  "scriptedPausedWorldSetup": {
+    "message": "the browser refused to set up its isolated space, so it isn’t running",
+    "description": "Pause reason: the browser would not set up the isolated world the creation's code runs in, so Voyager did not register it"
+  },
+  "scriptedSetupTitle": {
+    "message": "One step before creations that run code can work",
+    "description": "Title of the card that explains the one-time browser toggle for creations that run code"
+  },
+  "scriptedSetupStepOpen": {
+    "message": "Open Voyager’s details page in the browser’s extension settings.",
+    "description": "Setup step 1 for creations that run code"
+  },
+  "scriptedSetupStepAllow": {
+    "message": "Turn on “Allow User Scripts”.",
+    "description": "Setup step 2 from Chrome 138: the per-extension toggle; keep the English name in parentheses"
+  },
+  "scriptedSetupStepDevMode": {
+    "message": "Turn on “Developer mode” at the top of the Extensions page.",
+    "description": "Setup step 2 before Chrome 138: the Developer mode switch on the Extensions page; keep the English name in parentheses"
+  },
+  "scriptedSetupStepBack": {
+    "message": "Come back here and press “I turned it on”.",
+    "description": "Setup step 3 for creations that run code"
+  },
+  "scriptedSetupOpen": {
+    "message": "Open Voyager’s details page",
+    "description": "Button that opens Voyager’s page in the browser’s extension settings"
+  },
+  "scriptedSetupOpenFailed": {
+    "message": "The browser didn’t open it. Copy this address into a new tab:",
+    "description": "Shown when the browser refused to open the details page; the address follows"
+  },
+  "scriptedSetupDone": {
+    "message": "I turned it on",
+    "description": "Button the user presses after turning on the browser toggle; checks again"
+  },
+  "scriptedSetupChecking": {
+    "message": "Checking…",
+    "description": "Button text while Voyager checks the browser toggle again"
+  },
+  "scriptedSetupStillOff": {
+    "message": "Voyager still can’t run code here. Check that the switch is on. If it is, close this window and open it again.",
+    "description": "After “I turned it on”, the browser still does not let Voyager run code"
+  },
+  "scriptedUnsupported": {
+    "message": "This browser can’t run creations that use code.",
+    "description": "This browser (Safari, Firefox for now, or a phone) cannot run creations that use code"
+  },
+  "scriptedUnsupportedOld": {
+    "message": "Creations that use code need Chrome or Edge 133 or later.",
+    "description": "Chrome or Edge is older than 133 and cannot run creations that use code"
+  },
+  "scriptedUnsupportedHint": {
+    "message": "Ask the AI for a version that only changes how the page looks.",
+    "description": "Next step when this browser cannot run code: ask the AI for a declarative version"
+  },
+  "scriptedStopAll": {
+    "message": "Stop all creations that run code",
+    "description": "Kill switch button at the end of My creations, in the popup and the panel’s Features tab"
+  },
+  "scriptedStoppedAll": {
+    "message": "Creations that run code are stopped.",
+    "description": "State after the kill switch: no creation that runs code runs"
+  },
+  "scriptedStoppedReload": {
+    "message": "Pages that are already open keep running them until you reload them.",
+    "description": "Right after stopping: pages already open keep running the code until reloaded"
+  },
+  "scriptedReloadPage": {
+    "message": "Reload this page",
+    "description": "Button that reloads the current page after stopping creations that run code"
+  },
+  "scriptedResume": {
+    "message": "Resume",
+    "description": "Button that undoes Stop all creations that run code"
+  },
+  "scriptedCrashOne": {
+    "message": "Voyager turned off “{name}” because this page stopped responding while it ran. Review it in My creations before you turn it on again.",
+    "description": "Page notice after a freeze: one creation that runs code was turned off; {name} is its name"
+  },
+  "scriptedCrashMany": {
+    "message": "Voyager turned off {names} because this page stopped responding while they ran. Any one of them may be the cause. Review them in My creations before you turn them on again.",
+    "description": "Page notice after a freeze: several creations that run code were turned off; {names} lists them"
   }
 }

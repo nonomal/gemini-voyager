@@ -10,7 +10,7 @@
 - **ميزات قادمة**: احصل على نظرة خاطفة عما هو قادم.
 
 <div style="margin: 2rem 0;">
-  <a href="https://x.com/Nag1ovo/status/2012609459663634589" target="_blank" style="text-decoration: none;">
+  <a href="https://x.com/Nag1ovo/status/2012610584722731188" target="_blank" style="text-decoration: none;">
     <img src="https://img.shields.io/badge/متابعة-𝕏-000000?style=for-the-badge&logo=x&logoColor=white" alt="متابعة X">
   </a>
 </div>
@@ -29,11 +29,24 @@
   </a>
 </div>
 
+## 📱 منصات التواصل الأخرى
+
+يمكنك أيضاً العثور عليّ على هذه المنصات:
+
+<div style="margin: 1rem 0; display: flex; gap: 12px; flex-wrap: wrap;">
+  <a href="https://www.xiaohongshu.com/user/profile/5d366136000000001101950a" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Xiaohongshu-@卡普迪姆-FF2442?style=for-the-badge" alt="Xiaohongshu">
+  </a>
+  <a href="https://space.bilibili.com/312249633" target="_blank" style="text-decoration: none;">
+    <img src="https://img.shields.io/badge/Bilibili-@卡普迪姆-FB7299?style=for-the-badge&logo=bilibili&logoColor=white" alt="Bilibili">
+  </a>
+</div>
+
 ## 🐙 مشكلات GitHub
 
-إذا وجدت خطأً في البرنامج (Bug) أو كان لديك طلب ميزة واضح (Feature Request)، نوصي بتقديم مشكلة (Issue) على GitHub:
+إذا وجدت خطأً قابلاً لإعادة الإنتاج، فقدّم مشكلة (Issue) على GitHub. أما طلبات الميزات والأفكار والأسئلة فمكانها Discussions وليس Issues:
 
-- [تقديم تقرير خطأ](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=bug_report.yml)
-- [تقديم طلب ميزة](https://github.com/Nagi-ovo/gemini-voyager/issues/new?template=feature_request.yml)
+- [تقديم تقرير خطأ](https://github.com/voyager-crew/voyager/issues/new?template=bug_report.yml)
+- [اقتراح ميزة أو فكرة (Discussions)](https://github.com/voyager-crew/voyager/discussions)
 
 شكراً لدعمك لـ Voyager! ❤️

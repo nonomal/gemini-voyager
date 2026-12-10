@@ -12,8 +12,8 @@ Ofrecemos la función de **Ocultar barra lateral automáticamente**. Cuando est�
 
 ### Cómo activar
 
-1. Abre el panel de configuración de Voyager.
-2. Busca la opción **Ocultar barra lateral auto** en **Configuración general**.
-3. Activa el interruptor.
+1. Abre el popup de Voyager.
+2. Activa **Barra lateral** → **Ocultar automáticamente la barra lateral**.
+3. Para ocultar también la franja contraída, activa **Barra lateral** → **Ocultar por completo la barra lateral** (también funciona por sí sola).
 
 _Nota: Esta función actualmente solo es compatible con Google Gemini._

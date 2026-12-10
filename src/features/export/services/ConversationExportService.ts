@@ -3,11 +3,8 @@
  * Unified service for exporting conversations in multiple formats
  * Uses Strategy pattern for format-specific implementations
  */
-import JSZip from 'jszip';
-
-import { isSafari } from '@/core/utils/browser';
-
 import { IMAGE_RENDER_EVENT_ERROR_CODE, isEventLikeImageRenderError } from '../types/errors';
+import { DEFAULT_EXPORT_SPEAKER_LABELS } from '../types/export';
 import type {
   ChatTurn,
   ConversationMetadata,
@@ -15,12 +12,15 @@ import type {
   ExportLayout,
   ExportOptions,
   ExportResult,
+  MarkdownArchiveFile,
 } from '../types/export';
-import { DOMContentExtractor } from './DOMContentExtractor';
 import { DeepResearchPDFPrintService } from './DeepResearchPDFPrintService';
 import { ImageExportService } from './ImageExportService';
 import { MarkdownFormatter } from './MarkdownFormatter';
 import { PDFPrintService } from './PDFPrintService';
+import { MAX_EXPORT_IMAGE_TOTAL_BYTES, fetchBoundedExportImage } from './boundedImageFetch';
+import { packageMarkdownImages } from './markdownImageArchive';
+import { stripMarkdownImages } from './markdownTextOnly';
 
 /**
  * Main export service
@@ -31,6 +31,10 @@ export class ConversationExportService {
 
   private static readonly CHAT_JSON_FORMAT = 'gemini-voyager.chat.v1' as const;
 
+  private static assertNotAborted(signal?: AbortSignal): void {
+    if (signal?.aborted) throw new DOMException('Export cancelled', 'AbortError');
+  }
+
   /**
    * Export conversation in specified format
    */
@@ -40,23 +44,29 @@ export class ConversationExportService {
     options: ExportOptions,
   ): Promise<ExportResult> {
     try {
+      this.assertNotAborted(options.signal);
       const layout: ExportLayout = options.layout ?? 'conversation';
       if (layout === 'document') {
         return await this.exportDocument(turns, metadata, options);
       }
 
-      switch (options.format) {
+      const conversationOptions: ExportOptions = {
+        ...options,
+        speakerLabels: options.speakerLabels ?? DEFAULT_EXPORT_SPEAKER_LABELS,
+      };
+
+      switch (conversationOptions.format) {
         case 'json':
-          return this.exportJSON(turns, metadata, options);
+          return this.exportJSON(turns, metadata, conversationOptions);
 
         case 'markdown':
-          return await this.exportMarkdown(turns, metadata, options);
+          return await this.exportMarkdown(turns, metadata, conversationOptions);
 
         case 'pdf':
-          return await this.exportPDF(turns, metadata, options);
+          return await this.exportPDF(turns, metadata, conversationOptions);
 
         case 'image':
-          return await this.exportImage(turns, metadata, options);
+          return await this.exportImage(turns, metadata, conversationOptions);
 
         default:
           return {
@@ -75,6 +85,9 @@ export class ConversationExportService {
   }
 
   private static normalizeError(error: unknown): string {
+    if (error instanceof DOMException) {
+      return error.message;
+    }
     if (error instanceof Error) {
       return error.message;
     }
@@ -116,39 +129,22 @@ export class ConversationExportService {
   }
 
   /**
-   * Export as JSON (existing format)
-   * Now extracts content with Markdown formatting using DOMContentExtractor
-   * to ensure consistency with Markdown export
+   * Export as JSON, with the same Markdown-formatted content as the Markdown export.
    */
   private static exportJSON(
     turns: ChatTurn[],
     metadata: ConversationMetadata,
     options: ExportOptions,
   ): ExportResult {
-    // Process turns to extract Markdown-formatted content from DOM elements
     const processedItems = turns.map((turn) => {
-      let userContent = turn.user;
-      let assistantContent = turn.assistant;
-
-      // Extract rich content with Markdown formatting from DOM elements if available
-      if (turn.userElement) {
-        const extracted = DOMContentExtractor.extractUserContent(turn.userElement);
-        if (extracted.text) {
-          userContent = extracted.text;
-        }
-      }
-
-      if (turn.assistantElement) {
-        const extracted = DOMContentExtractor.extractAssistantContent(turn.assistantElement);
-        if (extracted.text) {
-          assistantContent = extracted.text;
-        }
-      }
-
+      const attachments = turn.userContent
+        ? turn.userContent.attachments
+        : (turn.attachments ?? []);
       return {
-        user: userContent,
-        assistant: assistantContent,
+        user: turn.userContent?.text || turn.user,
+        assistant: turn.assistantContent?.text || turn.assistant,
         starred: turn.starred,
+        ...(attachments.length > 0 ? { attachments } : {}),
       };
     });
 
@@ -161,7 +157,9 @@ export class ConversationExportService {
       items: processedItems,
     };
 
-    const filename = options.filename || this.generateFilename('json', metadata.title);
+    const filename =
+      options.filename || this.generateFilename('json', metadata.title, metadata.platform);
+    this.assertNotAborted(options.signal);
     this.downloadJSON(payload, filename);
 
     return {
@@ -180,16 +178,31 @@ export class ConversationExportService {
     options: ExportOptions,
   ): Promise<ExportResult> {
     // First create a clean markdown (no inlining)
-    let markdown = MarkdownFormatter.format(turns, metadata);
+    let markdown = MarkdownFormatter.format(turns, metadata, {
+      usePromptAsTurnHeading: options.usePromptAsTurnHeading,
+      speakerLabels: options.speakerLabels,
+    });
 
     // Strip image source attribution lines if user opted out
     if (options.includeImageSource === false) {
       markdown = markdown.replace(/\n\*Source: \[[^\]]*\]\([^)]*\)\*\n/g, '\n');
     }
 
-    const filename = options.filename || this.generateFilename('md', metadata.title);
-    const finalFilename = await this.downloadMarkdownOrZip(markdown, filename, 'chat.md');
-    return { success: true, format: 'markdown' as ExportFormat, filename: finalFilename };
+    const filename =
+      options.filename || this.generateFilename('md', metadata.title, metadata.platform);
+    const archived = await this.downloadMarkdownOrZip(
+      markdown,
+      filename,
+      'chat.md',
+      options.signal,
+      options.markdownTextOnly,
+    );
+    return {
+      success: true,
+      format: 'markdown' as ExportFormat,
+      filename: archived.filename,
+      omittedImageCount: archived.omittedImageCount,
+    };
   }
 
   /**
@@ -200,14 +213,18 @@ export class ConversationExportService {
     metadata: ConversationMetadata,
     options: ExportOptions,
   ): Promise<ExportResult> {
-    await PDFPrintService.export(turns, metadata, { fontSize: options.fontSize });
+    await PDFPrintService.export(turns, metadata, {
+      fontSize: options.fontSize,
+      speakerLabels: options.speakerLabels,
+      signal: options.signal,
+    });
 
     // Note: We can't get the actual filename from print dialog
     // User chooses filename in Save as PDF dialog
     return {
       success: true,
       format: 'pdf' as ExportFormat,
-      filename: options.filename || this.generateFilename('pdf', metadata.title),
+      filename: options.filename || this.generateFilename('pdf', metadata.title, metadata.platform),
     };
   }
 
@@ -219,8 +236,15 @@ export class ConversationExportService {
     metadata: ConversationMetadata,
     options: ExportOptions,
   ): Promise<ExportResult> {
-    const filename = options.filename || this.generateFilename('png', metadata.title);
-    await ImageExportService.export(turns, metadata, { filename, fontSize: options.fontSize });
+    const filename =
+      options.filename || this.generateFilename('png', metadata.title, metadata.platform);
+    await ImageExportService.export(turns, metadata, {
+      filename,
+      fontSize: options.fontSize,
+      imageWidth: options.imageWidth,
+      speakerLabels: options.speakerLabels,
+      signal: options.signal,
+    });
     return { success: true, format: 'image' as ExportFormat, filename };
   }
 
@@ -240,7 +264,9 @@ export class ConversationExportService {
       },
     };
 
-    const filename = options.filename || this.generateFilename('json', metadata.title);
+    const filename =
+      options.filename || this.generateFilename('json', metadata.title, metadata.platform);
+    this.assertNotAborted(options.signal);
     this.downloadJSON(payload, filename);
     return {
       success: true,
@@ -255,16 +281,25 @@ export class ConversationExportService {
     options: ExportOptions,
   ): Promise<ExportResult> {
     const markdown = this.composeDocumentMarkdown(content.markdown, metadata);
-    const filename = options.filename || this.generateFilename('md', metadata.title);
+    const filename =
+      options.filename || this.generateFilename('md', metadata.title, metadata.platform);
     const mdEntryName = filename.toLowerCase().endsWith('.md')
       ? filename.split('/').pop() || 'report.md'
       : 'report.md';
 
-    const finalFilename = await this.downloadMarkdownOrZip(markdown, filename, mdEntryName);
+    const archived = await this.downloadMarkdownOrZip(
+      markdown,
+      filename,
+      mdEntryName,
+      options.signal,
+      options.markdownTextOnly,
+      options.markdownFiles,
+    );
     return {
       success: true,
       format: 'markdown' as ExportFormat,
-      filename: finalFilename,
+      filename: archived.filename,
+      omittedImageCount: archived.omittedImageCount,
     };
   }
 
@@ -273,18 +308,21 @@ export class ConversationExportService {
     metadata: ConversationMetadata,
     options: ExportOptions,
   ): Promise<ExportResult> {
-    await DeepResearchPDFPrintService.export({
-      title: metadata.title || 'Deep Research Report',
-      url: metadata.url,
-      exportedAt: metadata.exportedAt,
-      markdown: content.markdown,
-      html: content.html,
-    });
+    await DeepResearchPDFPrintService.export(
+      {
+        title: metadata.title || 'Deep Research Report',
+        url: metadata.url,
+        exportedAt: metadata.exportedAt,
+        markdown: content.markdown,
+        html: content.html,
+      },
+      { fontSize: options.fontSize },
+    );
 
     return {
       success: true,
       format: 'pdf' as ExportFormat,
-      filename: options.filename || this.generateFilename('pdf', metadata.title),
+      filename: options.filename || this.generateFilename('pdf', metadata.title, metadata.platform),
     };
   }
 
@@ -293,7 +331,8 @@ export class ConversationExportService {
     metadata: ConversationMetadata,
     options: ExportOptions,
   ): Promise<ExportResult> {
-    const filename = options.filename || this.generateFilename('png', metadata.title);
+    const filename =
+      options.filename || this.generateFilename('png', metadata.title, metadata.platform);
     await ImageExportService.exportDocument(
       {
         title: metadata.title || 'Deep Research Report',
@@ -302,7 +341,12 @@ export class ConversationExportService {
         markdown: content.markdown,
         html: content.html,
       },
-      { filename },
+      {
+        filename,
+        fontSize: options.fontSize,
+        imageWidth: options.imageWidth,
+        signal: options.signal,
+      },
     );
 
     return {
@@ -314,23 +358,23 @@ export class ConversationExportService {
 
   private static extractDocumentContent(turns: ChatTurn[]): { markdown: string; html: string } {
     const turn =
-      turns.find((item) => item.assistantElement || item.assistant.trim()) ||
-      turns.find((item) => item.userElement || item.user.trim());
+      turns.find((item) => item.assistantContent || item.assistant.trim()) ||
+      turns.find((item) => item.userContent || item.user.trim());
 
     if (!turn) {
       return { markdown: '', html: '' };
     }
 
-    if (turn.assistantElement) {
-      const extracted = DOMContentExtractor.extractAssistantContent(turn.assistantElement);
+    if (turn.assistantContent) {
+      const extracted = turn.assistantContent;
       return {
         markdown: extracted.text || turn.assistant,
         html: extracted.html || this.formatPlainTextAsHtml(extracted.text || turn.assistant),
       };
     }
 
-    if (turn.userElement) {
-      const extracted = DOMContentExtractor.extractUserContent(turn.userElement);
+    if (turn.userContent) {
+      const extracted = turn.userContent;
       return {
         markdown: extracted.text || turn.user,
         html: extracted.html || this.formatPlainTextAsHtml(extracted.text || turn.user),
@@ -381,72 +425,33 @@ export class ConversationExportService {
     markdown: string,
     filename: string,
     markdownEntryName: string,
-  ): Promise<string> {
+    signal?: AbortSignal,
+    textOnly = false,
+    files: readonly MarkdownArchiveFile[] = [],
+  ): Promise<{ filename: string; omittedImageCount: number }> {
+    this.assertNotAborted(signal);
     const normalizedFilename = filename.toLowerCase().endsWith('.md') ? filename : `${filename}.md`;
-
-    if (isSafari()) {
-      const degradedMarkdown = MarkdownFormatter.degradeImageMarkdownForSafari(markdown);
-      MarkdownFormatter.download(degradedMarkdown, normalizedFilename);
-      return normalizedFilename;
+    // Text only is one .md file; callers that honour it link no files.
+    if (textOnly) {
+      MarkdownFormatter.download(stripMarkdownImages(markdown), normalizedFilename);
+      return { filename: normalizedFilename, omittedImageCount: 0 };
     }
-
-    const imageUrls = MarkdownFormatter.extractImageUrls(markdown);
-
-    if (imageUrls.length === 0) {
+    if (files.length === 0 && MarkdownFormatter.extractImageUrls(markdown).length === 0) {
       MarkdownFormatter.download(markdown, normalizedFilename);
-      return normalizedFilename;
+      return { filename: normalizedFilename, omittedImageCount: 0 };
     }
 
-    const zip = new JSZip();
-    const assetsFolder = zip.folder('assets');
-    const mapping = new Map<string, string>();
-
-    const fetchedByOrder = await Promise.all(
-      imageUrls.map(async (url) => {
-        // For Google images, request original size (=s0) instead of the display thumbnail
-        const fetchUrl = this.toOriginalSizeUrl(url);
-        const fetched = await this.fetchImageForMarkdownPackaging(fetchUrl);
-        if (!fetched) return null;
-        return {
-          url,
-          blob: fetched.blob,
-          contentType: fetched.contentType,
-        };
-      }),
-    );
-
-    let index = 1;
-    for (const item of fetchedByOrder) {
-      if (!item) continue;
-      const extension = this.pickImageExtension(item.contentType, item.url);
-      const fileName = `img-${String(index++).padStart(3, '0')}.${extension}`;
-      const base64Payload = await this.blobToBase64Payload(item.blob);
-      if (!base64Payload) continue;
-      assetsFolder?.file(fileName, base64Payload, { base64: true });
-      mapping.set(item.url, `assets/${fileName}`);
-    }
-
-    const packagedMarkdown = MarkdownFormatter.rewriteImageUrls(markdown, mapping);
-    zip.file(markdownEntryName, packagedMarkdown);
-
-    const zipBlob = await zip.generateAsync({ type: 'blob' });
-    const zipFilename = normalizedFilename.replace(/\.md$/i, '.zip');
-    const url = URL.createObjectURL(zipBlob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = zipFilename;
-    document.body.appendChild(anchor);
-    anchor.click();
-    setTimeout(() => {
-      try {
-        document.body.removeChild(anchor);
-      } catch {
-        /* ignore */
-      }
-      URL.revokeObjectURL(url);
-    }, 0);
-
-    return zipFilename;
+    return await packageMarkdownImages({
+      markdown,
+      normalizedFilename,
+      markdownEntryName,
+      signal,
+      files,
+      fetchImage: (url, budget, fetchSignal) =>
+        this.fetchImageForMarkdownPackaging(url, budget, fetchSignal),
+      toOriginalSizeUrl: (url) => this.toOriginalSizeUrl(url),
+      pickExtension: (contentType, url) => this.pickImageExtension(contentType, url),
+    });
   }
 
   /**
@@ -460,7 +465,12 @@ export class ConversationExportService {
     if (GOOGLE_SIZE_PATTERN.test(url)) {
       return url.replace(GOOGLE_SIZE_PATTERN, '=s0');
     }
-    return url.includes('=') ? url + '-s0' : url + '=s0';
+    if (url.includes('?')) {
+      const parsed = new URL(url);
+      parsed.searchParams.set('s', '0');
+      return parsed.toString();
+    }
+    return url.split(/[?#]/, 1)[0].includes('=') ? url + '-s0' : url + '=s0';
   }
 
   private static pickImageExtension(contentType: string | null, url: string): string {
@@ -478,117 +488,12 @@ export class ConversationExportService {
     return 'bin';
   }
 
-  private static blobToBase64Payload(blob: Blob): Promise<string | null> {
-    return new Promise((resolve) => {
-      try {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const dataUrl = String(reader.result || '');
-          const commaIndex = dataUrl.indexOf(',');
-          resolve(commaIndex >= 0 ? dataUrl.slice(commaIndex + 1) : null);
-        };
-        reader.onerror = () => resolve(null);
-        reader.readAsDataURL(blob);
-      } catch {
-        resolve(null);
-      }
-    });
-  }
-
   private static async fetchImageForMarkdownPackaging(
     url: string,
+    budget = { remainingBytes: MAX_EXPORT_IMAGE_TOTAL_BYTES },
+    signal?: AbortSignal,
   ): Promise<{ blob: Blob; contentType: string | null } | null> {
-    try {
-      const response = await fetch(url, { credentials: 'include', mode: 'cors' as RequestMode });
-      if (response.ok) {
-        return {
-          blob: await response.blob(),
-          contentType: response.headers.get('Content-Type'),
-        };
-      }
-    } catch {
-      /* ignore */
-    }
-
-    // Retry without credentials for servers with wildcard CORS
-    // (Access-Control-Allow-Origin: * is incompatible with credentials: 'include')
-    try {
-      const response = await fetch(url, { credentials: 'omit', mode: 'cors' as RequestMode });
-      if (response.ok) {
-        return {
-          blob: await response.blob(),
-          contentType: response.headers.get('Content-Type'),
-        };
-      }
-    } catch {
-      /* ignore */
-    }
-
-    type RuntimeFetchImageResponse =
-      | {
-          ok: true;
-          base64: string;
-          contentType?: string;
-          data?: string;
-        }
-      | {
-          ok?: false;
-          base64?: unknown;
-          contentType?: unknown;
-        }
-      | null;
-
-    const decodeRuntimeResponse = (
-      response: RuntimeFetchImageResponse,
-    ): { blob: Blob; contentType: string } | null => {
-      if (!(response && response.ok && typeof response.base64 === 'string')) return null;
-      const contentType = String(response.contentType || 'application/octet-stream');
-      const binary = atob(response.base64);
-      const length = binary.length;
-      const bytes = new Uint8Array(length);
-      for (let idx = 0; idx < length; idx++) bytes[idx] = binary.charCodeAt(idx);
-      return {
-        blob: new Blob([bytes], { type: contentType }),
-        contentType,
-      };
-    };
-
-    const sendFetchMessage = async (
-      type: 'gv.fetchImage' | 'gv.fetchImageViaPage',
-    ): Promise<RuntimeFetchImageResponse> => {
-      const sendMessage = chrome.runtime?.sendMessage;
-      if (typeof sendMessage !== 'function') return null;
-      return await new Promise<RuntimeFetchImageResponse>((resolve) => {
-        try {
-          (sendMessage as (...args: unknown[]) => void)({ type, url }, (rawResponse: unknown) => {
-            resolve((rawResponse as RuntimeFetchImageResponse) ?? null);
-          });
-        } catch {
-          resolve(null);
-        }
-      });
-    };
-
-    try {
-      const response = await sendFetchMessage('gv.fetchImage');
-      const decoded = decodeRuntimeResponse(response);
-      if (decoded) return decoded;
-    } catch {
-      /* ignore */
-    }
-
-    // blob: URLs are page-scoped and not fetchable via background/page-message strategy.
-    if (url.startsWith('blob:')) return null;
-
-    try {
-      const response = await sendFetchMessage('gv.fetchImageViaPage');
-      const decoded = decodeRuntimeResponse(response);
-      if (decoded) return decoded;
-    } catch {
-      /* ignore */
-    }
-
-    return null;
+    return await fetchBoundedExportImage(url, budget, signal);
   }
 
   /**
@@ -617,12 +522,13 @@ export class ConversationExportService {
   /**
    * Generate filename with timestamp
    */
-  private static generateFilename(extension: string, title?: string): string {
+  private static generateFilename(extension: string, title?: string, platform?: string): string {
     const titlePart = this.sanitizeFilenamePart(title);
     if (titlePart) {
       return `${titlePart}.${extension}`;
     }
 
+    const slug = (platform || 'gemini').toLowerCase().replace(/\s+/g, '-');
     const pad = (n: number) => String(n).padStart(2, '0');
     const d = new Date();
     const y = d.getFullYear();
@@ -631,7 +537,7 @@ export class ConversationExportService {
     const hh = pad(d.getHours());
     const mm = pad(d.getMinutes());
     const ss = pad(d.getSeconds());
-    return `gemini-chat-${y}${m}${day}-${hh}${mm}${ss}.${extension}`;
+    return `${slug}-chat-${y}${m}${day}-${hh}${mm}${ss}.${extension}`;
   }
 
   private static sanitizeFilenamePart(title?: string): string {

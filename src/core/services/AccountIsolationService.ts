@@ -1,12 +1,17 @@
 import { StorageKeys } from '@/core/types/common';
+import { getVoyagerBuildTarget } from '@/core/utils/browser';
 import { hashString } from '@/core/utils/hash';
+import {
+  FOLDER_PLATFORMS,
+  type AccountScopedFolderPlatform,
+  supportsAccountIsolation,
+  getFolderPlatformForHost,
+} from '@/features/folder/platforms';
 
 const EMAIL_PATTERN = /\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/i;
 const PROFILE_MAP_VERSION = 1;
-const ACCOUNT_ISOLATION_KEY_BY_PLATFORM = {
-  gemini: StorageKeys.GV_ACCOUNT_ISOLATION_ENABLED_GEMINI,
-  aistudio: StorageKeys.GV_ACCOUNT_ISOLATION_ENABLED_AISTUDIO,
-} as const;
+const PROFILE_MAP_LOCK_NAME = 'gv-account-profile-map';
+const ACCOUNT_SCOPE_RESOLVE_MESSAGE = 'gv.account.resolve';
 
 interface AccountProfileRecord {
   id: number;
@@ -42,36 +47,77 @@ export interface AccountContext {
   email: string | null;
 }
 
-export type AccountPlatform = 'gemini' | 'aistudio';
+/** Platforms with their own folder bucket and account isolation switch. */
+export type AccountPlatform = AccountScopedFolderPlatform;
 
-function parseHostname(url: string): string | null {
+interface AccountScopeResolveResponse {
+  ok: true;
+  scope: AccountScope;
+}
+
+function parseUrl(url: string): URL | null {
   try {
-    return new URL(url).hostname.toLowerCase();
+    return new URL(url);
   } catch {
     return null;
   }
 }
 
+function parseHostname(url: string): string | null {
+  return parseUrl(url)?.hostname.toLowerCase() ?? null;
+}
+
 function isAIStudioHost(hostname: string | null): boolean {
-  return hostname === 'aistudio.google.com' || hostname === 'aistudio.google.cn';
+  return getFolderPlatformForHost(hostname) === 'aistudio';
 }
 
 function isGeminiHost(hostname: string | null): boolean {
-  return hostname === 'gemini.google.com' || hostname === 'business.gemini.google';
+  return getFolderPlatformForHost(hostname) === 'gemini';
 }
 
-export function detectAccountPlatformFromUrl(pageUrl: string | null | undefined): AccountPlatform {
-  const hostname = parseHostname(pageUrl || '');
-  if (isAIStudioHost(hostname)) return 'aistudio';
-  return 'gemini';
+/**
+ * Resolve the folder/account platform that owns a page.
+ *
+ * Returns `null` for any other web page (ChatGPT, Claude, DeepSeek, custom websites): those sites
+ * have no account-isolated bucket. ChatGPT, Claude and DeepSeek folders remain unscoped until
+ * isolation is supported.
+ * Without a web page (missing URL, new tab, extension pages) the historical Gemini default stays,
+ * matching the popup's full Gemini settings surface on those tabs.
+ */
+export function detectAccountPlatformFromUrl(
+  pageUrl: string | null | undefined,
+): AccountPlatform | null {
+  const parsed = parseUrl(pageUrl || '');
+  if (!parsed || (parsed.protocol !== 'http:' && parsed.protocol !== 'https:')) return 'gemini';
+  const platform = getFolderPlatformForHost(parsed.hostname);
+  return platform && supportsAccountIsolation(platform) ? platform : null;
 }
 
 export function getAccountIsolationStorageKey(platform: AccountPlatform): string {
-  return ACCOUNT_ISOLATION_KEY_BY_PLATFORM[platform];
+  return FOLDER_PLATFORMS[platform].accountIsolationStorageKey;
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
+}
+
+function isAccountScope(value: unknown): value is AccountScope {
+  if (!isRecord(value)) return false;
+  return (
+    typeof value.accountKey === 'string' &&
+    typeof value.accountId === 'number' &&
+    (typeof value.routeUserId === 'string' || value.routeUserId === null) &&
+    (typeof value.emailHash === 'string' || value.emailHash === null)
+  );
+}
+
+function isAccountScopeResolveResponse(value: unknown): value is AccountScopeResolveResponse {
+  return isRecord(value) && value.ok === true && isAccountScope(value.scope);
+}
+
+function shouldResolveScopeInBackground(): boolean {
+  if (getVoyagerBuildTarget() !== 'firefox' || typeof location === 'undefined') return false;
+  return location.protocol === 'http:' || location.protocol === 'https:';
 }
 
 function toStringRecord(value: unknown): Record<string, string> {
@@ -202,6 +248,45 @@ function findEmailBySelectors(
   return null;
 }
 
+/** Gemini's conversation content and chat list: page text that can carry any email. */
+const GEMINI_CONTENT_SELECTOR = [
+  '#chat-history',
+  'infinite-scroller.chat-history',
+  'chat-window-content',
+  '.conversation-container',
+  'user-query',
+  'model-response',
+  'message-content',
+  'response-element',
+  '.markdown',
+  'deep-research-immersive-panel',
+  '[data-message-author-role]',
+  'conversations-list',
+].join(', ');
+
+/**
+ * The Google account button first, then account labels outside the content. Only attributes
+ * are read: never text, `title` or `mailto:` links, which any reply or chat title can carry.
+ */
+const GEMINI_ACCOUNT_CONTROL_SELECTORS = [
+  'a[href*="accounts.google.com"][aria-label*="@"]',
+  '[data-email]',
+  '[aria-label*="@"]',
+];
+
+function findGeminiAccountControlEmail(doc: Document): string | null {
+  for (const selector of GEMINI_ACCOUNT_CONTROL_SELECTORS) {
+    for (const element of Array.from(doc.querySelectorAll(selector)).slice(0, 40)) {
+      if (element.closest(GEMINI_CONTENT_SELECTOR)) continue;
+      const email =
+        normalizeEmailAddress(element.getAttribute('data-email')) ??
+        extractEmailFromText(element.getAttribute('aria-label'));
+      if (email) return email;
+    }
+  }
+  return null;
+}
+
 export function detectAccountContextFromDocument(pageUrl: string, doc: Document): AccountContext {
   const routeUserId = extractRouteUserIdFromUrl(pageUrl);
   const hostname = parseHostname(pageUrl);
@@ -213,21 +298,15 @@ export function detectAccountContextFromDocument(pageUrl: string, doc: Document)
       'alkali-accountswitcher [aria-label*="@"]',
       '.account-switcher-container [aria-label*="@"]',
     ]);
-    if (aiStudioEmail) {
-      return { routeUserId, email: aiStudioEmail };
-    }
+    // Only the account switcher counts: the page-wide scan below would take a `mailto:` or an
+    // email in a prompt, and bind this tab to that account's bucket. No switcher, no email.
+    return { routeUserId, email: aiStudioEmail };
   }
 
   if (isGeminiHost(hostname)) {
-    const geminiEmail = findEmailBySelectors(doc, [
-      '[aria-label*="@"]',
-      '[data-email]',
-      '[title*="@"]',
-      'a[href^="mailto:"]',
-    ]);
-    if (geminiEmail) {
-      return { routeUserId, email: geminiEmail };
-    }
+    // Only account controls count: an email in a reply, a chat title or a mailto link would
+    // otherwise rebind this `/u/N` route to a stranger's bucket. No control, no email.
+    return { routeUserId, email: findGeminiAccountControlEmail(doc) };
   }
 
   const fallbackEmail = findEmailBySelectors(doc, [
@@ -261,12 +340,24 @@ export class AccountIsolationService {
     return next;
   }
 
+  private async withProfileMapLock<T>(operation: () => Promise<T>): Promise<T> {
+    if (typeof navigator === 'undefined' || !navigator.locks?.request) {
+      return await operation();
+    }
+    return await navigator.locks.request(PROFILE_MAP_LOCK_NAME, operation);
+  }
+
   async isIsolationEnabled(options?: {
-    platform?: AccountPlatform;
+    /** `null` means a site without a folder bucket; omit it to detect from `pageUrl`. */
+    platform?: AccountPlatform | null;
     pageUrl?: string | null;
   }): Promise<boolean> {
     try {
-      const platform = options?.platform ?? detectAccountPlatformFromUrl(options?.pageUrl ?? null);
+      const platform =
+        options?.platform === undefined
+          ? detectAccountPlatformFromUrl(options?.pageUrl ?? null)
+          : options.platform;
+      if (!platform) return false;
       const platformKey = getAccountIsolationStorageKey(platform);
       const result = await chrome.storage.sync.get([
         platformKey,
@@ -288,60 +379,111 @@ export class AccountIsolationService {
     }
   }
 
-  async resolveAccountScope(hints: AccountScopeHints = {}): Promise<AccountScope> {
-    return this.serialize(async () => {
-      const routeUserId =
-        hints.routeUserId ?? (hints.pageUrl ? extractRouteUserIdFromUrl(hints.pageUrl) : null);
-      const normalizedEmail = normalizeEmailAddress(hints.email ?? null);
-      const emailHash = normalizedEmail ? hashString(normalizedEmail) : null;
-      const now = Date.now();
+  async resolveAccountScope(
+    hints: AccountScopeHints = {},
+    persist: boolean = true,
+  ): Promise<AccountScope> {
+    // Firefox bug 1873028 prevents Web Locks callbacks from returning a content-script
+    // Promise. Resolve in the extension background page instead, where the existing
+    // lock remains available and shared across tabs without exposing account data.
+    if (shouldResolveScopeInBackground()) {
+      const response: unknown = await chrome.runtime.sendMessage({
+        type: ACCOUNT_SCOPE_RESOLVE_MESSAGE,
+        payload: persist ? hints : { ...hints, persist: false },
+      });
+      if (!isAccountScopeResolveResponse(response)) {
+        throw new Error('Failed to resolve Firefox account scope in the extension background');
+      }
+      return response.scope;
+    }
 
-      const map = await this.readProfileMap();
+    return this.serialize(() =>
+      this.withProfileMapLock(async () => {
+        const routeUserId =
+          hints.routeUserId ?? (hints.pageUrl ? extractRouteUserIdFromUrl(hints.pageUrl) : null);
+        const normalizedEmail = normalizeEmailAddress(hints.email ?? null);
+        const emailHash = normalizedEmail ? hashString(normalizedEmail) : null;
+        const now = Date.now();
 
-      const keyFromEmail = emailHash ? map.emailAliases[emailHash] : null;
-      const keyFromRoute = routeUserId ? map.routeAliases[routeUserId] : null;
+        const map = await this.readProfileMap();
 
-      const accountKey =
-        keyFromEmail ??
-        keyFromRoute ??
-        (emailHash ? `email:${emailHash}` : routeUserId ? `route:${routeUserId}` : 'default');
+        const keyFromEmail = emailHash ? map.emailAliases[emailHash] : null;
+        const keyFromRoute = routeUserId ? map.routeAliases[routeUserId] : null;
+        const routeProfile = keyFromRoute ? map.profiles[keyFromRoute] : null;
+        const routeCanBelongToEmail = Boolean(
+          routeProfile && (!routeProfile.emailHash || routeProfile.emailHash === emailHash),
+        );
 
-      let profile = map.profiles[accountKey];
-      if (!profile) {
-        profile = {
-          id: map.nextId,
-          createdAt: now,
-          updatedAt: now,
-          routeUserId: routeUserId ?? undefined,
-          emailHash: emailHash ?? undefined,
+        // A `/u/<index>` slot is only a session-local hint: after sign-out or
+        // account switching, the same route can represent a different email.
+        // Keep the route-only fallback, but never let a stale route alias
+        // override an observed, different account identity.
+        const accountKey = emailHash
+          ? (keyFromEmail ?? (routeCanBelongToEmail ? keyFromRoute : null) ?? `email:${emailHash}`)
+          : (keyFromRoute ?? (routeUserId ? `route:${routeUserId}` : 'default'));
+
+        const existing = map.profiles[accountKey];
+        const routeAliasChanged = routeUserId
+          ? map.routeAliases[routeUserId] !== accountKey
+          : false;
+        const emailAliasChanged = emailHash ? map.emailAliases[emailHash] !== accountKey : false;
+
+        let profile: AccountProfileRecord;
+        let mutated = false;
+
+        if (!existing) {
+          profile = {
+            id: map.nextId,
+            createdAt: now,
+            updatedAt: now,
+            routeUserId: routeUserId ?? undefined,
+            emailHash: emailHash ?? undefined,
+          };
+          map.nextId += 1;
+          map.profiles[accountKey] = profile;
+          mutated = true;
+        } else {
+          const nextRouteUserId = routeUserId ?? existing.routeUserId;
+          const nextEmailHash = emailHash ?? existing.emailHash;
+          if (nextRouteUserId !== existing.routeUserId || nextEmailHash !== existing.emailHash) {
+            profile = {
+              ...existing,
+              updatedAt: now,
+              routeUserId: nextRouteUserId,
+              emailHash: nextEmailHash,
+            };
+            map.profiles[accountKey] = profile;
+            mutated = true;
+          } else {
+            // Nothing actually changed. Skip the updatedAt-only full-map rewrite
+            // (and the storage.onChanged fan-out it triggers) on this hot,
+            // per-navigation path.
+            profile = existing;
+          }
+        }
+
+        if (routeUserId && routeAliasChanged) {
+          map.routeAliases[routeUserId] = accountKey;
+          mutated = true;
+        }
+        if (emailHash && emailAliasChanged) {
+          map.emailAliases[emailHash] = accountKey;
+          mutated = true;
+        }
+
+        // Upload preflight resolves the same identity without creating local state on refusal.
+        if (mutated && persist) {
+          await this.writeProfileMap(map);
+        }
+
+        return {
+          accountKey,
+          accountId: profile.id,
+          routeUserId: routeUserId ?? null,
+          emailHash,
         };
-        map.nextId += 1;
-      } else {
-        profile = {
-          ...profile,
-          updatedAt: now,
-          routeUserId: routeUserId ?? profile.routeUserId,
-          emailHash: emailHash ?? profile.emailHash,
-        };
-      }
-
-      if (routeUserId) {
-        map.routeAliases[routeUserId] = accountKey;
-      }
-      if (emailHash) {
-        map.emailAliases[emailHash] = accountKey;
-      }
-
-      map.profiles[accountKey] = profile;
-      await this.writeProfileMap(map);
-
-      return {
-        accountKey,
-        accountId: profile.id,
-        routeUserId: routeUserId ?? null,
-        emailHash,
-      };
-    });
+      }),
+    );
   }
 
   private async readProfileMap(): Promise<AccountProfileMap> {

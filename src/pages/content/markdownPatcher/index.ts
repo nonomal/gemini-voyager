@@ -17,6 +17,13 @@ export function fixBrokenBoldTags(root: HTMLElement) {
   let node: Node | null;
 
   while ((node = walker.nextNode())) {
+    // Cheap relevance gate FIRST: almost no text node on the page contains
+    // '**', and this walker also runs over sidebar-row bursts (issue #753) —
+    // the ancestor-walk skip chain below must only be paid by actual hits.
+    if (!node.textContent?.includes('**')) {
+      continue;
+    }
+
     const parent = node.parentElement;
     // Skip if inside code block, pre tags, or math/formula containers
     if (
@@ -40,9 +47,7 @@ export function fixBrokenBoldTags(root: HTMLElement) {
       continue;
     }
 
-    if (node.textContent?.includes('**')) {
-      textNodes.push(node as Text);
-    }
+    textNodes.push(node as Text);
   }
 
   for (const startNode of textNodes) {
@@ -183,48 +188,4 @@ export function fixBrokenBoldTags(root: HTMLElement) {
       logger.error('Failed to apply markdown fix', { error: e });
     }
   }
-}
-
-/**
- * Starts the observer to patch broken markdown rendering in Gemini
- */
-export function startMarkdownPatcher() {
-  logger.info('Starting Markdown Patcher');
-
-  // Initial fix
-  fixBrokenBoldTags(document.body);
-
-  const observer = new MutationObserver((mutations) => {
-    // Collect all added nodes to scan them
-    const nodesToScan: HTMLElement[] = [];
-
-    for (const m of mutations) {
-      m.addedNodes.forEach((node) => {
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          nodesToScan.push(node as HTMLElement);
-        }
-      });
-    }
-
-    if (nodesToScan.length > 0) {
-      nodesToScan.forEach((node) => {
-        // Skip editable areas to avoid modifying user input
-        if (
-          node.closest('rich-textarea') ||
-          node.closest('[contenteditable="true"]') ||
-          node.closest('[role="textbox"]')
-        ) {
-          return;
-        }
-        fixBrokenBoldTags(node);
-      });
-    }
-  });
-
-  observer.observe(document.body, {
-    childList: true,
-    subtree: true,
-  });
-
-  return () => observer.disconnect();
 }

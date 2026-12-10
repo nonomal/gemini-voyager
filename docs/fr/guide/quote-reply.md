@@ -9,10 +9,16 @@ Dans les conversations quotidiennes, nous avons souvent besoin de rebondir sur u
 Voyager simplifie ce processus :
 
 1. **Sélectionner pour Citer** : Utilisez votre souris pour sélectionner n'importe quel texte dans la page de conversation (que ce soit votre question ou la réponse de Gemini).
-2. **Bouton Flottant** : Un bouton "Réponse avec Citation" apparaîtra automatiquement près du texte sélectionné.
+2. **Bouton Flottant** : Un bouton "Citer et répondre" apparaîtra automatiquement près du texte sélectionné.
 3. **Insertion en Un Clic** : Cliquez sur le bouton, et le texte sélectionné sera automatiquement inséré dans votre zone de saisie au format de citation Markdown standard (`> contenu`).
 
 ![Réponse avec Citation](/assets/quote-reply.png)
+
+## Activer la Fonctionnalité
+
+Gemini propose désormais sa propre fonction de réponse avec citation ; celle de Voyager est donc désactivée par défaut sur Gemini. Vous pouvez l’activer dans **Saisie** → **Citer et répondre**, dans la popup de Voyager.
+
+Sur Claude, ChatGPT, DeepSeek, Kimi et Grok, ouvrez la popup de Voyager sur ce site et activez **Citer les réponses** dans la carte **Extensions** (la page [Tous les plugins](/fr/guide/plugins) liste les extensions de chaque site). Le bouton **Quote** apparaît alors lorsque vous sélectionnez du texte à l'intérieur d'une seule réponse de l'assistant, et la citation est ajoutée à votre brouillon sans rien envoyer.
 
 ## Fonctionnalités
 

@@ -1,9 +1,19 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+// @vitest-environment jsdom
+// @vitest-environment-options { "url": "https://gemini.google.com/app" }
+import { describe, expect, it, vi } from 'vitest';
 
 import { getBrowserName } from '@/core/utils/browser';
 
 import { expandInputCollapseIfNeeded } from '../../inputCollapse/index';
-import { startQuoteReply } from '../index';
+import {
+  setupQuoteReplyFixture,
+  inputFocusMock,
+  inputBlurMock,
+  installFocusTracking,
+  selectSourceText,
+  triggerQuoteReply,
+} from './quoteReplyFixture';
+import { startQuoteReply } from './startQuoteReply';
 
 vi.mock('../../inputCollapse/index', () => ({
   expandInputCollapseIfNeeded: vi.fn(),
@@ -13,113 +23,123 @@ vi.mock('@/core/utils/browser', () => ({
   getBrowserName: vi.fn(() => 'Chrome/Chromium'),
 }));
 
-function selectSourceText(start = 0, end = 5) {
-  const selection = window.getSelection();
-  const textNode = document.getElementById('source')?.firstChild;
-  if (!(textNode instanceof Text)) {
-    throw new Error('Expected a Text node for quote selection.');
-  }
-
-  const range = document.createRange();
-  range.setStart(textNode, start);
-  range.setEnd(textNode, end);
-  selection?.removeAllRanges();
-  selection?.addRange(range);
-}
-
-function triggerQuoteReply() {
-  selectSourceText();
-  document.dispatchEvent(new MouseEvent('mouseup'));
-  vi.runAllTimers();
-
-  const quoteButton = document.querySelector<HTMLElement>('.gv-quote-btn');
-  if (!(quoteButton instanceof HTMLElement)) {
-    throw new Error('Expected quote button to be present.');
-  }
-
-  quoteButton.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
-  vi.runAllTimers();
-}
+setupQuoteReplyFixture();
 
 describe('quote reply', () => {
-  beforeEach(() => {
-    vi.useFakeTimers();
-    vi.mocked(getBrowserName).mockReturnValue('Chrome/Chromium');
-
-    document.body.innerHTML = `
-      <main>
-        <p id="source">Hello world</p>
-      </main>
-      <div id="input-container">
-        <rich-textarea>
-          <div id="input" contenteditable="true"></div>
-        </rich-textarea>
-      </div>
-    `;
-
-    const input = document.getElementById('input') as HTMLElement;
-    input.getBoundingClientRect = () =>
-      ({
-        height: 20,
-        width: 100,
-        top: 0,
-        left: 0,
-        bottom: 20,
-        right: 100,
-        x: 0,
-        y: 0,
-        toJSON: () => {},
-      }) as DOMRect;
-    input.focus = vi.fn();
-    input.scrollIntoView = vi.fn();
-
-    Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
-      value: vi.fn(
-        () =>
-          ({
-            height: 10,
-            width: 10,
-            top: 0,
-            left: 0,
-            bottom: 10,
-            right: 10,
-            x: 0,
-            y: 0,
-            toJSON: () => {},
-          }) as DOMRect,
-      ),
-      configurable: true,
-    });
-
-    Object.defineProperty(document, 'execCommand', {
-      value: vi.fn((command: string, _showUI?: boolean, value?: string) => {
-        if (command !== 'insertText' || typeof value !== 'string') {
-          return false;
-        }
-        const input = document.getElementById('input');
-        if (!(input instanceof HTMLElement)) {
-          return false;
-        }
-        input.textContent = (input.textContent ?? '') + value;
-        return true;
-      }),
-      configurable: true,
-    });
-  });
-
-  afterEach(() => {
-    vi.runOnlyPendingTimers();
-    vi.useRealTimers();
-    vi.restoreAllMocks();
-    document.body.innerHTML = '';
-  });
-
   it('expands input collapse when using quote reply', () => {
     const cleanup = startQuoteReply();
     triggerQuoteReply();
 
     expect(expandInputCollapseIfNeeded).toHaveBeenCalledTimes(1);
 
+    cleanup();
+  });
+
+  it('styles sent quote blocks even when the Quote Reply action is disabled', () => {
+    document
+      .querySelector('main')!
+      .insertAdjacentHTML(
+        'afterbegin',
+        '<div class="query-text"><p class="query-text-line">&gt; Existing quote</p><p class="query-text-line">Follow-up</p></div>',
+      );
+
+    const cleanup = startQuoteReply({ quoteEnabled: false });
+
+    expect(document.querySelector('.gv-rendered-quote-line')).not.toBeNull();
+    expect(document.querySelector('.gv-rendered-quote-marker')?.textContent).toBe('> ');
+
+    cleanup();
+  });
+
+  it('does not show Quote Reply for Gemini new-chat greeting text', () => {
+    document.querySelector('main')!.innerHTML = '<h1>Your move, Ivaris!</h1>';
+    const greeting = document.querySelector('h1');
+    if (!(greeting?.firstChild instanceof Text)) {
+      throw new Error('Expected greeting text node.');
+    }
+
+    const selection = window.getSelection();
+    const range = document.createRange();
+    range.selectNodeContents(greeting);
+    selection?.removeAllRanges();
+    selection?.addRange(range);
+
+    const cleanup = startQuoteReply({ highlightEnabled: false });
+    document.dispatchEvent(new MouseEvent('mouseup'));
+    vi.runAllTimers();
+
+    expect(document.querySelector('.gv-quote-btn')).toBeNull();
+
+    cleanup();
+  });
+
+  it.each([
+    ['message to greeting', 'source', 'greeting'],
+    ['greeting to message', 'greeting', 'source'],
+  ])('does not show Quote Reply for a selection spanning %s', (_direction, anchorId, focusId) => {
+    document
+      .querySelector('main')!
+      .insertAdjacentHTML('afterbegin', '<h1 id="greeting">Your move, Ivaris!</h1>');
+    const anchorNode = document.getElementById(anchorId)?.firstChild;
+    const focusNode = document.getElementById(focusId)?.firstChild;
+    const greetingNode = document.getElementById('greeting')?.firstChild;
+    const sourceNode = document.getElementById('source')?.firstChild;
+    if (!(anchorNode instanceof Text) || !(focusNode instanceof Text)) {
+      throw new Error('Expected selection boundary text nodes.');
+    }
+    if (!(greetingNode instanceof Text) || !(sourceNode instanceof Text)) {
+      throw new Error('Expected ordered range boundary text nodes.');
+    }
+
+    const range = document.createRange();
+    range.setStart(greetingNode, 0);
+    range.setEnd(sourceNode, sourceNode.length);
+    vi.spyOn(window, 'getSelection').mockReturnValue({
+      anchorNode,
+      focusNode,
+      rangeCount: 1,
+      isCollapsed: false,
+      toString: () => range.toString(),
+      getRangeAt: () => range,
+    } as unknown as Selection);
+
+    const cleanup = startQuoteReply({ highlightEnabled: false });
+    document.dispatchEvent(new MouseEvent('mouseup'));
+    vi.runAllTimers();
+
+    expect(document.querySelector('.gv-quote-btn')).toBeNull();
+
+    cleanup();
+  });
+
+  it('does not blur or refocus the contenteditable input after quote insertion', () => {
+    const cleanup = startQuoteReply();
+    const input = document.getElementById('input');
+    if (!(input instanceof HTMLElement)) {
+      throw new Error('Expected quote input element.');
+    }
+
+    triggerQuoteReply();
+
+    expect(inputBlurMock).not.toHaveBeenCalled();
+    expect(inputFocusMock).toHaveBeenCalledTimes(1);
+    expect(document.activeElement).toBe(input);
+
+    cleanup();
+  });
+
+  it('activates Quote Reply from a keyboard-style click without mousedown', () => {
+    const cleanup = startQuoteReply();
+    selectSourceText();
+    document.dispatchEvent(new MouseEvent('mouseup'));
+    vi.runAllTimers();
+    const quoteButton = document.querySelector<HTMLElement>('.gv-quote-btn');
+    if (!quoteButton) throw new Error('Expected quote button');
+
+    quoteButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+    vi.runAllTimers();
+
+    expect(document.getElementById('input')?.textContent).toBe('> Hello\n');
     cleanup();
   });
 
@@ -221,7 +241,7 @@ describe('quote reply', () => {
         y: 0,
         toJSON: () => {},
       }) as DOMRect;
-    textarea.focus = vi.fn();
+    installFocusTracking(textarea);
     textarea.scrollIntoView = vi.fn();
     textarea.value = 'Existing';
 
@@ -394,6 +414,7 @@ describe('quote reply', () => {
     const quoteButton = document.querySelector<HTMLElement>('.gv-quote-btn');
     if (!quoteButton) throw new Error('Expected quote button.');
     quoteButton.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    quoteButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     vi.runAllTimers();
 
     const input = document.getElementById('input');
@@ -424,6 +445,7 @@ describe('quote reply', () => {
     const quoteButton = document.querySelector<HTMLElement>('.gv-quote-btn');
     if (!quoteButton) throw new Error('Expected quote button.');
     quoteButton.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    quoteButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     vi.runAllTimers();
 
     const input = document.getElementById('input');
@@ -453,6 +475,7 @@ describe('quote reply', () => {
     const quoteButton = document.querySelector<HTMLElement>('.gv-quote-btn');
     if (!quoteButton) throw new Error('Expected quote button.');
     quoteButton.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }));
+    quoteButton.dispatchEvent(new MouseEvent('click', { bubbles: true }));
     vi.runAllTimers();
 
     const input = document.getElementById('input');

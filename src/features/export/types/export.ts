@@ -2,6 +2,26 @@
  * Export feature type definitions
  * Supports multiple export formats with extensible architecture
  */
+import type { ExtractedContent } from '@/features/export/services/DOMContentExtractor';
+
+/**
+ * Canvas document content extracted from immersive-editor
+ */
+export interface CanvasDoc {
+  /** Title of the Canvas document */
+  title: string;
+  /** Full markdown content of the Canvas document */
+  content: string;
+}
+
+/**
+ * File attached to a user message.
+ * The export preserves context only; it does not bundle the original file.
+ */
+export interface ExportAttachment {
+  name: string;
+  type: string;
+}
 
 /**
  * Chat turn representing a user-assistant exchange
@@ -10,10 +30,15 @@ export interface ChatTurn {
   user: string;
   assistant: string;
   starred: boolean;
+  attachments?: ExportAttachment[];
   omitEmptySections?: boolean;
-  // Optional DOM elements for rich content extraction
+  /** The page elements the content was read from, kept for page-level checks. */
   userElement?: HTMLElement;
   assistantElement?: HTMLElement;
+
+  /** Rich content read from the page (see `extractTurnContent`); formats render only this. */
+  userContent?: ExtractedContent;
+  assistantContent?: ExtractedContent;
 }
 
 /**
@@ -24,6 +49,8 @@ export interface ConversationMetadata {
   exportedAt: string;
   title?: string;
   count: number;
+  /** Platform display name, e.g. "ChatGPT", "Claude", "Gemini". */
+  platform?: string;
 }
 
 /**
@@ -37,6 +64,68 @@ export enum ExportFormat {
 }
 
 export type ExportLayout = 'conversation' | 'document';
+export type ImageExportWidth = 620 | 960 | 1360;
+
+export interface ExportSpeakerLabels {
+  user: string;
+  assistant: string;
+}
+
+export type ExportSpeakerLabelOverrides = Partial<ExportSpeakerLabels>;
+
+export const DEFAULT_EXPORT_SPEAKER_LABELS: Readonly<ExportSpeakerLabels> = {
+  user: 'User',
+  assistant: 'Assistant',
+};
+
+function normalizeSpeakerLabel(value: unknown): string | undefined {
+  if (typeof value !== 'string') return undefined;
+
+  const normalized = value.trim();
+  return normalized || undefined;
+}
+
+export function normalizeSpeakerLabelOverrides(value: unknown): ExportSpeakerLabelOverrides {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+
+  const candidate = value as Record<string, unknown>;
+  const user = normalizeSpeakerLabel(candidate.user);
+  const assistant = normalizeSpeakerLabel(candidate.assistant);
+
+  return {
+    ...(user ? { user } : {}),
+    ...(assistant ? { assistant } : {}),
+  };
+}
+
+export function resolveExportSpeakerLabels(
+  value: unknown,
+  defaults: ExportSpeakerLabels,
+): ExportSpeakerLabels {
+  const overrides = normalizeSpeakerLabelOverrides(value);
+  return {
+    user: overrides.user ?? defaults.user,
+    assistant: overrides.assistant ?? defaults.assistant,
+  };
+}
+
+export const IMAGE_EXPORT_WIDTH_NARROW: ImageExportWidth = 620;
+export const IMAGE_EXPORT_WIDTH_MEDIUM: ImageExportWidth = 960;
+export const IMAGE_EXPORT_WIDTH_WIDE: ImageExportWidth = 1360;
+export const DEFAULT_IMAGE_EXPORT_WIDTH: ImageExportWidth = IMAGE_EXPORT_WIDTH_NARROW;
+export const IMAGE_EXPORT_WIDTH_OPTIONS: readonly ImageExportWidth[] = [
+  IMAGE_EXPORT_WIDTH_NARROW,
+  IMAGE_EXPORT_WIDTH_MEDIUM,
+  IMAGE_EXPORT_WIDTH_WIDE,
+];
+
+export function isImageExportWidth(value: unknown): value is ImageExportWidth {
+  return typeof value === 'number' && IMAGE_EXPORT_WIDTH_OPTIONS.some((width) => width === value);
+}
+
+export function normalizeImageExportWidth(value: unknown): ImageExportWidth {
+  return isImageExportWidth(value) ? value : DEFAULT_IMAGE_EXPORT_WIDTH;
+}
 
 /**
  * Export format labels for UI
@@ -49,11 +138,20 @@ export interface ExportFormatInfo {
   recommended?: boolean;
 }
 
+/** A text file packaged beside the Markdown, such as a Deep Research figure's HTML. */
+export interface MarkdownArchiveFile {
+  /** Archive-relative path, the same one the Markdown links to (`assets/…`). */
+  path: string;
+  content: string;
+}
+
 /**
  * Export options
  */
 export interface ExportOptions {
   format: ExportFormat;
+  /** Cancels long-running collection/render work before it downloads or prints. */
+  signal?: AbortSignal;
   layout?: ExportLayout;
   includeMetadata?: boolean;
   includeStarred?: boolean;
@@ -64,8 +162,23 @@ export interface ExportOptions {
   embedImages?: 'inline' | 'none';
   // Font size for PDF (pt) and Image (px) exports
   fontSize?: number;
+  // Image width (px) for image exports
+  imageWidth?: number;
   /** Whether to include image source attribution in markdown (default: true) */
   includeImageSource?: boolean;
+  /** Put each user prompt in its turn heading and omit the duplicate User section. */
+  usePromptAsTurnHeading?: boolean;
+  /** Leave image embeds out of Markdown, so it downloads as a single .md file and not a zip. */
+  markdownTextOnly?: boolean;
+  /** Document Markdown only: files the Markdown links to; they make the export a zip. */
+  markdownFiles?: readonly MarkdownArchiveFile[];
+  /** Human-readable labels used by conversation exports; ignored by JSON and document layouts. */
+  speakerLabels?: ExportSpeakerLabels;
+}
+
+export interface MarkdownFormatOptions {
+  usePromptAsTurnHeading?: boolean;
+  speakerLabels?: ExportSpeakerLabels;
 }
 
 /**
@@ -99,4 +212,6 @@ export interface ExportResult {
   format: ExportFormat;
   filename?: string;
   error?: string;
+  /** Images left as remote links because they were not written into the archive. */
+  omittedImageCount?: number;
 }

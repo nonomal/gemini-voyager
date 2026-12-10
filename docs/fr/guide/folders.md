@@ -1,92 +1,166 @@
-# Les dossiers, comme ils devraient l'être
+# Dossiers
 
-Pourquoi organiser les chats AI est-il si difficile ?
-Nous avons réglé ça. Nous avons construit un système de fichiers pour vos pensées.
+Rangez vos conversations dans des dossiers de la barre latérale : glissez-en une dans un dossier et elle est classée, imbriquez les dossiers sur trois niveaux et retrouvez les mêmes sur un autre appareil. Les dossiers fonctionnent sur ordinateur et sur téléphone Android.
 
-<div style="display: flex; gap: 20px; margin-top: 20px; flex-wrap: wrap; margin-bottom: 40px;">
-  <div style="flex: 1; min-width: 300px; text-align: center;">
-    <p><b>Gemini™</b></p>
-    <img src="/assets/gemini-folders.png" alt="Dossiers Gemini" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"/>
-  </div>
-  <div style="flex: 1; min-width: 300px; text-align: center;">
-    <p><b>AI Studio</b></p>
-    <img src="/assets/aistudio-folders.png" alt="Dossiers AI Studio" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"/>
-  </div>
-</div>
+<SiteSupport feature="folders" :labels="{ folders: 'Dossiers dans la barre latérale', 'hide-filed': 'Masquer les conversations classées', activity: 'Vue Activity', 'account-isolation': 'Isolation des comptes', projects: 'Dossiers comme projets', 'ai-organize': 'Organiser par IA', 'move-menu': '**Déplacer vers un dossier** dans le menu', 'library-drag': 'Glisser depuis le tableau Library', 'gem-icons': 'Icônes selon le type de Gem' }" :only="[{ id: 'move-menu', sites: ['gemini', 'chatgpt', 'claude'] }, { id: 'library-drag', sites: ['aistudio'] }, { id: 'gem-icons', sites: ['gemini'] }]" />
 
-## La physique de l'organisation
+<GuideHero src="/assets/gemini-folders.png" alt="La section des dossiers dans la barre latérale">
 
-C'est tout simplement naturel.
+La section des dossiers se trouve au-dessus de la liste des conversations, dans la barre latérale. Quand la barre latérale est fermée, les mêmes dossiers restent disponibles dans un panneau flottant.
 
-- **Glisser-Déposer** : Prenez un chat. Déposez-le dans un dossier. C'est tactile.
-- **Hiérarchie imbriquée** : Les projets ont des sous-projets. Créez des dossiers dans des dossiers. Structurez à _votre_ façon.
-- **Espacement des dossiers** : Ajustez la densité de la barre latérale, de compact à spacieux.
-  > _Note : Sur Mac Safari, les ajustements peuvent ne pas être en temps réel ; actualisez la page pour voir l'effet._
-- **Synchronisation Instantanée** : Organisez sur votre bureau. Retrouvez-le sur votre ordinateur portable.
+</GuideHero>
 
-## Astuces de Pro
+## Classer une conversation
 
-- **Multi-Sélection** : Appui long sur une conversation pour entrer en mode multi-sélection, puis sélectionnez plusieurs chats et déplacez-les tous en une fois.
-- **Renommer** : Double-cliquez sur n'importe quel dossier pour le renommer.
-- **Icônes** : Nous détectons automatiquement le type de Gem (Codage, Créatif, etc.) et attribuons la bonne icône. Vous n'avez rien à faire.
+<GuideOp>
 
-## Différences de fonctionnalités par plateforme
+Toute conversation de la barre latérale peut aller dans un dossier, et une même conversation peut se trouver dans plusieurs.
 
-### Fonctionnalités communes
+- **Glisser** : faites glisser une conversation de la barre latérale sur un dossier.
+- **Menu de la conversation** : sur les sites qui le permettent, ouvrez le menu de la conversation et choisissez **Déplacer vers un dossier**.
+- **Sélection multiple** : appuyez longuement sur une conversation d’un dossier pour en sélectionner plusieurs, puis déplacez-les d’un coup.
+- **AI Studio** : la barre latérale ne gère pas encore la sélection multiple ; vous pouvez glisser des conversations depuis le tableau Library vers un dossier.
 
-- **Gestion de base** : Glisser-déposer, renommer, multi-sélection.
-- **Reconnaissance intelligente** : Détecte automatiquement les types de chat et assigne des icônes.
-- **Hiérarchie imbriquée** : Support pour l'imbrication des dossiers.
-- **Adaptation AI Studio** : Les fonctionnalités avancées seront bientôt disponibles sur AI Studio.
-- **Sync Google Drive** : Synchronise la structure des dossiers avec Google Drive.
+</GuideOp>
 
-### Exclusivité Gemini
+## Imbriquer et renommer
 
-#### Couleurs personnalisées
+<GuideOp side="end">
 
-Cliquez sur l'icône du dossier pour personnaliser sa couleur. Choisissez parmi 7 couleurs par défaut ou utilisez le sélecteur de couleurs pour choisir n'importe quelle couleur.
+<GuideShot src="/assets/folders-nested-en.png" alt="Dossiers imbriqués sur trois niveaux" :width="240" />
 
-<img src="/assets/folder-color.png" alt="Couleurs des dossiers" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 10px; max-width: 600px;"/>
+Les dossiers vont jusqu’à trois niveaux : un dossier de premier niveau peut contenir deux niveaux de sous-dossiers.
 
-#### Isolation de compte
+- **Sous-dossier** : faites un clic droit sur un dossier et créez un sous-dossier depuis le menu.
+- **Renommer** : double-cliquez sur le nom du dossier, ou choisissez **Renommer** dans son menu contextuel.
+- **Replier** : cliquez sur la flèche devant un dossier pour replier ou déplier son contenu.
 
-Cliquez sur l'icône « personne » dans l'en-tête pour filtrer instantanément les chats des autres comptes Google. Gardez votre espace de travail propre lorsque vous utilisez plusieurs comptes.
+</GuideOp>
 
-<img src="/assets/current-user-only.png" alt="Isolation de compte" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); margin-top: 10px; max-width: 600px;"/>
+### Menu et couleurs
 
-#### Organisation automatique par IA
+<GuideOp side="end">
 
-Trop de chats, la flemme de trier ? Laissez Gemini réfléchir à votre place.
+<GuideShot src="/assets/folders-menu-en.png" alt="Le menu contextuel d’un dossier et ses couleurs" :width="254" />
 
-Un clic copie votre structure de conversations actuelle, collez-la dans Gemini, et il génère un plan de dossiers prêt à importer — organisation instantanée.
+Faites un clic droit sur un dossier : tout ce que vous pouvez en faire est dans le menu.
 
-**Étape 1 : Copiez votre structure de conversations**
+- **Épingler** : garde le dossier tout en haut.
+- **Couleur** : choisissez l’une des 7 couleurs.
+- **Supprimer** : efface le dossier et tout son contenu, après confirmation.
 
-En bas de la section dossiers dans le popup de l'extension, cliquez sur le bouton **AI Organize**. Il collecte automatiquement toutes vos conversations non classées et la structure de dossiers existante, génère un prompt et le copie dans votre presse-papiers.
+</GuideOp>
 
-<img src="/assets/ai-auto-folder.png" alt="AI Organize Button" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px;"/>
+<GuideNote>
 
-**Étape 2 : Laissez Gemini trier**
+**Affichage** : la roue dentée de l’en-tête des dossiers change l’ordre des conversations (ordre manuel ou ouvertes récemment) et la place des sous-dossiers (en haut ou en bas), et règle la taille du texte, l’espacement des dossiers et le retrait des sous-dossiers ; le réglage **Espacement des dossiers** de la fenêtre le fait aussi. Sur Safari pour Mac, il faut parfois actualiser la page pour voir le changement.
 
-Collez le contenu du presse-papiers dans une conversation Gemini. Il analysera vos titres de chat et produira un plan de dossiers en JSON.
+</GuideNote>
 
-**Étape 3 : Importez les résultats**
+## Masquer les conversations classées
 
-Cliquez sur **Importer des dossiers** depuis le menu du panneau de dossiers, sélectionnez **Ou collez du JSON directement**, collez le JSON renvoyé par Gemini, puis cliquez sur **Importer**.
+<GuideOp>
 
-<div style="display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; margin-bottom: 24px;">
-  <div style="text-align: center;">
-    <img src="/assets/ai-auto-folder-2.png" alt="Import Menu" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 240px;"/>
-  </div>
-  <div style="text-align: center;">
-    <img src="/assets/ai-auto-folder-3.png" alt="Paste JSON Import" style="border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); max-width: 400px;"/>
-  </div>
-</div>
+Une fois une conversation dans un dossier, vous pouvez la retirer de la liste principale pour n’y garder que les conversations en cours.
 
-- **Fusion incrémentale** : Utilise la stratégie « Fusionner » par défaut — ajoute uniquement les nouveaux dossiers et assignations, sans jamais détruire votre organisation existante.
-- **Multilingue** : Le prompt utilise automatiquement votre langue configurée, et les noms de dossiers sont générés dans cette langue également.
+- **Gemini et AI Studio** : ouvrez la fenêtre → **Options des dossiers** → **Masquer les discussions archivées**. Chaque site garde son propre réglage ; sur AI Studio, ce sont les lignes du tableau Library qui sont masquées.
+- **Premier classement** : sur ces deux sites, la première fois que vous classez une conversation, une carte dans la section des dossiers propose de l’activer en un clic. Choisissez **Pas maintenant** et elle ne reviendra pas.
+- **Autres sites** : l’interrupteur se trouve dans les réglages du plugin des dossiers, zone **Extensions** de la fenêtre ; il est désactivé par défaut.
+- **Rien n’est supprimé** : les conversations classées restent dans leurs dossiers, et vous pouvez désactiver l’option à tout moment.
 
-### Exclusivité AI Studio
+</GuideOp>
 
-- **Ajustement de la barre latérale** : Faites glisser pour redimensionner la largeur de la barre latérale.
-- **Intégration Library** : Glissez directement depuis votre Library vers les dossiers.
+## Synchroniser et déplacer
+
+<GuideFacts>
+<GuideFact title="Importer et exporter">
+
+L’icône de dossier de l’en-tête propose **Importer dossiers** et **Exporter dossiers**. L’export enregistre un fichier JSON ; l’import le fusionne avec vos dossiers existants, sans défaire ce que vous avez déjà classé.
+
+<GuideShot src="/assets/folders-transfer-en.png" alt="Importer et exporter des dossiers" :width="160" />
+
+</GuideFact>
+<GuideFact title="Isolation des comptes">
+
+Le bouton en forme de personne dans la barre latérale de Gemini n’affiche temporairement que les conversations du compte Google actuel ; il est désactivé par défaut. **Enable Hard Isolation**, dans **Options des dossiers** de la fenêtre, sépare les dossiers et les données de synchronisation par compte, et le bouton se masque alors.
+
+</GuideFact>
+<GuideFact title="Synchronisation cloud">
+
+Chaque site qui a des dossiers peut utiliser la synchronisation cloud pour retrouver les mêmes dossiers sur un autre ordinateur. Les dossiers de chaque site sont enregistrés et synchronisés séparément.
+
+[Configurer la synchronisation](/fr/guide/cloud-sync)
+
+</GuideFact>
+<GuideFact title="Vue Activity">
+
+La cloche de l’en-tête remplace l’arborescence par une vue Activity en lecture seule, qui liste les conversations des derniers jours par dernière activité réelle ; appuyez de nouveau pour revenir à l’arborescence. Elle ne déplace, ne copie et ne reclasse aucune conversation.
+
+[Lire le guide complet de la vue Activity](/fr/guide/activity-view)
+
+</GuideFact>
+</GuideFacts>
+
+## Organiser par IA
+
+Trop de conversations à trier à la main ? Laissez Gemini proposer un plan de dossiers.
+
+<GuideSteps>
+<GuideStep>
+
+Ouvrez la fenêtre sur Gemini et cliquez sur **Organiser par IA** en bas de **Options des dossiers**. Vos conversations non classées et la structure actuelle des dossiers sont copiées sous forme de prompt ; le prompt et les noms de dossiers sont dans votre langue.
+
+<GuideShot kind="panel" src="/assets/ai-auto-folder.png" alt="Le bouton Organiser par IA dans la fenêtre" :width="326" />
+
+</GuideStep>
+<GuideStep>
+
+Collez le prompt dans Gemini. Il répond avec un plan de dossiers en JSON.
+
+</GuideStep>
+<GuideStep>
+
+Cliquez sur **Importer dossiers** dans l’en-tête, choisissez **Ou coller le JSON directement**, collez, puis cliquez sur **Importer**. **Fusionner** est le choix par défaut : seuls les nouveaux dossiers et les nouveaux classements sont ajoutés, le reste ne bouge pas.
+
+</GuideStep>
+</GuideSteps>
+
+## Dossiers comme projets
+
+Donnez à un dossier des instructions de premier tour : une nouvelle conversation s’y range d’elle-même après son premier message. L’idée vient de Claude Projects, mais Voyager se limite aux instructions de premier tour et au classement automatique ; ce n’est pas un espace de travail au contexte partagé.
+
+<GuideSteps>
+<GuideStep>
+
+Activez **Activer Dossier comme Projet** dans la fenêtre.
+
+</GuideStep>
+<GuideStep>
+
+Faites un clic droit sur un dossier et choisissez **Définir les instructions** ou **Modifier les instructions**.
+
+</GuideStep>
+<GuideStep>
+
+Ouvrez une nouvelle conversation Gemini et choisissez le dossier dans le sélecteur à côté du champ de saisie.
+
+</GuideStep>
+<GuideStep>
+
+Envoyez votre premier message.
+
+</GuideStep>
+</GuideSteps>
+
+<GuideNote>
+
+**Ensuite**
+
+- Après le premier envoi, la conversation est classée dans ce dossier.
+- Si le dossier a des instructions, Voyager ne les ajoute qu’à ce premier envoi. Sans instructions, le dossier sert de raccourci pour classer les nouvelles conversations.
+- Les conversations d’un même dossier ne partagent **pas** de mémoire et ne lisent pas le contenu des autres.
+- L’enregistrement automatique du brouillon ne garde que ce que vous avez tapé, jamais les instructions cachées.
+
+</GuideNote>
+
+Pour la largeur de la barre latérale, voir [Largeur de la barre latérale](/fr/guide/sidebar).

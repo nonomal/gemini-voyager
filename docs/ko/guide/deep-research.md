@@ -2,9 +2,12 @@
 
 Deep Research에서 생성된 최종 보고서를 내보내거나, 전체 "생각(Thinking)" 과정을 Markdown 파일로 저장할 수 있습니다.
 
+> [!NOTE]
+> Voyager에 포함된 공식 플러그인으로, 기본적으로 켜져 있습니다. 브라우저 툴바의 확장 프로그램 아이콘을 클릭하고 팝업에서 **내보내기 및 이미지** → **Deep Research 내보내기**를 켜거나 끌 수 있습니다. 끄면 **공유 및 내보내기** 메뉴에서 이 기능의 항목이 바로 사라집니다.
+
 ## 1. 보고서 내보내기 (PDF / 이미지)
 
-Deep Research에서 생성된 보고서는 스타일리시한 PDF 또는 공유용 단일 이미지로 내보낼 수 있습니다 (Markdown 및 JSON 형식도 지원됩니다).
+Deep Research에서 생성된 보고서는 스타일리시한 PDF 또는 공유용 단일 이미지로 내보낼 수 있습니다 (Markdown 및 JSON 형식도 지원됩니다). 보고서의 **공유 및 내보내기** 메뉴를 열고 **보고서 저장**을 선택하세요.
 
 ![보고서 내보내기](/assets/deep-research-report-export.png)
 
@@ -14,16 +17,16 @@ Deep Research에서 생성된 보고서는 스타일리시한 PDF 또는 공유�
 
 ### 주요 기능
 
-- **클릭 한 번으로 내보내기**: 공유 및 내보내기 버튼을 클릭하면 다운로드 버튼이 나타납니다.
+- **클릭 한 번으로 내보내기**: 보고서의 **공유 및 내보내기** 메뉴에 다운로드 옵션이 나타납니다.
 - **구조화된 형식**: 생각 단계, 생각 항목, 조사한 웹사이트를 원래 순서대로 보존합니다.
-- **다국어 헤더**: Markdown 파일에는 영어와 현재 언어의 섹션 헤더가 모두 포함됩니다.
+- **다국어 헤더**: 섹션 헤더는 영어로 표시되며, Voyager를 다른 언어로 설정했다면 각 헤더에 해당 언어가 영어와 함께 표시됩니다.
 - **자동 명명**: 파일은 정리가 용이하도록 타임스탬프와 함께 저장됩니다 (예: `deep-research-thinking-20240128-153045.md`).
 
 ### 사용 방법
 
 1. Gemini™에서 Deep Research 대화를 엽니다.
-2. 대화에서 **공유 및 내보내기** 버튼을 클릭합니다.
-3. "생각 내용 다운로드 (下载 Thinking 内容)"를 선택합니다.
+2. 보고서의 **공유 및 내보내기** 버튼을 클릭합니다.
+3. **생각 내용 다운로드**를 선택합니다.
 4. Markdown 파일이 자동으로 다운로드됩니다.
 
 ![Deep Research 생각 과정 내보내기](/assets/deepresearch_download_thinking.png)
@@ -43,12 +46,12 @@ Deep Research에서 생성된 보고서는 스타일리시한 PDF 또는 공유�
 ```markdown
 # Deep Research 대화 제목
 
-**导出时间 / Exported At:** 2025-12-28 17:25:35
-**总思考阶段 / Total Phases:** 3
+**Exported At:** 2025-12-28 17:25:35
+**Total Phases:** 3
 
 ---
 
-## 思考阶段 1 / Thinking Phase 1
+## Thinking Phase 1
 
 ### 생각 제목 1
 
@@ -58,14 +61,14 @@ Deep Research에서 생성된 보고서는 스타일리시한 PDF 또는 공유�
 
 생각 내용...
 
-#### 研究网站 / Researched Websites
+#### Researched Websites
 
 - [domain.com](https://example.com) - 페이지 제목
 - [another.com](https://another.com) - 다른 제목
 
 ---
 
-## 思考阶段 2 / Thinking Phase 2
+## Thinking Phase 2
 
 ...
 ```

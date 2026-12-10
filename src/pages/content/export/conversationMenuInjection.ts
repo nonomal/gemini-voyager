@@ -1,7 +1,23 @@
 import {
+  isDeepResearchReportMenuPanel,
+  isDeepResearchReportOpen,
+} from '@/core/gemini/deepResearch/reportSurface';
+import packaged from '@/features/plugins/catalog/sites/gemini/selector-data/menu-packaged.json';
+
+import {
   createMenuItemFromNativeTemplate,
   updateMenuItemTemplateLabel,
 } from '../shared/nativeMenuItemTemplate';
+import {
+  associatedMenuTrigger,
+  onlineMenuActionIsCurrent,
+  isOnlineMenuActionCurrent,
+  retireOnlineMenuAction,
+  retireOnlineMenuActions,
+} from './menuLifetime';
+import { findMenuContent, usesOnlineMenuPanel, isMenuPanel } from './menuTargets';
+
+export { MENU_PANEL_SELECTOR, findMenuContent } from './menuTargets';
 
 export type ConversationMenuExportOptions = {
   label: string;
@@ -22,14 +38,21 @@ export type ResponseMenuContext = {
 
 const MENU_BUTTON_CLASS = 'gv-export-conversation-menu-btn';
 const RESPONSE_MENU_BUTTON_CLASS = 'gv-export-response-menu-btn';
-const MENU_PANEL_SELECTOR = '.mat-mdc-menu-panel[role="menu"]';
-const SIDEBAR_CONTAINER_SELECTOR = '[data-test-id="overflow-container"]';
-const EXPANDED_MENU_TRIGGER_SELECTOR = '[aria-haspopup="menu"][aria-expanded="true"]';
+const REPORT_MENU_BUTTON_CLASS = 'gv-export-report-menu-btn';
+const EXPORT_MENU_ITEMS = [MENU_BUTTON_CLASS, RESPONSE_MENU_BUTTON_CLASS, REPORT_MENU_BUTTON_CLASS]
+  .map((className) => `.${className}`)
+  .join(', ');
+/** The report's own items, added by Deep Research export (`deepResearch/menuButton.ts`). */
+const DEEP_RESEARCH_MENU_ITEMS = '.gv-deep-research-download, .gv-deep-research-save-report';
+const MOVE_TO_FOLDER_BUTTON_CLASS = 'gv-move-to-folder-btn';
+const SIDEBAR_CONTAINER_SELECTOR = packaged['menu.sidebar'];
+const EXPANDED_MENU_TRIGGER_SELECTOR = packaged['menu.expandedTrigger'];
 const RESPONSE_MORE_MENU_TRIGGER_TEST_ID = 'more-menu-button';
-
-function findMenuContent(menuPanel: HTMLElement): HTMLElement | null {
-  return menuPanel.querySelector('.mat-mdc-menu-content') as HTMLElement | null;
-}
+const CONVERSATION_MENU_TRIGGER_TEST_IDS = new Set([
+  'actions-menu-button',
+  'conversation-actions-menu-icon-button',
+]);
+const MENU_ITEM_SELECTOR = packaged['menu.items'];
 
 function parseControlledIds(trigger: HTMLElement): string[] {
   const raw = `${trigger.getAttribute('aria-controls') || ''} ${
@@ -42,6 +65,7 @@ function parseControlledIds(trigger: HTMLElement): string[] {
 }
 
 function resolveExpandedMenuTrigger(menuPanel: HTMLElement): HTMLElement | null {
+  if (usesOnlineMenuPanel(menuPanel)) return associatedMenuTrigger(menuPanel);
   const triggers = Array.from(
     document.querySelectorAll<HTMLElement>(EXPANDED_MENU_TRIGGER_SELECTOR),
   );
@@ -63,29 +87,20 @@ function isSidebarConversationTrigger(trigger: HTMLElement): boolean {
 function hasDeepResearchReportMarkers(menuContent: HTMLElement): boolean {
   return Boolean(
     menuContent.querySelector('[data-test-id="share-button-tooltip-container"]') ||
-      menuContent.querySelector('[data-test-id="export-to-docs-button"]') ||
-      menuContent.querySelector('[data-test-id="copy-button"]'),
+    menuContent.querySelector('[data-test-id="export-to-docs-button"]') ||
+    menuContent.querySelector('[data-test-id="copy-button"]'),
   );
 }
 
-function updateButtonLabelAndTooltip(
-  button: HTMLButtonElement,
-  label: string,
-  tooltip: string,
-): void {
+function updateButtonLabelAndTooltip(button: HTMLElement, label: string, tooltip: string): void {
   updateMenuItemTemplateLabel(button, label, tooltip);
 }
 
-function findMenuButtonByIcon(
-  menuContent: HTMLElement,
-  iconName: string,
-): HTMLButtonElement | null {
-  const buttons = Array.from(
-    menuContent.querySelectorAll<HTMLButtonElement>('button.mat-mdc-menu-item'),
-  );
+function findMenuButtonByIcon(menuContent: HTMLElement, iconName: string): HTMLElement | null {
+  const items = Array.from(menuContent.querySelectorAll<HTMLElement>(MENU_ITEM_SELECTOR));
   return (
-    buttons.find((button) => {
-      const icon = button.querySelector('mat-icon');
+    items.find((item) => {
+      const icon = item.querySelector('mat-icon');
       if (!icon) return false;
       const fontIcon = icon.getAttribute('fonticon') || icon.getAttribute('data-mat-icon-name');
       if (fontIcon === iconName) return true;
@@ -95,7 +110,7 @@ function findMenuButtonByIcon(
 }
 
 function closeMenuOverlay(menuPanel: HTMLElement): void {
-  const backdrops = document.querySelectorAll<HTMLElement>('.cdk-overlay-backdrop');
+  const backdrops = document.querySelectorAll<HTMLElement>(packaged['menu.backdrop']);
   const backdrop = backdrops.length > 0 ? backdrops[backdrops.length - 1] : null;
   if (backdrop) {
     backdrop.click();
@@ -122,7 +137,7 @@ function createMenuItemButton({
   injectedClassName: string;
   iconName: string;
   excludedClassNames?: string[];
-}): HTMLButtonElement | null {
+}): HTMLElement | null {
   const button = createMenuItemFromNativeTemplate({
     menuContent,
     injectedClassName,
@@ -133,37 +148,45 @@ function createMenuItemButton({
   });
   if (!button) return null;
 
+  const isCurrent = onlineMenuActionIsCurrent(menuPanel, button);
   button.addEventListener('click', (event) => {
     event.preventDefault();
     event.stopPropagation();
+    // A recycled or dismissed menu must never export or move another conversation.
+    if (!isCurrent()) return;
     onClick();
-    closeMenuOverlay(menuPanel);
+    if (isCurrent()) closeMenuOverlay(menuPanel);
   });
 
   return button;
 }
 
 export function isConversationMenuPanel(menuPanel: HTMLElement): boolean {
-  if (!menuPanel.matches(MENU_PANEL_SELECTOR)) return false;
+  if (!isMenuPanel(menuPanel)) return false;
   if (menuPanel.classList.contains('gds-mode-switch-menu')) return false;
   if (menuPanel.querySelector('.bard-mode-list-button')) return false;
 
   const menuContent = findMenuContent(menuPanel);
   if (!menuContent) return false;
-  if (hasDeepResearchReportMarkers(menuContent)) return false;
-
+  if (usesOnlineMenuPanel(menuPanel) && !associatedMenuTrigger(menuPanel)) return false;
   const hasConversationActions = Boolean(
     menuContent.querySelector('[data-test-id="pin-button"]') ||
-      menuContent.querySelector('[data-test-id="rename-button"]') ||
-      menuContent.querySelector('[data-test-id="delete-button"]'),
+    menuContent.querySelector('[data-test-id="rename-button"]') ||
+    menuContent.querySelector('[data-test-id="delete-button"]'),
   );
   if (hasConversationActions) return true;
+
+  // Current top conversation menus can also contain Export to Docs. Strong
+  // conversation-only actions win before the report-menu exclusion so those
+  // menus remain identifiable when Gemini combines both action sets.
+  if (hasDeepResearchReportMarkers(menuContent)) return false;
 
   const hasShareButton = Boolean(menuContent.querySelector('[data-test-id="share-button"]'));
   if (!hasShareButton) return false;
 
   const trigger = resolveExpandedMenuTrigger(menuPanel);
-  return trigger?.getAttribute('data-test-id') === 'actions-menu-button';
+  const triggerTestId = trigger?.getAttribute('data-test-id') || '';
+  return CONVERSATION_MENU_TRIGGER_TEST_IDS.has(triggerTestId);
 }
 
 export function getConversationMenuContext(menuPanel: HTMLElement): ConversationMenuContext | null {
@@ -180,12 +203,13 @@ function isResponseMenuTrigger(trigger: HTMLElement | null): boolean {
 }
 
 export function isResponseMenuPanel(menuPanel: HTMLElement): boolean {
-  if (!menuPanel.matches(MENU_PANEL_SELECTOR)) return false;
+  if (!isMenuPanel(menuPanel)) return false;
   if (menuPanel.classList.contains('gds-mode-switch-menu')) return false;
 
   const menuContent = findMenuContent(menuPanel);
   if (!menuContent) return false;
   if (hasDeepResearchReportMarkers(menuContent)) return false;
+  if (usesOnlineMenuPanel(menuPanel) && !associatedMenuTrigger(menuPanel)) return false;
 
   const trigger = resolveExpandedMenuTrigger(menuPanel);
   if (isResponseMenuTrigger(trigger)) return true;
@@ -205,15 +229,19 @@ export function getResponseMenuContext(menuPanel: HTMLElement): ResponseMenuCont
 export function injectConversationMenuExportButton(
   menuPanel: HTMLElement,
   options: ConversationMenuExportOptions,
-): HTMLButtonElement | null {
+): HTMLElement | null {
   if (!isConversationMenuPanel(menuPanel)) return null;
   const menuContent = findMenuContent(menuPanel);
   if (!menuContent) return null;
 
-  const existing = menuContent.querySelector(`.${MENU_BUTTON_CLASS}`) as HTMLButtonElement | null;
+  const existing = menuContent.querySelector(`.${MENU_BUTTON_CLASS}`) as HTMLElement | null;
   if (existing) {
-    updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
-    return existing;
+    if (!usesOnlineMenuPanel(menuPanel) || isOnlineMenuActionCurrent(existing)) {
+      updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
+      return existing;
+    }
+    retireOnlineMenuAction(existing);
+    existing.remove();
   }
 
   const button = createMenuItemButton({
@@ -241,20 +269,147 @@ export function injectConversationMenuExportButton(
   return button;
 }
 
+/** Remove every export item injected into a menu that is still open. */
+export function removeExportMenuItems(root: ParentNode = document): void {
+  retireOnlineMenuActions(EXPORT_MENU_ITEMS, root);
+  root.querySelectorAll(EXPORT_MENU_ITEMS).forEach((item) => item.remove());
+}
+
+/**
+ * The Share & Export menu of an open Deep Research report. While the report is
+ * open, conversation export lives here instead of in the floating toolbar.
+ */
+export function isReportMenuPanel(menuPanel: HTMLElement): boolean {
+  if (!isMenuPanel(menuPanel) || !isDeepResearchReportOpen(menuPanel.ownerDocument)) return false;
+  // A conversation menu that also exports to Docs keeps its own item.
+  if (isConversationMenuPanel(menuPanel)) return false;
+  return isDeepResearchReportMenuPanel(menuPanel);
+}
+
+/** Adds conversation export to a report's Share & Export menu, ahead of the report's own items. */
+export function injectReportMenuExportButton(
+  menuPanel: HTMLElement,
+  options: ConversationMenuExportOptions,
+): HTMLElement | null {
+  if (!isReportMenuPanel(menuPanel)) return null;
+  const menuContent = findMenuContent(menuPanel);
+  if (!menuContent) return null;
+
+  const existing = menuContent.querySelector<HTMLElement>(`.${REPORT_MENU_BUTTON_CLASS}`);
+  if (existing) {
+    updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
+    return existing;
+  }
+
+  const button = createMenuItemFromNativeTemplate({
+    menuContent,
+    injectedClassName: REPORT_MENU_BUTTON_CLASS,
+    iconName: 'download',
+    label: options.label,
+    tooltip: options.tooltip,
+    // Share opens a submenu; the report's own items carry their own labels.
+    excludedClassNames: [
+      'share-button',
+      MENU_BUTTON_CLASS,
+      RESPONSE_MENU_BUTTON_CLASS,
+      'gv-deep-research-download',
+      'gv-deep-research-save-report',
+    ],
+  });
+  if (!button) return null;
+  // No conversation or reply trigger opens this menu, so the online trigger
+  // check the other items use cannot pass here. The item only has to still be
+  // in the open menu.
+  button.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!menuPanel.isConnected || !menuPanel.contains(button)) return;
+    options.onClick();
+    closeMenuOverlay(menuPanel);
+  });
+  // The report's items append themselves, so they always follow this one.
+  const reportItem = menuContent.querySelector(DEEP_RESEARCH_MENU_ITEMS);
+  if (reportItem?.parentElement === menuContent) {
+    menuContent.insertBefore(button, reportItem);
+  } else {
+    menuContent.appendChild(button);
+  }
+  return button;
+}
+
+export function injectConversationMenuMoveToFolderButton(
+  menuPanel: HTMLElement,
+  options: ConversationMenuExportOptions,
+): HTMLElement | null {
+  if (!isConversationMenuPanel(menuPanel)) return null;
+  const menuContent = findMenuContent(menuPanel);
+  if (!menuContent) return null;
+
+  const existing = menuContent.querySelector(
+    `.${MOVE_TO_FOLDER_BUTTON_CLASS}`,
+  ) as HTMLElement | null;
+  if (existing) {
+    if (!usesOnlineMenuPanel(menuPanel) || isOnlineMenuActionCurrent(existing)) {
+      updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
+      return existing;
+    }
+    retireOnlineMenuAction(existing);
+    existing.remove();
+  }
+
+  const button = createMenuItemButton({
+    ...options,
+    menuContent,
+    menuPanel,
+    injectedClassName: MOVE_TO_FOLDER_BUTTON_CLASS,
+    iconName: 'folder_open',
+    excludedClassNames: [MENU_BUTTON_CLASS, RESPONSE_MENU_BUTTON_CLASS],
+  });
+  if (!button) return null;
+
+  // Place after the export button when present, otherwise after the pin button,
+  // keeping our two injected items grouped near the top of the native menu.
+  const exportButton = menuContent.querySelector(`.${MENU_BUTTON_CLASS}`) as HTMLElement | null;
+  const pinButton = menuContent.querySelector('[data-test-id="pin-button"]') as HTMLElement | null;
+  const anchor =
+    exportButton && exportButton.parentElement === menuContent
+      ? exportButton
+      : pinButton && pinButton.parentElement === menuContent
+        ? pinButton
+        : null;
+  if (anchor) {
+    if (anchor.nextSibling) {
+      menuContent.insertBefore(button, anchor.nextSibling);
+    } else {
+      menuContent.appendChild(button);
+    }
+  } else if (menuContent.firstChild) {
+    menuContent.insertBefore(button, menuContent.firstChild);
+  } else {
+    menuContent.appendChild(button);
+  }
+
+  return button;
+}
+
 export function injectResponseMenuExportButton(
   menuPanel: HTMLElement,
   options: ConversationMenuExportOptions,
-): HTMLButtonElement | null {
+): HTMLElement | null {
   if (!isResponseMenuPanel(menuPanel)) return null;
   const menuContent = findMenuContent(menuPanel);
   if (!menuContent) return null;
 
   const existing = menuContent.querySelector(
     `.${RESPONSE_MENU_BUTTON_CLASS}`,
-  ) as HTMLButtonElement | null;
+  ) as HTMLElement | null;
   if (existing) {
-    updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
-    return existing;
+    if (!usesOnlineMenuPanel(menuPanel) || isOnlineMenuActionCurrent(existing)) {
+      updateButtonLabelAndTooltip(existing, options.label, options.tooltip);
+      return existing;
+    }
+    retireOnlineMenuAction(existing);
+    existing.remove();
   }
 
   const button = createMenuItemButton({

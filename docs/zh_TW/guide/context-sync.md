@@ -11,8 +11,8 @@
 ## 極簡三步，同頻呼吸
 
 1. **安裝並喚醒橋接器**：
-   安裝 **CoBridge** 插件。它是連接網頁與本地 IDE 的核心橋梁。
-   - **[前往插件市場安裝](https://open-vsx.org/extension/windfall/co-bridge)**
+   在 VS Code 或相容的編輯器裡安裝 **CoBridge** 插件。它是連接網頁與本地 IDE 的核心橋梁。
+   - **[前往 Open VSX 安裝](https://open-vsx.org/extension/windfall/co-bridge)**
 
    ![CoBridge 擴充功能](/assets/CoBridge-extension.png)
 
@@ -20,12 +20,12 @@
    ![CoBridge 伺服器開啟](/assets/CoBridge-on.png)
 
 2. **握手對接**：
-   - 在 Voyager 設定中開啟「上下文同步」。
-   - 對齊埠號。看到「IDE Online」，說明它們已經連上了。
+   - 在 Voyager 彈窗中開啟 **對話管理** → **上下文同步**。
+   - 開啟後，在該列下方讓 **服務埠號** 對齊 CoBridge 使用的埠號。看到「IDE 線上」，說明它們已經連上了。
 
    ![上下文同步面板](/assets/context-sync-console.png)
 
-3. **一鍵同步**：點擊 **「Sync to IDE」**。無論是複雜的**數據表格**，還是直觀的**參考圖片**，都能瞬間瞬移到您的 IDE 中。
+3. **一鍵同步**：點擊 **「同步到 IDE」**。無論是複雜的**數據表格**，還是直觀的**參考圖片**，都能瞬間瞬移到您的 IDE 中。
 
    ![同步完成](/assets/sync-done.png)
 
@@ -51,7 +51,7 @@ your-project/
 
 - **零污染**：CoBridge 自動操作 `.gitignore`，不會把您這些私密對話推到 Git 倉庫裡。
 - **懂行**：全 Markdown 格式，IDE 裡的 AI 讀起來就像讀說明書一樣順暢。
-- **小貼士**：如果對話太久遠，先用【時間線】向上劃一下，讓網頁把記憶「想起來」，再同步效果更佳。
+- **小貼士**：如果對話太久遠，先用[時間軸](/zh_TW/guide/timeline)向上劃一下，讓網頁把記憶「想起來」，再同步效果更佳。
 
 ---
 

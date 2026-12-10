@@ -1,14 +1,34 @@
 import fs from 'fs';
-import { resolve } from 'path';
-import type { NormalizedInputOptions, NormalizedOutputOptions } from 'rollup';
-import type { PluginOption } from 'vite';
+import { basename, resolve } from 'path';
+import type { NormalizedInputOptions, NormalizedOutputOptions, OutputChunk } from 'rollup';
+import type { Plugin, PluginOption } from 'vite';
 
-const FIREFOX_OUT_DIR_MARKER = 'dist_firefox';
-const CHANGELOG_PROMO_BANNERS = [
-  'changelog-promo-banner.png',
-  'changelog-promo-banner-cn.png',
-  'changelog-promo-banner-jp.png',
-];
+import {
+  CONTENT_STYLE_FILE_NAME,
+  assembleContentStyle,
+  listContentStyleParts,
+} from './scripts/lib/contentStyle';
+
+// Emits contentStyle.css from its parts where public/ used to supply it. It is
+// emitted at buildStart so the asset is already in the bundle when CRXJS checks
+// the manifest's files, and each part is watched for `vite build --watch`.
+export function contentStyleAsset(repoRoot: string): PluginOption {
+  return {
+    name: 'voyager-content-style',
+    apply: 'build',
+    async buildStart() {
+      for (const part of listContentStyleParts(repoRoot)) this.addWatchFile(part);
+      const rawCss = assembleContentStyle(repoRoot);
+      const { transform } = await import('esbuild');
+      const minifiedCss = (await transform(rawCss, { loader: 'css', minify: true })).code;
+      this.emitFile({
+        type: 'asset',
+        fileName: CONTENT_STYLE_FILE_NAME,
+        source: minifiedCss,
+      });
+    },
+  };
+}
 
 // plugin to remove dev icons from prod build
 export function stripDevIcons(isDev: boolean) {
@@ -21,7 +41,6 @@ export function stripDevIcons(isDev: boolean) {
     },
     renderStart(outputOptions: NormalizedOutputOptions, _inputOptions: NormalizedInputOptions) {
       const outDir = outputOptions.dir ?? '';
-      const isFirefoxBuild = outDir.includes(FIREFOX_OUT_DIR_MARKER);
 
       fs.rm(resolve(outDir, 'dev-icon-32.png'), () =>
         console.log(`Deleted dev-icon-32.png from prod build`),
@@ -29,14 +48,6 @@ export function stripDevIcons(isDev: boolean) {
       fs.rm(resolve(outDir, 'dev-icon-128.png'), () =>
         console.log(`Deleted dev-icon-128.png from prod build`),
       );
-
-      if (!isFirefoxBuild) {
-        CHANGELOG_PROMO_BANNERS.forEach((fileName) => {
-          fs.rm(resolve(outDir, fileName), () =>
-            console.log(`Deleted ${fileName} from non-Firefox build`),
-          );
-        });
-      }
 
       // Remove assets directory if it exists
       const assetsDir = resolve(outDir, 'assets');
@@ -55,24 +66,55 @@ export function stripDevIcons(isDev: boolean) {
   };
 }
 
-type LocaleMessages = Record<string, { message: string; description?: string }>;
+type LocaleMessages = Record<string, { message: string }>;
 
-function stripDescriptions(raw: LocaleMessages): LocaleMessages {
-  return Object.fromEntries(Object.entries(raw).map(([k, v]) => [k, { message: v.message }]));
+function stripDescriptions(raw: unknown): LocaleMessages {
+  if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) {
+    throw new Error('Locale messages must be an object');
+  }
+  return Object.fromEntries(
+    Object.entries(raw).map(([key, entry]: [string, unknown]) => {
+      if (
+        typeof entry !== 'object' ||
+        entry === null ||
+        !('message' in entry) ||
+        typeof entry.message !== 'string'
+      ) {
+        throw new Error(`Locale message ${key} must contain a string message`);
+      }
+      return [key, { message: entry.message }];
+    }),
+  );
 }
 
-// plugin to strip `description` fields from locale JSON at build time.
-// Runs before vite:json so we return stripped JSON; vite:json then converts it to ESM normally.
-export function stripI18nDescriptions(isDev: boolean): PluginOption {
-  if (isDev) return null;
+const LOCALE_MESSAGE_PATH =
+  /(?:^|\/)src\/(?:locales\/([^/]+)\/messages\.json|(?:features\/plugins\/verbs\/[^/]+|pages\/content\/panelShell|pages\/panel)\/messages\/([^/]+)\.json)$/;
 
+function localeMessageLanguage(id: string): string | undefined {
+  // Raw and URL imports must retain Vite's normal asset semantics.
+  if (id.includes('?')) return undefined;
+  const match = LOCALE_MESSAGE_PATH.exec(id.replace(/\\/g, '/'));
+  return match?.[1] ?? match?.[2];
+}
+
+export function localeMessagesChunk(id: string): string | undefined {
+  const language = localeMessageLanguage(id);
+  return language && language !== 'en' ? `locale-${language}` : undefined;
+}
+
+// Run after vite:json and replace its expanded object with one parsed string.
+// Read the source JSON so this stays independent of Vite's generated ESM shape.
+export function localeMessages(): Plugin {
   return {
-    name: 'strip-i18n-descriptions',
-    enforce: 'pre',
-    transform(code, id) {
-      if (!id.includes('/locales/') || !id.endsWith('messages.json')) return null;
-      const raw: LocaleMessages = JSON.parse(code);
-      return { code: JSON.stringify(stripDescriptions(raw)), map: null };
+    name: 'locale-messages',
+    enforce: 'post',
+    transform(_code, id) {
+      if (!localeMessageLanguage(id)) return null;
+      const raw: unknown = JSON.parse(fs.readFileSync(id, 'utf-8'));
+      return {
+        code: `export default JSON.parse(${JSON.stringify(JSON.stringify(stripDescriptions(raw)))});`,
+        map: null,
+      };
     },
   };
 }
@@ -92,7 +134,7 @@ export function crxI18n(options: {
   const entry = resolve(__dirname, options.src);
   const localeFiles = getJsonFiles(entry);
   const files = localeFiles.map((file) => {
-    const raw: LocaleMessages = JSON.parse(fs.readFileSync(resolve(entry, file), 'utf-8'));
+    const raw: unknown = JSON.parse(fs.readFileSync(resolve(entry, file), 'utf-8'));
     const source = options.stripDescriptions
       ? JSON.stringify(stripDescriptions(raw))
       : JSON.stringify(raw);
@@ -113,6 +155,55 @@ export function crxI18n(options: {
           file.id = refId;
         });
       },
+    },
+  };
+}
+
+type ChunkFacts = Pick<OutputChunk, 'code' | 'imports' | 'dynamicImports' | 'exports'>;
+
+const DYNAMIC_IMPORT = /\bimport\s*\(/;
+const STATIC_IMPORT = /(?:^|[;}\n])\s*import\s*(?:[\w*{]|["'])/;
+
+/** Why an emitted content script would not run synchronously on evaluation. */
+export function selfContainedViolations(chunk: ChunkFacts): string[] {
+  const problems: string[] = [];
+  if (chunk.imports.length) problems.push(`imports ${chunk.imports.join(', ')}`);
+  if (chunk.dynamicImports.length || DYNAMIC_IMPORT.test(chunk.code)) {
+    problems.push('loads code with a dynamic import');
+  }
+  if (STATIC_IMPORT.test(chunk.code)) problems.push('contains an import statement');
+  if (chunk.exports.length) problems.push(`exports ${chunk.exports.join(', ')}`);
+  if (!chunk.code.includes('addEventListener(')) problems.push('registers no listener');
+  return problems;
+}
+
+// plugin to fail the build when a content entry that must install synchronously
+// at document_start would instead be emitted behind CRXJS's dynamic-import loader.
+// CRXJS inlines a content chunk as one classic script only when it has no
+// imports or exports, so a shared module silently brings the loader back.
+export function selfContainedContentScripts(entries: readonly string[]): PluginOption {
+  return {
+    name: 'self-contained-content-scripts',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle(_options, bundle) {
+      for (const entry of entries) {
+        const chunk = Object.values(bundle).find(
+          (file): file is OutputChunk =>
+            file.type === 'chunk' && file.isEntry && !!file.facadeModuleId?.endsWith(entry),
+        );
+        if (!chunk) {
+          this.error(`${entry} was not emitted as a content script entry`);
+        }
+        const problems = selfContainedViolations(chunk);
+        const loaderName = `${basename(entry)}-loader`;
+        if (Object.keys(bundle).some((fileName) => fileName.includes(loaderName))) {
+          problems.push('was given a dynamic-import loader');
+        }
+        if (problems.length) {
+          this.error(`${entry} must emit as one self-contained script: ${problems.join('; ')}`);
+        }
+      }
     },
   };
 }

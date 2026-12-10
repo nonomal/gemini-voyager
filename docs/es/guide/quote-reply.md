@@ -9,10 +9,16 @@ En las conversaciones diarias, a menudo necesitamos hacer preguntas de seguimien
 Voyager simplifica este proceso:
 
 1. **Selecciona y Cita**: En la página de conversación (ya sea tu pregunta o la respuesta de Gemini), selecciona cualquier texto con el ratón.
-2. **Botón Flotante**: Aparecerá automáticamente un botón de "Respuesta con Cita" cerca del texto seleccionado.
+2. **Botón Flotante**: Aparecerá automáticamente un botón de "Responder cita" cerca del texto seleccionado.
 3. **Inserción en un Clic**: Haz clic en el botón, y el texto seleccionado se insertará automáticamente en tu cuadro de entrada con el formato de cita estándar de Markdown (`> contenido`).
 
 ![Respuesta con Cita](/assets/quote-reply.png)
+
+## Cómo Activarla
+
+Gemini ya incluye su propia función de respuesta con cita, por lo que la de Voyager está desactivada por defecto en Gemini. Puedes activarla en **Entrada** → **Responder cita** en el popup de Voyager.
+
+En Claude, ChatGPT, DeepSeek, Kimi y Grok, abre el popup de Voyager en ese sitio y activa **Citar respuestas** en la tarjeta **Complementos** (en [Todos los plugins](/es/guide/plugins) verás los plugins de cada sitio). Después, el botón "Citar" aparece cuando seleccionas texto dentro de una única respuesta del asistente, y la cita se añade a tu borrador sin enviar nada.
 
 ## Características
 

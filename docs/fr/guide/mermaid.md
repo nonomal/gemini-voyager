@@ -13,6 +13,10 @@ Lorsque Gemini™ produit des blocs de code Mermaid (organigrammes, diagrammes d
 - **Mode plein écran** : Cliquez sur le diagramme pour entrer en plein écran avec support du zoom et du panoramique.
 - **Mode sombre** : S'adapte automatiquement au thème de la page.
 
+## Activer ou Désactiver
+
+Le rendu Mermaid est activé par défaut sur Gemini. Pour le désactiver, ouvrez la popup de Voyager et désactivez **Graphiques** → **Diagrammes Mermaid**. Il n'est pas disponible sur AI Studio.
+
 ## Comment Utiliser
 
 1. Demandez à Gemini de générer n'importe quel code de diagramme Mermaid.
@@ -33,7 +37,7 @@ Lorsque Gemini™ produit des blocs de code Mermaid (organigrammes, diagrammes d
 
 ::: warning Note
 
-- **Limitation Firefox** : En raison de restrictions environnementales, Firefox utilise la version 9.2.2 et ne prend pas en charge les nouvelles fonctionnalités comme **Timeline** ou **Sankey**.
+- **Limitation Firefox** : En raison de restrictions environnementales, Firefox embarque Mermaid 9.2.2, qui ne prend pas en charge les nouvelles fonctionnalités comme **Timeline** ou **Sankey**.
 - **Erreurs de syntaxe** : Les échecs de rendu sont souvent dus à des erreurs de syntaxe dans la sortie de Gemini. Nous collectons les "bad cases" pour implémenter des correctifs automatiques dans les futures mises à jour.
   :::
 

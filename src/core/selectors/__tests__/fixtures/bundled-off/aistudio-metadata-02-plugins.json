@@ -1,0 +1,164 @@
+[
+  [
+    "plugins/enter-send/plugin.json",
+    {
+      "id": "voyager.aistudio-enter-send",
+      "engine": ">=1.9.0",
+      "tier": "declarative",
+      "matches": ["https://aistudio.google.com/*", "https://aistudio.google.cn/*"],
+      "contributes": {
+        "domOps": [
+          {
+            "op": "native",
+            "handler": "sendShortcut",
+            "params": {
+              "mode": "enterSends"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  [
+    "plugins/folders/plugin.json",
+    {
+      "id": "voyager.aistudio-folders",
+      "engine": ">=1.10.0",
+      "tier": "declarative",
+      "matches": ["https://aistudio.google.com/*", "https://aistudio.google.cn/*"],
+      "requires": {
+        "handlers": ["folders"]
+      },
+      "contributes": {
+        "settings": {
+          "hideFiledChats": {
+            "type": "boolean",
+            "label": "Hide prompts already in folders from the Library list",
+            "default": false
+          }
+        },
+        "domOps": [
+          {
+            "op": "native",
+            "handler": "folders",
+            "params": {}
+          }
+        ]
+      }
+    }
+  ],
+  [
+    "plugins/formula-copy/plugin.json",
+    {
+      "id": "voyager.aistudio-formula-copy",
+      "engine": ">=1.3.0",
+      "tier": "declarative",
+      "matches": ["https://aistudio.google.com/*", "https://aistudio.google.cn/*"],
+      "requires": {
+        "handlers": ["formulaCopy"]
+      },
+      "contributes": {
+        "settings": {
+          "format": {
+            "type": "select",
+            "label": "Formula copy format",
+            "default": "latex",
+            "options": [
+              {
+                "value": "latex",
+                "label": "LaTeX"
+              },
+              {
+                "value": "unicodemath",
+                "label": "MathML (Word)"
+              },
+              {
+                "value": "no-dollar",
+                "label": "LaTeX (No Dollar Sign)"
+              },
+              {
+                "value": "notion",
+                "label": "Notion ($$ format)"
+              }
+            ]
+          },
+          "selectionLatex": {
+            "type": "boolean",
+            "label": "Convert formulas when copying a selection",
+            "default": true
+          }
+        },
+        "domOps": [
+          {
+            "op": "native",
+            "handler": "formulaCopy",
+            "params": {}
+          }
+        ]
+      }
+    }
+  ],
+  [
+    "plugins/palette/plugin.json",
+    {
+      "id": "voyager.aistudio-palette",
+      "engine": ">=2.3.2",
+      "tier": "declarative",
+      "matches": ["https://aistudio.google.com/*", "https://aistudio.google.cn/*"],
+      "contributes": {
+        "settings": {
+          "palette": {
+            "type": "select",
+            "label": "Palette",
+            "default": "nord",
+            "options": [
+              {
+                "value": "nord",
+                "label": "Nord, following the page's light or dark"
+              },
+              {
+                "value": "nord-dark",
+                "label": "Nord dark, always"
+              },
+              {
+                "value": "nord-light",
+                "label": "Nord light, always"
+              }
+            ]
+          }
+        },
+        "styles": [
+          {
+            "file": "style.css"
+          }
+        ],
+        "domOps": [
+          {
+            "op": "setAttribute",
+            "target": "html",
+            "name": "data-gv-palette",
+            "value": "{{palette}}"
+          }
+        ]
+      }
+    }
+  ],
+  [
+    "plugins/site-check/plugin.json",
+    {
+      "id": "voyager.aistudio-site-check",
+      "engine": ">=1.10.0",
+      "tier": "declarative",
+      "matches": ["https://aistudio.google.com/*", "https://aistudio.google.cn/*"],
+      "contributes": {
+        "domOps": [
+          {
+            "op": "native",
+            "handler": "siteCheck",
+            "params": {}
+          }
+        ]
+      }
+    }
+  ]
+]

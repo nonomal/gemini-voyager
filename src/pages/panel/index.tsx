@@ -1,16 +1,37 @@
-import React from 'react';
 import { createRoot } from 'react-dom/client';
 
-import Panel from '@pages/panel/Panel';
-import '@pages/panel/index.css';
+import { LanguageProvider } from '@/contexts/LanguageContext';
+import { prepareExtensionPageLanguage } from '@/utils/extensionPageLanguage';
 
-import '@assets/styles/tailwind.css';
+import { PanelApp } from './PanelApp';
+import { startPanelBootstrap } from './bootstrap';
+import { isScriptedProbeFrame, runScriptedProbe } from './create/scriptedProbe';
+import './styles/panel.css';
+import './styles/rows.css';
+import './styles/fontSize.css';
+import './styles/sync.css';
+import './styles/create.css';
 
-function init() {
-  const rootContainer = document.querySelector('#__root');
-  if (!rootContainer) throw new Error("Can't find Panel root element");
-  const root = createRoot(rootContainer);
-  root.render(<Panel />);
+if (isScriptedProbeFrame()) {
+  void runScriptedProbe();
+} else {
+  startPanel();
 }
 
-init();
+function startPanel(): void {
+  // Start reading language preference & locale chunk immediately in parallel with token redemption.
+  const initialLanguagePromise = prepareExtensionPageLanguage();
+  startPanelBootstrap(async (session, signal) => {
+    // The first frame already speaks Voyager's language.
+    const initialLanguage = await initialLanguagePromise;
+    if (signal.aborted) return;
+    const container = document.getElementById('__root');
+    if (container) {
+      createRoot(container).render(
+        <LanguageProvider initialLanguage={initialLanguage}>
+          <PanelApp session={session} />
+        </LanguageProvider>,
+      );
+    }
+  });
+}
